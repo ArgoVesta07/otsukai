@@ -1,5 +1,5 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Tree (2x3), outdoor bench (2x1), loose dog (1x1), five townspeople (1x2 each).
+// Player + family (Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), five townspeople (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/Placeholders/ (only after approval)
 const fs = require("fs");
@@ -43,8 +43,9 @@ function bench() {
 }
 
 // Loose dog: small brown shiba-like dog, side view facing left. 1 x 1 tile
-function dog() {
-  const b = new P.Buf(T, T), fur = ramp(3, 30, 0.55, [0.3, 0.62], 20), cream = [235, 220, 190];
+// fur: ramp of 3; collar: optional color (the family pet wears one)
+function dog(fur = ramp(3, 30, 0.55, [0.3, 0.62], 20), collar) {
+  const b = new P.Buf(T, T), cream = [235, 220, 190];
   b.rect(5, 7, 13, 11, fur[1]); b.rect(5, 7, 13, 8, fur[2]);   // body
   b.rect(6, 10, 11, 11, cream);                                  // belly
   for (const x of [5, 7, 10, 12]) b.rect(x, 11, x + 1, 14, x < 9 ? fur[1] : fur[0]); // legs
@@ -53,6 +54,7 @@ function dog() {
   b.rect(2, 2, 3, 4, fur[1]); b.rect(4, 2, 5, 4, fur[0]);        // ears
   b.pset(3, 5, [20, 15, 15]);                                    // eye
   b.rect(13, 4, 14, 7, fur[2]); b.rect(12, 3, 14, 4, fur[2]);    // curled tail
+  if (collar) b.rect(5, 6, 6, 9, collar);
   b.wall = 8;
   return finish(b, fur[1], fur[0]);
 }
@@ -82,6 +84,55 @@ function person({ hair, top, bottom, hairStyle = "short", extras }) {
   b.wall = 30;
   return finish(b);
 }
+
+// Child, front view: same big head as adults, shorter body and legs, so the head starts 6 px lower. 1 x 2 tiles.
+function kid({ hair, top, bottom, hairStyle = "short", extras }) {
+  const b = new P.Buf(T, 2 * T);
+  if (bottom.skirt) { b.rect(4, 22, 12, 26, bottom[1]); b.rect(4, 22, 5, 26, bottom[2]); }
+  else { b.rect(5, 22, 8, 26, bottom[1]); b.rect(8, 22, 11, 26, bottom[0]); b.rect(5, 22, 6, 26, bottom[2]); }
+  b.rect(5, 26, 7, 29, SKIN[1]); b.rect(9, 26, 11, 29, SKIN[0]);           // bare legs
+  b.rect(4, 29, 8, 31, [45, 35, 35]); b.rect(8, 29, 12, 31, [45, 35, 35]);   // shoes
+  b.rect(4, 18, 12, 23, top[1]); b.rect(4, 18, 6, 23, top[2]); b.rect(11, 18, 12, 23, top[0]);
+  b.rect(3, 19, 4, 23, top[1]); b.rect(12, 19, 13, 23, top[0]);
+  b.rect(3, 23, 4, 24, SKIN[1]); b.rect(12, 23, 13, 24, SKIN[0]);           // hands
+  b.rect(4, 9, 12, 18, SKIN[1]); b.rect(4, 9, 6, 18, SKIN[2]); b.rect(11, 10, 12, 18, SKIN[0]);
+  b.pset(6, 13, [30, 25, 30]); b.pset(9, 13, [30, 25, 30]);                 // eyes
+  b.rect(3, 7, 13, 10, hair[1]); b.rect(3, 7, 8, 8, hair[2]);
+  if (hairStyle === "twintails") { b.rect(3, 10, 4, 13, hair[1]); b.rect(12, 10, 13, 13, hair[0]); b.rect(1, 9, 3, 15, hair[1]); b.rect(13, 9, 15, 15, hair[0]); }
+  else { b.rect(3, 10, 4, 13, hair[1]); b.rect(12, 10, 13, 13, hair[0]); }
+  if (extras) extras(b);
+  b.wall = 30;
+  return finish(b);
+}
+
+const FAMILY = {
+  // player: older child, red T-shirt, shorts, blue cap (the cap is the silhouette mark)
+  Player: () => person({
+    hair: ramp(3, 20, 0.3, [0.1, 0.25]),
+    top: ramp(3, 2, 0.6, [0.35, 0.6]), bottom: ramp(3, 215, 0.35, [0.25, 0.42]),
+    extras: b => { const cap = ramp(3, 215, 0.6, [0.3, 0.55]); b.rect(3, 1, 13, 4, cap[1]); b.rect(3, 1, 8, 2, cap[2]); b.rect(3, 4, 14, 5, cap[0]);
+                   b.rect(5, 25, 11, 29, SKIN[1]); b.rect(8, 25, 9, 29, [0, 0, 0, 0]); },
+  }),
+  // mom: long hair, green apron over a cream sweater
+  Mom: () => person({
+    hair: ramp(3, 20, 0.35, [0.12, 0.28]), hairStyle: "long",
+    top: ramp(3, 40, 0.3, [0.6, 0.82]), bottom: Object.assign(ramp(3, 25, 0.3, [0.35, 0.5]), { skirt: true }),
+    extras: b => { const a = ramp(3, 150, 0.4, [0.4, 0.62]); b.rect(5, 15, 11, 27, a[1]); b.rect(5, 15, 11, 16, a[2]); },
+  }),
+  // grandmother: white bun, purple cardigan, long dark skirt
+  GrandMother: () => person({
+    hair: ramp(3, 0, 0, [0.7, 0.92]), hairStyle: "bun",
+    top: ramp(3, 290, 0.3, [0.35, 0.58]), bottom: Object.assign(ramp(3, 230, 0.15, [0.22, 0.36]), { skirt: true }),
+    extras: b => { b.rect(4, 26, 12, 29, ramp(3, 230, 0.15, [0.22, 0.36])[1]); },
+  }),
+  // little sister: twin tails, yellow school hat, red randoseru straps
+  Sibling: () => kid({
+    hair: ramp(3, 20, 0.3, [0.12, 0.28]), hairStyle: "twintails",
+    top: ramp(3, 200, 0.2, [0.7, 0.9]), bottom: Object.assign(ramp(3, 340, 0.45, [0.4, 0.6]), { skirt: true }),
+    extras: b => { const hat = ramp(3, 52, 0.8, [0.5, 0.72]); b.rect(3, 6, 13, 9, hat[1]); b.rect(3, 6, 8, 7, hat[2]); b.rect(2, 9, 14, 10, hat[0]);
+                   b.rect(5, 18, 6, 23, [180, 40, 45]); b.rect(10, 18, 11, 23, [180, 40, 45]); },
+  }),
+};
 
 const PEOPLE = {
   // housewife, pink apron over a light blouse
@@ -116,7 +167,10 @@ const PEOPLE = {
   }),
 };
 
-const ALL = { Tree: tree, Bench: bench, Dog: dog, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+const ALL = {
+  ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
+  NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
+  Tree: tree, Bench: bench, Dog: dog, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/Placeholders");
