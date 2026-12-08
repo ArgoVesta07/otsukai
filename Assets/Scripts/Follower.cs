@@ -4,16 +4,20 @@ using UnityEngine;
 // the little sister going to school, a parent to the hospital, the dog on a walk.
 // Put it on the NPC (or any sprite). It walks the player's own path (FollowTrail), so it goes around walls the
 // player went around. When the player is moved by a door, it comes along to the same spot (hidden by the fade).
-// When the errand ends it stays where it is.
+// When the errand ends it stays where it is. Two companions at once (sister + dog) walk in a line: the second one
+// follows the first instead of the player, so they don't stand on the same spot.
 public class Follower : MonoBehaviour
 {
+    // Companions following right now, in the order they started: each one walks behind the one before it.
+    static readonly System.Collections.Generic.List<Follower> line = new System.Collections.Generic.List<Follower>();
+
     [Tooltip("Companion id errands use (e.g. \"Sibling\", \"Pet\"). Empty = the Target Id of the NPC on this object, " +
              "so family members work with Companion Id = \"Giver\".")]
     public string followerId;
 
     public float speed = 5f;
 
-    [Tooltip("Stays this far behind the player (tiles).")]
+    [Tooltip("Stays this far behind the player, or behind the companion in front of it (tiles).")]
     public float keepDistance = 1.2f;
 
     [Tooltip("Farther than this = jump next to the player (e.g. the trail was lost).")]
@@ -59,8 +63,10 @@ public class Follower : MonoBehaviour
         {
             if (wasFollowing) trail.Clear();
             wasFollowing = false;
+            line.Remove(this);
             return;
         }
+        if (!line.Contains(this)) line.Add(this);
 
         if (player == null)
         {
@@ -71,26 +77,31 @@ public class Follower : MonoBehaviour
 
         Vector2 playerPos = player.position;
         Vector2 pos = transform.position;
+        int place = line.IndexOf(this);
+        Vector2 leaderPos = place > 0 ? (Vector2)line[place - 1].transform.position : playerPos;
 
         // Just started following: the trail begins here. A door moved the player: come along to the same spot.
         bool teleported = wasFollowing && (playerPos - lastPlayerPos).sqrMagnitude > teleportDistance * teleportDistance;
         if (!wasFollowing || teleported) trail.Clear();
-        if (teleported || (playerPos - pos).sqrMagnitude > catchUpDistance * catchUpDistance)
+        if (teleported || (leaderPos - pos).sqrMagnitude > catchUpDistance * catchUpDistance)
         {
-            MoveTo(playerPos);
+            pos = teleported ? playerPos : leaderPos;   // through a door: next to the player, whoever leads
+            MoveTo(pos);
             trail.Clear();
-            pos = playerPos;
         }
         wasFollowing = true;
         lastPlayerPos = playerPos;
+        if (teleported) return;   // the companion in front may not have come through the door yet this frame
 
-        trail.Record(playerPos);
-        if ((playerPos - pos).sqrMagnitude <= keepDistance * keepDistance) return;
+        trail.Record(leaderPos);
+        if ((leaderPos - pos).sqrMagnitude <= keepDistance * keepDistance) return;
 
-        // Walk the player's path; without one (yet), straight at them
-        Vector2 target = trail.Next(pos, 0.05f, out Vector2 next) ? next : playerPos;
+        // Walk the leader's path; without one (yet), straight at them
+        Vector2 target = trail.Next(pos, 0.05f, out Vector2 next) ? next : leaderPos;
         MoveTo(Vector2.MoveTowards(pos, target, speed * Time.deltaTime));
     }
+
+    void OnDisable() => line.Remove(this);
 
     void MoveTo(Vector2 p)
     {
