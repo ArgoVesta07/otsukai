@@ -28,6 +28,15 @@ public enum ErrandCondition
     Unavailable   // not part of the current story round
 }
 
+// Small talk for one time of day (NPC.smallTalk, FamilyData)
+[System.Serializable]
+public class PhaseLines
+{
+    [Tooltip("Phase index in TimeOfDay: 0 Morning, 1 Afternoon, 2 Evening, 3 Night. -1 = any time.")]
+    public int phase = -1;
+    [GameText] [TextArea(1, 3)] public string[] lines;
+}
+
 [System.Serializable]
 public class DialogueEntry
 {
@@ -90,6 +99,10 @@ public class NPC : MonoBehaviour
 
     [Tooltip("Said in classic mode when there's nothing to do here. Empty = use the normal dialogues above.")]
     [GameText] [TextArea(2, 4)] public string[] classicIdleLines;
+
+    [Tooltip("Classic and challenge: when there is nothing to do, one random line that fits the time of day " +
+             "(speech bubble). Comes before Classic Idle Lines. Empty = not used.")]
+    public PhaseLines[] smallTalk;
 
     bool playerNear;
     bool inDialogue;     // bottom box is open (player locked)
@@ -318,7 +331,7 @@ public class NPC : MonoBehaviour
         }
 
         ClassicManager classic = ClassicManager.IsActive ? ClassicManager.Instance : null;
-        if (classic == null) return false;
+        if (classic == null) return TrySmallTalk();
 
         // 4. Classic: this NPC has a request to offer (shown on a card: Accept / Later)
         ErrandData offer = classic.OfferFor(targetId);
@@ -340,7 +353,8 @@ public class NPC : MonoBehaviour
             return true;
         }
 
-        // 5. Nothing to do: small talk for classic mode, if set
+        // 5. Nothing to do: small talk for the time of day, else the classic idle lines
+        if (TrySmallTalk()) return true;
         if (classicIdleLines != null && classicIdleLines.Length > 0)
         {
             Say(classicIdleLines, DialogueStyle.Bubble, null);
@@ -348,6 +362,25 @@ public class NPC : MonoBehaviour
         }
 
         return false;
+    }
+
+    // One random small-talk line for the current phase (or any time). False if there is none.
+    bool TrySmallTalk()
+    {
+        if (smallTalk == null || smallTalk.Length == 0) return false;
+
+        int phase = WorldClock.Instance != null ? WorldClock.Instance.PhaseIndex : -1;
+        System.Collections.Generic.List<string> pool = new System.Collections.Generic.List<string>();
+        foreach (PhaseLines p in smallTalk)
+        {
+            if (p == null || p.lines == null || (p.phase >= 0 && p.phase != phase)) continue;
+            foreach (string line in p.lines)
+                if (!string.IsNullOrEmpty(line)) pool.Add(line);
+        }
+        if (pool.Count == 0) return false;
+
+        Say(new[] { pool[Random.Range(0, pool.Count)] }, DialogueStyle.Bubble, null);
+        return true;
     }
 
     // Shows lines in the dialogue box or a speech bubble, then runs 'after'

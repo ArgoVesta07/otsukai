@@ -28,7 +28,7 @@ public class Townsperson
     [Tooltip("Where the NPC stands (Unity x, y; root = feet).")]
     public Vector2 position;
 
-    [Tooltip("Sprite for the Visual (e.g. Assets/Art/TempSprites/Temp_NPC_<Id>). Empty = keep the prefab's sprite and use Tint.")]
+    [Tooltip("Sprite for the Visual (e.g. Assets/Art/TempSprites/Temp_NPC_<Id>). Empty = Temp_NPC_<Id> if it exists, else the prefab's sprite with Tint.")]
     public Sprite sprite;
 
     [Tooltip("Colour of the placeholder sprite (Visual) when no Sprite is set, so people can be told apart.")]

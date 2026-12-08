@@ -88,6 +88,11 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Building Sprites | blockout sprites + wall colliders on `Town Layout`, House/Supermarket prefab sprites, signpost mode boards |
 | Town > Build Interiors | rooms from `Assets/Data/InteriorPlan.asset` (rebuilds `Interiors` + `InteriorTiles`, turns town doors into room doors) |
 | Town > Place Townspeople | townspeople NPCs from `Assets/Data/Townspeople.asset` |
+| Town > Place Family | family small talk + sprites from `Assets/Data/Family.asset`, makes missing members (Dad) |
+| Town > Place Loose Dog | `Incident_LooseDog`: dog + spawn points from `Town_Map_v2_dogspawns.csv` |
+| Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
+| Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain |
+| Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
 | Town > Place Road Works | `Incident_RoadWorks` barriers from `Town_Map_v2_roadworks.csv` (one random spot per incident), fixes the Challenge incident pool |
 | Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` (moved once with Move House And Supermarket Into Town) |
@@ -178,10 +183,9 @@ Layout concept (north → south):
 
 **Changing the layout later (visual phase).** Systems find places by id, not by position, so moving buildings is safe
 if it goes through the pipeline: edit `town_map.py` → run it (it fails on overlaps, doors off the road, road works off the
-street or cutting a door off) → Import Layout CSV → Paint Ground And Roads → Place Building Sprites → Place Road Works →
+street or cutting a door off) → Import Layout CSV → Paint Ground And Roads → Place Building Sprites → Place Road Works → Place Loose Dog →
 Build Interiors. New spots go at the **end** of the spot lists so T numbers don't shift. Placed by hand or kept elsewhere,
-so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), LooseDog spawn points,
-Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`, tuned to today's walking
+so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`, tuned to today's walking
 distances, printed by `town_map.py`). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
 and rooms must stay outside the map (Build Interiors places them).
 

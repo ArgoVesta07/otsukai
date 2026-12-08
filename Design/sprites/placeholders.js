@@ -1,5 +1,5 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), five townspeople (1x2).
+// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
 const fs = require("fs");
@@ -193,6 +193,13 @@ const PEOPLE = {
     hair: ramp(3, 15, 0.3, [0.1, 0.25]), hairStyle: "long",
     top: ramp(3, 48, 0.6, [0.5, 0.75]), bottom: Object.assign(ramp(3, 25, 0.3, [0.3, 0.45]), { skirt: true }),
     extras: b => { b.rect(5, 8, 11, 9, [60, 50, 60]); b.pset(6, 8, [200, 220, 240]); b.pset(9, 8, [200, 220, 240]); b.rect(2, 18, 5, 22, [70, 110, 170]); },
+  }),
+  // neighbor (older lady next door): grey hair under a straw sun hat, orange blouse, brown skirt, watering can
+  Neighbor: () => person({
+    hair: ramp(3, 0, 0, [0.55, 0.8]), hairStyle: "short",
+    top: ramp(3, 25, 0.55, [0.45, 0.7]), bottom: Object.assign(ramp(3, 25, 0.3, [0.22, 0.36]), { skirt: true }),
+    extras: b => { const hat = ramp(3, 45, 0.5, [0.5, 0.75]); b.rect(2, 3, 14, 5, hat[1]); b.rect(4, 1, 12, 3, hat[2]); b.rect(4, 3, 12, 4, [190, 60, 60]);
+                   const can = ramp(3, 160, 0.3, [0.35, 0.55]); b.rect(12, 20, 16, 25, can[1]); b.rect(12, 20, 16, 21, can[2]); },
   }),
   // high-school student, gakuran (dark uniform with gold buttons), purple sports bag
   Ken: () => person({

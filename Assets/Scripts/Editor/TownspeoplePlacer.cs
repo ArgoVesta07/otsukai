@@ -8,7 +8,8 @@ using UnityEngine;
 // Target Id is updated in place, so running it again never duplicates anyone. NPCs elsewhere (Mom, Neighbor) are
 // not touched, and NPCs under the root that are no longer in the asset are only reported, not deleted.
 // Each NPC gets: name, Target Id + NavTarget id = Id, Role Townsperson, Gives Errands, the idle lines (classic small
-// talk and a bubble dialogue for the other modes) and its Sprite on the Visual (or the Tint when no Sprite is set).
+// talk and a bubble dialogue for the other modes) and its Sprite on the Visual (asset Sprite, else Temp_NPC_<Id>,
+// else the Tint).
 public static class TownspeoplePlacer
 {
     const string DefaultAsset = "Assets/Data/Townspeople.asset";
@@ -134,18 +135,19 @@ public static class TownspeoplePlacer
             PrefabUtility.RecordPrefabInstancePropertyModifications(nav);
         }
 
-        Transform visual = go.transform.Find("Visual");
-        SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : go.GetComponentInChildren<SpriteRenderer>(true);
-        if (sr != null)
+        // Sprite: the asset's, else Temp_NPC_<Id> from Assets/Art/TempSprites, else keep the prefab's and tint it
+        Sprite sprite = person.sprite != null ? person.sprite : TempSprites.ForNpc(person.id);
+        if (!TempSprites.Apply(go, sprite))
         {
-            Undo.RecordObject(sr, UndoName);
-            if (person.sprite != null) sr.sprite = person.sprite;
-            sr.color = person.sprite != null ? Color.white : person.tint;
-            PrefabUtility.RecordPrefabInstancePropertyModifications(sr);
-        }
-        else
-        {
-            Debug.LogWarning("Townspeople: '" + person.id + "' has no SpriteRenderer for the tint.", go);
+            Transform visual = go.transform.Find("Visual");
+            SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : go.GetComponentInChildren<SpriteRenderer>(true);
+            if (sr != null)
+            {
+                Undo.RecordObject(sr, UndoName);
+                sr.color = person.tint;
+                PrefabUtility.RecordPrefabInstancePropertyModifications(sr);
+            }
+            else Debug.LogWarning("Townspeople: '" + person.id + "' has no SpriteRenderer for the tint.", go);
         }
     }
 

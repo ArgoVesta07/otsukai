@@ -10,7 +10,7 @@ What the game holds right now: NPCs, errands, incidents. Source: `MainScene`, `A
 |---|---|---|---|
 | Mom | Mom | Family | any otsukai (★) |
 | GrandMother | GrandMother | Family | any otsukai (★) |
-| Dad (needs the scene object, see unity-todo 5d) | Dad | Family | any otsukai (★); the only one for CityHallVisit |
+| Dad (made by Otsukai > Town > Place Family) | Dad | Family | any otsukai (★); the only one for CityHallVisit |
 | Neighbor (next to the player's house) | Neighbor | Townsperson | Cake, Flowers, Umbrella, Wallet |
 | Mrs. Suzuki (shotengai) | Suzuki | Townsperson | Shopping list, Oranges, Umbrella, Wallet |
 | Mr. Tanaka (station plaza) | Tanaka | Townsperson | Coffee, Train pass |
@@ -20,7 +20,7 @@ What the game holds right now: NPCs, errands, incidents. Source: `MainScene`, `A
 | Sister | Sibling | companion only | — (walks along on sibling escorts) |
 | Dog | Pet | companion only | — (walks along on WalkThePet) |
 
-Family NPCs give every otsukai except CityHallVisit (Allowed Givers = Dad). An otsukai whose givers are all away is
+Family NPCs (small talk by time of day in `Assets/Data/Family.asset`) give every otsukai except CityHallVisit (Allowed Givers = Dad). An otsukai whose givers are all away is
 skipped, so the phase still gets another one. Requests follow `ErrandData.allowedGivers`.
 
 ## Otsukai — main errands from family (20)
