@@ -1376,6 +1376,18 @@ MonoBehaviour:
     m_Localized: Game saved
     m_Metadata:
       m_Items: []
+  - m_Id: 17090329747615744
+    m_Localized: Hanami Spot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17090329760198656
+    m_Localized: Castle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17090329760198657
+    m_Localized: Temple
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

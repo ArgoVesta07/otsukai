@@ -1373,6 +1373,18 @@ MonoBehaviour:
     m_Key: Game saved
     m_Metadata:
       m_Items: []
+  - m_Id: 17090329747615744
+    m_Key: Hanami Spot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17090329760198656
+    m_Key: Castle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17090329760198657
+    m_Key: Temple
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
