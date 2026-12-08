@@ -40,7 +40,8 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
 ## D. Play test (20–30 min). P = DebugPanel.
 14. **Free:** HUD says "Pick a mode at the board", arrow points at the nearest board. Talk to Suzuki, Tanaka, Kimura,
     Yamada, Ken: speech bubbles.
-15. **Classic:** "!" on townspeople; Tanaka only gives Coffee / Umbrella / Wallet, Kimura Medicine / Flowers / …
+15. **Classic:** "!" on townspeople; each gives only their own requests (table in `docs/content-summary.md`),
+    e.g. Tanaka only Coffee / Train pass, Ken only Shuttlecock / Cap.
     Mom or Grandmother can give **PostLetter** (desk at home → postbox).
 15b. **New requests** (Classic, talk to each townsperson; Debug Panel can speed time):
     - Tree / bus stop requests: arrow to the spot, [E] there, bring the item back.
