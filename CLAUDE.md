@@ -32,6 +32,14 @@ take priority for this game:
 
 **Repo workflow.** Oput commits with GitHub Desktop, often to the same branch: fetch and merge his pushes before pushing. Claude works on its session branch and opens a PR when asked; Oput merges. A Stop hook expects a clean, pushed tree. Generated `*.csproj` / `*.slnx` and `production/session-logs/` are not tracked.
 
+**Standing decisions (keep following these).**
+- No new scenes for buildings: every interior is a room in `MainScene` (Build Interiors / `InteriorPlan`); doors use Stay In Scene + NavTarget spawn ids.
+- `InteractionState.TryUseInteract()` (one action per E press) is called only when the object really acts, so stacked components (ErrandSpot + ShopItem) still work.
+- Pixel art goes through the codixel skill: preview PNG first, export game files only after Oput approves. New import rules (`BuildingSpriteImporter`) must be committed before the PNGs they cover.
+- New player-facing text: add a `Key,en,ja` CSV in `Design/localization/` (keys copied from the assets) for Oput to import with Otsukai > Localization > Import CSV; Oput may revise the Japanese.
+- Editor tools must be safe to re-run (update in place, rename by id or number, never duplicate) and support Undo where they stay inside one scene.
+- Commits: the Stop hook wants a clean, pushed tree, so commit and push after each finished step even though the template says to ask first; never force-push or `rm -rf` (denied by the template).
+
 ## Technology Stack
 
 - **Engine**: Unity 6000.6.4f1
