@@ -88,6 +88,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Building Sprites | blockout sprites + wall colliders on `Town Layout`, House/Supermarket prefab sprites, signpost mode boards |
 | Town > Build Interiors | rooms from `Assets/Data/InteriorPlan.asset` (rebuilds `Interiors` + `InteriorTiles`, turns town doors into room doors) |
 | Town > Place Townspeople | townspeople NPCs from `Assets/Data/Townspeople.asset` |
+| Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
 | Town > Place Road Works | `Incident_RoadWorks` barriers from `Town_Map_v2_roadworks.csv` (one random spot per incident), fixes the Challenge incident pool |
 | Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` (moved once with Move House And Supermarket Into Town) |
 | Tools > Convert To Root + Visual / Fit Floor To Walls | prop structure / interior floor helpers |

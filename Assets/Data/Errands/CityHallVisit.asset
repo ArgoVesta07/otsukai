@@ -30,6 +30,8 @@ MonoBehaviour:
     requiredItems: []
   startItems: []
   companionId: Giver
+  allowedGivers:
+  - Dad
   flagsOnComplete: []
   flagsOnFail: []
   takeBackRewardsOnFail: 1

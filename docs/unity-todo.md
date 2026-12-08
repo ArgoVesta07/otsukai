@@ -10,7 +10,7 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
 
 ## B. Texts (5 min)
 4. Otsukai > Localization > Import CSV, one by one from `Design/localization/`:
-   `Townspeople_v1_ja.csv`, `Incidents_v1_ja.csv`, `Errands_v3_ja.csv`, `Hud_v1_ja.csv`, `Requests_v2_ja.csv`.
+   `Townspeople_v1_ja.csv`, `Incidents_v1_ja.csv`, `Errands_v3_ja.csv`, `Hud_v1_ja.csv`, `Requests_v2_ja.csv`, `Family_v1_ja.csv`.
    (`Errands_v3` overwrites the Japanese of the PostLetter steps; skip those rows if you revised them before.)
 
 ## C. Scene setup in `MainScene` (20–30 min)
@@ -22,6 +22,11 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
     `KimuraGlasses`, `SuzukiShoppingList`, `SuzukiOranges`, `TanakaTrainPass`, `YamadaLostBook`, `KenShuttlecock`,
     `KenBrothersCap`. **Item Library:** add `Ball`, `Glasses`, `ShoppingList`, `Oranges`, `TrainPass`, `Shuttlecock`,
     `Cap` from `Assets/Data/Item`. (Without this, saves and the bag can't find them.)
+5d. **Dad:** in the house, select **GrandMother** → Ctrl+D → rename `Dad`, move him to a free spot (living room).
+    **NPC** component: Npc Name `Dad`, Target Id `Dad`, Role **Family**, Classic Idle Lines =
+    `It's my day off. Finally some rest.` and `Don't forget your homework.` (copy exactly, they are the text keys);
+    clear his Dialogues or give them the same lines. Child **NavTarget** id → `Dad`. Visual sprite → `Temp_NPC_Dad`.
+    Dad now gives CityHallVisit (only him) and any other otsukai. Without a Dad NPC, CityHallVisit is simply never offered.
 6. **Player:** Add Component → `IncidentEffects`.
 7. **ChallengeManager → Incident Pool:** add `Rain`, `ClosedKonbini`, `ClosedBakery`, `ClosedCafe`, `LooseDog`
    (from `Assets/Data/Incidents`). RoadWorks is added by step 9. (The old `RoadClosed` asset is deleted; an empty slot
@@ -35,7 +40,8 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
     - 3 empty objects as spawn points (west park, minami-dori, shotengai entrance) → drag into **Spawn Points**.
     - **Untick** (disable) the `LooseDog` object.
     - New object `Incident_LooseDog` + **IncidentTarget**: Incident Id `LooseDog`, Show While Active = the `LooseDog` object.
-11. Optional: umbrella stand at home (object + Collider2D Is Trigger + **ShopItem**: Item Id `Umbrella`, Only When Needed off).
+11. **Umbrella stand:** Otsukai > Town > **Place Umbrella Stand** → it appears in the house next to the exit door
+    (selected). Move it if it overlaps something; running the tool again never moves it.
 12. Optional: rain overlay (Image on the HUD canvas, grey-blue, low alpha) + IncidentTarget (Id `Rain`, Show While Active = Image).
 12b. **Temp sprites** (`Assets/Art/TempSprites`, should import as 16 PPU, Point; if they look blurry/huge: right-click
     the folder → Reimport). Drag each into the **Sprite Renderer → Sprite** of the object's child `Visual`.
@@ -54,13 +60,14 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
     Yamada, Ken: speech bubbles.
 15. **Classic:** "!" on townspeople; each gives only their own requests (table in `docs/content-summary.md`),
     e.g. Tanaka only Coffee / Train pass, Ken only Shuttlecock / Cap.
-    Mom or Grandmother can give **PostLetter** (desk at home → postbox).
+    Mom or Grandmother can give **PostLetter** (desk at home → postbox). Only **Dad** gives CityHallVisit (he walks along).
 15b. **New requests** (Classic, talk to each townsperson; Debug Panel can speed time):
     - Tree / bus stop requests: arrow to the spot, [E] there, bring the item back.
     - Search requests (Glasses, Shopping list, Oranges, Train pass, Cap): **no arrow**, the HUD detail gives the hint;
       the [E] prompt appears only when you walk over the spot. Too hard to find? Tell Claude (spot box is 2×1.5 tiles).
 16. **Challenge** (DebugPanel > Challenge incidents > Start):
-    - Rain: walking is slower; with an Umbrella in the bag, normal speed again. Ends at the next phase.
+    - Rain: walking is slower; take an umbrella from the stand at home ([E] Take Umbrella; with one in the bag the
+      stand shows nothing) → normal speed again. Ends at the next phase.
     - ClosedKonbini: konbini door says "Closed for now." and won't open. Inside the konbini, it is never picked at random.
     - LooseDog: dog appears at a spawn point, runs at you, pushes you back (not through walls), short freeze, "Woof!".
     - RoadWorks: barrier (red/white boards) appears at **one** of the 3 spots, solid, you have to walk around; goes away

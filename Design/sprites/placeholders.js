@@ -1,5 +1,5 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), five townspeople (1x2).
+// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), five townspeople (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
 const fs = require("fs");
@@ -69,6 +69,18 @@ function roadBarrier() {
   b.rect(0, 10, 16, 11, [120, 30, 30]);                                     // board edge
   b.rect(6, 1, 10, 5, [250, 205, 60]); b.rect(6, 1, 8, 2, [255, 240, 150]); // lamp
   b.wall = 16;
+  return finish(b);
+}
+
+// Umbrella stand by the front door at home: grey bucket with two umbrella handles. 1 x 1.5 tiles
+function umbrellaStand() {
+  const b = new P.Buf(T, 24), pot = ramp(3, 210, 0.12, [0.35, 0.6], 10);
+  const blue = ramp(3, 215, 0.55, [0.3, 0.55]), red = ramp(3, 355, 0.55, [0.32, 0.55]);
+  b.rect(5, 2, 7, 13, blue[1]); b.rect(4, 1, 7, 3, blue[2]); b.rect(3, 2, 4, 4, blue[1]);      // umbrella 1, hooked handle
+  b.rect(9, 4, 11, 13, red[1]); b.rect(9, 3, 12, 5, red[2]); b.rect(12, 4, 13, 6, red[1]);    // umbrella 2
+  b.rect(3, 12, 13, 23, pot[1]); b.rect(3, 12, 5, 23, pot[2]); b.rect(11, 12, 13, 23, pot[0]); // bucket
+  b.rect(3, 12, 13, 13, pot[2]); b.rect(3, 22, 13, 23, pot[0]);
+  b.wall = 12;
   return finish(b);
 }
 
@@ -193,7 +205,7 @@ const PEOPLE = {
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: tree, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Tree: tree, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");

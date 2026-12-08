@@ -380,8 +380,10 @@ public class ChallengeManager : MonoBehaviour
 
     void GiveOtsukai(QuestManager quest, bool night)
     {
-        ErrandData pick = PickErrand(quest, null, night, ErrandKind.Otsukai);
         List<string> family = NpcRegistry.FreeGiversShuffled(NpcRole.Family);
+        List<ErrandData> options = Candidates(quest, null, night, ErrandKind.Otsukai);
+        options.RemoveAll(e => !family.Exists(e.CanBeGivenBy));   // only otsukai someone at home can give (e.g. Dad's)
+        ErrandData pick = PickByWeight(options);
 
         if (pick == null || family.Count == 0)
         {
@@ -516,11 +518,6 @@ public class ChallengeManager : MonoBehaviour
         }
 
         return best;
-    }
-
-    ErrandData PickErrand(QuestManager quest, List<ErrandData> exclude, bool night, ErrandKind kind)
-    {
-        return PickByWeight(Candidates(quest, exclude, night, kind));
     }
 
     // Errands challenge mode may hand out right now

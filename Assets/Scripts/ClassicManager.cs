@@ -296,6 +296,7 @@ public class ClassicManager : MonoBehaviour
         }
 
         List<string> family = NpcRegistry.FreeGiversShuffled(NpcRole.Family);
+        pool.RemoveAll(e => !family.Exists(e.CanBeGivenBy));   // only otsukai someone at home can give (e.g. Dad's)
 
         if (pool.Count == 0)
         {

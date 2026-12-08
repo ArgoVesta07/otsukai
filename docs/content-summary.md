@@ -4,12 +4,13 @@ What the game holds right now: NPCs, errands, incidents. Source: `MainScene`, `A
 `Assets/Data/Errands`, `Assets/Data/Incidents`. Townspeople and the new incidents are on branch
 `ccr-73f745e8-79f8ab` and still need Oput's Unity setup (see HANDOFF.md).
 
-## NPCs (10)
+## NPCs (11)
 
 | NPC | Id | Role | Gives |
 |---|---|---|---|
 | Mom | Mom | Family | any otsukai (★) |
 | GrandMother | GrandMother | Family | any otsukai (★) |
+| Dad (needs the scene object, see unity-todo 5d) | Dad | Family | any otsukai (★); the only one for CityHallVisit |
 | Neighbor (next to the player's house) | Neighbor | Townsperson | Cake, Flowers, Umbrella, Wallet |
 | Mrs. Suzuki (shotengai) | Suzuki | Townsperson | Shopping list, Oranges, Umbrella, Wallet |
 | Mr. Tanaka (station plaza) | Tanaka | Townsperson | Coffee, Train pass |
@@ -19,7 +20,8 @@ What the game holds right now: NPCs, errands, incidents. Source: `MainScene`, `A
 | Sister | Sibling | companion only | — (walks along on sibling escorts) |
 | Dog | Pet | companion only | — (walks along on WalkThePet) |
 
-Family NPCs give every otsukai (no Allowed Givers set on otsukai). Requests follow `ErrandData.allowedGivers`.
+Family NPCs give every otsukai except CityHallVisit (Allowed Givers = Dad). An otsukai whose givers are all away is
+skipped, so the phase still gets another one. Requests follow `ErrandData.allowedGivers`.
 
 ## Otsukai — main errands from family (20)
 
@@ -46,7 +48,7 @@ Hours = when it can be handed out. CD = days before it can come again.
 | ReturnBook | book to the library | any | 2 | |
 | DoLaundry | laundromat → bring clean clothes | until 15 | 2 | |
 | HospitalVisit | take giver to hospital → pharmacy → give medicine | until 15 | 3 | escort (Giver) |
-| CityHallVisit | go to city hall with giver | 9–15 | 3 | escort (Giver) |
+| CityHallVisit | go to city hall with Dad | 9–15 | 3 | escort (Giver), Dad only |
 
 ## Requests — side errands from townspeople (15)
 
@@ -84,7 +86,7 @@ Challenge mode rolls one every 30 in-game minutes (chance 25% + 10%/day, max 2 a
 | Incident | Effect | Length | From day |
 |---|---|---|---|
 | RoadWorks | barrier at one of 3 spots (riverside path by the school, Chuo-dori in the shotengai, Ekimae-dori by the koban); always a way around | 40 s | 1 |
-| Rain | player speed 85% unless carrying an Umbrella (challenge); mood only in classic | until the next phase | 1 |
+| Rain | player speed 85% unless carrying an Umbrella (stand by the door at home, one at a time) (challenge); mood only in classic | until the next phase | 1 |
 | ClosedKonbini | konbini door won't open; PayBills / PrintAtKonbini not handed out | 90 s | 1 |
 | ClosedBakery | bakery door won't open; MelonPan not handed out | 90 s | 1 |
 | ClosedCafe | coffee shop door won't open; NeighborCoffee not handed out | 90 s | 1 |
