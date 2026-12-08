@@ -1,6 +1,6 @@
 // Turns a reference image (e.g. from Gemini) into a game sprite: exact size, Otsukai palette only, clean edge,
 // two-colour outline lit from the top left. The subject sits bottom-centre (root at the feet / door).
-// Run: node Design/art/pixelize.js <input.png> <W>x<H> [--no-outline] [--keep-bg] [--tol N]
+// Run: node Design/art/pixelize.js <input.png> <W>x<H> [--no-outline] [--keep-bg] [--tol N] [--pre N] [--clean N] [--colors N]
 //   W x H in pixels, e.g. 16x32 character, 80x80 house, 64x80 shotengai shop, 32x48 tree.
 //   Writes Design/art/out/<name>_<W>x<H>.png (the sprite) and <name>_preview.png (input | result x4), then
 //   reports how many colours are used and whether any is outside the palette. Only plain PNG input (convert others).
@@ -13,7 +13,7 @@ const { RAMPS, ALL } = require("./palette.js");
 const args = process.argv.slice(2);
 const flag = (f) => args.includes(f);
 const opt = (f, d) => { const i = args.indexOf(f); return i >= 0 ? Number(args[i + 1]) : d; };
-const [input, size] = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && args[i - 1] === "--tol"));
+const [input, size] = args.filter((a, i) => !a.startsWith("--") && !(i > 0 && ["--tol", "--pre", "--clean", "--colors"].includes(args[i - 1])));
 const m = /^(\d+)x(\d+)$/.exec(size || "");
 if (!input || !m) {
   console.error("usage: node Design/art/pixelize.js <input.png> <W>x<H> [--no-outline] [--keep-bg] [--tol N]");
@@ -27,12 +27,21 @@ if (!flag("--keep-bg")) src = P.removeBg(src, { tol: opt("--tol", 48), erode: 1 
 src = P.trim(src);
 if (src.w < 2 || src.h < 2) { console.error("NOT ASSESSED: nothing left after removing the background (try --keep-bg or a lower --tol)"); process.exit(2); }
 
-// palette at full size first, then shrink by majority vote, so small details (eyes, windows) keep their colour
-const full = P.quantize(src, ALL.length, { palette: ALL }).buf;
-const room = outline ? 2 : 0, k = Math.min((W - room) / full.w, (H - room) / full.h);
-const w = Math.max(1, Math.round(full.w * k)), h = Math.max(1, Math.round(full.h * k));
+// Average down to --pre times the final size first (removes JPEG noise and fine texture), map that to the palette,
+// then shrink by majority vote, so small details (eyes, windows) keep their colour instead of turning grey.
+const room = outline ? 2 : 0, k = Math.min((W - room) / src.w, (H - room) / src.h);
+const w = Math.max(1, Math.round(src.w * k)), h = Math.max(1, Math.round(src.h * k));
+const pre = Math.max(1, opt("--pre", 2));
+const mid = pre > 1 && src.w > w * pre ? P.resize(src, w * pre, h * pre, { alpha: 0.5 }) : src;
+// --colors N: first reduce the picture to its own N main colours (merges fine texture like roof tiles), then map
+// those to the palette. 0 = map straight to the palette.
+const nCol = opt("--colors", 16);
+const reduced = nCol > 0 ? P.quantize(mid, nCol).buf : mid;
+const full = P.quantize(reduced, ALL.length, { palette: ALL }).buf;
 let small = P.resize(full, w, h, { mode: true });
-small = P.smoothEdge(P.cleanup(small, { tol: 20 }));
+const clean = opt("--clean", 45);   // merge lone pixels into neighbours closer than this (RGB distance); 0 = off
+for (let i = 0; clean > 0 && i < 2; i++) small = P.cleanup(small, { tol: clean });
+small = P.smoothEdge(small);
 if (outline) small = P.selout(small, INK[1], INK[0]);
 
 const sprite = new P.Buf(W, H);
