@@ -1,0 +1,50 @@
+# Unity to-do for Oput (2026-12-08, branch `ccr-73f745e8-79f8ab`)
+
+Everything Claude built today that needs Unity. Go top to bottom; stop and report at the first red error.
+
+## A. Get the code (5 min)
+1. GitHub Desktop: Fetch → switch to branch `ccr-73f745e8-79f8ab` → Pull.
+2. Open Unity, wait for the compile. **Console: no red errors.** If there are, send them to Claude first.
+3. Window > General > Test Runner → **EditMode** → Run All → **40 green**.
+   Tests missing or NUnit errors → tell Claude (tests have no asmdef; first time in this project).
+
+## B. Texts (5 min)
+4. Otsukai > Localization > Import CSV, one by one from `Design/localization/`:
+   `Townspeople_v1_ja.csv`, `Incidents_v1_ja.csv`, `Errands_v3_ja.csv`, `Hud_v1_ja.csv`.
+   (`Errands_v3` overwrites the Japanese of the PostLetter steps; skip those rows if you revised them before.)
+
+## C. Scene setup in `MainScene` (20–30 min)
+5. **Townspeople:** select `Assets/Data/Townspeople.asset`, check **Npc Prefab** = `NPC` (drag `Assets/Prefab/NPC.prefab` if empty)
+   → Otsukai > Town > **Place Townspeople** → Console says "5 placed".
+6. **Player:** Add Component → `IncidentEffects`.
+7. **ChallengeManager → Incident Pool:** add `Rain`, `RoadWorks`, `ClosedKonbini`, `ClosedBakery`, `ClosedCafe`, `LooseDog`
+   (from `Assets/Data/Incidents`).
+8. **ClassicManager → Weather:** `Rain`.
+9. **Road works:** duplicate `Incident_RoadClosed` → rename `Incident_RoadWorks` → IncidentTarget **Incident Id** = `RoadWorks`
+   → move its barrier to another street.
+10. **Loose dog:**
+    - New object `LooseDog`: child `Visual` (any sprite for now), on the root **CircleCollider2D** (Is Trigger) + **LooseDog**.
+    - 3 empty objects as spawn points (west park, minami-dori, shotengai entrance) → drag into **Spawn Points**.
+    - **Untick** (disable) the `LooseDog` object.
+    - New object `Incident_LooseDog` + **IncidentTarget**: Incident Id `LooseDog`, Show While Active = the `LooseDog` object.
+11. Optional: umbrella stand at home (object + Collider2D Is Trigger + **ShopItem**: Item Id `Umbrella`, Only When Needed off).
+12. Optional: rain overlay (Image on the HUD canvas, grey-blue, low alpha) + IncidentTarget (Id `Rain`, Show While Active = Image).
+13. **Save the scene.**
+
+## D. Play test (20–30 min). P = DebugPanel.
+14. **Free:** HUD says "Pick a mode at the board", arrow points at the nearest board. Talk to Suzuki, Tanaka, Kimura,
+    Yamada, Ken: speech bubbles.
+15. **Classic:** "!" on townspeople; Tanaka only gives Coffee / Umbrella / Wallet, Kimura Medicine / Flowers / …
+    Mom or Grandmother can give **PostLetter** (desk at home → postbox).
+16. **Challenge** (DebugPanel > Challenge incidents > Start):
+    - Rain: walking is slower; with an Umbrella in the bag, normal speed again. Ends at the next phase.
+    - ClosedKonbini: konbini door says "Closed for now." and won't open. Inside the konbini, it is never picked at random.
+    - LooseDog: dog appears at a spawn point, runs at you, pushes you back (not through walls), short freeze, "Woof!".
+    - RoadWorks: barrier appears / goes away.
+17. **Escorts:** SiblingToSchool, HospitalVisit, WalkThePet: the companion walks your path (around walls) and comes through
+    doors with you instead of popping in later.
+
+## E. Before tomorrow's playtest
+18. Optional: ClassicManager / ChallengeManager **Game Minutes Per Second** 1 → 2 (short sessions see more phases).
+19. Main menu: friends press **JP**.
+20. Commit in GitHub Desktop ("setup: townspeople, incidents, dog") → Push → tell Claude. Then Claude opens the PR into `main`.

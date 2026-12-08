@@ -8,10 +8,12 @@ pushed on `ccr-73f745e8-79f8ab` (`ErrandData.allowedGivers`, `TownspeopleData` +
 Otsukai > Town > Place Townspeople, `Design/localization/Townspeople_v1_ja.csv`). Waiting for Oput to test in Unity.
 Also: Rain (`IncidentData` speed factor + counter item + ends at phase change, `IncidentEffects` on Player, classic
 `weather` roll) and RoadWorks assets, `Design/localization/Incidents_v1_ja.csv`. Then closed shops (`IncidentData.closedTargetIds`, Door refuses "<id>/In" while closed, QuestManager.CanGiveNow skips
-blocked errands) and `LooseDog`. Summary of all content: `docs/content-summary.md`. PostLetter is now an otsukai (Oput's choice),
+blocked errands) and `LooseDog`. Summary of all content: `docs/content-summary.md`. Follower now walks the player's path (`FollowTrail`) and
+comes through doors; free-mode HUD points at the mode board; DebugPanel can start challenge incidents.
+**Oput's Unity checklist: `docs/unity-todo.md`.** PostLetter is now an otsukai (Oput's choice),
 texts in `Design/localization/Errands_v3_ja.csv`.
 Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1–Q5 for Oput) and the first EditMode tests
-(`Assets/Tests/EditMode/Editor/`, 35 tests; giver assignment moved into `ErrandAssigner` so it can be tested).
+(`Assets/Tests/EditMode/Editor/`, 40 tests; giver assignment moved into `ErrandAssigner` so it can be tested).
 
 ## Done
 - PR #1 and PR #2 merged into `main`: bug fixes (errand items, save giver, one action per E, data errors), town layout v2 (96×64) with editor tools, 17 otsukai + 7 townsperson requests with en/ja texts, Follower escorts, StairZone, How to Play text, blockout sprites for every building and prop, building name labels, signpost mode boards, in-scene doors, 15 interiors + House/Supermarket moved into `MainScene` and restyled, English names everywhere, folder `Design/town-v2`.
@@ -29,7 +31,6 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1�
 - Design/docs: `Design/town-v2/`, `Design/sprites/buildings.js`, `Design/localization/*.csv`, `docs/otsukai-guide.md`, `CLAUDE.md`, `.claude/skills/codixel/`.
 
 ## Open issues
-- `Follower` walks straight at the player (no pathfinding, can pass walls); companions jump to the player after a door.
 - DotGothic font atlas is dynamic: the font asset changes on most commits and logs a harmless "inconsistent result" warning.
 - Japanese texts written by Claude are not checked by a native speaker (Oput revised the errand CSV once).
 - Build Interiors deletes and rebuilds `Interiors`: hand edits there are lost; edit `InteriorPlan` or the builder instead.

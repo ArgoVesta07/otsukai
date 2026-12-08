@@ -662,6 +662,24 @@ public class ChallengeManager : MonoBehaviour
         }
     }
 
+    public IncidentData[] IncidentPool => incidentPool;
+
+    // DebugPanel: start / end an incident of the pool right away (skips the chance and the shop checks)
+    public void DebugSetIncident(IncidentData inc, bool on)
+    {
+        if (inc == null) return;
+        if (on)
+        {
+            IncidentManager.Begin(inc);
+            incidentTimeLeft[inc.incidentId] = inc.duration > 0f ? inc.duration : float.MaxValue;
+        }
+        else
+        {
+            incidentTimeLeft.Remove(inc.incidentId);
+            IncidentManager.End(inc.incidentId);
+        }
+    }
+
     // Incidents like rain last one phase
     void EndPhaseIncidents()
     {

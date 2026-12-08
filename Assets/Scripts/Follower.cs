@@ -2,7 +2,9 @@ using UnityEngine;
 
 // Walks after the player while a running errand has this as its companion (ErrandData > Companion Id):
 // the little sister going to school, a parent to the hospital, the dog on a walk.
-// Put it on the NPC (or any sprite). When the errand ends it stays where it is.
+// Put it on the NPC (or any sprite). It walks the player's own path (FollowTrail), so it goes around walls the
+// player went around. When the player is moved by a door, it comes along to the same spot (hidden by the fade).
+// When the errand ends it stays where it is.
 public class Follower : MonoBehaviour
 {
     [Tooltip("Companion id errands use (e.g. \"Sibling\", \"Pet\"). Empty = the Target Id of the NPC on this object, " +
@@ -14,11 +16,23 @@ public class Follower : MonoBehaviour
     [Tooltip("Stays this far behind the player (tiles).")]
     public float keepDistance = 1.2f;
 
-    [Tooltip("Farther than this (e.g. after a loading screen) = jump next to the player.")]
+    [Tooltip("Farther than this = jump next to the player (e.g. the trail was lost).")]
     public float catchUpDistance = 15f;
+
+    [Tooltip("The player moving more than this in one frame counts as a door / teleport: the follower comes along.")]
+    public float teleportDistance = 3f;
+
+    [Tooltip("Distance between remembered points of the player's path (tiles).")]
+    public float trailSpacing = 0.25f;
+
+    [Tooltip("Most points remembered; older ones are forgotten.")]
+    public int trailMaxPoints = 200;
 
     Transform player;
     NPC npc;
+    FollowTrail trail;
+    Vector2 lastPlayerPos;
+    bool wasFollowing;
 
     string Id => !string.IsNullOrEmpty(followerId) ? followerId : npc != null ? npc.targetId : null;
 
@@ -35,11 +49,18 @@ public class Follower : MonoBehaviour
     void Awake()
     {
         npc = GetComponent<NPC>();
+        trail = new FollowTrail(trailSpacing, trailMaxPoints);
     }
 
     void Update()
     {
-        if (!IsFollowing) return;
+        bool following = IsFollowing;
+        if (!following)
+        {
+            if (wasFollowing) trail.Clear();
+            wasFollowing = false;
+            return;
+        }
 
         if (player == null)
         {
@@ -48,17 +69,31 @@ public class Follower : MonoBehaviour
             player = p.transform;
         }
 
-        Vector3 toPlayer = player.position - transform.position;
-        toPlayer.z = 0f;
-        float distance = toPlayer.magnitude;
-        if (distance <= keepDistance) return;
+        Vector2 playerPos = player.position;
+        Vector2 pos = transform.position;
 
-        Vector3 spot = player.position - toPlayer.normalized * keepDistance;
-        spot.z = transform.position.z;
+        // Just started following: the trail begins here. A door moved the player: come along to the same spot.
+        bool teleported = wasFollowing && (playerPos - lastPlayerPos).sqrMagnitude > teleportDistance * teleportDistance;
+        if (!wasFollowing || teleported) trail.Clear();
+        if (teleported || (playerPos - pos).sqrMagnitude > catchUpDistance * catchUpDistance)
+        {
+            MoveTo(playerPos);
+            trail.Clear();
+            pos = playerPos;
+        }
+        wasFollowing = true;
+        lastPlayerPos = playerPos;
 
-        // shortcut: walks straight at the player and ignores walls; add pathfinding if companions get stuck
-        transform.position = distance > catchUpDistance
-            ? spot
-            : Vector3.MoveTowards(transform.position, spot, speed * Time.deltaTime);
+        trail.Record(playerPos);
+        if ((playerPos - pos).sqrMagnitude <= keepDistance * keepDistance) return;
+
+        // Walk the player's path; without one (yet), straight at them
+        Vector2 target = trail.Next(pos, 0.05f, out Vector2 next) ? next : playerPos;
+        MoveTo(Vector2.MoveTowards(pos, target, speed * Time.deltaTime));
+    }
+
+    void MoveTo(Vector2 p)
+    {
+        transform.position = new Vector3(p.x, p.y, transform.position.z);
     }
 }
