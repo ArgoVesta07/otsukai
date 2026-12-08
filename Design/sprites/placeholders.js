@@ -1,7 +1,7 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Dad, Mom, GrandMother, Sibling options A/B/C, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), five townspeople (1x2).
+// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), five townspeople (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
-//      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/Placeholders/ (only after approval)
+//      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
 const fs = require("fs");
 const path = require("path");
 const P = require(path.join(__dirname, "../../.claude/skills/codixel/core/pixel.js"));
@@ -109,7 +109,7 @@ function kid({ hair, top, bottom, hairStyle = "short", extras }) {
 }
 
 const FAMILY = {
-  // player: older child, red T-shirt, shorts, blue cap (the cap is the silhouette mark)
+  // player (boy): older child, red T-shirt, shorts, blue cap (the cap is the silhouette mark)
   Player: () => person({
     hair: ramp(3, 20, 0.3, [0.1, 0.25]),
     top: ramp(3, 2, 0.6, [0.35, 0.6]), bottom: ramp(3, 215, 0.35, [0.25, 0.42]),
@@ -135,21 +135,9 @@ const FAMILY = {
     extras: b => { b.rect(5, 8, 11, 9, [50, 45, 50]); b.pset(6, 8, [200, 220, 240]); b.pset(9, 8, [200, 220, 240]);
                    b.rect(4, 21, 12, 22, [60, 45, 35]); b.rect(2, 18, 4, 21, SKIN[1]); b.rect(12, 18, 14, 21, SKIN[0]); },
   }),
-  // little sister, three options to pick from
-  // A: bob cut with a hair clip, yellow pinafore dress over a white shirt
-  Sibling_A: () => kid({
-    hair: ramp(3, 20, 0.3, [0.12, 0.28]), hairStyle: "bob",
-    top: ramp(3, 200, 0.1, [0.75, 0.92]), bottom: Object.assign(ramp(3, 48, 0.7, [0.5, 0.72]), { skirt: true }),
-    extras: b => { const d = ramp(3, 48, 0.7, [0.5, 0.72]); b.rect(5, 19, 11, 23, d[1]); b.rect(5, 19, 11, 20, d[2]); b.rect(10, 8, 12, 9, [230, 90, 120]); },
-  }),
-  // B: side ponytail, striped T-shirt, denim shorts
-  Sibling_B: () => kid({
-    hair: ramp(3, 25, 0.35, [0.15, 0.32]), hairStyle: "sidetail",
-    top: ramp(3, 340, 0.4, [0.6, 0.85]), bottom: ramp(3, 215, 0.4, [0.3, 0.5]),
-    extras: b => { b.rect(4, 20, 12, 21, [245, 240, 235]); b.rect(3, 20, 4, 21, [245, 240, 235]); b.rect(12, 20, 13, 21, [245, 240, 235]); },
-  }),
-  // C: short hair with bangs, light green hoodie, red skirt
-  Sibling_C: () => kid({
+  // little sister (option C picked 2026-12-08; to be revised in the visual phase)
+  // short hair with bangs, light green hoodie, red skirt
+  Sibling: () => kid({
     hair: ramp(3, 15, 0.3, [0.1, 0.24]), hairStyle: "bangs",
     top: ramp(3, 135, 0.35, [0.5, 0.75]), bottom: Object.assign(ramp(3, 0, 0.5, [0.35, 0.55]), { skirt: true }),
     extras: b => { const h = ramp(3, 135, 0.35, [0.5, 0.75]); b.rect(3, 16, 13, 18, h[0]); b.pset(7, 20, [250, 250, 250]); b.pset(8, 20, [250, 250, 250]); },
@@ -195,9 +183,9 @@ const ALL = {
   Tree: tree, Bench: bench, Dog: dog, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
-  const out = path.join(__dirname, "../../Assets/Art/Placeholders");
+  const out = path.join(__dirname, "../../Assets/Art/TempSprites");
   fs.mkdirSync(out, { recursive: true });
-  for (const [key, make] of Object.entries(ALL)) P.save(make(), path.join(out, "Placeholder_" + key + ".png"));
+  for (const [key, make] of Object.entries(ALL)) P.save(make(), path.join(out, "Temp_" + key + ".png"));
   console.log("exported", Object.keys(ALL).length, "placeholders to", out);
 } else if (require.main === module) {
   const items = Object.entries(ALL).map(([k, make]) => ({ buf: make(), label: k, scale: 4 }));
