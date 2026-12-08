@@ -8,7 +8,8 @@ pushed on `ccr-73f745e8-79f8ab` (`ErrandData.allowedGivers`, `TownspeopleData` +
 Otsukai > Town > Place Townspeople, `Design/localization/Townspeople_v1_ja.csv`). Waiting for Oput to test in Unity.
 Also: Rain (`IncidentData` speed factor + counter item + ends at phase change, `IncidentEffects` on Player, classic
 `weather` roll) and RoadWorks assets, `Design/localization/Incidents_v1_ja.csv`. Then closed shops (`IncidentData.closedTargetIds`, Door refuses "<id>/In" while closed, QuestManager.CanGiveNow skips
-blocked errands) and `LooseDog`. Summary of all content: `docs/content-summary.md`.
+blocked errands) and `LooseDog`. Summary of all content: `docs/content-summary.md`. PostLetter is now an otsukai (Oput's choice),
+texts in `Design/localization/Errands_v3_ja.csv`.
 Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1–Q5 for Oput) and the first EditMode tests
 (`Assets/Tests/EditMode/Editor/`, 35 tests; giver assignment moved into `ErrandAssigner` so it can be tested).
 

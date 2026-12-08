@@ -21,7 +21,7 @@ What the game holds right now: NPCs, errands, incidents. Source: `MainScene`, `A
 
 Family NPCs give every otsukai (no Allowed Givers set on otsukai). Requests follow `ErrandData.allowedGivers`.
 
-## Otsukai — main errands from family (19)
+## Otsukai — main errands from family (20)
 
 Hours = when it can be handed out. CD = days before it can come again.
 
@@ -39,6 +39,7 @@ Hours = when it can be handed out. CD = days before it can come again.
 | DaisoRun | sponge at Daiso → bring | until 18 | 2 | |
 | BuyFertilizer | ATM → fertilizer at Juntendo → bring | until 18 | 3 | 3 steps |
 | WithdrawCash | ATM → bring the money | until 18 | 1 | |
+| PostLetter | letter from the desk at home → postbox | until 18 | 1 | |
 | PayBills | pay the bill at the konbini | any | 2 | |
 | PrintAtKonbini | print at the konbini → bring | any | 1 | |
 | SendParcel | parcel at the post office | until 18 | 1 | |
@@ -59,11 +60,9 @@ Hours = when it can be handed out. CD = days before it can come again.
 | ForgottenUmbrella | umbrella to the station | anyone | until 18 | 2 |
 | FoundWallet | wallet to the koban | anyone | any | 2 |
 
-## Old / story errands (3, not handed out at random)
+## Old / story errands (2, not handed out at random)
 
-BuyEggs (Mom's first dialogue), ClassicBuyEggs, PostLetter (LetterDesk → mailbox).
-Note: PostLetter has no `allowInChallenge` saved, so it defaults to **on**; if it is in the Errand Library, challenge
-mode can hand it out as a request. Untick it if that is not wanted.
+BuyEggs (Mom's first dialogue), ClassicBuyEggs.
 
 ## Incidents (7)
 
