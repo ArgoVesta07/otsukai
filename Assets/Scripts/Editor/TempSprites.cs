@@ -6,6 +6,7 @@ using UnityEngine;
 // Temp_Player, Temp_NPC_<NPC Target Id>, Temp_Dog. Otsukai > Tools > Apply Temp Sprites puts them on the player and
 // on every NPC that has one (Visual child: sprite, white colour, Y offset = half the sprite height so the root stays
 // at the feet). NPCs without a matching file are left alone. Place Family / Place Townspeople use the same helper.
+// Town Layout spots named "... Tree" / "... Bench" (T11, T12, T16) get Temp_Tree / Temp_Bench on a new Visual child.
 public static class TempSprites
 {
     public const string Folder = "Assets/Art/TempSprites/";
@@ -49,6 +50,22 @@ public static class TempSprites
 
         foreach (LooseDog dog in Object.FindObjectsByType<LooseDog>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (Apply(dog.gameObject, AssetDatabase.LoadAssetAtPath<Sprite>(Folder + "Temp_Dog.png"))) n++;
+
+        GameObject layout = GameObject.Find("Town Layout");
+        if (layout != null)
+            foreach (Transform spot in layout.transform)
+            {
+                string file = spot.name.EndsWith(" Tree") ? "Temp_Tree" : spot.name.EndsWith(" Bench") ? "Temp_Bench" : null;
+                if (file == null) continue;
+                if (spot.Find("Visual") == null)
+                {
+                    GameObject visual = new GameObject("Visual", typeof(SpriteRenderer));
+                    Undo.RegisterCreatedObjectUndo(visual, UndoName);
+                    Undo.SetTransformParent(visual.transform, spot, UndoName);
+                    visual.transform.localPosition = Vector3.zero;
+                }
+                if (Apply(spot.gameObject, AssetDatabase.LoadAssetAtPath<Sprite>(Folder + file + ".png"))) n++;
+            }
 
         EditorSceneManager.MarkAllScenesDirty();
         Debug.Log("Temp sprites: " + n + " objects updated.");

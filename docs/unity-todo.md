@@ -29,8 +29,8 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
 7. **Temp sprites** (`Assets/Art/TempSprites`, should import as 16 PPU, Point; blurry/huge → right-click the folder →
    Reimport): Otsukai > Tools > **Apply Temp Sprites** → player, family, sister, pet, Neighbor and townspeople get their
    sprite (white colour, Visual offset fixed). Run it again after step 9–10 for the dog, or just run those tools.
-   Still by hand: `Town Layout` T11 ParkTree / T16 HillTree → `Temp_Tree`, T12 RiverBench → `Temp_Bench`
-   (Visual Y offset 1.5 / 0.5).
+   It also gives `Town Layout` T11 Park Tree / T16 Hill Tree `Temp_Tree` and T12 River Bench `Temp_Bench` (new Visual
+   child; run Import Layout CSV first).
 8. **Incidents:** Otsukai > Town > **Fill Incident Pool** → every incident in the ChallengeManager pool, ClassicManager
    Weather = Rain. (Steps 9–10 run it too.)
 9. **Road works:** Otsukai > Town > **Place Road Works** → Console "3 spots". It deletes the old `Incident_RoadClosed`
