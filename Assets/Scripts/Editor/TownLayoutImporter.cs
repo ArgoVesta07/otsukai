@@ -54,6 +54,7 @@ public static class TownLayoutImporter
         }
 
         int count = 0;
+        Dictionary<string, Vector3> rootByNumber = new Dictionary<string, Vector3>();
         for (int i = 1; i < lines.Length; i++)
         {
             if (string.IsNullOrWhiteSpace(lines[i])) continue;
@@ -72,6 +73,7 @@ public static class TownLayoutImporter
             bool spot = v[col["Errand Spot"]].Trim() == "Yes";
             string label = col.TryGetValue("Label", out int li) && li < v.Length ? v[li].Trim() : "";
 
+            rootByNumber[no] = rootPos;
             GameObject building = Numbered(root.transform, no, objName);
             Undo.RecordObject(building.transform, "Import town layout");
             building.transform.position = rootPos;
@@ -93,9 +95,55 @@ public static class TownLayoutImporter
             count++;
         }
 
+        MoveLinkedObjects(rootByNumber);
         EditorSceneManager.MarkSceneDirty(root.scene);
         Selection.activeGameObject = root;
         Debug.Log("Town layout: " + count + " objects placed from " + path + ".");
+    }
+
+    // Objects that stand for a layout building but live outside "Town Layout": the House and Supermarket prefab
+    // instances (enterable, with their own Door) and the two mode boards. They move to the CSV root position too.
+    static readonly Dictionary<string, string> PrefabFor = new Dictionary<string, string>
+    {
+        { "1", "Assets/Prefab/Supermarket.prefab" },
+        { "2", "Assets/Prefab/House.prefab" },
+    };
+    static readonly string[] ModeBoards = { "27", "27b" };
+
+    static void MoveLinkedObjects(Dictionary<string, Vector3> rootByNumber)
+    {
+        foreach (KeyValuePair<string, string> p in PrefabFor)
+        {
+            if (!rootByNumber.TryGetValue(p.Key, out Vector3 pos)) continue;
+            foreach (Transform t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
+            {
+                if (!PrefabUtility.IsOutermostPrefabInstanceRoot(t.gameObject) ||
+                    PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject) != p.Value) continue;
+                Move(t, pos);
+            }
+        }
+
+        // mode boards: each layout spot takes the nearest board not taken yet
+        List<Transform> boards = new List<Transform>();
+        foreach (ModeSelectPoint m in UnityEngine.Object.FindObjectsByType<ModeSelectPoint>(FindObjectsInactive.Include))
+            if (!boards.Contains(m.transform.root)) boards.Add(m.transform.root);
+        foreach (string no in ModeBoards)
+        {
+            if (!rootByNumber.TryGetValue(no, out Vector3 pos) || boards.Count == 0) continue;
+            Transform nearest = boards[0];
+            foreach (Transform b in boards)
+                if (Vector2.Distance(b.position, pos) < Vector2.Distance(nearest.position, pos)) nearest = b;
+            boards.Remove(nearest);
+            Move(nearest, pos);
+        }
+    }
+
+    static void Move(Transform t, Vector3 pos)
+    {
+        if (t.position == pos) return;
+        Undo.RecordObject(t, "Import town layout");
+        Debug.Log("Town layout: moved '" + t.name + "' to (" + pos.x + ", " + pos.y + ").", t);
+        t.position = pos;
     }
 
     static void PlaceDoor(Transform building, Vector3 pos, string targetId, bool spot, string label)
