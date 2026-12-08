@@ -333,6 +333,7 @@ MonoBehaviour:
   promptOffset: {x: 0, y: 1.2}
   promptText: '[E] Enter'
   placeName: 
+  closedText: Closed for now.
 --- !u!114 &8349002314369525202
 MonoBehaviour:
   m_ObjectHideFlags: 0

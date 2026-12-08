@@ -10,12 +10,16 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 415a6ce537f889141af0c89a3ab8109e, type: 3}
-  m_Name: RoadClosed
+  m_Name: LooseDog
   m_EditorClassIdentifier: Assembly-CSharp::IncidentData
-  incidentId: RoadClosed
-  duration: 20
-  startMessage: Road closed ahead!
-  endMessage: The road is open again.
+  incidentId: LooseDog
+  duration: 60
+  endsAtPhaseChange: 0
+  playerSpeedFactor: 1
+  counterItemId: 
+  closedTargetIds: []
+  startMessage: A dog got loose!
+  endMessage: The dog went home.
   allowInClassic: 1
   weight: 1
-  minDay: 1
+  minDay: 2

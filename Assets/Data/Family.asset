@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4977c8546aa3444ab06f18483e3f68f1, type: 3}
+  m_Name: Family
+  m_EditorClassIdentifier: Assembly-CSharp::FamilyData
+  npcPrefab: {fileID: 5391012562478522078, guid: a83cc595fac2faf48ab0955fd683f9fe, type: 3}
+  members:
+  - id: Mom
+    displayName: Mom
+    createIfMissing: 0
+    placeNextTo: GrandMother
+    offset: {x: 2, y: 0}
+    sprite: {fileID: 0}
+    smallTalk:
+    - phase: 0
+      lines:
+      - 'Good morning! Did you eat breakfast?'
+      - 'The laundry dries fast on sunny mornings.'
+    - phase: 1
+      lines:
+      - 'What should we have for dinner tonight?'
+    - phase: 2
+      lines:
+      - 'It''s getting dark early these days.'
+    - phase: 3
+      lines:
+      - 'Time for bed soon. Tomorrow''s another day.'
+  - id: GrandMother
+    displayName: GrandMother
+    createIfMissing: 0
+    placeNextTo: GrandMother
+    offset: {x: 2, y: 0}
+    sprite: {fileID: 0}
+    smallTalk:
+    - phase: 0
+      lines:
+      - 'The morning air feels nice, doesn''t it?'
+    - phase: 1
+      lines:
+      - 'When I was young, this town had a cinema.'
+    - phase: 2
+      lines:
+      - 'Shall we have some tea?'
+    - phase: 3
+      lines:
+      - 'Sleep well, dear.'
+  - id: Dad
+    displayName: Dad
+    createIfMissing: 1
+    placeNextTo: GrandMother
+    offset: {x: 2, y: 0}
+    sprite: {fileID: 0}
+    smallTalk:
+    - phase: 0
+      lines:
+      - 'It''s my day off. Finally some rest.'
+    - phase: 1
+      lines:
+      - 'Don''t forget your homework.'
+    - phase: 2
+      lines:
+      - 'I wonder how the baseball game is going.'
+    - phase: 3
+      lines:
+      - 'Don''t stay up too late.'

@@ -41,6 +41,11 @@ public class ClassicManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float nightOfferChance = 0.5f;
     [SerializeField] int nightOffersMax = 1;
 
+    [Header("Weather (mood only: no slowdown in classic)")]
+    [Tooltip("Incident rolled at every day phase change, e.g. Rain. Empty = none.")]
+    [SerializeField] IncidentData weather;
+    [SerializeField, Range(0f, 1f)] float weatherChancePerPhase = 0.25f;
+
     [Header("Text")]
     [Tooltip("Banner when classic mode starts. {0} = day phase.")]
     [GameText] [SerializeField] string startTitle = "Classic";
@@ -167,6 +172,7 @@ public class ClassicManager : MonoBehaviour
         active = false;
         offers.Clear();
         ClearOtsukaiOffer();
+        if (weather != null) IncidentManager.End(weather.incidentId, false);
         Unhook();
     }
 
@@ -209,11 +215,24 @@ public class ClassicManager : MonoBehaviour
         Save();
         RefreshOffers();
         if (otsukaiPhases.Contains(Clock.PhaseIndex)) GiveOtsukai();
+        RollWeather();
+    }
+
+    // New weather for the phase (never starts at night). Only a toast and the overlay; no gameplay effect here.
+    void RollWeather()
+    {
+        if (weather == null) return;
+
+        bool wanted = !Clock.IsNight && UnityEngine.Random.value < weatherChancePerPhase;
+        bool on = IncidentManager.IsActive(weather.incidentId);
+        if (on && !wanted) IncidentManager.End(weather.incidentId);
+        else if (!on && wanted) IncidentManager.Begin(weather);
     }
 
     void OnDayEnded(int day)
     {
         if (!active) return;
+        if (weather != null) IncidentManager.End(weather.incidentId, false);
         ExpireErrands();   // night errands that weren't finished before sleeping
         offers.Clear();
         ClearOtsukaiOffer();
@@ -277,6 +296,7 @@ public class ClassicManager : MonoBehaviour
         }
 
         List<string> family = NpcRegistry.FreeGiversShuffled(NpcRole.Family);
+        pool.RemoveAll(e => !family.Exists(e.CanBeGivenBy));   // only otsukai someone at home can give (e.g. Dad's)
 
         if (pool.Count == 0)
         {
@@ -289,8 +309,16 @@ public class ClassicManager : MonoBehaviour
             return;
         }
 
-        otsukaiGiver = family[0];
-        otsukaiOffer = PickWeighted(pool);
+        ErrandData pick = PickWeighted(pool);
+        string giver = family.Find(id => pick.CanBeGivenBy(id));
+        if (giver == null)
+        {
+            Debug.Log("Classic: no free family member is in the Allowed Givers of otsukai " + pick.errandId + ".");
+            return;
+        }
+
+        otsukaiGiver = giver;
+        otsukaiOffer = pick;
         Debug.Log("Classic: otsukai " + otsukaiOffer.errandId + " from " + otsukaiGiver);
     }
 
@@ -408,20 +436,18 @@ public class ClassicManager : MonoBehaviour
             pool.Add(e);
         }
 
-        int count = Mathf.Min(wanted, freeGivers.Count);
-        for (int i = 0; i < count && pool.Count > 0; i++)
-        {
-            ErrandData pick = PickWeighted(pool);
-            pool.Remove(pick);   // one NPC per errand
-            offers[freeGivers[i]] = pick;
-        }
+        // Each free NPC (in random order) gets one errand it may give (Allowed Givers), until enough are out
+        foreach (KeyValuePair<string, ErrandData> pair in ErrandAssigner.Assign(freeGivers, pool, wanted, PickWeighted))
+            offers[pair.Key] = pair.Value;
 
         if (offers.Count > 0)
             Debug.Log("Classic: " + offers.Count + " NPC(s) have an errand (" + string.Join(", ", offers.Keys) + ")");
         else if (NpcRegistry.CountOf(NpcRole.Townsperson) == 0)
             Debug.Log("Classic: no town people can give requests yet (Gives Errands + Role = Townsperson on NPCs).");
-        else if (pool.Count == 0 && count > 0)
+        else if (pool.Count == 0)
             Debug.Log("Classic: no request to offer. Make ErrandData with Kind = Request and Offer In Classic ticked.");
+        else if (freeGivers.Count > 0)
+            Debug.Log("Classic: no free NPC is in the Allowed Givers of the requests left.");
     }
 
     static ErrandData PickWeighted(List<ErrandData> pool)

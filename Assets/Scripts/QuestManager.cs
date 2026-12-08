@@ -432,6 +432,7 @@ public class QuestManager : MonoBehaviour
     public bool CanGiveNow(ErrandData data)
     {
         if (data == null) return false;
+        if (IncidentManager.Blocks(data)) return false;   // e.g. its shop is closed
 
         WorldClock clock = WorldClock.Instance;
         if (clock == null || !WorldClock.IsActive) return true;

@@ -51,7 +51,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 81329197903872
-    m_Localized: "Finish your errands before time runs out!\n\nMove: WASD / Arrow keys\nTalk / Interact: E\nShopping memo: Tab\nSwitch errand: Q\nInventory: I\nPause: Esc\n\nFind a mode board in town to start:\nClassic: a relaxed day of errands for your family and neighbors.\nChallenge: clear as many errands as you can for a high score.\nStory: coming soon."
+    m_Localized: "Finish your errands before time runs out!\n\nMove: WASD / Arrow keys\nTalk / Interact: E\nShopping memo: Tab\nSwitch errand: Q\nInventory: I\nPause: Esc\n\nFind a mode board in town to start:\nClassic: a relaxed day of errands for your family and neighbors.\nChallenge: clear as many errands as you can for a high score.\nStory: coming soon.\n\nPink \u2605 = errand from your family. ! = someone in town needs a hand.\nSome lost things have no arrow: read the hint and look around.\nChallenge: watch out for rain (an umbrella helps), closed shops, road works and loose dogs."
     m_Metadata:
       m_Items: []
   references:

@@ -1,0 +1,88 @@
+{
+ "ramps": [
+  {
+   "name": "Ink / stone",
+   "colors": [
+    "18181b",
+    "3d3e4a",
+    "616679",
+    "8b92a3",
+    "bbc0c7",
+    "e9ebec"
+   ]
+  },
+  {
+   "name": "Skin",
+   "colors": [
+    "a96756",
+    "d09471",
+    "d6c3ae"
+   ]
+  },
+  {
+   "name": "Wood",
+   "colors": [
+    "3b2620",
+    "6c442f",
+    "986b42",
+    "ae946b"
+   ]
+  },
+  {
+   "name": "Roof red",
+   "colors": [
+    "572938",
+    "8d3136",
+    "bc5c41",
+    "c19e7b"
+   ]
+  },
+  {
+   "name": "Warm light",
+   "colors": [
+    "be6f41",
+    "e9c267",
+    "e7e7bb"
+   ]
+  },
+  {
+   "name": "Leaf",
+   "colors": [
+    "213a30",
+    "33703c",
+    "64a14a",
+    "a7b57d"
+   ]
+  },
+  {
+   "name": "Roof blue",
+   "colors": [
+    "2a2d46",
+    "3c5278",
+    "5288a6",
+    "86b2b6"
+   ]
+  },
+  {
+   "name": "Water / glass",
+   "colors": [
+    "6b8cae",
+    "b6d7d7"
+   ]
+  },
+  {
+   "name": "Sakura",
+   "colors": [
+    "ba789f",
+    "e0c2c5"
+   ]
+  },
+  {
+   "name": "Earth",
+   "colors": [
+    "896b5c",
+    "bdb89d"
+   ]
+  }
+ ]
+}

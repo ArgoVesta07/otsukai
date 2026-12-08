@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 950534ad8bb4a4e44b451f1e65b16fd4, type: 3}
+  m_Name: KimuraBallInTree
+  m_EditorClassIdentifier: Assembly-CSharp::ErrandData
+  errandId: KimuraBallInTree
+  timeLimit: 0
+  kind: 0
+  steps:
+  - note: 
+    shortText: "Get the ball down from the tree"
+    detailText: "It's stuck in the tree at the corner of the park."
+    targetId: ParkTree
+    navTargetId: 
+    hideArrow: 0
+    requiredItem: 
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: Ball
+    rewardAmount: 1
+    shoppingList: []
+    requiredItems: []
+  - note: 
+    shortText: "Give the ball back to {giver}"
+    detailText: ""
+    targetId: Giver
+    navTargetId: 
+    hideArrow: 0
+    requiredItem: Ball
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: 
+    rewardAmount: 1
+    shoppingList: []
+    requiredItems: []
+  startItems: []
+  companionId: 
+  flagsOnComplete: []
+  flagsOnFail: []
+  takeBackRewardsOnFail: 1
+  earliestHour: 6
+  latestHour: 18
+  cooldownDays: 2
+  allowAtNight: 0
+  offerInClassic: 1
+  classicWeight: 1
+  allowedGivers:
+  - Kimura
+  offerLines:
+  - "My grandson kicked his ball into that tree. I'm too old to climb... Could you get it down?"
+  allowInChallenge: 1
+  weight: 1
+  minDay: 1
+  challengeDeadlineMinutes: 140
+  challengeScore: 100

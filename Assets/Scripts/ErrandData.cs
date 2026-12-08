@@ -62,6 +62,10 @@ public class ErrandData : ScriptableObject
     [Tooltip("Higher = offered more often in classic mode.")]
     public float classicWeight = 1f;
 
+    [Tooltip("NPC ids (NPC Target Id, e.g. \"Tanaka\") who may give this errand in classic / challenge mode. " +
+             "Empty = anyone with the right role.")]
+    public string[] allowedGivers;
+
     [Tooltip("What the NPC says when giving this errand. Empty = the NPC's own Offer Lines.")]
     [GameText] [TextArea(2, 4)] public string[] offerLines;
 
@@ -80,6 +84,21 @@ public class ErrandData : ScriptableObject
 
     [Tooltip("Points for finishing it in challenge mode (plus a bonus for time left).")]
     [FormerlySerializedAs("classicScore")] public int challengeScore = 100;
+
+    /// <summary>True if this NPC may hand out the errand. Allowed Givers empty (or only blank entries) = anyone.</summary>
+    public bool CanBeGivenBy(string npcId)
+    {
+        if (allowedGivers == null) return true;
+
+        bool anyListed = false;
+        foreach (string id in allowedGivers)
+        {
+            if (string.IsNullOrEmpty(id)) continue;
+            anyListed = true;
+            if (id == npcId) return true;
+        }
+        return !anyListed;
+    }
 
     // True if the clock time (minutes since midnight) is inside Earliest / Latest Hour
     public bool FitsHour(float clockMinutes)
@@ -115,6 +134,9 @@ public class ErrandStep
 
     [Tooltip("NavTarget id the HUD arrow points to. Empty = same as Target Id.")]
     public string navTargetId;
+
+    [Tooltip("No HUD arrow for this step: the player has to search (give a hint in Detail Text).")]
+    public bool hideArrow;
 
     [Header("Items")]
     [Tooltip("Item the player must carry to complete this step. Empty = none.")]

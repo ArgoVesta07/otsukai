@@ -21,6 +21,12 @@ public static class NpcRegistry
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatics()
     {
+        Clear();
+    }
+
+    /// <summary>Forgets every NPC (new play session, tests).</summary>
+    public static void Clear()
+    {
         givers.Clear();
     }
 

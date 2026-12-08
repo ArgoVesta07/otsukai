@@ -206,6 +206,7 @@ public class ChallengeManager : MonoBehaviour
     {
         if (!active) return;
 
+        EndPhaseIncidents();
         EndPhase();
         if (!active) return;   // the strikes ended the run
 
@@ -379,8 +380,10 @@ public class ChallengeManager : MonoBehaviour
 
     void GiveOtsukai(QuestManager quest, bool night)
     {
-        ErrandData pick = PickErrand(quest, null, night, ErrandKind.Otsukai);
         List<string> family = NpcRegistry.FreeGiversShuffled(NpcRole.Family);
+        List<ErrandData> options = Candidates(quest, null, night, ErrandKind.Otsukai);
+        options.RemoveAll(e => !family.Exists(e.CanBeGivenBy));   // only otsukai someone at home can give (e.g. Dad's)
+        ErrandData pick = PickByWeight(options);
 
         if (pick == null || family.Count == 0)
         {
@@ -390,7 +393,14 @@ public class ChallengeManager : MonoBehaviour
             return;
         }
 
-        otsukaiGiver = family[0];
+        string giver = family.Find(id => pick.CanBeGivenBy(id));
+        if (giver == null)
+        {
+            Debug.LogWarning("Challenge: no free family member is in the Allowed Givers of otsukai " + pick.errandId + ".");
+            return;
+        }
+
+        otsukaiGiver = giver;
         otsukaiOffer = pick;
         Debug.Log("Challenge: otsukai " + pick.errandId + " from " + otsukaiGiver);
     }
@@ -399,17 +409,14 @@ public class ChallengeManager : MonoBehaviour
     void GiveRequests(QuestManager quest, int quota)
     {
         List<string> givers = NpcRegistry.FreeGiversShuffled(NpcRole.Townsperson);
-        List<ErrandData> used = new List<ErrandData>();
         int count = Mathf.Min(quota + extraOffers, givers.Count);
+        List<ErrandData> pool = Candidates(quest, null, false, ErrandKind.Request);
 
-        for (int i = 0; i < count; i++)
+        // Each free NPC (in random order) gets one request it may give (Allowed Givers), until enough are out
+        foreach (KeyValuePair<string, ErrandData> pair in ErrandAssigner.Assign(givers, pool, count, PickByWeight))
         {
-            ErrandData pick = PickErrand(quest, used, false, ErrandKind.Request);
-            if (pick == null) break;
-
-            used.Add(pick);
-            offers[givers[i]] = pick;
-            phaseErrands.Add(pick.errandId);
+            offers[pair.Key] = pair.Value;
+            phaseErrands.Add(pair.Value.errandId);
         }
 
         // Never ask for more than what was actually given out
@@ -513,12 +520,11 @@ public class ChallengeManager : MonoBehaviour
         return best;
     }
 
-    ErrandData PickErrand(QuestManager quest, List<ErrandData> exclude, bool night, ErrandKind kind)
+    // Errands challenge mode may hand out right now
+    List<ErrandData> Candidates(QuestManager quest, List<ErrandData> exclude, bool night, ErrandKind kind)
     {
-        if (quest.ErrandLibrary == null) return null;
-
         List<ErrandData> options = new List<ErrandData>();
-        float total = 0f;
+        if (quest.ErrandLibrary == null) return options;
 
         foreach (ErrandData e in quest.ErrandLibrary)
         {
@@ -529,10 +535,17 @@ public class ChallengeManager : MonoBehaviour
             if (night && !e.allowAtNight) continue;
             if (!quest.CanGiveNow(e)) continue;
             options.Add(e);
-            total += e.weight;
         }
 
-        if (options.Count == 0) return null;
+        return options;
+    }
+
+    static ErrandData PickByWeight(List<ErrandData> options)
+    {
+        if (options == null || options.Count == 0) return null;
+
+        float total = 0f;
+        foreach (ErrandData e in options) total += e.weight;
 
         float roll = Random.value * total;
         foreach (ErrandData e in options)
@@ -587,6 +600,8 @@ public class ChallengeManager : MonoBehaviour
         {
             if (inc == null || !inc.allowInChallenge || inc.minDay > Day || inc.weight <= 0f) continue;
             if (IncidentManager.IsActive(inc.incidentId)) continue;
+            if (BlocksRunningErrand(inc)) continue;   // never close a shop the player is heading to
+            if (PlayerInside(inc)) continue;          // or the one they are standing in
             options.Add(inc);
             total += inc.weight;
         }
@@ -606,6 +621,24 @@ public class ChallengeManager : MonoBehaviour
         incidentTimeLeft[pick.incidentId] = pick.duration > 0f ? pick.duration : float.MaxValue;
     }
 
+    static bool BlocksRunningErrand(IncidentData inc)
+    {
+        QuestManager quest = QuestManager.Instance;
+        if (quest == null) return false;
+        foreach (ActiveErrand e in quest.Active)
+        {
+            if (inc.Blocks(e.data)) return true;
+        }
+        return false;
+    }
+
+    static bool PlayerInside(IncidentData inc)
+    {
+        PlayerMovement player = PlayerMovement.Current;
+        RoomArea room = player != null ? RoomArea.At(player.transform.position) : null;
+        return room != null && inc.Closes(room.PlaceId);
+    }
+
     void TickIncidents(float dt)
     {
         if (incidentTimeLeft.Count == 0) return;
@@ -623,6 +656,35 @@ public class ChallengeManager : MonoBehaviour
             {
                 incidentTimeLeft[id] = left;
             }
+        }
+    }
+
+    public IncidentData[] IncidentPool => incidentPool;
+
+    // DebugPanel: start / end an incident of the pool right away (skips the chance and the shop checks)
+    public void DebugSetIncident(IncidentData inc, bool on)
+    {
+        if (inc == null) return;
+        if (on)
+        {
+            IncidentManager.Begin(inc);
+            incidentTimeLeft[inc.incidentId] = inc.duration > 0f ? inc.duration : float.MaxValue;
+        }
+        else
+        {
+            incidentTimeLeft.Remove(inc.incidentId);
+            IncidentManager.End(inc.incidentId);
+        }
+    }
+
+    // Incidents like rain last one phase
+    void EndPhaseIncidents()
+    {
+        if (incidentPool == null) return;
+        foreach (IncidentData inc in incidentPool)
+        {
+            if (inc != null && inc.endsAtPhaseChange && incidentTimeLeft.Remove(inc.incidentId))
+                IncidentManager.End(inc.incidentId);
         }
     }
 

@@ -51,6 +51,8 @@ MonoBehaviour:
   allowAtNight: 0
   offerInClassic: 1
   classicWeight: 1
+  allowedGivers:
+  - Tanaka
   offerLines:
   - "I'm stuck here working. Could you get me a coffee?"
   allowInChallenge: 1

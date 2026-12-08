@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ErrandData
   errandId: PostLetter
   timeLimit: 0
+  kind: 1
   steps:
   - note: 
     shortText: Get the letter
@@ -38,6 +39,15 @@ MonoBehaviour:
   flagsOnComplete: []
   flagsOnFail: []
   takeBackRewardsOnFail: 1
+  earliestHour: 0
+  latestHour: 18
+  cooldownDays: 1
+  allowAtNight: 0
+  offerInClassic: 1
+  classicWeight: 1
+  allowedGivers: []
+  offerLines:
+  - Could you post my letter? It's on the desk at home.
   allowInClassic: 1
   weight: 1
   minDay: 1

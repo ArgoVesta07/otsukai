@@ -26,7 +26,21 @@ public class Door : MonoBehaviour
     [Tooltip("Name of the place shown above the prompt, e.g. \"Flower Shop\". Empty = only the prompt.")]
     [GameText] public string placeName;
 
-    string PromptLine => string.IsNullOrEmpty(placeName) ? promptText : Loc.T(placeName) + "\n" + Loc.T(promptText);
+    [Tooltip("Shown instead of entering while an incident closes this place (doors to \"<id>/In\").")]
+    [GameText] public string closedText = "Closed for now.";
+
+    // A town door to "<id>/In" is closed while an incident closes <id> (e.g. ClosedKonbini)
+    bool Closed => stayInScene && spawnAtTarget != null && spawnAtTarget.EndsWith("/In") &&
+                   IncidentManager.IsClosed(spawnAtTarget.Substring(0, spawnAtTarget.Length - 3));
+
+    string PromptLine
+    {
+        get
+        {
+            string line = Closed ? closedText : promptText;
+            return string.IsNullOrEmpty(placeName) ? line : Loc.T(placeName) + "\n" + Loc.T(line);
+        }
+    }
 
     private bool playerNear;
 
@@ -57,6 +71,12 @@ public class Door : MonoBehaviour
         if (Keyboard.current.eKey.wasPressedThisFrame && InteractionState.TryUseInteract())
         {
             InteractionPrompt.Hide();   // NEW: required; see the note below
+
+            if (Closed)
+            {
+                Toast.Show(Loc.T(closedText));
+                return;
+            }
 
             if (SceneTransition.Instance != null)
             {

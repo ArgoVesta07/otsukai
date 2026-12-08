@@ -26,8 +26,14 @@ Repo: https://github.com/ArgoVesta07/otsukai — Oput commits with GitHub Deskto
 
 ## 3. Pixel / visual standard (decided)
 
-- **16 px per tile**, Sprite import: PPU 16, Filter **Point**, Compression **None**.
-- **Pixel Perfect Camera** (URP): Assets PPU 16, Reference 384×216, Upscale Render Texture on.
+- **32 px per tile** (decided 2026-12-08, was 16: keeps the detail of Gemini references, see `Design/art/`).
+  Sprite import: PPU 32, Filter **Point**, Compression **None**. 1 tile is still 1 Unity unit, so code, colliders,
+  the town layout and tilemaps keep their sizes; only sprites and the camera reference change.
+  **Migration pending** (after Oput's Unity test of the systems): `BuildingSpriteImporter` PPU 32, blockout and temp
+  sprites regenerated at 32 px, Pixel Perfect Camera Assets PPU 32 + Reference 768×432. Until then the game still
+  runs the 16 px art.
+- **Pixel Perfect Camera** (URP): Assets PPU 32, Reference 768×432 (same view as 384×216 at 16), Upscale Render Texture on.
+- Palette: 34 colours, `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these.
 - Renderer2D: Transparency Sort Mode = **Custom Axis (0, 1, 0)** (Y-sort).
 - Object structure: **root** (scale 1, Sorting Group, colliders, scripts) + child **Visual** (SpriteRenderer, Y offset = half height). Swapping final art = only replace the sprite in Visual.
 - Buildings: root at **bottom-centre**; wall collider covers only the lower (wall) part, not the roof.
@@ -36,13 +42,13 @@ Repo: https://github.com/ArgoVesta07/otsukai — Oput commits with GitHub Deskto
 
 | Thing | Tiles | Pixels |
 |---|---|---|
-| Tile | 1×1 | 16×16 |
-| Character | 1×2 | 16×32 |
-| House | 5×5 | 80×80 |
-| Medium building | 7×5 | 112×80 |
-| Shop / supa | 8×6 | 128×96 |
-| Shotengai shop | 4×5 | 64×80 |
-| Door, mailbox | 1×1.5 | 16×24 |
+| Tile | 1×1 | 32×32 |
+| Character | 1×2 | 32×64 |
+| House | 5×5 | 160×160 |
+| Medium building | 7×5 | 224×160 |
+| Shop / supa | 8×6 | 256×192 |
+| Shotengai shop | 4×5 | 128×160 |
+| Door, mailbox | 1×1.5 | 32×48 |
 | Bed 1×2 · Desk 2×1 · Shelf 2×2 · Tree 2×3 · Board 2×2 · Marker 1×1 | | |
 | Road width | 2–3 | |
 
@@ -72,7 +78,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 - `ErrandData` (SO): `kind`, steps (`targetId`, `navTargetId`, `requiredItem(s)`, `shoppingList`), `allowAtNight`, `offerInClassic`, `classicWeight`, `allowInChallenge`, `challengeDeadlineMinutes`, `challengeScore`, offer lines. Target `"Giver"` = the NPC who gave it; `{giver}` in text = giver's name.
 - Shopping steps: `shoppingList` with empty `targetId` auto-completes when all items are in the bag. Items come from `ShopItem` shelves. `ShoppingMemo` (Tab) shows the list as a paper memo.
 - `QuestManager` tracks active errands; `NpcRegistry` (id, name, role, awayNavId); `NPC.TryErrandTalk` order: waiting step → classic otsukai → challenge → classic request panel → idle line.
-- `IncidentManager` / `IncidentData` (e.g. RoadClosed) = random obstacles (Challenge).
+- `IncidentManager` / `IncidentData` (e.g. RoadWorks) = random obstacles (Challenge).
 - HUD (`GameHud`): task card + nav arrow priority: tracked errand → otsukai giver → challenge offer → bed.
 
 ### Doors and rooms (Phase 2)
@@ -87,6 +93,14 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Paint Ground And Roads | Ground/Road tilemaps from `Town_Map_v2_ground.csv` |
 | Town > Place Building Sprites | blockout sprites + wall colliders on `Town Layout`, House/Supermarket prefab sprites, signpost mode boards |
 | Town > Build Interiors | rooms from `Assets/Data/InteriorPlan.asset` (rebuilds `Interiors` + `InteriorTiles`, turns town doors into room doors) |
+| Town > Place Townspeople | townspeople NPCs from `Assets/Data/Townspeople.asset` |
+| Town > Place Family | family small talk + sprites from `Assets/Data/Family.asset`, makes missing members (Dad) |
+| Town > Place Loose Dog | `Incident_LooseDog`: dog + spawn points from `Town_Map_v2_dogspawns.csv` |
+| Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
+| Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain |
+| Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
+| Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
+| Town > Place Road Works | `Incident_RoadWorks` barriers from `Town_Map_v2_roadworks.csv` (one random spot per incident), fixes the Challenge incident pool |
 | Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` (moved once with Move House And Supermarket Into Town) |
 | Tools > Convert To Root + Visual / Fit Floor To Walls | prop structure / interior floor helpers |
 
@@ -173,12 +187,20 @@ Layout concept (north → south):
 | 26 | Dagashiya | 5×5 | yes | 5.5, -27 | Dagashiya | 34 |
 | 27 / 27b | Mode board (ModeSelectPoint), near home / town centre | 2×2 | E | -21, -27 / 3, 1 | ModeBoard | 7 / 59 |
 
+**Changing the layout later (visual phase).** Systems find places by id, not by position, so moving buildings is safe
+if it goes through the pipeline: edit `town_map.py` → run it (it fails on overlaps, doors off the road, road works off the
+street or cutting a door off) → Import Layout CSV → Paint Ground And Roads → Place Building Sprites → Place Road Works → Place Loose Dog →
+Build Interiors. New spots go at the **end** of the spot lists so T numbers don't shift. Placed by hand or kept elsewhere,
+so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`, tuned to today's walking
+distances, printed by `town_map.py`). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
+and rooms must stay outside the map (Build Interiors places them).
+
 Walk = tiles door-to-door from the player's door (player speed 5 → divide by 5 for seconds).
 "Enter = no" buildings are decorative doors for now (can be changed). Map size may be tightened after playtest if walking feels too long.
 
-## 8. Next up — townspeople (agreed plan, not built yet)
+## 8. Townspeople (code + data done 2026-12-08, waiting for Oput's Unity test)
 
-Only one Townsperson (Neighbor) gives the 7 requests. Plan: `Assets/Data/Townspeople.asset` (name, id, position, Visual tint, 2 idle lines en+ja) + **Otsukai > Town > Place Townspeople** (NPC prefab instances, Townsperson + Gives Errands, NavTarget id = NPC id).
+Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, position, Visual tint, 2 idle lines en+ja) + **Otsukai > Town > Place Townspeople** (NPC prefab instances, Townsperson + Gives Errands, NavTarget id = NPC id).
 
 | Name (en / ja) | Who | Where (Unity x, y) |
 |---|---|---|
@@ -188,7 +210,7 @@ Only one Townsperson (Neighbor) gives the 7 requests. Plan: `Assets/Data/Townspe
 | Ms. Yamada / 山田さん | librarian | in front of the library (-30.5, 17.5) |
 | Ken / 健太 | high-school student | school hill path (22.5, 19.5) |
 
-Open question: tie requests to fitting givers (Tanaka → coffee, Kimura → medicine)? Needs a small code change; otherwise any townsperson gives any request. After that: more incidents (rain, closed shop, loose dog, train crossing).
+Givers (decided: option B): `ErrandData.allowedGivers` (NPC ids; empty = anyone with the role), used by Classic and Challenge for requests and otsukai. Coffee → Tanaka, Medicine → Kimura, Cake → Suzuki + Neighbor, Flowers → Kimura + Neighbor, Letter → Yamada, Umbrella / Wallet → anyone. Texts: `Design/localization/Townspeople_v1_ja.csv`. Incidents: see `design/incidents-v1.md` (all built). Everything in the game at a glance: `docs/content-summary.md`.
 
 ## 9. Planned content (Phase 2) — errand ideas
 
@@ -216,7 +238,9 @@ All of these exist as ErrandData assets (17). Escorts use `ErrandData.companionI
 
 ## 10. Art plan (Phase 4, can start early)
 
-- Claude generates clean 16 px base sprites with code (Python/PIL) at the exact sizes above; Oput adds detail / shading / finishing.
+- Gemini makes reference pictures (`Design/art/gemini-prompts.md`), `Design/art/pixelize.js` turns them into sprites at
+  the exact sizes above with the Otsukai palette; Oput adds detail / shading / finishing. Backgrounds: Oput by hand
+  where possible (portfolio).
 - Order: house → supa → shotengai shops → civic buildings → props.
 - Later ideas: layered art (more "alive"), Light 2D time-of-day + lit windows/street lamps at night, blob shadows, bloom/vignette, swaying grass.
 

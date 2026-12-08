@@ -12,6 +12,13 @@ public class IncidentTarget : MonoBehaviour
     public GameObject[] showWhileActive;
     public GameObject[] hideWhileActive;
 
+    [Tooltip("Show only one of Show While Active, picked at random each time the incident starts " +
+             "(e.g. road works at one of several spots).")]
+    public bool pickOneAtRandom;
+
+    bool wasOn;
+    int picked = -1;
+
     void OnEnable()
     {
         IncidentManager.Changed += Apply;
@@ -26,11 +33,17 @@ public class IncidentTarget : MonoBehaviour
     void Apply()
     {
         bool on = IncidentManager.IsActive(incidentId);
+        if (on && !wasOn && showWhileActive != null && showWhileActive.Length > 0)
+            picked = Random.Range(0, showWhileActive.Length);   // keep the same spot until the incident ends
+        wasOn = on;
 
         if (showWhileActive != null)
         {
-            foreach (GameObject go in showWhileActive)
-                if (go != null) go.SetActive(on);
+            for (int i = 0; i < showWhileActive.Length; i++)
+            {
+                GameObject go = showWhileActive[i];
+                if (go != null) go.SetActive(on && (!pickOneAtRandom || i == picked));
+            }
         }
 
         if (hideWhileActive != null)

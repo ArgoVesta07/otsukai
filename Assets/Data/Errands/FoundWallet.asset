@@ -41,6 +41,11 @@ MonoBehaviour:
   allowAtNight: 0
   offerInClassic: 1
   classicWeight: 1
+  allowedGivers:
+  - Kimura
+  - Suzuki
+  - Yamada
+  - Neighbor
   offerLines:
   - "I found this wallet on the street. Could you take it to the koban?"
   allowInChallenge: 1

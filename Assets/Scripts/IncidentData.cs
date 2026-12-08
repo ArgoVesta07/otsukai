@@ -13,6 +13,20 @@ public class IncidentData : ScriptableObject
     [Tooltip("Seconds it lasts. 0 = until the round ends.")]
     public float duration = 20f;
 
+    [Tooltip("Ends when the day phase changes (e.g. rain), whatever Duration says.")]
+    public bool endsAtPhaseChange = false;
+
+    [Header("Effects")]
+    [Tooltip("Player speed while active, as a share of normal (1 = no change). Challenge mode only.")]
+    [Range(0.1f, 1f)] public float playerSpeedFactor = 1f;
+
+    [Tooltip("Carrying this item cancels the slowdown (e.g. \"Umbrella\"). Empty = nothing does.")]
+    public string counterItemId = "";
+
+    [Tooltip("Errand target ids that can't be used while active (e.g. \"Konbini\": its door won't open and errands " +
+             "that go there aren't handed out). Never started while a running errand goes there.")]
+    public string[] closedTargetIds;
+
     [Header("Messages (pop-up, empty = none)")]
     [GameText] public string startMessage = "Something happened!";
     [GameText] public string endMessage = "";
@@ -26,4 +40,22 @@ public class IncidentData : ScriptableObject
 
     [Tooltip("Earliest day it may appear in challenge mode.")]
     public int minDay = 1;
+
+    /// <summary>True if this incident closes the given errand target id.</summary>
+    public bool Closes(string targetId)
+    {
+        return !string.IsNullOrEmpty(targetId) && closedTargetIds != null &&
+               System.Array.IndexOf(closedTargetIds, targetId) >= 0;
+    }
+
+    /// <summary>True if any step of the errand goes to a target this incident closes.</summary>
+    public bool Blocks(ErrandData errand)
+    {
+        if (errand == null || errand.steps == null) return false;
+        foreach (ErrandStep step in errand.steps)
+        {
+            if (step != null && (Closes(step.targetId) || Closes(step.navTargetId))) return true;
+        }
+        return false;
+    }
 }

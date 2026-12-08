@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 // A shelf or counter where the player takes an item for a shopping list (eggs, milk, bread, ...).
-// Needs a Collider2D with Is Trigger ticked. Usable while a running errand still needs this item.
+// Needs a Collider2D with Is Trigger ticked. Usable while a running errand still needs this item
+// (or always, with Only When Needed off, up to Max Carried in the bag).
 public class ShopItem : MonoBehaviour
 {
     [Tooltip("Item id from the ItemData asset (e.g. \"Egg\").")]
@@ -14,6 +15,9 @@ public class ShopItem : MonoBehaviour
 
     [Tooltip("Ticked = only usable while a shopping list needs this item.")]
     public bool onlyWhenNeeded = true;
+
+    [Tooltip("Nothing to take once the bag holds this many (0 = no limit). E.g. 1 for the umbrella stand at home.")]
+    public int maxCarried = 0;
 
     [Tooltip("Shown when no list needs the item (e.g. \"Eggs\"). Empty = nothing.")]
     [GameText] public string idleLabel = "";
@@ -47,8 +51,10 @@ public class ShopItem : MonoBehaviour
     {
         get
         {
-            if (!onlyWhenNeeded) return true;
             QuestManager quest = QuestManager.Instance;
+            if (maxCarried > 0 && quest != null && quest.Inventory != null &&
+                quest.Inventory.GetItemCount(itemId) >= maxCarried) return false;
+            if (!onlyWhenNeeded) return true;
             return quest != null && quest.ShoppingNeed(itemId) > 0;
         }
     }

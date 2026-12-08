@@ -51,6 +51,9 @@ MonoBehaviour:
   allowAtNight: 0
   offerInClassic: 1
   classicWeight: 1
+  allowedGivers:
+  - Kimura
+  - Neighbor
   offerLines:
   - "It's our anniversary. Could you buy flowers for my wife?"
   allowInChallenge: 1

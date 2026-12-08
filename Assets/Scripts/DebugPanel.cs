@@ -289,6 +289,23 @@ public class DebugPanel : MonoBehaviour
             }
         }
 
+        // Challenge mode: its incident pool
+        ChallengeManager challenge = ChallengeManager.IsActive ? ChallengeManager.Instance : null;
+        if (challenge != null && challenge.IncidentPool != null)
+        {
+            GUILayout.Label("Challenge incidents:");
+            foreach (IncidentData inc in challenge.IncidentPool)
+            {
+                if (inc == null) continue;
+                bool on = IncidentManager.IsActive(inc.incidentId);
+                GUILayout.BeginHorizontal();
+                GUILayout.Label(inc.incidentId);
+                if (GUILayout.Button(on ? "End" : "Start", GUILayout.Width(70)))
+                    challenge.DebugSetIncident(inc, !on);
+                GUILayout.EndHorizontal();
+            }
+        }
+
         bool test = IncidentManager.IsActive("Test");
         if (GUILayout.Button(test ? "End test \"!\"" : "Show test \"!\" (no effect)"))
         {

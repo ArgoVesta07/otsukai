@@ -45,6 +45,11 @@ public class GameHud : MonoBehaviour
     [Header("Free mode")]
     [Tooltip("{0} = time of day (Morning...)")]
     [GameText] [SerializeField] string freeLabelFormat = "{0}";
+    [Tooltip("Card text in free mode when there is nothing to do; the arrow points at the closest mode board. " +
+             "Empty = no card and no arrow.")]
+    [GameText] [SerializeField] string pickModeText = "Pick a mode at the board";
+    [Tooltip("NavTarget id of the mode boards (ModeSelectPoint).")]
+    [SerializeField] string modeBoardNavId = "ModeBoard";
 
     [Header("Classic mode")]
     [Tooltip("{0} = time of day (Morning...), {1} = errands done")]
@@ -174,6 +179,9 @@ public class GameHud : MonoBehaviour
     }
 
     // Time to sleep: night with nothing left to do, or the story day is over
+    bool ShowsModeHint => !string.IsNullOrEmpty(pickModeText) && WorldClock.IsActive &&
+                          WorldClock.Instance.Mode == ClockMode.Free;
+
     static bool WantsBed()
     {
         if (WorldClock.IsActive && WorldClock.Instance.WantsBed) return true;
@@ -304,6 +312,12 @@ public class GameHud : MonoBehaviour
             shortText = ClassicManager.Instance.HelpTownText;
             detailText = shortText;
         }
+        else if (ShowsModeHint)
+        {
+            // Free mode: nothing to do until a mode is picked
+            shortText = Loc.T(pickModeText);
+            detailText = shortText;
+        }
 
         if (errandShortText != null) errandShortText.color = otsukai ? otsukaiTextColor : normalShortColor;
         if (errandDetailText != null) errandDetailText.color = otsukai ? otsukaiTextColor : normalDetailColor;
@@ -379,6 +393,13 @@ public class GameHud : MonoBehaviour
             if (p != null) player = p.transform;
         }
 
+        // A search step: no arrow at all, the step's text gives the hint
+        if (tracked != null && tracked.CurrentStep != null && tracked.CurrentStep.hideArrow)
+        {
+            SetActive(navArrow.gameObject, false);
+            return;
+        }
+
         NavTarget target = null;
         string navId = tracked != null ? tracked.CurrentNavId : null;
 
@@ -390,6 +411,9 @@ public class GameHud : MonoBehaviour
 
         if (navId == null && WantsBed() && WorldClock.Instance != null)
             navId = WorldClock.Instance.BedNavId;
+
+        if (navId == null && ShowsModeHint)
+            navId = modeBoardNavId;
 
         if (!string.IsNullOrEmpty(navId))
         {

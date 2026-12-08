@@ -1,0 +1,229 @@
+// Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
+// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
+// Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
+//      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
+const fs = require("fs");
+const path = require("path");
+const P = require(path.join(__dirname, "../../.claude/skills/codixel/core/pixel.js"));
+
+const T = 16;
+const ramp = (n, hue, sat, light, shift = 20) => P.hueRamp(n, { hue, sat, shift, light });
+
+const LEAF = ramp(4, 110, 0.45, [0.18, 0.55], 40);
+const BARK = ramp(3, 25, 0.4, [0.18, 0.38], 20);
+const WOOD = ramp(3, 28, 0.45, [0.28, 0.52], 20);
+const IRON = ramp(2, 220, 0.1, [0.2, 0.32], 10);
+const SKIN = ramp(3, 25, 0.45, [0.55, 0.78], 15);
+const LINE = [[70, 60, 70], [35, 30, 40]]; // outline: lit side, shaded side
+// selout grows the buffer by 1 px per side; crop back so the sprite keeps its tile size
+const finish = (b, lit = LINE[0], shade = LINE[1]) => { const o = P.crop(P.selout(b, lit, shade), 1, 1, b.w, b.h); o.wall = b.wall; return o; };
+
+// Round leafy tree: trunk at the bottom centre, crown lit from the top left. 2 x 3 tiles
+function tree() {
+  const W = 2 * T, H = 3 * T, b = new P.Buf(W, H);
+  b.rect(13, 30, 19, H - 3, BARK[1]); b.rect(13, 30, 14, H - 3, BARK[2]); b.rect(18, 30, 19, H - 3, BARK[0]);
+  b.rect(12, H - 4, 20, H - 2, BARK[0]);                       // roots
+  const clumps = [[16, 17, 13], [9, 21, 8], [23, 21, 8], [12, 11, 8], [20, 10, 8]];
+  for (const [x, y, r] of clumps) b.blob(x, y, r, LEAF[0]);
+  for (const [x, y, r] of clumps) b.blob(x - 1, y - 1, r - 2, LEAF[1]);
+  for (const [x, y, r] of clumps) b.blob(x - 2, y - 3, r - 5, LEAF[2]);
+  b.blob(10, 8, 2.5, LEAF[3]); b.blob(17, 6, 2, LEAF[3]);    // highlights
+  b.wall = 8;                                                   // only the trunk blocks
+  return finish(b, LEAF[1], LEAF[0]);
+}
+
+// Park bench: wooden slats on iron legs, seen from the front. 2 x 1 tiles
+function bench() {
+  const W = 2 * T, H = T, b = new P.Buf(W, H);
+  b.rect(2, 1, W - 2, 6, WOOD[1]); b.rect(2, 1, W - 2, 2, WOOD[2]); b.rect(2, 3, W - 2, 4, WOOD[0]); // backrest
+  b.rect(1, 8, W - 1, 11, WOOD[2]); b.rect(1, 11, W - 1, 12, WOOD[0]);                                  // seat
+  for (const x of [3, W - 5]) { b.rect(x, 6, x + 2, 8, IRON[1]); b.rect(x, 12, x + 2, H - 1, IRON[0]); }
+  b.wall = 6;
+  return b;
+}
+
+// Loose dog: small brown shiba-like dog, side view facing left. 1 x 1 tile
+// fur: ramp of 3; collar: optional color (the family pet wears one)
+function dog(fur = ramp(3, 30, 0.55, [0.3, 0.62], 20), collar) {
+  const b = new P.Buf(T, T), cream = [235, 220, 190];
+  b.rect(5, 7, 13, 11, fur[1]); b.rect(5, 7, 13, 8, fur[2]);   // body
+  b.rect(6, 10, 11, 11, cream);                                  // belly
+  for (const x of [5, 7, 10, 12]) b.rect(x, 11, x + 1, 14, x < 9 ? fur[1] : fur[0]); // legs
+  b.rect(1, 4, 6, 9, fur[1]); b.rect(1, 4, 6, 5, fur[2]);       // head
+  b.rect(0, 7, 3, 9, cream); b.pset(0, 7, [30, 20, 20]);         // muzzle + nose
+  b.rect(2, 2, 3, 4, fur[1]); b.rect(4, 2, 5, 4, fur[0]);        // ears
+  b.pset(3, 5, [20, 15, 15]);                                    // eye
+  b.rect(13, 4, 14, 7, fur[2]); b.rect(12, 3, 14, 4, fur[2]);    // curled tail
+  if (collar) b.rect(5, 6, 6, 9, collar);
+  b.wall = 8;
+  return finish(b, fur[1], fur[0]);
+}
+
+// Road works barrier (Japanese style): red/white striped board on grey legs, yellow lamp on top. 1 x 1 tile,
+// repeated once per closed tile by Otsukai > Town > Place Road Works.
+function roadBarrier() {
+  const b = new P.Buf(T, T), red = [205, 50, 50], white = [240, 236, 230], leg = IRON;
+  b.rect(2, 7, 4, 15, leg[1]); b.rect(12, 7, 14, 15, leg[0]);              // legs
+  b.rect(1, 14, 5, 16, leg[0]); b.rect(11, 14, 15, 16, leg[0]);            // feet
+  for (let y = 5; y < 10; y++) for (let x = 0; x < 16; x++) b.pset(x, y, ((x + y) >> 2) % 2 ? red : white); // board
+  b.rect(0, 10, 16, 11, [120, 30, 30]);                                     // board edge
+  b.rect(6, 1, 10, 5, [250, 205, 60]); b.rect(6, 1, 8, 2, [255, 240, 150]); // lamp
+  b.wall = 16;
+  return finish(b);
+}
+
+// Umbrella stand by the front door at home: grey bucket with two umbrella handles. 1 x 1.5 tiles
+function umbrellaStand() {
+  const b = new P.Buf(T, 24), pot = ramp(3, 210, 0.12, [0.35, 0.6], 10);
+  const blue = ramp(3, 215, 0.55, [0.3, 0.55]), red = ramp(3, 355, 0.55, [0.32, 0.55]);
+  b.rect(5, 2, 7, 13, blue[1]); b.rect(4, 1, 7, 3, blue[2]); b.rect(3, 2, 4, 4, blue[1]);      // umbrella 1, hooked handle
+  b.rect(9, 4, 11, 13, red[1]); b.rect(9, 3, 12, 5, red[2]); b.rect(12, 4, 13, 6, red[1]);    // umbrella 2
+  b.rect(3, 12, 13, 23, pot[1]); b.rect(3, 12, 5, 23, pot[2]); b.rect(11, 12, 13, 23, pot[0]); // bucket
+  b.rect(3, 12, 13, 13, pot[2]); b.rect(3, 22, 13, 23, pot[0]);
+  b.wall = 12;
+  return finish(b);
+}
+
+// Townsperson, front view. 1 x 2 tiles. Feet at the bottom.
+// hair, top and bottom are ramps; extras draws role details on top.
+function person({ hair, top, bottom, hairStyle = "short", extras }) {
+  const b = new P.Buf(T, 2 * T);
+  // legs / skirt
+  if (bottom.skirt) { b.rect(4, 21, 12, 27, bottom[1]); b.rect(4, 21, 5, 27, bottom[2]); b.rect(5, 27, 7, 30, SKIN[1]); b.rect(9, 27, 11, 30, SKIN[1]); }
+  else { b.rect(5, 21, 8, 30, bottom[1]); b.rect(8, 21, 11, 30, bottom[0]); b.rect(5, 21, 6, 30, bottom[2]); }
+  b.rect(4, 29, 8, 31, [45, 35, 35]); b.rect(8, 29, 12, 31, [45, 35, 35]);   // shoes
+  // body + arms
+  b.rect(4, 13, 12, 22, top[1]); b.rect(4, 13, 6, 22, top[2]); b.rect(11, 13, 12, 22, top[0]);
+  b.rect(2, 14, 4, 21, top[1]); b.rect(12, 14, 14, 21, top[0]);
+  b.rect(2, 21, 4, 23, SKIN[1]); b.rect(12, 21, 14, 23, SKIN[0]);           // hands
+  b.rect(7, 12, 9, 13, SKIN[0]);                                            // neck
+  // head
+  b.rect(4, 4, 12, 12, SKIN[1]); b.rect(4, 4, 6, 12, SKIN[2]); b.rect(11, 5, 12, 12, SKIN[0]);
+  b.pset(6, 8, [30, 25, 30]); b.pset(9, 8, [30, 25, 30]);                   // eyes
+  b.rect(3, 2, 13, 5, hair[1]); b.rect(3, 2, 8, 3, hair[2]);                // hair top
+  if (hairStyle === "long") { b.rect(3, 5, 4, 14, hair[1]); b.rect(12, 5, 13, 14, hair[0]); }
+  else if (hairStyle === "bun") { b.rect(3, 5, 4, 8, hair[1]); b.rect(12, 5, 13, 8, hair[0]); b.blob(8, 1.5, 2.5, hair[1]); }
+  else if (hairStyle === "bald") { b.rect(3, 2, 13, 5, SKIN[1]); b.rect(3, 4, 4, 8, hair[1]); b.rect(12, 4, 13, 8, hair[0]); }
+  else { b.rect(3, 5, 4, 8, hair[1]); b.rect(12, 5, 13, 8, hair[0]); }
+  if (extras) extras(b);
+  b.wall = 30;
+  return finish(b);
+}
+
+// Child, front view: same big head as adults, shorter body and legs, so the head starts 6 px lower. 1 x 2 tiles.
+function kid({ hair, top, bottom, hairStyle = "short", extras }) {
+  const b = new P.Buf(T, 2 * T);
+  if (bottom.skirt) { b.rect(4, 22, 12, 26, bottom[1]); b.rect(4, 22, 5, 26, bottom[2]); }
+  else { b.rect(5, 22, 8, 26, bottom[1]); b.rect(8, 22, 11, 26, bottom[0]); b.rect(5, 22, 6, 26, bottom[2]); }
+  b.rect(5, 26, 7, 29, SKIN[1]); b.rect(9, 26, 11, 29, SKIN[0]);           // bare legs
+  b.rect(4, 29, 8, 31, [45, 35, 35]); b.rect(8, 29, 12, 31, [45, 35, 35]);   // shoes
+  b.rect(4, 18, 12, 23, top[1]); b.rect(4, 18, 6, 23, top[2]); b.rect(11, 18, 12, 23, top[0]);
+  b.rect(3, 19, 4, 23, top[1]); b.rect(12, 19, 13, 23, top[0]);
+  b.rect(3, 23, 4, 24, SKIN[1]); b.rect(12, 23, 13, 24, SKIN[0]);           // hands
+  b.rect(4, 9, 12, 18, SKIN[1]); b.rect(4, 9, 6, 18, SKIN[2]); b.rect(11, 10, 12, 18, SKIN[0]);
+  b.pset(6, 13, [30, 25, 30]); b.pset(9, 13, [30, 25, 30]);                 // eyes
+  b.rect(3, 7, 13, 10, hair[1]); b.rect(3, 7, 8, 8, hair[2]);
+  if (hairStyle === "twintails") { b.rect(3, 10, 4, 13, hair[1]); b.rect(12, 10, 13, 13, hair[0]); b.rect(1, 9, 3, 15, hair[1]); b.rect(13, 9, 15, 15, hair[0]); }
+  else if (hairStyle === "bob") { b.rect(3, 10, 5, 16, hair[1]); b.rect(11, 10, 13, 16, hair[0]); b.rect(4, 9, 12, 11, hair[1]); }
+  else if (hairStyle === "sidetail") { b.rect(3, 10, 4, 13, hair[1]); b.rect(12, 10, 13, 13, hair[0]); b.rect(13, 8, 15, 10, [230, 90, 120]); b.rect(13, 10, 15, 17, hair[1]); b.rect(14, 17, 15, 19, hair[0]); }
+  else if (hairStyle === "bangs") { b.rect(3, 10, 4, 15, hair[1]); b.rect(12, 10, 13, 15, hair[0]); b.rect(4, 10, 12, 12, hair[1]); b.rect(6, 11, 7, 12, SKIN[1]); b.rect(9, 11, 10, 12, SKIN[1]); }
+  else { b.rect(3, 10, 4, 13, hair[1]); b.rect(12, 10, 13, 13, hair[0]); }
+  if (extras) extras(b);
+  b.wall = 30;
+  return finish(b);
+}
+
+const FAMILY = {
+  // player (boy): older child, red T-shirt, shorts, blue cap (the cap is the silhouette mark)
+  Player: () => person({
+    hair: ramp(3, 20, 0.3, [0.1, 0.25]),
+    top: ramp(3, 2, 0.6, [0.35, 0.6]), bottom: ramp(3, 215, 0.35, [0.25, 0.42]),
+    extras: b => { const cap = ramp(3, 215, 0.6, [0.3, 0.55]); b.rect(3, 1, 13, 4, cap[1]); b.rect(3, 1, 8, 2, cap[2]); b.rect(3, 4, 14, 5, cap[0]);
+                   b.rect(5, 25, 11, 29, SKIN[1]); b.rect(8, 25, 9, 29, [0, 0, 0, 0]); },
+  }),
+  // mom: long hair, green apron over a cream sweater
+  Mom: () => person({
+    hair: ramp(3, 20, 0.35, [0.12, 0.28]), hairStyle: "long",
+    top: ramp(3, 40, 0.3, [0.6, 0.82]), bottom: Object.assign(ramp(3, 25, 0.3, [0.35, 0.5]), { skirt: true }),
+    extras: b => { const a = ramp(3, 150, 0.4, [0.4, 0.62]); b.rect(5, 15, 11, 27, a[1]); b.rect(5, 15, 11, 16, a[2]); },
+  }),
+  // grandmother: white bun, purple cardigan, long dark skirt
+  GrandMother: () => person({
+    hair: ramp(3, 0, 0, [0.7, 0.92]), hairStyle: "bun",
+    top: ramp(3, 290, 0.3, [0.35, 0.58]), bottom: Object.assign(ramp(3, 230, 0.15, [0.22, 0.36]), { skirt: true }),
+    extras: b => { b.rect(4, 26, 12, 29, ramp(3, 230, 0.15, [0.22, 0.36])[1]); },
+  }),
+  // dad: short hair, glasses, light blue shirt with rolled sleeves, grey slacks, belt
+  Dad: () => person({
+    hair: ramp(3, 20, 0.2, [0.1, 0.24]),
+    top: ramp(3, 205, 0.3, [0.5, 0.78]), bottom: ramp(3, 220, 0.08, [0.3, 0.46]),
+    extras: b => { b.rect(5, 8, 11, 9, [50, 45, 50]); b.pset(6, 8, [200, 220, 240]); b.pset(9, 8, [200, 220, 240]);
+                   b.rect(4, 21, 12, 22, [60, 45, 35]); b.rect(2, 18, 4, 21, SKIN[1]); b.rect(12, 18, 14, 21, SKIN[0]); },
+  }),
+  // little sister (option C picked 2026-12-08; to be revised in the visual phase)
+  // short hair with bangs, light green hoodie, red skirt
+  Sibling: () => kid({
+    hair: ramp(3, 15, 0.3, [0.1, 0.24]), hairStyle: "bangs",
+    top: ramp(3, 135, 0.35, [0.5, 0.75]), bottom: Object.assign(ramp(3, 0, 0.5, [0.35, 0.55]), { skirt: true }),
+    extras: b => { const h = ramp(3, 135, 0.35, [0.5, 0.75]); b.rect(3, 16, 13, 18, h[0]); b.pset(7, 20, [250, 250, 250]); b.pset(8, 20, [250, 250, 250]); },
+  }),
+};
+
+const PEOPLE = {
+  // housewife, pink apron over a light blouse
+  Suzuki: () => person({
+    hair: ramp(3, 20, 0.35, [0.15, 0.3]), hairStyle: "bun",
+    top: ramp(3, 200, 0.15, [0.6, 0.85]), bottom: Object.assign(ramp(3, 230, 0.25, [0.3, 0.5]), { skirt: true }),
+    extras: b => { const a = ramp(3, 340, 0.55, [0.55, 0.8]); b.rect(5, 15, 11, 26, a[1]); b.rect(5, 15, 11, 16, a[2]); b.rect(7, 18, 9, 20, a[0]); },
+  }),
+  // office worker, navy suit, white shirt, red tie
+  Tanaka: () => person({
+    hair: ramp(3, 220, 0.1, [0.1, 0.22]),
+    top: ramp(3, 220, 0.4, [0.18, 0.38]), bottom: ramp(3, 220, 0.4, [0.15, 0.32]),
+    extras: b => { b.rect(7, 13, 9, 17, [235, 235, 235]); b.rect(7, 14, 9, 18, [190, 40, 50]); b.rect(13, 19, 15, 23, [60, 40, 30]); },
+  }),
+  // retiree, bald with grey sides, green cardigan, cane
+  Kimura: () => person({
+    hair: ramp(3, 0, 0, [0.6, 0.85]), hairStyle: "bald",
+    top: ramp(3, 120, 0.3, [0.28, 0.5]), bottom: ramp(3, 30, 0.2, [0.35, 0.5]),
+    extras: b => { b.rect(14, 18, 15, 31, WOOD[0]); b.rect(13, 18, 15, 19, WOOD[1]); },
+  }),
+  // librarian, long dark hair, yellow cardigan, glasses, book
+  Yamada: () => person({
+    hair: ramp(3, 15, 0.3, [0.1, 0.25]), hairStyle: "long",
+    top: ramp(3, 48, 0.6, [0.5, 0.75]), bottom: Object.assign(ramp(3, 25, 0.3, [0.3, 0.45]), { skirt: true }),
+    extras: b => { b.rect(5, 8, 11, 9, [60, 50, 60]); b.pset(6, 8, [200, 220, 240]); b.pset(9, 8, [200, 220, 240]); b.rect(2, 18, 5, 22, [70, 110, 170]); },
+  }),
+  // neighbor (older lady next door): grey hair under a straw sun hat, orange blouse, brown skirt, watering can
+  Neighbor: () => person({
+    hair: ramp(3, 0, 0, [0.55, 0.8]), hairStyle: "short",
+    top: ramp(3, 25, 0.55, [0.45, 0.7]), bottom: Object.assign(ramp(3, 25, 0.3, [0.22, 0.36]), { skirt: true }),
+    extras: b => { const hat = ramp(3, 45, 0.5, [0.5, 0.75]); b.rect(2, 3, 14, 5, hat[1]); b.rect(4, 1, 12, 3, hat[2]); b.rect(4, 3, 12, 4, [190, 60, 60]);
+                   const can = ramp(3, 160, 0.3, [0.35, 0.55]); b.rect(12, 20, 16, 25, can[1]); b.rect(12, 20, 16, 21, can[2]); },
+  }),
+  // high-school student, gakuran (dark uniform with gold buttons), purple sports bag
+  Ken: () => person({
+    hair: ramp(3, 230, 0.15, [0.08, 0.2]),
+    top: ramp(3, 240, 0.3, [0.12, 0.28]), bottom: ramp(3, 240, 0.3, [0.1, 0.24]),
+    extras: b => { for (const y of [14, 16, 18]) b.pset(8, y, [220, 190, 80]); const bag = ramp(3, 275, 0.45, [0.3, 0.55]); b.rect(12, 16, 16, 21, bag[1]); b.rect(12, 16, 16, 17, bag[2]); },
+  }),
+};
+
+const ALL = {
+  ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
+  NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
+  Tree: tree, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+
+if (require.main === module && process.argv[2] === "export") {
+  const out = path.join(__dirname, "../../Assets/Art/TempSprites");
+  fs.mkdirSync(out, { recursive: true });
+  for (const [key, make] of Object.entries(ALL)) P.save(make(), path.join(out, "Temp_" + key + ".png"));
+  console.log("exported", Object.keys(ALL).length, "placeholders to", out);
+} else if (require.main === module) {
+  const items = Object.entries(ALL).map(([k, make]) => ({ buf: make(), label: k, scale: 4 }));
+  P.save(P.sheet(items, { cols: 8, gap: 8 }), path.join(__dirname, "preview_placeholders.png"));
+  for (const [k, make] of Object.entries(ALL)) {
+    const b = make(), e = P.edgeCheck(b);
+    console.log(k, b.w + "x" + b.h, "colors", P.colorCount(b).length, "nubs", e.nubs.length, "strips", e.strips.length, "holes", e.holes.length);
+  }
+}
