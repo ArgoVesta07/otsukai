@@ -22,13 +22,14 @@ Go top to bottom; stop and report at the first red error. The previous to-do (A�
 10. **Build Interiors**: rooms move to y -60 and lower (below the map).
 11. **Place Townspeople** (new spots: Suzuki in the shotengai arcade, Tanaka at the station, Kimura in the west park,
     Yamada by the library door, Ken on Kita-dori by the high school).
-12. **Place Railway** (new): object `Railway` with the train, `Blocked Ground` (rail + river + canal solid) and
+12. **Place Railway** (new): object `Railway` with the train, `Blocked Ground` (rail, river, canal and the castle hill forest solid) and
     `Crossing_West` / `Crossing_Chuo` / `Crossing_East`. Console: "Railway: 3 crossings, … blocked …".
 13. Tools > **Apply Temp Sprites**.
 14. By hand (not made by tools):
     - **Neighbor** NPC: Position (-31.5, -29.5) (Route 180, next to home).
     - **Dog**: Position (-37.5, -29.5) (left of the home door).
-    - **StairZone_Hill**: Position (43, 24.5), its Box Collider 2D Size (26, 3), Offset (0, 0) (castle path).
+    - **StairZone_Hill**: Position (40, 27), its Box Collider 2D Size (20, 6), Offset (0, 0) (the castle stairs; the
+      forest around them is solid, so only the stairs are slowed).
     - Look in the Hierarchy for anything left on the old map (e.g. a lone sign or NPC in the middle of a road):
       tell Claude what it is rather than deleting it.
 15. Save the scene (Ctrl+S).

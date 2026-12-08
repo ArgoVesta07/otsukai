@@ -25,9 +25,12 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("plaza", (-30, 12, 14, 5), "Kita plaza"),
     ("hill",  (30, 12, 26, 24), "Castle hill (Gagyu-san)"),
     ("river", (-56, 20, 82, 2), "Koya canal (cherry trees)"),   # ends at the east street, below the castle hill
-    ("path",  (-56, 22, 86, 2), ""),
+    ("path",  (-56, 22, 82, 2), ""),
     ("road",  (-56, 24, 86, 3), "Samurai street (Ishibiya-cho)"),
-    ("path",  (30, 23, 26, 3), "Castle path (stairs)"),
+    ("forest",(30, 20, 26, 16), "Castle hill forest (steep, not walkable)"),
+    ("path",  (30, 24, 8, 2), "Castle path (stairs)"),   # zigzag up the hill: east, north, east to the castle gate
+    ("path",  (36, 26, 2, 2), ""),
+    ("path",  (36, 28, 14, 2), ""),
     ("road",  (-42, -31, 3, 58), ""),         # west street, Route 180 -> samurai street (crosses the railway)
     ("road",  (-2, -33, 4, 60), ""),          # Chuo-dori, bridge -> samurai street (crosses the railway)
     ("road",  (26, -31, 3, 58), ""),          # east street (crosses the railway)
@@ -91,7 +94,7 @@ B = [
  ("29","Raikyu-ji Temple",12,6,-20,27,False,"civic"),
  ("2t","Samurai House",6,5,5,27,False,"house"),
  ("2u","Samurai House",6,5,12,27,False,"house"),
- ("28","Castle",8,6,45,26,False,"civic"),       # Bitchu-Matsuyama style castle on the hill: errand goal
+ ("28","Castle",8,6,45,30,False,"civic"),       # Bitchu-Matsuyama style castle on the hill: errand goal
 ]
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
@@ -119,7 +122,7 @@ SPOTS = [("ATM","ATM",-15.5,-9.5),("Park West","ParkWest",-49.5,-15.5),("Bridge"
 # Search spots (lost things) have no label on purpose: the player has to find them.
 REQUEST_SPOTS = [("Park Tree","ParkTree",-53.5,-13.5),("River Bench","RiverBench",-50.5,-32.5),
                  ("Shotengai West End","ShotengaiWestEnd",-37.5,2.5),("Chuo-dori South","ChuoDoriSouth",0.5,-5.5),
-                 ("Chuo-dori North","ChuoDoriNorth",-1.5,6.5),("Hill Tree","HillTree",54.5,20.5),
+                 ("Chuo-dori North","ChuoDoriNorth",-1.5,6.5),("Hill Tree","HillTree",37.5,25.5),
                  ("School Field","SchoolField",-6.5,-25.5)]
 # Road works (incident RoadWorks): one of these is closed at random. Tile rects (x, y = bottom-left tile, w, h).
 # Put them where both sides are walls or water, so the player really has to take another way.
@@ -276,7 +279,7 @@ with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
 
 # ---- picture
 col = {"rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3",
-       "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","hill":"#9cc583"}
+       "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","hill":"#9cc583","forest":"#4f7a45"}
 bc = {"house":"#f1c46d","shop":"#e8896a","shotengai":"#e7a1c4","civic":"#91aee0","trash":"#4f7d4f"}
 fig, ax = plt.subplots(figsize=(21,12.6), dpi=100)
 ax.add_patch(Rectangle((W0,H0),W1-W0,H1-H0,color="#97c46d",zorder=0))

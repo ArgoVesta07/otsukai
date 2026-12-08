@@ -8,7 +8,7 @@ using UnityEngine;
 // Otsukai > Town > Place Railway: builds the "Railway" object of the open scene from the town layout CSVs
 // (written by town_map.py):
 // - TrainSchedule on the root, with a blockout train that runs the width of the map;
-// - "Blocked Ground": solid colliders over every rail and water tile (Town_Map_v2_ground.csv, last row wins, so
+// - "Blocked Ground": solid colliders over every rail, water and forest (steep castle hill) tile (Town_Map_v2_ground.csv, last row wins, so
 //   streets painted over the rail leave the crossings open and the bridge stays walkable);
 // - one "Crossing_<Id>" per row of Town_Map_v2_crossings.csv: LevelCrossing, a trigger over the track tiles,
 //   two barriers (solid, shown while closed) and two warning lights.
@@ -25,7 +25,7 @@ public static class RailwayPlacer
     const string UndoName = "Place railway";
     const float BarrierThickness = 0.3f;
 
-    static readonly HashSet<string> BlockedKinds = new HashSet<string> { "rail", "river" };
+    static readonly HashSet<string> BlockedKinds = new HashSet<string> { "rail", "river", "forest" };
     static readonly Color TrainColor = new Color(0.25f, 0.45f, 0.35f);
     static readonly Color BarrierColor = new Color(0.95f, 0.8f, 0.2f);
     static readonly Color LightColor = new Color(0.9f, 0.15f, 0.15f);
