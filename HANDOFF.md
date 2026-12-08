@@ -6,6 +6,8 @@ Read `CLAUDE.md` and `docs/otsukai-guide.md` first. Talk to Oput in casual Indon
 Phase 2 content. **Townspeople NPCs**: Oput approved the five people and option B (fitting givers). Code + data are
 pushed on `ccr-73f745e8-79f8ab` (`ErrandData.allowedGivers`, `TownspeopleData` + `Assets/Data/Townspeople.asset`,
 Otsukai > Town > Place Townspeople, `Design/localization/Townspeople_v1_ja.csv`). Waiting for Oput to test in Unity.
+Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1–Q5 for Oput) and the first EditMode tests
+(`Assets/Tests/EditMode/Editor/`, 24 tests; giver assignment moved into `ErrandAssigner` so it can be tested).
 
 ## Done
 - PR #1 and PR #2 merged into `main`: bug fixes (errand items, save giver, one action per E, data errors), town layout v2 (96×64) with editor tools, 17 otsukai + 7 townsperson requests with en/ja texts, Follower escorts, StairZone, How to Play text, blockout sprites for every building and prop, building name labels, signpost mode boards, in-scene doors, 15 interiors + House/Supermarket moved into `MainScene` and restyled, English names everywhere, folder `Design/town-v2`.
@@ -28,5 +30,5 @@ Otsukai > Town > Place Townspeople, `Design/localization/Townspeople_v1_ja.csv`)
 - Japanese texts written by Claude are not checked by a native speaker (Oput revised the errand CSV once).
 - Build Interiors deletes and rebuilds `Interiors`: hand edits there are lost; edit `InteriorPlan` or the builder instead.
 - Rooms share six templates, so same-type shops look alike; Supermarket shelf and counter positions may need hand tuning.
-- No EditMode tests in the repo; the dotnet compile check can miss Unity-only errors (it missed an out-var scope bug once).
+- EditMode tests cover only giver logic so far; they have not been run inside Unity yet. The dotnet compile check can miss Unity-only errors.
 - Only one townsperson (Neighbor) exists, so challenge-mode request quotas cannot be filled yet.

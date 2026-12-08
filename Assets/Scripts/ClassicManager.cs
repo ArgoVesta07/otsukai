@@ -417,27 +417,16 @@ public class ClassicManager : MonoBehaviour
         }
 
         // Each free NPC (in random order) gets one errand it may give (Allowed Givers), until enough are out
-        bool noFit = false;
-        foreach (string giver in freeGivers)
-        {
-            if (offers.Count >= wanted || pool.Count == 0) break;
-
-            List<ErrandData> fits = pool.FindAll(e => e.CanBeGivenBy(giver));
-            if (fits.Count == 0) { noFit = true; continue; }
-
-            ErrandData pick = PickWeighted(fits);
-            pool.Remove(pick);   // one NPC per errand
-            offers[giver] = pick;
-        }
-        int count = Mathf.Min(wanted, freeGivers.Count);
+        foreach (KeyValuePair<string, ErrandData> pair in ErrandAssigner.Assign(freeGivers, pool, wanted, PickWeighted))
+            offers[pair.Key] = pair.Value;
 
         if (offers.Count > 0)
             Debug.Log("Classic: " + offers.Count + " NPC(s) have an errand (" + string.Join(", ", offers.Keys) + ")");
         else if (NpcRegistry.CountOf(NpcRole.Townsperson) == 0)
             Debug.Log("Classic: no town people can give requests yet (Gives Errands + Role = Townsperson on NPCs).");
-        else if (pool.Count == 0 && count > 0)
+        else if (pool.Count == 0)
             Debug.Log("Classic: no request to offer. Make ErrandData with Kind = Request and Offer In Classic ticked.");
-        else if (noFit && count > 0)
+        else if (freeGivers.Count > 0)
             Debug.Log("Classic: no free NPC is in the Allowed Givers of the requests left.");
     }
 

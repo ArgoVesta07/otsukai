@@ -85,15 +85,19 @@ public class ErrandData : ScriptableObject
     [Tooltip("Points for finishing it in challenge mode (plus a bonus for time left).")]
     [FormerlySerializedAs("classicScore")] public int challengeScore = 100;
 
-    // True if this NPC may hand out the errand (Allowed Givers empty = anyone)
+    /// <summary>True if this NPC may hand out the errand. Allowed Givers empty (or only blank entries) = anyone.</summary>
     public bool CanBeGivenBy(string npcId)
     {
-        if (allowedGivers == null || allowedGivers.Length == 0) return true;
+        if (allowedGivers == null) return true;
+
+        bool anyListed = false;
         foreach (string id in allowedGivers)
         {
-            if (!string.IsNullOrEmpty(id) && id == npcId) return true;
+            if (string.IsNullOrEmpty(id)) continue;
+            anyListed = true;
+            if (id == npcId) return true;
         }
-        return false;
+        return !anyListed;
     }
 
     // True if the clock time (minutes since midnight) is inside Earliest / Latest Hour

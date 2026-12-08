@@ -406,20 +406,14 @@ public class ChallengeManager : MonoBehaviour
     void GiveRequests(QuestManager quest, int quota)
     {
         List<string> givers = NpcRegistry.FreeGiversShuffled(NpcRole.Townsperson);
-        List<ErrandData> used = new List<ErrandData>();
         int count = Mathf.Min(quota + extraOffers, givers.Count);
+        List<ErrandData> pool = Candidates(quest, null, false, ErrandKind.Request);
 
         // Each free NPC (in random order) gets one request it may give (Allowed Givers), until enough are out
-        foreach (string giver in givers)
+        foreach (KeyValuePair<string, ErrandData> pair in ErrandAssigner.Assign(givers, pool, count, PickByWeight))
         {
-            if (offers.Count >= count) break;
-
-            ErrandData pick = PickErrand(quest, used, false, ErrandKind.Request, giver);
-            if (pick == null) continue;
-
-            used.Add(pick);
-            offers[giver] = pick;
-            phaseErrands.Add(pick.errandId);
+            offers[pair.Key] = pair.Value;
+            phaseErrands.Add(pair.Value.errandId);
         }
 
         // Never ask for more than what was actually given out
@@ -523,13 +517,16 @@ public class ChallengeManager : MonoBehaviour
         return best;
     }
 
-    // giverId: only errands this NPC may give (Allowed Givers). Null = ignore.
-    ErrandData PickErrand(QuestManager quest, List<ErrandData> exclude, bool night, ErrandKind kind, string giverId = null)
+    ErrandData PickErrand(QuestManager quest, List<ErrandData> exclude, bool night, ErrandKind kind)
     {
-        if (quest.ErrandLibrary == null) return null;
+        return PickByWeight(Candidates(quest, exclude, night, kind));
+    }
 
+    // Errands challenge mode may hand out right now
+    List<ErrandData> Candidates(QuestManager quest, List<ErrandData> exclude, bool night, ErrandKind kind)
+    {
         List<ErrandData> options = new List<ErrandData>();
-        float total = 0f;
+        if (quest.ErrandLibrary == null) return options;
 
         foreach (ErrandData e in quest.ErrandLibrary)
         {
@@ -539,12 +536,18 @@ public class ChallengeManager : MonoBehaviour
             if (exclude != null && exclude.Contains(e)) continue;             // already given out this phase
             if (night && !e.allowAtNight) continue;
             if (!quest.CanGiveNow(e)) continue;
-            if (giverId != null && !e.CanBeGivenBy(giverId)) continue;
             options.Add(e);
-            total += e.weight;
         }
 
-        if (options.Count == 0) return null;
+        return options;
+    }
+
+    static ErrandData PickByWeight(List<ErrandData> options)
+    {
+        if (options == null || options.Count == 0) return null;
+
+        float total = 0f;
+        foreach (ErrandData e in options) total += e.weight;
 
         float roll = Random.value * total;
         foreach (ErrandData e in options)
