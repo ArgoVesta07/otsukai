@@ -35,7 +35,8 @@ Ask for the **aspect ratio** of the target size, so the sprite fills its tiles (
 ```
 [base style]
 Subject: a [two-storey Japanese family house with a blue tiled roof / small konbini / post office / ...],
-seen from the front in 3/4 top-down view. The entrance door is at the bottom centre of the front wall.
+seen from the front in 3/4 top-down view. The entrance door is at the bottom centre of the front wall and is TALL: about one third of
+the building's total height (a person in chibi proportions walks through it). Keep the roof low and simple.
 Width-to-height ratio [1:1 for a 5x5-tile house / 7:5 medium building / 4:3 shop / 4:5 shotengai shop].
 Simple readable shape, at most [2] windows per floor, [details: bicycle parking, potted plant, awning].
 ```
