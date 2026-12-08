@@ -1,6 +1,7 @@
 # Incidents v1 — design draft (waiting for Oput's decisions)
 
-Status: **draft**, 2026-12-08. Nothing here is built yet. Decisions Oput must make are marked **Q1–Q5**.
+Status: 2026-12-08. Oput decided Q1 (yes), Q2 (until the next phase), Q4 (c, road works). **Rain and RoadWorks are built**
+(waiting for the Unity test). Q3 (closed shops) and Q5 (dog) are still open, so those two are not built.
 
 ## What exists today
 

@@ -13,6 +13,16 @@ public class IncidentData : ScriptableObject
     [Tooltip("Seconds it lasts. 0 = until the round ends.")]
     public float duration = 20f;
 
+    [Tooltip("Ends when the day phase changes (e.g. rain), whatever Duration says.")]
+    public bool endsAtPhaseChange = false;
+
+    [Header("Effects")]
+    [Tooltip("Player speed while active, as a share of normal (1 = no change). Challenge mode only.")]
+    [Range(0.1f, 1f)] public float playerSpeedFactor = 1f;
+
+    [Tooltip("Carrying this item cancels the slowdown (e.g. \"Umbrella\"). Empty = nothing does.")]
+    public string counterItemId = "";
+
     [Header("Messages (pop-up, empty = none)")]
     [GameText] public string startMessage = "Something happened!";
     [GameText] public string endMessage = "";

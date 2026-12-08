@@ -20,6 +20,20 @@ public static class IncidentManager
 
     public static IEnumerable<string> ActiveIds => active.Keys;
 
+    /// <summary>Slowest player speed factor of the active incidents; one whose counter item the player carries
+    /// (hasItem) is skipped. 1 = no slowdown.</summary>
+    public static float PlayerSpeedFactor(Predicate<string> hasItem)
+    {
+        float factor = 1f;
+        foreach (IncidentData data in active.Values)
+        {
+            if (data == null || data.playerSpeedFactor >= factor) continue;
+            if (!string.IsNullOrEmpty(data.counterItemId) && hasItem != null && hasItem(data.counterItemId)) continue;
+            factor = data.playerSpeedFactor;
+        }
+        return factor;
+    }
+
     // Starts an incident from its asset (shows its start message)
     public static void Begin(IncidentData data, bool showMessage = true)
     {

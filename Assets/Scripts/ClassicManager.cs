@@ -43,6 +43,11 @@ public class ClassicManager : MonoBehaviour
 
     [Header("Text")]
     [Tooltip("Banner when classic mode starts. {0} = day phase.")]
+    [Header("Weather (mood only: no slowdown in classic)")]
+    [Tooltip("Incident rolled at every day phase change, e.g. Rain. Empty = none.")]
+    [SerializeField] IncidentData weather;
+    [SerializeField, Range(0f, 1f)] float weatherChancePerPhase = 0.25f;
+
     [GameText] [SerializeField] string startTitle = "Classic";
     [GameText] [SerializeField] string nextDayTitle = "Next day";
     [Tooltip("Pop-up when night starts with errands still running. {0} = how many.")]
@@ -167,6 +172,7 @@ public class ClassicManager : MonoBehaviour
         active = false;
         offers.Clear();
         ClearOtsukaiOffer();
+        if (weather != null) IncidentManager.End(weather.incidentId, false);
         Unhook();
     }
 
@@ -209,11 +215,24 @@ public class ClassicManager : MonoBehaviour
         Save();
         RefreshOffers();
         if (otsukaiPhases.Contains(Clock.PhaseIndex)) GiveOtsukai();
+        RollWeather();
+    }
+
+    // New weather for the phase (never starts at night). Only a toast and the overlay; no gameplay effect here.
+    void RollWeather()
+    {
+        if (weather == null) return;
+
+        bool wanted = !Clock.IsNight && UnityEngine.Random.value < weatherChancePerPhase;
+        bool on = IncidentManager.IsActive(weather.incidentId);
+        if (on && !wanted) IncidentManager.End(weather.incidentId);
+        else if (!on && wanted) IncidentManager.Begin(weather);
     }
 
     void OnDayEnded(int day)
     {
         if (!active) return;
+        if (weather != null) IncidentManager.End(weather.incidentId, false);
         ExpireErrands();   // night errands that weren't finished before sleeping
         offers.Clear();
         ClearOtsukaiOffer();

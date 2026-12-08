@@ -6,8 +6,10 @@ Read `CLAUDE.md` and `docs/otsukai-guide.md` first. Talk to Oput in casual Indon
 Phase 2 content. **Townspeople NPCs**: Oput approved the five people and option B (fitting givers). Code + data are
 pushed on `ccr-73f745e8-79f8ab` (`ErrandData.allowedGivers`, `TownspeopleData` + `Assets/Data/Townspeople.asset`,
 Otsukai > Town > Place Townspeople, `Design/localization/Townspeople_v1_ja.csv`). Waiting for Oput to test in Unity.
+Also: Rain (`IncidentData` speed factor + counter item + ends at phase change, `IncidentEffects` on Player, classic
+`weather` roll) and RoadWorks assets, `Design/localization/Incidents_v1_ja.csv`. Oput still owes Q3 / Q5.
 Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1–Q5 for Oput) and the first EditMode tests
-(`Assets/Tests/EditMode/Editor/`, 24 tests; giver assignment moved into `ErrandAssigner` so it can be tested).
+(`Assets/Tests/EditMode/Editor/`, 30 tests; giver assignment moved into `ErrandAssigner` so it can be tested).
 
 ## Done
 - PR #1 and PR #2 merged into `main`: bug fixes (errand items, save giver, one action per E, data errors), town layout v2 (96×64) with editor tools, 17 otsukai + 7 townsperson requests with en/ja texts, Follower escorts, StairZone, How to Play text, blockout sprites for every building and prop, building name labels, signpost mode boards, in-scene doors, 15 interiors + House/Supermarket moved into `MainScene` and restyled, English names everywhere, folder `Design/town-v2`.

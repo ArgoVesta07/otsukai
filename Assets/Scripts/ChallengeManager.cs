@@ -206,6 +206,7 @@ public class ChallengeManager : MonoBehaviour
     {
         if (!active) return;
 
+        EndPhaseIncidents();
         EndPhase();
         if (!active) return;   // the strikes ended the run
 
@@ -638,6 +639,17 @@ public class ChallengeManager : MonoBehaviour
             {
                 incidentTimeLeft[id] = left;
             }
+        }
+    }
+
+    // Incidents like rain last one phase
+    void EndPhaseIncidents()
+    {
+        if (incidentPool == null) return;
+        foreach (IncidentData inc in incidentPool)
+        {
+            if (inc != null && inc.endsAtPhaseChange && incidentTimeLeft.Remove(inc.incidentId))
+                IncidentManager.End(inc.incidentId);
         }
     }
 
