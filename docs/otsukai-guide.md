@@ -26,8 +26,14 @@ Repo: https://github.com/ArgoVesta07/otsukai — Oput commits with GitHub Deskto
 
 ## 3. Pixel / visual standard (decided)
 
-- **16 px per tile**, Sprite import: PPU 16, Filter **Point**, Compression **None**.
-- **Pixel Perfect Camera** (URP): Assets PPU 16, Reference 384×216, Upscale Render Texture on.
+- **32 px per tile** (decided 2026-12-08, was 16: keeps the detail of Gemini references, see `Design/art/`).
+  Sprite import: PPU 32, Filter **Point**, Compression **None**. 1 tile is still 1 Unity unit, so code, colliders,
+  the town layout and tilemaps keep their sizes; only sprites and the camera reference change.
+  **Migration pending** (after Oput's Unity test of the systems): `BuildingSpriteImporter` PPU 32, blockout and temp
+  sprites regenerated at 32 px, Pixel Perfect Camera Assets PPU 32 + Reference 768×432. Until then the game still
+  runs the 16 px art.
+- **Pixel Perfect Camera** (URP): Assets PPU 32, Reference 768×432 (same view as 384×216 at 16), Upscale Render Texture on.
+- Palette: 34 colours, `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these.
 - Renderer2D: Transparency Sort Mode = **Custom Axis (0, 1, 0)** (Y-sort).
 - Object structure: **root** (scale 1, Sorting Group, colliders, scripts) + child **Visual** (SpriteRenderer, Y offset = half height). Swapping final art = only replace the sprite in Visual.
 - Buildings: root at **bottom-centre**; wall collider covers only the lower (wall) part, not the roof.
@@ -36,13 +42,13 @@ Repo: https://github.com/ArgoVesta07/otsukai — Oput commits with GitHub Deskto
 
 | Thing | Tiles | Pixels |
 |---|---|---|
-| Tile | 1×1 | 16×16 |
-| Character | 1×2 | 16×32 |
-| House | 5×5 | 80×80 |
-| Medium building | 7×5 | 112×80 |
-| Shop / supa | 8×6 | 128×96 |
-| Shotengai shop | 4×5 | 64×80 |
-| Door, mailbox | 1×1.5 | 16×24 |
+| Tile | 1×1 | 32×32 |
+| Character | 1×2 | 32×64 |
+| House | 5×5 | 160×160 |
+| Medium building | 7×5 | 224×160 |
+| Shop / supa | 8×6 | 256×192 |
+| Shotengai shop | 4×5 | 128×160 |
+| Door, mailbox | 1×1.5 | 32×48 |
 | Bed 1×2 · Desk 2×1 · Shelf 2×2 · Tree 2×3 · Board 2×2 · Marker 1×1 | | |
 | Road width | 2–3 | |
 
@@ -232,7 +238,9 @@ All of these exist as ErrandData assets (17). Escorts use `ErrandData.companionI
 
 ## 10. Art plan (Phase 4, can start early)
 
-- Claude generates clean 16 px base sprites with code (Python/PIL) at the exact sizes above; Oput adds detail / shading / finishing.
+- Gemini makes reference pictures (`Design/art/gemini-prompts.md`), `Design/art/pixelize.js` turns them into sprites at
+  the exact sizes above with the Otsukai palette; Oput adds detail / shading / finishing. Backgrounds: Oput by hand
+  where possible (portfolio).
 - Order: house → supa → shotengai shops → civic buildings → props.
 - Later ideas: layered art (more "alive"), Light 2D time-of-day + lit windows/street lamps at night, blob shadows, bloom/vignette, swaying grass.
 

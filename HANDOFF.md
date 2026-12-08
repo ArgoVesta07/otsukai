@@ -21,9 +21,14 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1�
 - On branch `claude/compassionate-albattani-kdh3ix`, **not yet in `main`**: guide update (rooms, doors, tools, townspeople plan), CLAUDE.md commands/architecture/decisions, this file. Open a PR so a new session (which starts from `main`) sees them.
 
 ## Next steps
-1. Oput tests the townspeople in Unity (Place Townspeople, import CSV, Classic/Challenge); then PR into `main`.
-3. More incidents (rain, closed shop, loose dog, train crossing); only `RoadClosed` exists.
-4. Later: door-less decor house prefab for neighbour houses 2b–2k, placement / visual polish, static font atlas.
+1. Oput runs `docs/unity-todo.md` (all tools are one click now: Place Family / Townspeople / Road Works / Loose Dog /
+   Rain Overlay / Umbrella Stand, Fill Incident Pool, Apply Temp Sprites). Fix what breaks, then PR into `main`.
+2. **32 px per tile migration** (decided 2026-12-08, after step 1): `BuildingSpriteImporter` PPU 32, regenerate
+   `Design/sprites/buildings.js` and `placeholders.js` at 32 px (`T = 32`, scale drawing coordinates), Pixel Perfect
+   Camera Assets PPU 32 + Reference 768×432, check Visual Y offsets (Apply Temp Sprites recomputes them).
+3. Final art: Gemini references → `Design/art/pixelize.js` (palette `Design/art/palette.js`, prompts
+   `Design/art/gemini-prompts.md`). First test: `Design/art/out/player_house_*` (door too small: prompt updated).
+4. Later: Story mode, door-less decor houses 2b–2k, walk animations.
 
 ## Files changed this session (by area)
 - Gameplay: `Assets/Scripts/` QuestManager, ErrandData, SaveData/SaveSystem, InteractionState, NPC, Follower, Door, SceneTransition, NavTarget, RoomArea, CameraFoll, GameHud, PlayerMovement, StairZone, InteriorPlan, TownBuilding, ShoppingMemo, ErrandSpot, Classic/ChallengeManager, StaticReset.
@@ -37,4 +42,3 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1�
 - Build Interiors deletes and rebuilds `Interiors`: hand edits there are lost; edit `InteriorPlan` or the builder instead.
 - Rooms share six templates, so same-type shops look alike; Supermarket shelf and counter positions may need hand tuning.
 - EditMode tests cover only giver logic so far; they have not been run inside Unity yet. The dotnet compile check can miss Unity-only errors.
-- Only one townsperson (Neighbor) exists, so challenge-mode request quotas cannot be filled yet.

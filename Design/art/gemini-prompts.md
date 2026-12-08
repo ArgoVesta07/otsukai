@@ -29,7 +29,7 @@ Signs and noren stay **blank** (Gemini garbles kanji); Oput writes the text by h
 
 ## Templates
 
-Ask for the **aspect ratio** of the target size, so the sprite fills its tiles (16 px = 1 tile).
+Ask for the **aspect ratio** of the target size, so the sprite fills its tiles (32 px = 1 tile).
 
 ### Building (house, shop, civic)
 ```
@@ -79,15 +79,15 @@ crown made of a few big leaf clusters (not individual leaves). Width-to-height r
 
 | Thing | Tiles | `pixelize` size |
 |---|---|---|
-| Character | 1×2 | 16x32 |
-| House | 5×5 | 80x80 |
-| Medium building | 7×5 | 112x80 |
-| Shop / supa | 8×6 | 128x96 |
-| Shotengai shop | 4×5 | 64x80 |
-| Door, mailbox | 1×1.5 | 16x24 |
-| Bed / desk / shelf / tree / board | 1×2 / 2×1 / 2×2 / 2×3 / 2×2 | 16x32 / 32x16 / 32x32 / 32x48 / 32x32 |
+| Character | 1×2 | 32x64 |
+| House | 5×5 | 160x160 |
+| Medium building | 7×5 | 224x160 |
+| Shop / supa | 8×6 | 256x192 |
+| Shotengai shop | 4×5 | 128x160 |
+| Door, mailbox | 1×1.5 | 32x48 |
+| Bed / desk / shelf / tree / board | 1×2 / 2×1 / 2×2 / 2×3 / 2×2 | 32x64 / 64x32 / 64x64 / 64x96 / 64x64 |
 
-Other buildings: tiles × 16 from `Design/town-v2/Town_Map_v2.csv` (Size column).
+Other buildings: tiles × 32 from `Design/town-v2/Town_Map_v2.csv` (Size column).
 
 ## What not to ask Gemini for
 

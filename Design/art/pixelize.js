@@ -1,7 +1,7 @@
 // Turns a reference image (e.g. from Gemini) into a game sprite: exact size, Otsukai palette only, clean edge,
 // two-colour outline lit from the top left. The subject sits bottom-centre (root at the feet / door).
 // Run: node Design/art/pixelize.js <input.png> <W>x<H> [--no-outline] [--keep-bg] [--tol N] [--pre N] [--clean N] [--colors N]
-//   W x H in pixels, e.g. 16x32 character, 80x80 house, 64x80 shotengai shop, 32x48 tree.
+//   W x H in pixels at 32 px per tile, e.g. 32x64 character, 160x160 house, 128x160 shotengai shop, 64x96 tree.
 //   Writes Design/art/out/<name>_<W>x<H>.png (the sprite) and <name>_preview.png (input | result x4), then
 //   reports how many colours are used and whether any is outside the palette. Only plain PNG input (convert others).
 // Game files go to Assets/Art only after Oput approves the preview.
