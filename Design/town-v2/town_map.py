@@ -210,12 +210,13 @@ for did,x,y in DOG_SPAWNS:
 
 # level crossings: where a street runs over the railway (rail rect x road rects). One rect per street.
 rail = next(r for k,r,_ in ground if k == "rail")
+CROSSING_NAMES = {-42: "West", -2: "Chuo", 26: "East"}   # by the street's x; written to Town_Map_v2_crossings.csv
 CROSSINGS = []
 for k,(x0,y0,w_,h_),_ in ground:
     if k != "road": continue
     xa, xb = max(x0, rail[0]), min(x0+w_, rail[0]+rail[2])
     ya, yb = max(y0, rail[1]), min(y0+h_, rail[1]+rail[3])
-    if xa < xb and ya < yb: CROSSINGS.append((xa, ya, xb-xa, yb-ya))
+    if xa < xb and ya < yb: CROSSINGS.append((CROSSING_NAMES.get(x0, "Crossing%d" % x0), xa, ya, xb-xa, yb-ya))
 assert len(CROSSINGS) >= 2, ("the railway needs at least two crossings", CROSSINGS)
 
 for x,y in SAKURA + PICNIC:
@@ -241,6 +242,11 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     w.writerow(["Kind","X","Y"])
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
+# Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
+with open(OUT+"/Town_Map_v2_crossings.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Id","X","Y","W","H"])
+    for r in CROSSINGS: w.writerow(r)
 with open(OUT+"/Town_Map_v2_roadworks.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y","W","H"])
@@ -279,7 +285,7 @@ for k,(x0,y0,w_,h_),lab in ground:
     if lab: ax.text(x0+w_/2,y0+h_/2,lab,ha="center",va="center",fontsize=7,color="#3a3a3a",zorder=2)
 for x in range(W0,W1+1): ax.plot([x,x],[H0,H1],color="#00000014",lw=0.4,zorder=2)
 for y in range(H0,H1+1): ax.plot([W0,W1],[y,y],color="#00000014",lw=0.4,zorder=2)
-for x0,y0,w_,h_ in CROSSINGS:
+for _,x0,y0,w_,h_ in CROSSINGS:
     ax.add_patch(Rectangle((x0,y0),w_,h_,facecolor="#f2d43a",edgecolor="#222",hatch="\\\\",lw=0.8,zorder=2.5))
 for b in B:
     no,name,w_,h_,x0,y0,ent,cat = b

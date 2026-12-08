@@ -1,4 +1,4 @@
-# Challenges v2: design draft (waiting for Oput's answers)
+# Challenges v2: design (approved by Oput 2026-12-08)
 
 Oput picked these on 2026-12-08: **4a** sold out, **6** a railway across the middle of the map with level crossings,
 and **7–11** (checkout queue, chatty neighbour, crows at the trash point, rush-hour bikes, dropped money).
@@ -7,27 +7,27 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 
 ## 6. Railway and level crossings (踏切): always on, not an incident
 
-**Map change.** The railway moves from the top edge (y 29–32) to the middle of the town, between Naka-dori's
-buildings and the shotengai. The north half moves up 3 tiles into the space the old railway leaves.
+**Map change (layout v3, approved 2026-12-08).** The town is now 112×72 and modelled on Takahashi, Okayama
+(Oput will base the final buildings on real Takahashi ones). Source: `Design/town-v2/town_map.py`.
 
 ```
- y 32  schools (hill) · library · city hall · koban          north half (+3 tiles)
-       Ekimae-dori
-       shotengai shops ·· shotengai lane
-       STATION + ekimae plaza (on the railway, by Chuo-dori)
- y ~8  ══════╪═════════════╪═════════════╪══════  railway (3 tiles)
-          west street    Chuo-dori    east street   = 3 crossings
-       konbini · post office · Daiso · hospital         south half (home side)
-       Naka-dori · Minami-dori · supa · laundry · home · river
+ y 36  castle hill (Gagyu-san, castle = errand goal) · samurai street · Raikyu-ji temple
+       Koya canal (sakura on the path)
+       city hall · library · flower/cake/bakery/cafe/restaurant · koban · drugstore · schools
+       Kita-dori · Sakaemachi shotengai (arcade)
+ y -3  ═══╪══════════════════╪═══════════════════╪═══════  JR line (3 tiles, y -3..0)
+       West               Chuo-dori              East        = 3 level crossings
+       STATION + LIBRARY (one complex, like Bitchu-Takahashi) · konbini · post office + ATM · Daiso · hospital · pharmacy
+       Naka-dori · Minami-dori · supa · laundry · Juntendo · SD
+       Route 180 · player house · trash point · dagashiya · riverside park (hanami spot, sakura)
+ y -36 Takahashi River (bridge on Chuo-dori)
 ```
 
-- Home side keeps the frequent errands (trash, SD, laundry, konbini, supa, post office). Shotengai, station, library,
-  city hall, schools, drugstore and koban are across the tracks, so most townsperson requests cross at least once.
-- The station moves onto the railway next to the Chuo-dori crossing, with the ekimae plaza and bus stop beside it.
-  The old station spot at the top becomes open ground (a shrine or park later, visual session).
-- `town_map.py` checks: rail tiles are not walkable except the crossings; every door is still reachable; road works,
-  dog spawns and request spots move with the north half. Walking distances and Challenge deadlines are re-printed.
-- The hospital shrinks from 12×8 to 12×6 so it fits under the railway.
+- Home side keeps the frequent errands (trash, SD, laundry, konbini, supa, post office, station). Shotengai, city
+  hall, flower/cake shops, schools, temple and castle are across the tracks, so most townsperson requests cross once.
+- Rail tiles are not walkable except at the crossings (`town_map.py` checks every door is still reachable).
+- Crossings are written to `Design/town-v2/Town_Map_v2_crossings.csv` (Id, X, Y, W, H in tiles): West, Chuo, East.
+- Walking distances and Challenge deadlines are re-printed by `town_map.py` (castle 137 tiles from home).
 
 **Crossing behaviour** (`LevelCrossing` on each crossing, one shared `TrainSchedule` in the scene):
 - Every `trainEveryMinutes` in-game minutes a train comes. All crossings close together:
@@ -89,10 +89,9 @@ buildings and the shotengai. The north half moves up 3 tiles into the space the 
 - Picking it up gives the Money back. Not picked inside rooms, not more than once per errand.
 - Challenge + Classic (low chance).
 
-## Questions for Oput
+## Questions for Oput (all answered "OK" on 2026-12-08)
 
-- **Q1. Railway position:** between Naka-dori and the shotengai as drawn above (home side keeps konbini, post office,
-  supa). OK, or somewhere else?
+- **Q1. Railway position:** answered: layout v3 (Takahashi), above.
 - **Q2. Trains:** one every 60 in-game minutes, closed 8 s (+3 s warning). More often / longer?
 - **Q3. Chatty neighbour skip:** no requests from that person for the rest of the day. OK, or something else
   (lose score in Challenge, or no penalty)?
