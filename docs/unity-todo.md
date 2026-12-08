@@ -35,6 +35,16 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
     - New object `Incident_LooseDog` + **IncidentTarget**: Incident Id `LooseDog`, Show While Active = the `LooseDog` object.
 11. Optional: umbrella stand at home (object + Collider2D Is Trigger + **ShopItem**: Item Id `Umbrella`, Only When Needed off).
 12. Optional: rain overlay (Image on the HUD canvas, grey-blue, low alpha) + IncidentTarget (Id `Rain`, Show While Active = Image).
+12b. **Temp sprites** (`Assets/Art/TempSprites`, should import as 16 PPU, Point; if they look blurry/huge: right-click
+    the folder → Reimport). Drag each into the **Sprite Renderer → Sprite** of the object's child `Visual`.
+    The Visual Y offset = half the sprite height: 1 for people (16×32), 0.5 for dogs / bench, 1.5 for the tree.
+    - `Player` → `Temp_Player`. Mom / GrandMother → `Temp_NPC_Mom` / `Temp_NPC_GrandMother`, sister → `Temp_NPC_Sibling`,
+      pet → `Temp_NPC_Pet`, `LooseDog` → `Temp_Dog`. Set the Sprite Renderer **Color** to white if it was tinted.
+    - Townspeople: in `Townspeople.asset` drag `Temp_NPC_<Id>` into each person's **Sprite** → run **Place Townspeople**
+      again (it sets the sprite and turns the tint white).
+    - `Town Layout` T11 ParkTree / T16 HillTree → `Temp_Tree`, T12 RiverBench → `Temp_Bench` (on a child Visual, or a
+      new child object if the placeholder has none).
+    - `Temp_NPC_Dad` is art only: there is no Dad NPC yet.
 13. **Save the scene.**
 
 ## D. Play test (20–30 min). P = DebugPanel.
