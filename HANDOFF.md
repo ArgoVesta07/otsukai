@@ -24,7 +24,7 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1â
 1. **Progress 2026-12-08 (session branch `claude/otsukai-unity-todo-test-yq2a3n`, merged from `ccr-73f745e8-79f8ab`):**
    unity-todo Aâ€“C done and the scene is pushed (libraries 37 errands / 30 items, IncidentEffects, temp sprites incl.
    tree/bench, all incident tools). Fixed on the way: ClassicManager duplicate Tooltip (CS0579), RoadWorksPlacer lost
-   `Build`/`Read`, ja for "Game saved", Apply Temp Sprites now dresses T11/T12/T16. EditMode test result not reported yet.
+   `Build`/`Read`, ja for "Game saved", Apply Temp Sprites now dresses T11/T12/T16. EditMode tests: 40/40 green in Unity.
    **Resume at D14** (play test, Oput plays manually and sends screenshots). After D: Collect Game Texts again, then PR.
    Compile check that binds method bodies: NuGet `unityengine.modules` 2021.3.33 + `unity3d.sdk` UnityEditor.dll as
    references, stubs for TMPro / UI / Localization / InputSystem (the plain net8.0 check skips bodies).
@@ -60,4 +60,4 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1â
 - Japanese texts written by Claude are not checked by a native speaker (Oput revised the errand CSV once).
 - Build Interiors deletes and rebuilds `Interiors`: hand edits there are lost; edit `InteriorPlan` or the builder instead.
 - Rooms share six templates, so same-type shops look alike; Supermarket shelf and counter positions may need hand tuning.
-- EditMode tests cover only giver logic so far; they have not been run inside Unity yet. The dotnet compile check can miss Unity-only errors.
+- EditMode tests cover only giver logic so far; they pass inside Unity (40/40, 2026-12-08). The dotnet compile check can miss Unity-only errors.
