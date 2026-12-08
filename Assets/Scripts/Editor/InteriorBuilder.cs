@@ -103,8 +103,7 @@ public static class InteriorBuilder
         Dictionary<string, Item> items = new Dictionary<string, Item>();
         foreach (Item it in JsonUtility.FromJson<Meta>(File.ReadAllText(ArtFolder + "interior.json")).items) items[it.key] = it;
 
-        GameObject gridGo = GameObject.Find("Grid");
-        Grid grid = gridGo != null ? gridGo.GetComponent<Grid>() : null;
+        Grid grid = TownGrid();
         GameObject town = GameObject.Find(TownRoot);
         if (grid == null || town == null)
         {
@@ -269,8 +268,25 @@ public static class InteriorBuilder
         map.SetTilesBlock(new BoundsInt(x, y, 0, w, h, 1), arr);
     }
 
+    // The town's "Grid" at the scene root. The rooms moved in from the old scenes (Room Home / Room Supermarket)
+    // have their own "Grid" children, so a plain GameObject.Find("Grid") could pick one of those.
+    static Grid TownGrid()
+    {
+        foreach (Grid g in UnityEngine.Object.FindObjectsByType<Grid>(FindObjectsInactive.Include))
+            if (g.transform.parent == null && g.name == "Grid") return g;
+        return null;
+    }
+
     static Tilemap InteriorTilemap(Grid grid)
     {
+        // an InteriorTiles made under a room's own Grid by the old lookup: remove it
+        foreach (Tilemap stray in UnityEngine.Object.FindObjectsByType<Tilemap>(FindObjectsInactive.Include))
+            if (stray.name == TilemapName && stray.transform.parent != grid.transform)
+            {
+                Debug.Log("Interiors: removed a stray '" + TilemapName + "' under '" + stray.transform.parent.name + "'.");
+                Undo.DestroyObjectImmediate(stray.gameObject);
+            }
+
         Transform t = grid.transform.Find(TilemapName);
         if (t != null) return t.GetComponent<Tilemap>();
 
