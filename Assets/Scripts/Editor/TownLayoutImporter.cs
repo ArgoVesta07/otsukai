@@ -115,14 +115,17 @@ public static class TownLayoutImporter
         foreach (KeyValuePair<string, string> p in PrefabFor)
         {
             if (!rootByNumber.TryGetValue(p.Key, out Vector3 pos)) continue;
+            bool found = false;
             foreach (Transform t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include))
             {
                 if (!PrefabUtility.IsOutermostPrefabInstanceRoot(t.gameObject) ||
                     PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject) != p.Value) continue;
+                found = true;
                 Vector3 delta = pos - t.position;
                 if (p.Key == "2" && delta != Vector3.zero) MoveHomeGroup(t.position, delta);
                 Move(t, pos);
             }
+            if (!found) Debug.LogWarning("Town layout: no instance of " + p.Value + " in the scene, building " + p.Key + " not moved.");
         }
 
         // mode boards: each layout spot takes the nearest board not taken yet
@@ -157,7 +160,7 @@ public static class TownLayoutImporter
 
     static void Move(Transform t, Vector3 pos)
     {
-        if (t.position == pos) return;
+        if (t.position == pos) { Debug.Log("Town layout: '" + t.name + "' already at (" + pos.x + ", " + pos.y + ").", t); return; }
         Undo.RecordObject(t, "Import town layout");
         Debug.Log("Town layout: moved '" + t.name + "' to (" + pos.x + ", " + pos.y + ").", t);
         t.position = pos;
