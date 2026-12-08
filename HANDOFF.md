@@ -27,8 +27,19 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1�
    `Design/sprites/buildings.js` and `placeholders.js` at 32 px (`T = 32`, scale drawing coordinates), Pixel Perfect
    Camera Assets PPU 32 + Reference 768×432, check Visual Y offsets (Apply Temp Sprites recomputes them).
 3. Final art: Gemini references → `Design/art/pixelize.js` (palette `Design/art/palette.js`, prompts
-   `Design/art/gemini-prompts.md`). First test: `Design/art/out/player_house_*` (door too small: prompt updated).
+   `Design/art/gemini-prompts.md`). **Player house approved (2026-12-08):** `Design/art/out/player_house_v3_fixed_160x160.png`
+   (Gemini v3, roof lowered and door raised to ~47 px by `Design/art/fix_house_v3.js`). Goes into `Assets/Art/Buildings`
+   with the 32 px migration (step 2). Oput's finishing: double glint on the lower windows.
 4. Later: Story mode, door-less decor houses 2b–2k, walk animations.
+
+## Split into two sessions (from 2026-12-08)
+- **Systems session** (this branch `ccr-73f745e8-79f8ab`): step 1 (Unity test fixes, PR into `main`), then Phase 2/3
+  content. Owns `Assets/Scripts/`, `Assets/Data/`, `Assets/Localization/`, `Design/town-v2/`, `Design/localization/`,
+  `docs/unity-todo.md`, `docs/content-summary.md`.
+- **Visual session** (own branch, started from `main` after the PR merges): steps 2 and 3. Owns `Design/art/`,
+  `Design/sprites/`, `Assets/Art/`, `BuildingSpriteImporter.cs`, camera / Pixel Perfect settings.
+- Shared files (`HANDOFF.md`, `docs/otsukai-guide.md`): each session edits only its own section and fetches + merges
+  before pushing. Code changes the visual work needs (a new tool, a script field) go to the systems session.
 
 ## Files changed this session (by area)
 - Gameplay: `Assets/Scripts/` QuestManager, ErrandData, SaveData/SaveSystem, InteractionState, NPC, Follower, Door, SceneTransition, NavTarget, RoomArea, CameraFoll, GameHud, PlayerMovement, StairZone, InteriorPlan, TownBuilding, ShoppingMemo, ErrandSpot, Classic/ChallengeManager, StaticReset.
