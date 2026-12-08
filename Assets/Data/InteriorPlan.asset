@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba93f2a9d6ed411e838cd2cba18f1b19, type: 3}
   m_Name: InteriorPlan
   m_EditorClassIdentifier: Assembly-CSharp::InteriorPlan
-  firstRoom: {x: -40, y: -50}
+  firstRoom: {x: -40, y: -60}
   spacing: {x: 28, y: 20}
   roomsPerRow: 4
   rooms:

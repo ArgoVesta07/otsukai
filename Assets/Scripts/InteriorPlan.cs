@@ -24,7 +24,7 @@ public class InteriorPlan : ScriptableObject
     }
 
     [Tooltip("Where the first room goes (far outside the town map), and the space between rooms.")]
-    public Vector2 firstRoom = new Vector2(-40f, -50f);
+    public Vector2 firstRoom = new Vector2(-40f, -60f);
     public Vector2 spacing = new Vector2(28f, 20f);
     public int roomsPerRow = 4;
 
