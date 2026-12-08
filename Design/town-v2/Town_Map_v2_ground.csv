@@ -1,21 +1,25 @@
 Kind,X,Y,W,H,Label
-ground,-48,-32,96,64,Whole map (Ground tilemap)
-rail,-48,29,96,3,Railway
-river,-48,-32,96,3,River
-bridge,-2,-32,4,3,
-path,-48,-29,96,2,Riverside path (pet walks)
-road,-48,16,96,3,Ekimae-dori
-plaza,-10,19,20,4,"Ekimae plaza (bus stop, taxis)"
-arcade,-31,8,56,3,Shotengai (pedestrians)
-road,-48,-2,96,3,Naka-dori
-road,-48,-14,96,3,Minami-dori
-road,-2,-29,4,45,
-road,-34,-27,3,43,
-road,25,-27,3,43,
-park,-47,-21,12,6,Park (pet walks)
-park,30,-27,17,12,Riverside park
-lot,12,-11,10,6,Supermarket parking
-lot,29,-11,3,7,
-field,-19,-19,14,4,School field
-hill,12,19,36,10,
-path,14,19,34,2,
+ground,-56,-36,112,72,Whole map (Ground tilemap)
+river,-56,-36,112,3,Takahashi River
+bridge,-2,-36,4,3,
+path,-56,-33,112,2,Riverside path (pet walks)
+road,-56,-31,112,3,Route 180
+field,-8,-28,5,6,School field
+park,31,-28,25,6,Riverside park
+road,-56,-21,112,3,Minami-dori
+park,-55,-18,12,5,Park (pet walks)
+lot,12,-18,10,6,Supermarket parking
+lot,44,-18,8,6,Home center parking
+road,-56,-12,112,3,Naka-dori
+rail,-56,-3,112,3,JR line
+arcade,-39,1,65,3,Sakaemachi shotengai (pedestrians)
+road,-56,9,112,3,Kita-dori
+plaza,-30,12,14,5,Kita plaza
+hill,30,12,26,24,Castle hill (Gagyu-san)
+river,-56,20,86,2,Koya canal (cherry trees)
+path,-56,22,86,2,
+road,-56,24,86,3,Samurai street (Ishibiya-cho)
+path,30,23,26,3,Castle path (stairs)
+road,-42,-31,3,58,
+road,-2,-33,4,60,
+road,26,-31,3,58,
