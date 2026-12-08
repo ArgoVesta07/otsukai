@@ -80,7 +80,7 @@ function flatRoof(b, W, top, bottom, units = true) {
 function house(wT, hT, opt = {}) {
   const W = wT * T, H = hT * T, b = new P.Buf(W, H);
   const roof = ramp(5, opt.roofHue ?? 215, opt.roofSat ?? 0.28, [0.16, 0.52], opt.roofShift ?? 60);
-  const wall = opt.wood ? ramp(4, 28, 0.38, [0.3, 0.52], 12) : ramp(4, opt.wallHue ?? 40, opt.wallSat ?? 0.3, [0.58, 0.86], 8);
+  const wall = opt.wood ? ramp(4, 28, 0.38, [0.3, 0.52], 12) : ramp(4, opt.wallHue ?? 40, opt.wallSat ?? 0.3, opt.wallLight ?? [0.58, 0.86], 8);
   const eave = Math.round(H * (opt.roofShare ?? 0.4)), inset = 3;
   b.wall = H - eave;
   tiledRoof(b, W, 2, eave, roof);
@@ -91,6 +91,7 @@ function house(wT, hT, opt = {}) {
   b.rect(W - inset - 1, eave, W - inset, H, wall[1]);
   b.rect(inset, eave, W - inset, eave + 2, wall[0]);
   foundation(b, inset, W - inset, H);
+  if (opt.namako) namako(b, inset, W - inset, H - 3 - opt.namako, H - 3);
 
   let top = eave + 2;
   if (opt.awning !== undefined) {
@@ -120,6 +121,54 @@ function house(wT, hT, opt = {}) {
     const side = Math.round((d.dx - inset - ww) / 2) + inset;
     if (d.dx - inset > ww + 4) { window(b, side, wy, ww, wh); window(b, W - side - ww, wy, ww, wh); }
   }
+  return b;
+}
+
+// Namako wall (samurai houses, storehouses): dark slate tiles with white diagonal joints
+function namako(b, x0, x1, y0, y1) {
+  const slate = ramp(2, 215, 0.1, [0.22, 0.32], 10), joint = [228, 226, 218];
+  b.rect(x0, y0, x1, y1, slate[0]);
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    if ((x + y) % 8 === 0 || (x - y + 800) % 8 === 0) b.pset(x, y, joint);
+    else if ((x + y) % 8 === 1) b.pset(x, y, slate[1]);
+  }
+}
+
+// Tiled roof band between x0 and x1 (castle tiers), same look as tiledRoof
+function roofBand(b, x0, x1, top, bottom, roof) {
+  const band = new P.Buf(x1 - x0, bottom);
+  tiledRoof(band, x1 - x0, top, bottom, roof);
+  for (let y = top; y < bottom; y++) for (let x = 0; x < x1 - x0; x++) { const c = band.px[y * band.w + x]; if (c >>> 24) b.pset(x0 + x, y, c); }
+}
+
+// Small hilltop castle (like Bitchu-Matsuyama): stone base, white two-storey keep, dark tiled roofs, gate at the bottom
+function castle(wT, hT) {
+  const W = wT * T, H = hT * T, b = new P.Buf(W, H);
+  const roof = ramp(5, 215, 0.12, [0.14, 0.44], 20);
+  const plaster = ramp(3, 40, 0.06, [0.7, 0.92], 6);
+  const stone = ramp(3, 30, 0.08, [0.36, 0.6], 10);
+  const baseTop = H - 30;
+  // stone base (ishigaki), narrower at the top, staggered stone rows
+  for (let y = baseTop; y < H; y++) {
+    const inset = Math.round((H - y) * 6 / 30);
+    for (let x = inset; x < W - inset; x++) {
+      const row = Math.floor((y - baseTop) / 5), edge = (y - baseTop) % 5 === 4 || (x + row * 5) % 10 === 0;
+      b.pset(x, y, edge ? stone[0] : (x + y) % 7 === 0 ? stone[2] : stone[1]);
+    }
+  }
+  // lower storey + first roof tier
+  b.rect(16, baseTop - 22, W - 16, baseTop, plaster[1]);
+  b.rect(16, baseTop - 22, 17, baseTop, plaster[2]); b.rect(W - 17, baseTop - 22, W - 16, baseTop, plaster[0]);
+  namako(b, 16, W - 16, baseTop - 6, baseTop);
+  for (let x = 24; x + 6 <= W - 24; x += 16) b.rect(x, baseTop - 17, x + 6, baseTop - 11, roof[0]);
+  roofBand(b, 6, W - 6, baseTop - 36, baseTop - 20, roof);
+  // upper storey + top roof with ridge ends
+  b.rect(36, baseTop - 48, W - 36, baseTop - 36, plaster[1]);
+  for (let x = 44; x + 5 <= W - 44; x += 14) b.rect(x, baseTop - 45, x + 5, baseTop - 40, roof[0]);
+  roofBand(b, 26, W - 26, 4, baseTop - 46, roof);
+  b.rect(26, 2, 32, 8, roof[0]); b.rect(W - 32, 2, W - 26, 8, roof[0]);   // shachi / ridge ends
+  door(b, W, H, 1, "wood");
+  b.wall = 52;   // stone base + lower storey are solid
   return b;
 }
 
@@ -271,7 +320,7 @@ function signpost() {
   return out;
 }
 
-// --- Every building of layout v2, by its number in Design/town-v2 --------------------------------
+// --- Every building of the town layout (v3), by its number in Design/town-v2 --------------------------------
 
 const NEIGHBOUR_ROOFS = [
   { roofHue: 215, roofSat: 0.28 },                  // blue-grey
@@ -283,12 +332,12 @@ const BUILDINGS = {
   "1":   ["Supermarket",        () => store(8, 6, { signHue: 355 })],
   "2":   ["Player House", () => house(5, 5, { roofHue: 8, roofSat: 0.42, roofShift: 18 })],
   "3":   ["Konbini",     () => store(7, 5, { signHue: 140, signSat: 0.5, stripe: 25, roofShare: 0.3 })],
-  "4":   ["Station",     () => civic(14, 6, { signHue: 210, doorTiles: 3, clock: false })],
+  "4":   ["Station",     () => civic(10, 6, { signHue: 210, doorTiles: 3, clock: false })],
   "5":   ["Daiso",       () => store(8, 5, { signHue: 330, signSat: 0.6, roofShare: 0.3 })],
-  "6":   ["Hospital", () => civic(12, 8, { signHue: 200, wallLight: [0.7, 0.9] })],
+  "6":   ["Hospital", () => civic(10, 6, { signHue: 200, wallLight: [0.7, 0.9] })],
   "8":   ["Post Office",  () => store(7, 5, { signHue: 0, signSat: 0.7, signLight: [0.36, 0.56], roofShare: 0.3 })],
   "10":  ["Pharmacy",      () => store(4, 4, { signHue: 145, signSat: 0.5, roofShare: 0.3, signH: 6 })],
-  "11":  ["Library",      () => civic(10, 6, { wallHue: 25, wallSat: 0.22, wallLight: [0.5, 0.7] })],
+  "11":  ["Library",      () => civic(8, 6, { wallHue: 25, wallSat: 0.22, wallLight: [0.5, 0.7] })],
   "12a": ["Elementary School",          () => civic(14, 8, { clock: true })],
   "12b": ["Junior High",         () => civic(11, 7, { clock: true })],
   "12c": ["High School",         () => civic(11, 7, { clock: true, wallHue: 200, wallSat: 0.06 })],
@@ -307,8 +356,13 @@ const BUILDINGS = {
   "23":  ["City Hall",  () => civic(12, 7, { signHue: 215 })],
   "26":  ["Dagashiya",   () => house(5, 5, { awning: 210, awningSat: 0.35, wood: true, roofHue: 215, roofSat: 0.2 })],
 };
-// Neighbour houses 2b..2k cycle through the three roof colours
-["2b", "2c", "2d", "2e", "2f", "2g", "2h", "2i", "2j", "2k"].forEach((no, i) => {
+// Layout v3 (Takahashi): samurai houses on Ishibiya-cho, Raikyu-ji temple, the castle on Gagyu-san
+const SAMURAI = { roofHue: 215, roofSat: 0.1, wallSat: 0.05, wallLight: [0.7, 0.92], namako: 12 };
+["2p", "2q", "2r", "2s", "2t", "2u"].forEach(no => { BUILDINGS[no] = ["Samurai House", () => house(6, 5, SAMURAI)]; });
+BUILDINGS["29"] = ["Raikyu-ji Temple", () => house(12, 6, { roofShare: 0.55, roofHue: 215, roofSat: 0.1, roofShift: 20, wood: true, doorTiles: 3, noWindows: true })];
+BUILDINGS["28"] = ["Castle", () => castle(8, 6)];
+// Neighbour houses 2b..2o cycle through the three roof colours
+["2b", "2c", "2d", "2e", "2f", "2g", "2h", "2i", "2j", "2k", "2l", "2m", "2n", "2o"].forEach((no, i) => {
   BUILDINGS[no] = ["House", () => house(5, 5, NEIGHBOUR_ROOFS[i % 3])];
 });
 BUILDINGS["19b"] = ["Trash Point", () => gomi(3, 2)];

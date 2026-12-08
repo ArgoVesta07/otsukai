@@ -27,6 +27,7 @@ Go top to bottom; stop and report at the first red error. The previous to-do (Aâ
 13. Tools > **Apply Temp Sprites**.
 14. By hand (not made by tools):
     - **Neighbor** NPC: Position (-31.5, -29.5) (Route 180, next to home).
+    - **Dog**: Position (-37.5, -29.5) (left of the home door).
     - **StairZone_Hill**: Position (43, 24.5), its Box Collider 2D Size (26, 3), Offset (0, 0) (castle path).
     - Look in the Hierarchy for anything left on the old map (e.g. a lone sign or NPC in the middle of a road):
       tell Claude what it is rather than deleting it.
