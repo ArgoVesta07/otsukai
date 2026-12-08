@@ -77,14 +77,13 @@ Search spots have no label, so they can't be seen until an errand needs them.
 
 BuyEggs (Mom's first dialogue), ClassicBuyEggs.
 
-## Incidents (7)
+## Incidents (6)
 
 Challenge mode rolls one every 30 in-game minutes (chance 25% + 10%/day, max 2 at once). Classic only gets Rain, as mood.
 
 | Incident | Effect | Length | From day |
 |---|---|---|---|
-| RoadClosed | barrier on a road | 20 s | 1 |
-| RoadWorks | barrier on another road | 40 s | 2 |
+| RoadWorks | barrier at one of 3 spots (riverside path by the school, Chuo-dori in the shotengai, Ekimae-dori by the koban); always a way around | 40 s | 1 |
 | Rain | player speed 85% unless carrying an Umbrella (challenge); mood only in classic | until the next phase | 1 |
 | ClosedKonbini | konbini door won't open; PayBills / PrintAtKonbini not handed out | 90 s | 1 |
 | ClosedBakery | bakery door won't open; MelonPan not handed out | 90 s | 1 |

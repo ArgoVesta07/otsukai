@@ -23,11 +23,13 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
     `KenBrothersCap`. **Item Library:** add `Ball`, `Glasses`, `ShoppingList`, `Oranges`, `TrainPass`, `Shuttlecock`,
     `Cap` from `Assets/Data/Item`. (Without this, saves and the bag can't find them.)
 6. **Player:** Add Component → `IncidentEffects`.
-7. **ChallengeManager → Incident Pool:** add `Rain`, `RoadWorks`, `ClosedKonbini`, `ClosedBakery`, `ClosedCafe`, `LooseDog`
-   (from `Assets/Data/Incidents`).
+7. **ChallengeManager → Incident Pool:** add `Rain`, `ClosedKonbini`, `ClosedBakery`, `ClosedCafe`, `LooseDog`
+   (from `Assets/Data/Incidents`). RoadWorks is added by step 9. (The old `RoadClosed` asset is deleted; an empty slot
+   in the list is normal until step 9.)
 8. **ClassicManager → Weather:** `Rain`.
-9. **Road works:** duplicate `Incident_RoadClosed` → rename `Incident_RoadWorks` → IncidentTarget **Incident Id** = `RoadWorks`
-   → move its barrier to another street.
+9. **Road works:** Otsukai > Town > **Place Road Works** → Console "3 spots". It deletes the old `Incident_RoadClosed`
+   (+ its Barrier), makes `Incident_RoadWorks` with 3 hidden barriers (riverside path by the SD, Chuo-dori in the shotengai,
+   Ekimae-dori by the koban) and puts RoadWorks into the Incident Pool. Spots are moved in `town_map.py`, not by hand.
 10. **Loose dog:**
     - New object `LooseDog`: child `Visual` (any sprite for now), on the root **CircleCollider2D** (Is Trigger) + **LooseDog**.
     - 3 empty objects as spawn points (west park, minami-dori, shotengai entrance) → drag into **Spawn Points**.
@@ -61,7 +63,8 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
     - Rain: walking is slower; with an Umbrella in the bag, normal speed again. Ends at the next phase.
     - ClosedKonbini: konbini door says "Closed for now." and won't open. Inside the konbini, it is never picked at random.
     - LooseDog: dog appears at a spawn point, runs at you, pushes you back (not through walls), short freeze, "Woof!".
-    - RoadWorks: barrier appears / goes away.
+    - RoadWorks: barrier (red/white boards) appears at **one** of the 3 spots, solid, you have to walk around; goes away
+      after 40 s. Start it a few times: the spot changes.
 17. **Escorts:** SiblingToSchool, HospitalVisit, WalkThePet: the companion walks your path (around walls) and comes through
     doors with you instead of popping in later.
 

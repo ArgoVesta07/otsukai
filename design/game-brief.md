@@ -44,7 +44,7 @@ Challenge mode is endless days at 08:00. You get 3 strikes. Late or untaken otsu
 - [x] Classic mode: phase-based errands, otsukai and requests, sleep to the next day.
 - [x] Challenge mode: endless days, strikes, quotas, deadlines, score, best score kept.
 - [x] Multi-step errands with items, shopping lists, rewards and flags.
-- [x] Incidents (one: RoadClosed).
+- [x] Incidents: road works, rain, closed shops, loose dog (`docs/content-summary.md`).
 - [x] Saves for Classic and Story; Challenge never saves.
 - [x] English and Japanese text.
 - [ ] Story mode: one day exists and is hidden (`storyAvailable = 0`). Needs more days.

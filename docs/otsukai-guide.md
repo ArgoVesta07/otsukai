@@ -72,7 +72,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 - `ErrandData` (SO): `kind`, steps (`targetId`, `navTargetId`, `requiredItem(s)`, `shoppingList`), `allowAtNight`, `offerInClassic`, `classicWeight`, `allowInChallenge`, `challengeDeadlineMinutes`, `challengeScore`, offer lines. Target `"Giver"` = the NPC who gave it; `{giver}` in text = giver's name.
 - Shopping steps: `shoppingList` with empty `targetId` auto-completes when all items are in the bag. Items come from `ShopItem` shelves. `ShoppingMemo` (Tab) shows the list as a paper memo.
 - `QuestManager` tracks active errands; `NpcRegistry` (id, name, role, awayNavId); `NPC.TryErrandTalk` order: waiting step → classic otsukai → challenge → classic request panel → idle line.
-- `IncidentManager` / `IncidentData` (e.g. RoadClosed) = random obstacles (Challenge).
+- `IncidentManager` / `IncidentData` (e.g. RoadWorks) = random obstacles (Challenge).
 - HUD (`GameHud`): task card + nav arrow priority: tracked errand → otsukai giver → challenge offer → bed.
 
 ### Doors and rooms (Phase 2)
@@ -87,6 +87,8 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Paint Ground And Roads | Ground/Road tilemaps from `Town_Map_v2_ground.csv` |
 | Town > Place Building Sprites | blockout sprites + wall colliders on `Town Layout`, House/Supermarket prefab sprites, signpost mode boards |
 | Town > Build Interiors | rooms from `Assets/Data/InteriorPlan.asset` (rebuilds `Interiors` + `InteriorTiles`, turns town doors into room doors) |
+| Town > Place Townspeople | townspeople NPCs from `Assets/Data/Townspeople.asset` |
+| Town > Place Road Works | `Incident_RoadWorks` barriers from `Town_Map_v2_roadworks.csv` (one random spot per incident), fixes the Challenge incident pool |
 | Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` (moved once with Move House And Supermarket Into Town) |
 | Tools > Convert To Root + Visual / Fit Floor To Walls | prop structure / interior floor helpers |
 
@@ -172,6 +174,15 @@ Layout concept (north → south):
 | 25 | Coffee shop | 4×5 | yes | -10, 11 | Cafe | 56 |
 | 26 | Dagashiya | 5×5 | yes | 5.5, -27 | Dagashiya | 34 |
 | 27 / 27b | Mode board (ModeSelectPoint), near home / town centre | 2×2 | E | -21, -27 / 3, 1 | ModeBoard | 7 / 59 |
+
+**Changing the layout later (visual phase).** Systems find places by id, not by position, so moving buildings is safe
+if it goes through the pipeline: edit `town_map.py` → run it (it fails on overlaps, doors off the road, road works off the
+street or cutting a door off) → Import Layout CSV → Paint Ground And Roads → Place Building Sprites → Place Road Works →
+Build Interiors. New spots go at the **end** of the spot lists so T numbers don't shift. Placed by hand or kept elsewhere,
+so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), LooseDog spawn points,
+Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`, tuned to today's walking
+distances, printed by `town_map.py`). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
+and rooms must stay outside the map (Build Interiors places them).
 
 Walk = tiles door-to-door from the player's door (player speed 5 → divide by 5 for seconds).
 "Enter = no" buildings are decorative doors for now (can be changed). Map size may be tightened after playtest if walking feels too long.

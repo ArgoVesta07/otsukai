@@ -1,6 +1,7 @@
 # Incidents v1 — design (built, waiting for the Unity test)
 
-Status: 2026-12-08. All of Q1–Q5 decided (Q1 yes, Q2 until next phase, Q3 Konbini/Bakery/Cafe, Q4 c = road works,
+Status: 2026-12-08. **Update:** the old RoadClosed incident is removed; RoadWorks now picks one of 3 spots from
+`town_map.py` (`ROAD_WORKS`, placed with Otsukai > Town > Place Road Works). All of Q1–Q5 decided (Q1 yes, Q2 until next phase, Q3 Konbini/Bakery/Cafe, Q4 c = road works,
 Q5 knockback + stun OK). **All built** (Rain, RoadWorks, ClosedKonbini/Bakery/Cafe, LooseDog), waiting for the Unity test.
 Built differently from the draft: closed doors read `Door.spawnAtTarget` ("<id>/In") instead of a door/sign setup, and
 the dog picks its own spawn point (`LooseDog.spawnPoints`) instead of `IncidentTarget.pickOneAtRandom`.

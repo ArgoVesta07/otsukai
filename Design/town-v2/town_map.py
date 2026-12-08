@@ -101,6 +101,13 @@ REQUEST_SPOTS = [("Park Tree","ParkTree",-45.5,-16.5),("River Bench","RiverBench
                  ("Shotengai West End","ShotengaiWestEnd",-29.5,9.5),("Chuo-dori South","ChuoDoriSouth",0.5,4.5),
                  ("Chuo-dori North","ChuoDoriNorth",-1.5,13.5),("Hill Tree","HillTree",44.5,24.5),
                  ("School Field","SchoolField",-12.5,-17.5)]
+# Road works (incident RoadWorks): one of these is closed at random. Tile rects (x, y = bottom-left tile, w, h).
+# Put them where both sides are walls or water, so the player really has to take another way.
+# Checked below: on a street, no door blocked, every door still reachable. Written to Town_Map_v2_roadworks.csv
+# for Otsukai > Town > Place Road Works.
+ROAD_WORKS = [("SchoolPath",-7,-29,1,2),        # riverside path between the elementary school and the river
+              ("ShotengaiCrossing",-2,11,4,1),  # Chuo-dori between the restaurant and the butcher
+              ("KobanCorner",13,16,1,3)]        # Ekimae-dori between the koban and the drugstore
 props = [("Postbox",-9.5,20.5),("Postbox",-4.5,1.5),("Postbox",-34.5,-26.5),("Postbox",-25.5,11.5),
          ("Bus Stop",7.5,20.5),("Bus Stop",29.5,0.5)]
 
@@ -147,6 +154,24 @@ from_home = bfs(door(home))
 dist = {b[0]: from_home.get(door(b)) for b in B}
 assert all(v is not None for v in dist.values()), dist
 
+# road works: on a street, not on a door, and the town stays connected while one is closed
+def bfs_blocked(src, blocked):
+    dist = {src:0}; q = collections.deque([src])
+    while q:
+        c = q.popleft()
+        for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):
+            n=(c[0]+dx,c[1]+dy)
+            if n not in dist and n not in blocked and walkable(n): dist[n]=dist[c]+1; q.append(n)
+    return dist
+doors = {door(b) for b in B}
+for rid,x0,y0,w_,h_ in ROAD_WORKS:
+    blocked = tiles((x0,y0,w_,h_))
+    for t in blocked:
+        assert kind_at.get(t) in ("road","path","arcade"), ("road works off the street", rid, t, kind_at.get(t))
+        assert t not in doors, ("road works on a door", rid, t)
+    reach = bfs_blocked(door(home), blocked)
+    assert all(d in reach for d in doors), ("road works cut a door off", rid)
+
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
 # Later rows paint over earlier ones.
@@ -156,6 +181,10 @@ with open(OUT+"/Town_Map_v2_ground.csv","w",newline="") as f:
     w.writerow(["ground",W0,H0,W1-W0,H1-H0,"Whole map (Ground tilemap)"])
     for k,(x0,y0,w_,h_),lab in ground:
         w.writerow([k,x0,y0,w_,h_,lab])
+with open(OUT+"/Town_Map_v2_roadworks.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Id","X","Y","W","H"])
+    for r in ROAD_WORKS: w.writerow(r)
 with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["No","Name","Size (tiles)","Enterable","Root X","Root Y","Door X","Door Y",
@@ -200,11 +229,13 @@ for b in B:
         ax.text(x0+w_/2,y0+h_+0.45,f"{dist[no]}",ha="center",va="center",fontsize=6,color="#1d4f91",zorder=4)
 for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
+for rid,x0,y0,w_,h_ in ROAD_WORKS:
+    ax.add_patch(Rectangle((x0,y0),w_,h_,facecolor="#f39c34",edgecolor="#333",hatch="///",lw=0.6,zorder=5))
 ax.set_xlim(W0,W1); ax.set_ylim(H0,H1); ax.set_aspect("equal")
 ax.set_xticks(range(W0,W1+1,8)); ax.set_yticks(range(H0,H1+1,8)); ax.tick_params(labelsize=7)
 ax.set_title("Otsukai town v2 · 96x64 tiles · blue numbers = walking distance from the player's door (tiles)",fontsize=10,loc="left")
 import matplotlib.patches as mp
-handles=[mp.Patch(color=c,label=l) for l,c in [("House","#f1c46d"),("Shop","#e8896a"),("Shotengai","#e7a1c4"),("Public","#91aee0"),("Trash point","#4f7d4f"),("Postbox","#d64545"),("Bus stop","#2f6db5"),("Door (enter)","#6b4423"),("Door (decor)","#9a9a9a")]]
+handles=[mp.Patch(color=c,label=l) for l,c in [("House","#f1c46d"),("Shop","#e8896a"),("Shotengai","#e7a1c4"),("Public","#91aee0"),("Trash point","#4f7d4f"),("Postbox","#d64545"),("Bus stop","#2f6db5"),("Door (enter)","#6b4423"),("Door (decor)","#9a9a9a"),("Road works (one at a time)","#f39c34")]]
 ax.legend(handles=handles,loc="upper left",bbox_to_anchor=(1.01,1),fontsize=8,frameon=False)
 plt.tight_layout(); plt.savefig(OUT+"/Town_Map_v2.png")
 for b in sorted(B,key=lambda b: dist[b[0]]):

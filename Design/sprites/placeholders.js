@@ -1,5 +1,5 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), five townspeople (1x2).
+// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), five townspeople (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
 const fs = require("fs");
@@ -57,6 +57,19 @@ function dog(fur = ramp(3, 30, 0.55, [0.3, 0.62], 20), collar) {
   if (collar) b.rect(5, 6, 6, 9, collar);
   b.wall = 8;
   return finish(b, fur[1], fur[0]);
+}
+
+// Road works barrier (Japanese style): red/white striped board on grey legs, yellow lamp on top. 1 x 1 tile,
+// repeated once per closed tile by Otsukai > Town > Place Road Works.
+function roadBarrier() {
+  const b = new P.Buf(T, T), red = [205, 50, 50], white = [240, 236, 230], leg = IRON;
+  b.rect(2, 7, 4, 15, leg[1]); b.rect(12, 7, 14, 15, leg[0]);              // legs
+  b.rect(1, 14, 5, 16, leg[0]); b.rect(11, 14, 15, 16, leg[0]);            // feet
+  for (let y = 5; y < 10; y++) for (let x = 0; x < 16; x++) b.pset(x, y, ((x + y) >> 2) % 2 ? red : white); // board
+  b.rect(0, 10, 16, 11, [120, 30, 30]);                                     // board edge
+  b.rect(6, 1, 10, 5, [250, 205, 60]); b.rect(6, 1, 8, 2, [255, 240, 150]); // lamp
+  b.wall = 16;
+  return finish(b);
 }
 
 // Townsperson, front view. 1 x 2 tiles. Feet at the bottom.
@@ -180,7 +193,7 @@ const PEOPLE = {
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: tree, Bench: bench, Dog: dog, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Tree: tree, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
