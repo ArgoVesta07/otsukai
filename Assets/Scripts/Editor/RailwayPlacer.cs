@@ -12,7 +12,7 @@ using UnityEngine;
 //   streets painted over the rail leave the crossings open and the bridge stays walkable);
 // - one "Crossing_<Id>" per row of Town_Map_v2_crossings.csv: LevelCrossing, a trigger over the track tiles,
 //   two barriers (solid, shown while closed) and two warning lights.
-// Blockout looks use Unity's built-in UI box sprite with a tint, until the visual session makes real art.
+// Blockout looks use Unity's built-in UI box sprite with a tint (on a "Visual" child), until the visual session makes real art.
 // Running it again updates everything in place (crossings no longer in the CSV are removed); Undo works.
 public static class RailwayPlacer
 {
@@ -205,16 +205,24 @@ public static class RailwayPlacer
         return t.gameObject;
     }
 
-    // A tinted, sliced box sprite of the given size (blockout look)
+    // A tinted box sprite of the given size (blockout look) on a "Visual" child, scaled to size. Simple draw mode:
+    // the built-in box sprite is not Full Rect, so Sliced would warn.
     static SpriteRenderer Box(GameObject go, Sprite sprite, Color color, Vector2 size)
     {
-        SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
-        if (sr == null) sr = Undo.AddComponent<SpriteRenderer>(go);
+        SpriteRenderer old = go.GetComponent<SpriteRenderer>();   // made by the first version of this tool
+        if (old != null) Undo.DestroyObjectImmediate(old);
+
+        GameObject visual = Child(go, "Visual");
+        Vector2 spriteSize = sprite != null ? (Vector2)sprite.bounds.size : Vector2.one;
+        visual.transform.localPosition = Vector3.zero;
+        visual.transform.localScale = new Vector3(size.x / spriteSize.x, size.y / spriteSize.y, 1f);
+
+        SpriteRenderer sr = visual.GetComponent<SpriteRenderer>();
+        if (sr == null) sr = Undo.AddComponent<SpriteRenderer>(visual);
         Undo.RecordObject(sr, UndoName);
         sr.sprite = sprite;
         sr.color = color;
-        sr.drawMode = SpriteDrawMode.Sliced;
-        sr.size = size;
+        sr.drawMode = SpriteDrawMode.Simple;
         return sr;
     }
 
