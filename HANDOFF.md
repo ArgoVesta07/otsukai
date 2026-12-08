@@ -22,8 +22,8 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1â
 
 ## Next steps
 1. **Done 2026-12-08:** unity-todo Aâ€“D passed in Unity (Console clean, EditMode 40/40), fixes pushed, **PR #4 merged
-   into `main`**. Systems session continues Phase 2/3 content from `main`. Promised to Oput: a map of how the scripts in
-   `Assets/Scripts` connect (one diagram). Compile check that binds method bodies: NuGet `unityengine.modules`
+   into `main`**. Systems session continues Phase 2/3 content from `main`. Script map for Oput: `docs/script-map/index.html`
+   (rebuild with `python3 docs/script-map/make_map.py`; new scripts land in "Other" until added to its GROUPS). Compile check that binds method bodies: NuGet `unityengine.modules`
    2021.3.33 + `unity3d.sdk` UnityEditor.dll as references, stubs for TMPro / UI / Localization / InputSystem (the
    plain net8.0 check skips bodies; Unity 6-only APIs still show as errors there).
 2. **32 px per tile migration** (decided 2026-12-08, after step 1): `BuildingSpriteImporter` PPU 32, regenerate

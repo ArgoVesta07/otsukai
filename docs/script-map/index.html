@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otsukai script map</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#2b2b2b; --muted:#6b6b6b; --line:#e2ddd3; --uses:#2f7bd8; --usedby:#e0802b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1d1f22; --card:#272a2e; --ink:#e8e6e1; --muted:#a3a19c; --line:#3a3d42; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:20px 24px 8px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; color:var(--muted); max-width:900px; }
+  .flows { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; padding:12px 24px; }
+  .flow { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .flow b { display:block; margin-bottom:4px; }
+  .flow .steps { color:var(--muted); font-size:13px; }
+  .flow .steps span.s { color:var(--ink); font-weight:600; cursor:pointer; }
+  .flow .steps span.s:hover { text-decoration:underline; }
+  main { display:grid; grid-template-columns:1fr 340px; gap:16px; padding:8px 24px 24px; align-items:start; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } aside { position:static !important; } }
+  .groups { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; }
+  .group { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px 12px; border-top:4px solid var(--c); }
+  .group h2 { margin:0 0 8px; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:999px; padding:3px 10px;
+          font:inherit; font-size:13px; cursor:pointer; transition:opacity .15s, background .15s; }
+  .chip:hover { border-color:var(--c); }
+  .chip:focus-visible { outline:2px solid var(--uses); outline-offset:1px; }
+  .chip.sel { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .chip.uses { background:var(--uses); color:#fff; border-color:var(--uses); }
+  .chip.usedby { background:var(--usedby); color:#fff; border-color:var(--usedby); }
+  .chip.both { background:linear-gradient(90deg, var(--uses) 50%, var(--usedby) 50%); color:#fff; border-color:transparent; }
+  body.picked .chip:not(.sel):not(.uses):not(.usedby):not(.both) { opacity:.3; }
+  aside { position:sticky; top:12px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  aside h3 { margin:0 0 2px; font-size:18px; }
+  aside .path { color:var(--muted); font-size:12px; font-family:ui-monospace, Consolas, monospace; word-break:break-all; }
+  aside .desc { margin:8px 0 12px; }
+  aside h4 { margin:10px 0 4px; font-size:13px; }
+  aside h4 .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  aside ul { margin:0; padding-left:18px; }
+  aside li { cursor:pointer; }
+  aside li:hover { text-decoration:underline; }
+  aside .empty { color:var(--muted); }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:12px; margin-top:10px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Otsukai script map</h1>
+  <p>Every script in <code>Assets/Scripts</code>, grouped by what it does. Click a script: <b style="color:var(--uses)">blue</b> =
+  scripts it uses, <b style="color:var(--usedby)">orange</b> = scripts that use it. Rebuild after code changes with
+  <code>python3 docs/script-map/make_map.py</code>.</p>
+</header>
+
+<section class="flows">
+  <div class="flow"><b>1 · Building the town</b><div class="steps">town_map.py → CSV in Design/town-v2 →
+    <span class="s">TownLayoutImporter</span>, <span class="s">TownGroundPainter</span>, <span class="s">InteriorBuilder</span>… (Otsukai menu) → MainScene</div></div>
+  <div class="flow"><b>2 · Everything connects by text ids</b><div class="steps"><span class="s">ErrandData</span> step Target Id ↔
+    <span class="s">ErrandSpot</span> / <span class="s">NPC</span> Target Id ↔ <span class="s">NavTarget</span> (HUD arrow, doors) ↔
+    <span class="s">NpcRegistry</span>. "Giver" = whoever gave the errand.</div></div>
+  <div class="flow"><b>3 · A day in Classic / Challenge</b><div class="steps"><span class="s">WorldClock</span> changes phase →
+    <span class="s">ClassicManager</span> / <span class="s">ChallengeManager</span> pick errands (<span class="s">ErrandAssigner</span>) →
+    <span class="s">NPC</span> offers → <span class="s">QuestManager</span> runs it → <span class="s">GameHud</span> shows it</div></div>
+  <div class="flow"><b>4 · Pressing E</b><div class="steps">Doors, NPCs, shelves and spots all read E; <span class="s">InteractionState</span>
+    lets only one of them act per press. <span class="s">InteractionPrompt</span> shows "[E] …".</div></div>
+</section>
+
+<main>
+  <div class="groups" id="groups"></div>
+  <aside id="detail" aria-live="polite">
+    <h3>Pick a script</h3>
+    <p class="desc">Click any name on the left (or in the boxes above) to see what it does and how it connects.</p>
+    <div class="legend"><span><i style="background:var(--uses)"></i>uses</span><span><i style="background:var(--usedby)"></i>used by</span>
+      <span><i style="background:linear-gradient(90deg,var(--uses) 50%,var(--usedby) 50%)"></i>both</span></div>
+  </aside>
+</main>
+
+<script>
+const DATA = {
+ "groups": [
+  {
+   "name": "Modes and time",
+   "color": "#e8a33d",
+   "scripts": [
+    "WorldClock",
+    "TimeOfDayData",
+    "ClassicManager",
+    "ChallengeManager",
+    "ModeSelectPoint",
+    "ModeSelectUI",
+    "Bed",
+    "PeriodBanner",
+    "TimeManager",
+    "StoryData",
+    "DayData"
+   ]
+  },
+  {
+   "name": "Errands and items",
+   "color": "#d9667a",
+   "scripts": [
+    "QuestManager",
+    "ErrandData",
+    "ErrandAssigner",
+    "ErrandSpot",
+    "ShopItem",
+    "ShoppingMemo",
+    "ErrandOfferPanel",
+    "InventoryManager",
+    "ItemData",
+    "InventoryUI",
+    "InventoryRow"
+   ]
+  },
+  {
+   "name": "People",
+   "color": "#5aa469",
+   "scripts": [
+    "NPC",
+    "NpcRegistry",
+    "TownspeopleData",
+    "FamilyData",
+    "Follower",
+    "FollowTrail",
+    "DialogBox",
+    "SpeechBubble"
+   ]
+  },
+  {
+   "name": "Incidents",
+   "color": "#9b6bc8",
+   "scripts": [
+    "IncidentManager",
+    "IncidentData",
+    "IncidentTarget",
+    "IncidentEffects",
+    "LooseDog"
+   ]
+  },
+  {
+   "name": "Town, rooms and moving",
+   "color": "#4a8fc9",
+   "scripts": [
+    "PlayerMovement",
+    "InteractionState",
+    "InteractionPrompt",
+    "NavTarget",
+    "Door",
+    "SceneTransition",
+    "RoomArea",
+    "CameraFoll",
+    "StairZone",
+    "TownBuilding",
+    "InteriorPlan"
+   ]
+  },
+  {
+   "name": "Screen",
+   "color": "#c97b4a",
+   "scripts": [
+    "GameHud",
+    "Toast",
+    "PauseMenu",
+    "MainMenu",
+    "DebugPanel"
+   ]
+  },
+  {
+   "name": "Save and flags",
+   "color": "#7a8a99",
+   "scripts": [
+    "SaveSystem",
+    "SaveData",
+    "SavePoint",
+    "GameFlags",
+    "GameSession",
+    "StaticReset"
+   ]
+  },
+  {
+   "name": "Text (en / ja)",
+   "color": "#3fa7a0",
+   "scripts": [
+    "Loc",
+    "LocalizeText",
+    "LanguageSetting",
+    "LanguageToggle"
+   ]
+  },
+  {
+   "name": "Editor tools (Otsukai menu)",
+   "color": "#8c8c5a",
+   "scripts": [
+    "BuildingSpriteImporter",
+    "FamilyPlacer",
+    "FloorFitter",
+    "GameTextCollector",
+    "IncidentPoolTool",
+    "InteriorBuilder",
+    "LooseDogPlacer",
+    "RainOverlayPlacer",
+    "RoadWorksPlacer",
+    "RoomRestyler",
+    "RootVisualConverter",
+    "SceneRoomMover",
+    "TempSprites",
+    "TownGroundPainter",
+    "TownLayoutImporter",
+    "TownSpritePlacer",
+    "TownspeoplePlacer",
+    "UmbrellaStandPlacer"
+   ]
+  }
+ ],
+ "scripts": {
+  "ErrandOfferPanel": {
+   "desc": "Card shown when an NPC offers an errand (classic mode): who asks, the steps, Accept / Later.",
+   "path": "Assets/Scripts/ErrandOfferPanel.cs",
+   "uses": [
+    "ErrandData",
+    "InteractionState",
+    "Loc"
+   ],
+   "usedBy": [
+    "NPC"
+   ]
+  },
+  "ClassicManager": {
+   "desc": "Classic mode: a relaxed mode with no score and no time pressure.",
+   "path": "Assets/Scripts/ClassicManager.cs",
+   "uses": [
+    "ErrandAssigner",
+    "ErrandData",
+    "IncidentData",
+    "IncidentManager",
+    "Loc",
+    "NpcRegistry",
+    "QuestManager",
+    "SaveSystem",
+    "TimeManager",
+    "TimeOfDayData",
+    "Toast",
+    "TownspeopleData",
+    "WorldClock"
+   ],
+   "usedBy": [
+    "GameHud",
+    "IncidentPoolTool",
+    "ModeSelectPoint",
+    "ModeSelectUI",
+    "NPC"
+   ]
+  },
+  "ItemData": {
+   "desc": "One item type (egg, coins, shopping list, ...), made as an asset:",
+   "path": "Assets/Scripts/ItemData.cs",
+   "uses": [],
+   "usedBy": [
+    "DebugPanel",
+    "InventoryManager",
+    "InventoryRow",
+    "ShopItem",
+    "ShoppingMemo"
+   ]
+  },
+  "Loc": {
+   "desc": "Translates player-facing text: Loc.T(text) / Loc.F(format) with the English text as key; [GameText] marks fields.",
+   "path": "Assets/Scripts/Loc.cs",
+   "uses": [],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "DialogBox",
+    "Door",
+    "ErrandOfferPanel",
+    "GameHud",
+    "GameTextCollector",
+    "IncidentManager",
+    "InteractionPrompt",
+    "InventoryRow",
+    "LocalizeText",
+    "LooseDog",
+    "ModeSelectUI",
+    "QuestManager",
+    "SavePoint",
+    "ShopItem",
+    "ShoppingMemo",
+    "SpeechBubble",
+    "TimeManager",
+    "TimeOfDayData",
+    "WorldClock"
+   ]
+  },
+  "LanguageToggle": {
+   "desc": "EN | JP switch. Hook the two buttons' OnClick to ChooseEnglish / ChooseJapanese.",
+   "path": "Assets/Scripts/LanguageToggle.cs",
+   "uses": [
+    "LanguageSetting"
+   ],
+   "usedBy": []
+  },
+  "IncidentEffects": {
+   "desc": "On the Player: slows them down while an incident with a Player Speed Factor is active (e.g. rain),",
+   "path": "Assets/Scripts/IncidentEffects.cs",
+   "uses": [
+    "ChallengeManager",
+    "IncidentManager",
+    "PlayerMovement",
+    "QuestManager"
+   ],
+   "usedBy": []
+  },
+  "GameHud": {
+   "desc": "Top-right HUD: timer card, navigation arrow + errand card, incident \"!\" card.",
+   "path": "Assets/Scripts/GameHud.cs",
+   "uses": [
+    "ChallengeManager",
+    "ClassicManager",
+    "ErrandData",
+    "IncidentManager",
+    "Loc",
+    "NavTarget",
+    "NpcRegistry",
+    "PlayerMovement",
+    "QuestManager",
+    "RoomArea",
+    "TimeManager",
+    "WorldClock"
+   ],
+   "usedBy": []
+  },
+  "SpeechBubble": {
+   "desc": "Speech bubble over an NPC's head for short idle lines.",
+   "path": "Assets/Scripts/SpeechBubble.cs",
+   "uses": [
+    "Loc",
+    "PlayerMovement"
+   ],
+   "usedBy": [
+    "ErrandSpot",
+    "NPC"
+   ]
+  },
+  "ModeSelectUI": {
+   "desc": "The mode menu opened by a ModeSelectPoint.",
+   "path": "Assets/Scripts/ModeSelectUI.cs",
+   "uses": [
+    "ChallengeManager",
+    "ClassicManager",
+    "InteractionState",
+    "Loc",
+    "SaveData",
+    "SaveSystem",
+    "TimeManager",
+    "Toast"
+   ],
+   "usedBy": [
+    "ModeSelectPoint"
+   ]
+  },
+  "MainMenu": {
+   "desc": "Main menu: Start (enters town in free mode), How to Play, Quit, the challenge best score",
+   "path": "Assets/Scripts/MainMenu.cs",
+   "uses": [
+    "ChallengeManager",
+    "SaveSystem"
+   ],
+   "usedBy": []
+  },
+  "InventoryRow": {
+   "desc": "One line in the inventory list: icon, name, count. Lives on the row prefab.",
+   "path": "Assets/Scripts/InventoryRow.cs",
+   "uses": [
+    "ItemData",
+    "Loc"
+   ],
+   "usedBy": [
+    "InventoryUI"
+   ]
+  },
+  "ShopItem": {
+   "desc": "A shelf or counter where the player takes an item for a shopping list (eggs, milk, bread, ...).",
+   "path": "Assets/Scripts/ShopItem.cs",
+   "uses": [
+    "InteractionPrompt",
+    "InteractionState",
+    "ItemData",
+    "Loc",
+    "PlayerMovement",
+    "QuestManager"
+   ],
+   "usedBy": [
+    "RoomRestyler",
+    "UmbrellaStandPlacer"
+   ]
+  },
+  "ErrandSpot": {
+   "desc": "A place the player can interact with to complete an errand step (shelf, mailbox, counter, ...).",
+   "path": "Assets/Scripts/ErrandSpot.cs",
+   "uses": [
+    "InteractionPrompt",
+    "InteractionState",
+    "PlayerMovement",
+    "QuestManager",
+    "SpeechBubble"
+   ],
+   "usedBy": [
+    "InteriorBuilder",
+    "RoomRestyler",
+    "TownLayoutImporter"
+   ]
+  },
+  "PeriodBanner": {
+   "desc": "Full-screen title card between rounds (\"Day 1 \u00b7 Morning\", \"Perfect! 2/2\").",
+   "path": "Assets/Scripts/PeriodBanner.cs",
+   "uses": [
+    "InteractionState"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "TimeManager",
+    "WorldClock"
+   ]
+  },
+  "WorldClock": {
+   "desc": "",
+   "path": "Assets/Scripts/WorldClock.cs",
+   "uses": [
+    "ChallengeManager",
+    "InteractionState",
+    "Loc",
+    "PeriodBanner",
+    "QuestManager",
+    "TimeManager",
+    "TimeOfDayData",
+    "Toast"
+   ],
+   "usedBy": [
+    "Bed",
+    "ChallengeManager",
+    "ClassicManager",
+    "DebugPanel",
+    "GameHud",
+    "NPC",
+    "QuestManager",
+    "TimeManager"
+   ]
+  },
+  "ErrandData": {
+   "desc": "Otsukai = main errand from family (star marker). Request = side errand from people in town (\"!\").",
+   "path": "Assets/Scripts/ErrandData.cs",
+   "uses": [],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "DayData",
+    "DebugPanel",
+    "ErrandAssigner",
+    "ErrandOfferPanel",
+    "GameHud",
+    "IncidentData",
+    "IncidentManager",
+    "NPC",
+    "QuestManager",
+    "ShoppingMemo"
+   ]
+  },
+  "IncidentTarget": {
+   "desc": "Something in the scene that changes while an incident is active.",
+   "path": "Assets/Scripts/IncidentTarget.cs",
+   "uses": [
+    "IncidentManager"
+   ],
+   "usedBy": [
+    "LooseDogPlacer",
+    "RainOverlayPlacer",
+    "RoadWorksPlacer"
+   ]
+  },
+  "LocalizeText": {
+   "desc": "Put this on a fixed label (Paused, Resume, Yes, No, ...). The English text typed in the",
+   "path": "Assets/Scripts/LocalizeText.cs",
+   "uses": [
+    "Loc"
+   ],
+   "usedBy": [
+    "GameTextCollector"
+   ]
+  },
+  "IncidentData": {
+   "desc": "One kind of unexpected event (road closed, shop busy, ...), made as an asset:",
+   "path": "Assets/Scripts/IncidentData.cs",
+   "uses": [
+    "ErrandData"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "DayData",
+    "DebugPanel",
+    "IncidentManager",
+    "IncidentPoolTool",
+    "TimeManager"
+   ]
+  },
+  "PlayerMovement": {
+   "desc": "Walks the player (WASD / arrows); slowed by StairZone and incidents.",
+   "path": "Assets/Scripts/PlayerMovement.cs",
+   "uses": [
+    "InteractionState"
+   ],
+   "usedBy": [
+    "Bed",
+    "ChallengeManager",
+    "Door",
+    "ErrandSpot",
+    "Follower",
+    "GameHud",
+    "IncidentEffects",
+    "InteractionPrompt",
+    "LooseDog",
+    "ModeSelectPoint",
+    "NPC",
+    "NavTarget",
+    "SavePoint",
+    "SaveSystem",
+    "SceneRoomMover",
+    "SceneTransition",
+    "ShopItem",
+    "SpeechBubble",
+    "StairZone",
+    "TempSprites"
+   ]
+  },
+  "PauseMenu": {
+   "desc": "Pause menu: Esc pauses the game (time stops, the player is locked) and shows a panel with",
+   "path": "Assets/Scripts/PauseMenu.cs",
+   "uses": [
+    "GameSession",
+    "InteractionState",
+    "SaveSystem"
+   ],
+   "usedBy": []
+  },
+  "NPC": {
+   "desc": "A person in town or at home: talks, gives errands (otsukai / requests), waits for an errand step.",
+   "path": "Assets/Scripts/NPC.cs",
+   "uses": [
+    "ChallengeManager",
+    "ClassicManager",
+    "DialogBox",
+    "ErrandData",
+    "ErrandOfferPanel",
+    "Follower",
+    "GameFlags",
+    "InteractionPrompt",
+    "InteractionState",
+    "NpcRegistry",
+    "PlayerMovement",
+    "QuestManager",
+    "SpeechBubble",
+    "Toast",
+    "TownspeopleData",
+    "WorldClock"
+   ],
+   "usedBy": [
+    "FamilyData",
+    "FamilyPlacer",
+    "Follower",
+    "TempSprites",
+    "TownspeoplePlacer"
+   ]
+  },
+  "QuestManager": {
+   "desc": "Runs the errands: which are active, their steps, giving and finishing them, items they need.",
+   "path": "Assets/Scripts/QuestManager.cs",
+   "uses": [
+    "ErrandData",
+    "GameFlags",
+    "IncidentManager",
+    "InteractionState",
+    "InventoryManager",
+    "Loc",
+    "NpcRegistry",
+    "SaveData",
+    "TownspeopleData",
+    "WorldClock"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "DebugPanel",
+    "ErrandSpot",
+    "Follower",
+    "GameHud",
+    "IncidentEffects",
+    "InventoryUI",
+    "NPC",
+    "NpcRegistry",
+    "SavePoint",
+    "SaveSystem",
+    "ShopItem",
+    "ShoppingMemo",
+    "TimeManager",
+    "WorldClock"
+   ]
+  },
+  "DebugPanel": {
+   "desc": "Developer-only panel for testing (P). Jump to any day/period, change the timer,",
+   "path": "Assets/Scripts/DebugPanel.cs",
+   "uses": [
+    "ChallengeManager",
+    "DayData",
+    "ErrandData",
+    "GameFlags",
+    "IncidentData",
+    "IncidentManager",
+    "InteractionState",
+    "InventoryManager",
+    "ItemData",
+    "QuestManager",
+    "SaveSystem",
+    "StoryData",
+    "TimeManager",
+    "Toast",
+    "WorldClock"
+   ],
+   "usedBy": []
+  },
+  "NpcRegistry": {
+   "desc": "Family = gives otsukai (main errands, a star above the head).",
+   "path": "Assets/Scripts/NpcRegistry.cs",
+   "uses": [
+    "NavTarget",
+    "QuestManager",
+    "TownspeopleData"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "FamilyPlacer",
+    "GameHud",
+    "NPC",
+    "QuestManager",
+    "TownGroundPainter",
+    "TownspeoplePlacer"
+   ]
+  },
+  "GameFlags": {
+   "desc": "Story flags: simple \"name -> number\" values (0 = off). Examples: \"MetGrandma\" = 1, \"BridgeRepairs\" = 2.",
+   "path": "Assets/Scripts/GameFlags.cs",
+   "uses": [],
+   "usedBy": [
+    "DebugPanel",
+    "GameSession",
+    "NPC",
+    "QuestManager",
+    "SaveSystem",
+    "StaticReset",
+    "TimeManager"
+   ]
+  },
+  "ShoppingMemo": {
+   "desc": "The shopping memo: a note-paper panel (Tab) listing what the current errand needs.",
+   "path": "Assets/Scripts/ShoppingMemo.cs",
+   "uses": [
+    "ErrandData",
+    "InteractionState",
+    "ItemData",
+    "Loc",
+    "QuestManager"
+   ],
+   "usedBy": []
+  },
+  "SavePoint": {
+   "desc": "A checkpoint the player can use to save (bed, desk, ...). Only works in story mode.",
+   "path": "Assets/Scripts/SavePoint.cs",
+   "uses": [
+    "InteractionPrompt",
+    "InteractionState",
+    "Loc",
+    "PlayerMovement",
+    "QuestManager",
+    "SaveSystem",
+    "TimeManager",
+    "Toast"
+   ],
+   "usedBy": []
+  },
+  "IncidentManager": {
+   "desc": "Which incidents are happening right now (rain, road works, closed shop, loose dog).",
+   "path": "Assets/Scripts/IncidentManager.cs",
+   "uses": [
+    "ErrandData",
+    "IncidentData",
+    "Loc",
+    "Toast"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "DebugPanel",
+    "Door",
+    "GameHud",
+    "GameSession",
+    "IncidentEffects",
+    "IncidentTarget",
+    "QuestManager",
+    "StaticReset",
+    "TimeManager"
+   ]
+  },
+  "ChallengeManager": {
+   "desc": "Challenge mode: endless random days on the shared WorldClock.",
+   "path": "Assets/Scripts/ChallengeManager.cs",
+   "uses": [
+    "ErrandAssigner",
+    "ErrandData",
+    "IncidentData",
+    "IncidentManager",
+    "InteractionState",
+    "Loc",
+    "NavTarget",
+    "NpcRegistry",
+    "PeriodBanner",
+    "PlayerMovement",
+    "QuestManager",
+    "RoomArea",
+    "SaveSystem",
+    "TimeManager",
+    "TimeOfDayData",
+    "Toast",
+    "TownspeopleData",
+    "WorldClock"
+   ],
+   "usedBy": [
+    "DebugPanel",
+    "GameHud",
+    "IncidentEffects",
+    "IncidentPoolTool",
+    "MainMenu",
+    "ModeSelectPoint",
+    "ModeSelectUI",
+    "NPC",
+    "WorldClock"
+   ]
+  },
+  "StairZone": {
+   "desc": "Stairs (e.g. up to the school hill): the player walks slower while inside this zone.",
+   "path": "Assets/Scripts/StairZone.cs",
+   "uses": [
+    "PlayerMovement"
+   ],
+   "usedBy": []
+  },
+  "TownBuilding": {
+   "desc": "Placeholder for a building of the town layout (made by Otsukai > Town > Import Layout CSV).",
+   "path": "Assets/Scripts/TownBuilding.cs",
+   "uses": [],
+   "usedBy": [
+    "TownLayoutImporter",
+    "TownSpritePlacer"
+   ]
+  },
+  "Bed": {
+   "desc": "A bed. Free, classic and challenge mode: sleep here at night to start the next day (see WorldClock).",
+   "path": "Assets/Scripts/Bed.cs",
+   "uses": [
+    "InteractionPrompt",
+    "InteractionState",
+    "PlayerMovement",
+    "TimeManager",
+    "WorldClock"
+   ],
+   "usedBy": [
+    "RoomRestyler"
+   ]
+  },
+  "InteractionState": {
+   "desc": "",
+   "path": "Assets/Scripts/InteractionState.cs",
+   "uses": [],
+   "usedBy": [
+    "Bed",
+    "ChallengeManager",
+    "DebugPanel",
+    "Door",
+    "ErrandOfferPanel",
+    "ErrandSpot",
+    "GameSession",
+    "InventoryUI",
+    "ModeSelectPoint",
+    "ModeSelectUI",
+    "NPC",
+    "PauseMenu",
+    "PeriodBanner",
+    "PlayerMovement",
+    "QuestManager",
+    "SavePoint",
+    "SaveSystem",
+    "SceneTransition",
+    "ShopItem",
+    "ShoppingMemo",
+    "StaticReset",
+    "TimeManager",
+    "WorldClock"
+   ]
+  },
+  "InventoryManager": {
+   "desc": "The bag: which items the player carries and how many.",
+   "path": "Assets/Scripts/InventoryManager.cs",
+   "uses": [
+    "ItemData"
+   ],
+   "usedBy": [
+    "DebugPanel",
+    "InventoryUI",
+    "QuestManager"
+   ]
+  },
+  "NavTarget": {
+   "desc": "Marks an object the HUD arrow can point to. Give objects the same id in different scenes",
+   "path": "Assets/Scripts/NavTarget.cs",
+   "uses": [
+    "PlayerMovement",
+    "RoomArea"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "FamilyPlacer",
+    "GameHud",
+    "InteriorBuilder",
+    "NpcRegistry",
+    "SaveSystem",
+    "SceneRoomMover",
+    "SceneTransition",
+    "TownLayoutImporter",
+    "TownspeoplePlacer"
+   ]
+  },
+  "FamilyData": {
+   "desc": "The player's family at home (Assets/Data/Family.asset): small talk by time of day, sprites, and members that may",
+   "path": "Assets/Scripts/FamilyData.cs",
+   "uses": [
+    "NPC"
+   ],
+   "usedBy": [
+    "FamilyPlacer"
+   ]
+  },
+  "Toast": {
+   "desc": "Short pop-up message on screen (\"Saved\", \"Got Egg\", ...). Call Toast.Show(\"text\") from any script.",
+   "path": "Assets/Scripts/Toast.cs",
+   "uses": [],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "DebugPanel",
+    "Door",
+    "IncidentManager",
+    "LooseDog",
+    "ModeSelectUI",
+    "NPC",
+    "SavePoint",
+    "TimeManager",
+    "WorldClock"
+   ]
+  },
+  "Follower": {
+   "desc": "Walks after the player while a running errand has this as its companion (ErrandData > Companion Id):",
+   "path": "Assets/Scripts/Follower.cs",
+   "uses": [
+    "FollowTrail",
+    "NPC",
+    "PlayerMovement",
+    "QuestManager"
+   ],
+   "usedBy": [
+    "NPC"
+   ]
+  },
+  "SaveData": {
+   "desc": "Everything written to the save file. Add new fields at the bottom and raise SaveSystem.CurrentVersion",
+   "path": "Assets/Scripts/SaveData.cs",
+   "uses": [
+    "TimeManager"
+   ],
+   "usedBy": [
+    "ModeSelectUI",
+    "QuestManager",
+    "SaveSystem",
+    "TimeManager"
+   ]
+  },
+  "InteriorPlan": {
+   "desc": "Which buildings get a room, with which layout. Made as an asset: Create > Otsukai > Interior Plan.",
+   "path": "Assets/Scripts/InteriorPlan.cs",
+   "uses": [],
+   "usedBy": [
+    "InteriorBuilder"
+   ]
+  },
+  "StaticReset": {
+   "desc": "Resets static values every time Play starts.",
+   "path": "Assets/Scripts/StaticReset.cs",
+   "uses": [
+    "GameFlags",
+    "IncidentManager",
+    "InteractionState"
+   ],
+   "usedBy": []
+  },
+  "RoomArea": {
+   "desc": "A room built inside the town scene (far outside the map). While the player is in it, the camera uses",
+   "path": "Assets/Scripts/RoomArea.cs",
+   "uses": [
+    "CameraFoll",
+    "Door"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "GameHud",
+    "InteriorBuilder",
+    "NavTarget",
+    "SaveSystem",
+    "SceneRoomMover",
+    "SceneTransition"
+   ]
+  },
+  "TimeManager": {
+   "desc": "",
+   "path": "Assets/Scripts/TimeManager.cs",
+   "uses": [
+    "DayData",
+    "GameFlags",
+    "IncidentData",
+    "IncidentManager",
+    "InteractionState",
+    "Loc",
+    "PeriodBanner",
+    "QuestManager",
+    "SaveData",
+    "SaveSystem",
+    "StoryData",
+    "Toast",
+    "WorldClock"
+   ],
+   "usedBy": [
+    "Bed",
+    "ChallengeManager",
+    "ClassicManager",
+    "DebugPanel",
+    "GameHud",
+    "ModeSelectPoint",
+    "ModeSelectUI",
+    "SaveData",
+    "SavePoint",
+    "SaveSystem",
+    "WorldClock"
+   ]
+  },
+  "StoryData": {
+   "desc": "The story mode: the days in order. Right-click in the Project window > Create > Otsukai > Story.",
+   "path": "Assets/Scripts/StoryData.cs",
+   "uses": [
+    "DayData"
+   ],
+   "usedBy": [
+    "DebugPanel",
+    "TimeManager"
+   ]
+  },
+  "ModeSelectPoint": {
+   "desc": "Object in town for choosing a mode. Needs a Collider2D with Is Trigger ticked.",
+   "path": "Assets/Scripts/ModeSelectPoint.cs",
+   "uses": [
+    "ChallengeManager",
+    "ClassicManager",
+    "InteractionPrompt",
+    "InteractionState",
+    "ModeSelectUI",
+    "PlayerMovement",
+    "TimeManager"
+   ],
+   "usedBy": [
+    "TownSpritePlacer"
+   ]
+  },
+  "TownspeopleData": {
+   "desc": "The people who live in town and give requests (\"!\"), made as one asset (Assets/Data/Townspeople.asset).",
+   "path": "Assets/Scripts/TownspeopleData.cs",
+   "uses": [],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "NPC",
+    "NpcRegistry",
+    "QuestManager",
+    "TownspeoplePlacer"
+   ]
+  },
+  "TimeOfDayData": {
+   "desc": "The parts of a day (Morning, Afternoon, Evening, Night) and the hour each one starts.",
+   "path": "Assets/Scripts/TimeOfDayData.cs",
+   "uses": [
+    "Loc"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "WorldClock"
+   ]
+  },
+  "FollowTrail": {
+   "desc": "The path the player walked, so a Follower walks the same way (pure data, tested).",
+   "path": "Assets/Scripts/FollowTrail.cs",
+   "uses": [],
+   "usedBy": [
+    "Follower"
+   ]
+  },
+  "DialogBox": {
+   "desc": "The dialogue box at the bottom: name, lines, [E] Next.",
+   "path": "Assets/Scripts/DialogBox.cs",
+   "uses": [
+    "Loc"
+   ],
+   "usedBy": [
+    "NPC"
+   ]
+  },
+  "LooseDog": {
+   "desc": "A loose dog (incident \"LooseDog\"). Put it on the dog's root (Collider2D with Is Trigger + child Visual) and switch",
+   "path": "Assets/Scripts/LooseDog.cs",
+   "uses": [
+    "Loc",
+    "PlayerMovement",
+    "Toast"
+   ],
+   "usedBy": [
+    "LooseDogPlacer",
+    "TempSprites"
+   ]
+  },
+  "SaveSystem": {
+   "desc": "Saves and loads the game to one JSON file. Call Save() from checkpoints (SavePoint),",
+   "path": "Assets/Scripts/SaveSystem.cs",
+   "uses": [
+    "GameFlags",
+    "InteractionState",
+    "NavTarget",
+    "PlayerMovement",
+    "QuestManager",
+    "RoomArea",
+    "SaveData",
+    "SceneTransition",
+    "TimeManager"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager",
+    "DebugPanel",
+    "GameSession",
+    "MainMenu",
+    "ModeSelectUI",
+    "PauseMenu",
+    "SavePoint",
+    "TimeManager"
+   ]
+  },
+  "Door": {
+   "desc": "A door: fades and puts the player at '<id>/In' or '<id>/Out' in the same scene. Can be closed by an incident.",
+   "path": "Assets/Scripts/Door.cs",
+   "uses": [
+    "IncidentManager",
+    "InteractionPrompt",
+    "InteractionState",
+    "Loc",
+    "PlayerMovement",
+    "SceneTransition",
+    "Toast"
+   ],
+   "usedBy": [
+    "InteriorBuilder",
+    "RoomArea",
+    "SceneRoomMover",
+    "TownLayoutImporter",
+    "UmbrellaStandPlacer"
+   ]
+  },
+  "InteractionPrompt": {
+   "desc": "The \"[E] ...\" label above things the player can use.",
+   "path": "Assets/Scripts/InteractionPrompt.cs",
+   "uses": [
+    "Loc",
+    "PlayerMovement"
+   ],
+   "usedBy": [
+    "Bed",
+    "Door",
+    "ErrandSpot",
+    "ModeSelectPoint",
+    "NPC",
+    "SavePoint",
+    "ShopItem"
+   ]
+  },
+  "ErrandAssigner": {
+   "desc": "Hands errands to NPCs for classic and challenge mode, following each errand's Allowed Givers.",
+   "path": "Assets/Scripts/ErrandAssigner.cs",
+   "uses": [
+    "ErrandData"
+   ],
+   "usedBy": [
+    "ChallengeManager",
+    "ClassicManager"
+   ]
+  },
+  "GameSession": {
+   "desc": "Ends the running game so the main menu starts clean: destroys every object kept alive",
+   "path": "Assets/Scripts/GameSession.cs",
+   "uses": [
+    "GameFlags",
+    "IncidentManager",
+    "InteractionState",
+    "SaveSystem"
+   ],
+   "usedBy": [
+    "PauseMenu"
+   ]
+  },
+  "InventoryUI": {
+   "desc": "Side inventory list, opened and closed with a key (I by default) or a button.",
+   "path": "Assets/Scripts/InventoryUI.cs",
+   "uses": [
+    "InteractionState",
+    "InventoryManager",
+    "InventoryRow",
+    "QuestManager"
+   ],
+   "usedBy": []
+  },
+  "CameraFoll": {
+   "desc": "Camera follows the player inside the map or the current room (file CameraFoll.cs).",
+   "path": "Assets/Scripts/CameraFoll.cs",
+   "uses": [],
+   "usedBy": [
+    "RoomArea",
+    "SceneRoomMover"
+   ]
+  },
+  "LanguageSetting": {
+   "desc": "",
+   "path": "Assets/Scripts/LanguageSetting.cs",
+   "uses": [],
+   "usedBy": [
+    "LanguageToggle"
+   ]
+  },
+  "DayData": {
+   "desc": "",
+   "path": "Assets/Scripts/DayData.cs",
+   "uses": [
+    "ErrandData",
+    "IncidentData"
+   ],
+   "usedBy": [
+    "DebugPanel",
+    "StoryData",
+    "TimeManager"
+   ]
+  },
+  "SceneTransition": {
+   "desc": "Black fade, and moves the player to a NavTarget spawn point (doors).",
+   "path": "Assets/Scripts/SceneTransition.cs",
+   "uses": [
+    "InteractionState",
+    "NavTarget",
+    "PlayerMovement",
+    "RoomArea"
+   ],
+   "usedBy": [
+    "Door",
+    "SaveSystem"
+   ]
+  },
+  "FloorFitter": {
+   "desc": "Otsukai > Tools > Fit Floor To Walls: for an interior scene (House, Supermarket, ...).",
+   "path": "Assets/Scripts/Editor/FloorFitter.cs",
+   "uses": [],
+   "usedBy": []
+  },
+  "TownLayoutImporter": {
+   "desc": "Otsukai > Town > Import Layout CSV: reads Design/town-v2/Town_Map_v2.csv (made by town_map.py) and puts,",
+   "path": "Assets/Scripts/Editor/TownLayoutImporter.cs",
+   "uses": [
+    "Door",
+    "ErrandSpot",
+    "NavTarget",
+    "TownBuilding"
+   ],
+   "usedBy": []
+  },
+  "GameTextCollector": {
+   "desc": "Editor tools for the \"Game\" string table (menu: Otsukai > Localization).",
+   "path": "Assets/Scripts/Editor/GameTextCollector.cs",
+   "uses": [
+    "Loc",
+    "LocalizeText"
+   ],
+   "usedBy": []
+  },
+  "BuildingSpriteImporter": {
+   "desc": "Import settings for the blockout sprites in Assets/Art/Buildings and Assets/Art/Interior (Design/sprites/buildings.js)",
+   "path": "Assets/Scripts/Editor/BuildingSpriteImporter.cs",
+   "uses": [],
+   "usedBy": []
+  },
+  "RootVisualConverter": {
+   "desc": "Otsukai > Tools > Convert To Root + Visual: turns the selected props into the project's object structure",
+   "path": "Assets/Scripts/Editor/RootVisualConverter.cs",
+   "uses": [],
+   "usedBy": []
+  },
+  "InteriorBuilder": {
+   "desc": "Otsukai > Town > Build Interiors: builds one blockout room per entry of Assets/Data/InteriorPlan.asset,",
+   "path": "Assets/Scripts/Editor/InteriorBuilder.cs",
+   "uses": [
+    "Door",
+    "ErrandSpot",
+    "InteriorPlan",
+    "NavTarget",
+    "RoomArea"
+   ],
+   "usedBy": [
+    "RoomRestyler",
+    "TownSpritePlacer"
+   ]
+  },
+  "TownspeoplePlacer": {
+   "desc": "Otsukai > Town > Place Townspeople: one NPC per entry of the TownspeopleData asset (Assets/Data/Townspeople.asset),",
+   "path": "Assets/Scripts/Editor/TownspeoplePlacer.cs",
+   "uses": [
+    "NPC",
+    "NavTarget",
+    "NpcRegistry",
+    "TempSprites",
+    "TownspeopleData"
+   ],
+   "usedBy": []
+  },
+  "IncidentPoolTool": {
+   "desc": "Otsukai > Town > Fill Incident Pool: ChallengeManager > Incident Pool gets every IncidentData asset in the project",
+   "path": "Assets/Scripts/Editor/IncidentPoolTool.cs",
+   "uses": [
+    "ChallengeManager",
+    "ClassicManager",
+    "IncidentData"
+   ],
+   "usedBy": [
+    "LooseDogPlacer",
+    "RainOverlayPlacer",
+    "RoadWorksPlacer"
+   ]
+  },
+  "FamilyPlacer": {
+   "desc": "Otsukai > Town > Place Family: applies Assets/Data/Family.asset to the family NPCs in the open scene (matched by",
+   "path": "Assets/Scripts/Editor/FamilyPlacer.cs",
+   "uses": [
+    "FamilyData",
+    "NPC",
+    "NavTarget",
+    "NpcRegistry",
+    "TempSprites"
+   ],
+   "usedBy": []
+  },
+  "RoomRestyler": {
+   "desc": "Otsukai > Town > Restyle Home And Supermarket: gives the two rooms moved in from their old scenes",
+   "path": "Assets/Scripts/Editor/RoomRestyler.cs",
+   "uses": [
+    "Bed",
+    "ErrandSpot",
+    "InteriorBuilder",
+    "ShopItem"
+   ],
+   "usedBy": []
+  },
+  "TownSpritePlacer": {
+   "desc": "Otsukai > Town > Place Building Sprites: puts the blockout sprites from Assets/Art/Buildings onto the",
+   "path": "Assets/Scripts/Editor/TownSpritePlacer.cs",
+   "uses": [
+    "InteriorBuilder",
+    "ModeSelectPoint",
+    "TownBuilding"
+   ],
+   "usedBy": []
+  },
+  "TownGroundPainter": {
+   "desc": "Otsukai > Town > Paint Ground And Roads: paints the \"Ground\" and \"Road\" tilemaps of the open scene from",
+   "path": "Assets/Scripts/Editor/TownGroundPainter.cs",
+   "uses": [
+    "NpcRegistry"
+   ],
+   "usedBy": []
+  },
+  "SceneRoomMover": {
+   "desc": "Otsukai > Town > Move House And Supermarket Into Town: copies what is inside the House and Supermarket scenes",
+   "path": "Assets/Scripts/Editor/SceneRoomMover.cs",
+   "uses": [
+    "CameraFoll",
+    "Door",
+    "NavTarget",
+    "PlayerMovement",
+    "RoomArea"
+   ],
+   "usedBy": []
+  },
+  "UmbrellaStandPlacer": {
+   "desc": "Otsukai > Town > Place Umbrella Stand: an umbrella stand inside the player's house, next to the exit door",
+   "path": "Assets/Scripts/Editor/UmbrellaStandPlacer.cs",
+   "uses": [
+    "Door",
+    "ShopItem"
+   ],
+   "usedBy": []
+  },
+  "RainOverlayPlacer": {
+   "desc": "Otsukai > Town > Place Rain Overlay: a grey-blue see-through Image over the whole screen while it rains.",
+   "path": "Assets/Scripts/Editor/RainOverlayPlacer.cs",
+   "uses": [
+    "IncidentPoolTool",
+    "IncidentTarget"
+   ],
+   "usedBy": []
+  },
+  "TempSprites": {
+   "desc": "Temporary sprites from Design/sprites/placeholders.js (Assets/Art/TempSprites), by naming convention:",
+   "path": "Assets/Scripts/Editor/TempSprites.cs",
+   "uses": [
+    "LooseDog",
+    "NPC",
+    "PlayerMovement"
+   ],
+   "usedBy": [
+    "FamilyPlacer",
+    "TownspeoplePlacer"
+   ]
+  },
+  "RoadWorksPlacer": {
+   "desc": "Otsukai > Town > Place Road Works: builds the RoadWorks incident from Design/town-v2/Town_Map_v2_roadworks.csv",
+   "path": "Assets/Scripts/Editor/RoadWorksPlacer.cs",
+   "uses": [
+    "IncidentPoolTool",
+    "IncidentTarget"
+   ],
+   "usedBy": []
+  },
+  "LooseDogPlacer": {
+   "desc": "Otsukai > Town > Place Loose Dog: builds the LooseDog incident from Design/town-v2/Town_Map_v2_dogspawns.csv",
+   "path": "Assets/Scripts/Editor/LooseDogPlacer.cs",
+   "uses": [
+    "IncidentPoolTool",
+    "IncidentTarget",
+    "LooseDog"
+   ],
+   "usedBy": []
+  }
+ }
+};
+const chips = {};
+const groupsEl = document.getElementById("groups");
+const detail = document.getElementById("detail");
+const colorOf = {};
+
+for (const g of DATA.groups) {
+  const box = document.createElement("section");
+  box.className = "group";
+  box.style.setProperty("--c", g.color);
+  box.innerHTML = `<h2>${g.name} <span style="color:var(--muted);font-weight:400">· ${g.scripts.length}</span></h2>`;
+  const wrap = document.createElement("div");
+  wrap.className = "chips";
+  for (const n of g.scripts) {
+    colorOf[n] = g.color;
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = n;
+    b.title = DATA.scripts[n].desc;
+    b.style.setProperty("--c", g.color);
+    b.onclick = () => pick(n);
+    chips[n] = b;
+    wrap.appendChild(b);
+  }
+  box.appendChild(wrap);
+  groupsEl.appendChild(box);
+}
+
+document.querySelectorAll(".flow .s").forEach(s => { if (DATA.scripts[s.textContent]) s.onclick = () => pick(s.textContent); });
+
+let current = null;
+function pick(n) {
+  if (current === n) { current = null; reset(); return; }
+  current = n;
+  const s = DATA.scripts[n];
+  document.body.classList.add("picked");
+  for (const [k, c] of Object.entries(chips)) {
+    const u = s.uses.includes(k), b = s.usedBy.includes(k);
+    c.className = "chip" + (k === n ? " sel" : u && b ? " both" : u ? " uses" : b ? " usedby" : "");
+  }
+  const list = (arr) => arr.length ? `<ul>${arr.map(x => `<li data-n="${x}">${x}</li>`).join("")}</ul>` : `<p class="empty">none</p>`;
+  detail.innerHTML = `<h3>${n}</h3><div class="path">${s.path}</div><p class="desc">${escapeHtml(s.desc)}</p>
+    <h4><span class="dot" style="background:var(--uses)"></span>Uses (${s.uses.length})</h4>${list(s.uses)}
+    <h4><span class="dot" style="background:var(--usedby)"></span>Used by (${s.usedBy.length})</h4>${list(s.usedBy)}
+    <p class="empty" style="margin-top:12px;font-size:12px">Click the name again to clear.</p>`;
+  detail.querySelectorAll("li").forEach(li => li.onclick = () => pick(li.dataset.n));
+  chips[n].scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function reset() {
+  document.body.classList.remove("picked");
+  for (const c of Object.values(chips)) c.className = "chip";
+  detail.innerHTML = `<h3>Pick a script</h3><p class="desc">Click any name on the left (or in the boxes above) to see what it does and how it connects.</p>`;
+}
+function escapeHtml(t) { return t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && current) { current = null; reset(); } });
+</script>
+</body>
+</html>
