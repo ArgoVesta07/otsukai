@@ -41,13 +41,13 @@ public class ClassicManager : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float nightOfferChance = 0.5f;
     [SerializeField] int nightOffersMax = 1;
 
-    [Header("Text")]
-    [Tooltip("Banner when classic mode starts. {0} = day phase.")]
     [Header("Weather (mood only: no slowdown in classic)")]
     [Tooltip("Incident rolled at every day phase change, e.g. Rain. Empty = none.")]
     [SerializeField] IncidentData weather;
     [SerializeField, Range(0f, 1f)] float weatherChancePerPhase = 0.25f;
 
+    [Header("Text")]
+    [Tooltip("Banner when classic mode starts. {0} = day phase.")]
     [GameText] [SerializeField] string startTitle = "Classic";
     [GameText] [SerializeField] string nextDayTitle = "Next day";
     [Tooltip("Pop-up when night starts with errands still running. {0} = how many.")]
