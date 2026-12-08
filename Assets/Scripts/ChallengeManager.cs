@@ -604,6 +604,7 @@ public class ChallengeManager : MonoBehaviour
             if (inc == null || !inc.allowInChallenge || inc.minDay > Day || inc.weight <= 0f) continue;
             if (IncidentManager.IsActive(inc.incidentId)) continue;
             if (BlocksRunningErrand(inc)) continue;   // never close a shop the player is heading to
+            if (PlayerInside(inc)) continue;          // or the one they are standing in
             options.Add(inc);
             total += inc.weight;
         }
@@ -632,6 +633,13 @@ public class ChallengeManager : MonoBehaviour
             if (inc.Blocks(e.data)) return true;
         }
         return false;
+    }
+
+    static bool PlayerInside(IncidentData inc)
+    {
+        PlayerMovement player = PlayerMovement.Current;
+        RoomArea room = player != null ? RoomArea.At(player.transform.position) : null;
+        return room != null && inc.Closes(room.PlaceId);
     }
 
     void TickIncidents(float dt)

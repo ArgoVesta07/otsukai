@@ -79,4 +79,4 @@ Challenge mode rolls one every 30 in-game minutes (chance 25% + 10%/day, max 2 a
 | ClosedCafe | coffee shop door won't open; NeighborCoffee not handed out | 90 s | 1 |
 | LooseDog | dog at one of the spawn points, chases within 4 tiles; touch = pushed 1.5 tiles + 0.75 s frozen | 60 s | 2 |
 
-A closed-shop incident never starts while a running errand goes to that shop.
+A closed-shop incident never starts while a running errand goes to that shop, or while the player is inside it.

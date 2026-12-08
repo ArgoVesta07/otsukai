@@ -31,6 +31,18 @@ public class RoomArea : MonoBehaviour
         }
     }
 
+    /// <summary>Errand target id of this room's building, read from its exit door ("Konbini/Out" -> "Konbini"),
+    /// or null.</summary>
+    public string PlaceId
+    {
+        get
+        {
+            Door d = Exit != null ? Exit.GetComponent<Door>() : null;
+            string t = d != null ? d.spawnAtTarget : null;
+            return t != null && t.EndsWith("/Out") ? t.Substring(0, t.Length - 4) : null;
+        }
+    }
+
     void OnEnable() => all.Add(this);
     void OnDisable() => all.Remove(this);
 
