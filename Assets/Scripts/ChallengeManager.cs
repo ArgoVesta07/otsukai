@@ -603,6 +603,7 @@ public class ChallengeManager : MonoBehaviour
         {
             if (inc == null || !inc.allowInChallenge || inc.minDay > Day || inc.weight <= 0f) continue;
             if (IncidentManager.IsActive(inc.incidentId)) continue;
+            if (BlocksRunningErrand(inc)) continue;   // never close a shop the player is heading to
             options.Add(inc);
             total += inc.weight;
         }
@@ -620,6 +621,17 @@ public class ChallengeManager : MonoBehaviour
         IncidentManager.Begin(pick);
         // Duration is in real seconds, like in story mode. 0 = until the day ends.
         incidentTimeLeft[pick.incidentId] = pick.duration > 0f ? pick.duration : float.MaxValue;
+    }
+
+    static bool BlocksRunningErrand(IncidentData inc)
+    {
+        QuestManager quest = QuestManager.Instance;
+        if (quest == null) return false;
+        foreach (ActiveErrand e in quest.Active)
+        {
+            if (inc.Blocks(e.data)) return true;
+        }
+        return false;
     }
 
     void TickIncidents(float dt)

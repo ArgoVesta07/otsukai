@@ -188,7 +188,7 @@ Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, po
 | Ms. Yamada / 山田さん | librarian | in front of the library (-30.5, 17.5) |
 | Ken / 健太 | high-school student | school hill path (22.5, 19.5) |
 
-Givers (decided: option B): `ErrandData.allowedGivers` (NPC ids; empty = anyone with the role), used by Classic and Challenge for requests and otsukai. Coffee → Tanaka, Medicine → Kimura, Cake → Suzuki + Neighbor, Flowers → Kimura + Neighbor, Letter → Yamada, Umbrella / Wallet → anyone. Texts: `Design/localization/Townspeople_v1_ja.csv`. Incidents: see `design/incidents-v1.md` (Rain + RoadWorks built; closed shop and loose dog wait for Oput).
+Givers (decided: option B): `ErrandData.allowedGivers` (NPC ids; empty = anyone with the role), used by Classic and Challenge for requests and otsukai. Coffee → Tanaka, Medicine → Kimura, Cake → Suzuki + Neighbor, Flowers → Kimura + Neighbor, Letter → Yamada, Umbrella / Wallet → anyone. Texts: `Design/localization/Townspeople_v1_ja.csv`. Incidents: see `design/incidents-v1.md` (all built). Everything in the game at a glance: `docs/content-summary.md`.
 
 ## 9. Planned content (Phase 2) — errand ideas
 

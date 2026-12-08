@@ -34,6 +34,26 @@ public static class IncidentManager
         return factor;
     }
 
+    /// <summary>True while an active incident closes this errand target id (e.g. a shop).</summary>
+    public static bool IsClosed(string targetId)
+    {
+        foreach (IncidentData data in active.Values)
+        {
+            if (data != null && data.Closes(targetId)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>True while an active incident closes a place this errand goes to.</summary>
+    public static bool Blocks(ErrandData errand)
+    {
+        foreach (IncidentData data in active.Values)
+        {
+            if (data != null && data.Blocks(errand)) return true;
+        }
+        return false;
+    }
+
     // Starts an incident from its asset (shows its start message)
     public static void Begin(IncidentData data, bool showMessage = true)
     {

@@ -17,6 +17,7 @@ MonoBehaviour:
   endsAtPhaseChange: 0
   playerSpeedFactor: 1
   counterItemId: 
+  closedTargetIds: []
   startMessage: Road works ahead!
   endMessage: The road works are done.
   allowInClassic: 1

@@ -17,6 +17,7 @@ MonoBehaviour:
   endsAtPhaseChange: 1
   playerSpeedFactor: 0.85
   counterItemId: Umbrella
+  closedTargetIds: []
   startMessage: It started to rain.
   endMessage: The rain stopped.
   allowInClassic: 1

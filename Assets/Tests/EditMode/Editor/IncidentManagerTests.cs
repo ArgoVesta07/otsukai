@@ -20,6 +20,15 @@ public class IncidentManagerTests
         IncidentManager.EndAll();
         Object.DestroyImmediate(rain);
         Object.DestroyImmediate(road);
+        TestErrands.DestroyAll();
+    }
+
+    static ErrandData Errand(params string[] targets)
+    {
+        ErrandData e = TestErrands.Make("Errand");
+        e.steps = new ErrandStep[targets.Length];
+        for (int i = 0; i < targets.Length; i++) e.steps[i] = new ErrandStep { targetId = targets[i] };
+        return e;
     }
 
     static IncidentData Make(string id, float speed, string counter)
@@ -76,5 +85,53 @@ public class IncidentManagerTests
         IncidentManager.End("Rain", false);
 
         Assert.AreEqual(1f, IncidentManager.PlayerSpeedFactor(id => false));
+    }
+
+    [Test]
+    public void IsClosed_ShopClosedWhileActive_True()
+    {
+        road.closedTargetIds = new[] { "Konbini" };
+        IncidentManager.Begin(road, false);
+
+        Assert.IsTrue(IncidentManager.IsClosed("Konbini"));
+        Assert.IsFalse(IncidentManager.IsClosed("Bakery"));
+    }
+
+    [Test]
+    public void IsClosed_AfterEnd_False()
+    {
+        road.closedTargetIds = new[] { "Konbini" };
+        IncidentManager.Begin(road, false);
+        IncidentManager.End("RoadWorks", false);
+
+        Assert.IsFalse(IncidentManager.IsClosed("Konbini"));
+    }
+
+    [Test]
+    public void Blocks_ErrandGoingToClosedShop_True()
+    {
+        road.closedTargetIds = new[] { "Konbini" };
+        IncidentManager.Begin(road, false);
+
+        Assert.IsTrue(IncidentManager.Blocks(Errand("Konbini", "Giver")));
+        Assert.IsFalse(IncidentManager.Blocks(Errand("Bakery", "Giver")));
+    }
+
+    [Test]
+    public void Blocks_NavTargetCounts_True()
+    {
+        road.closedTargetIds = new[] { "Cafe" };
+        ErrandData e = Errand("");
+        e.steps[0].navTargetId = "Cafe";
+
+        Assert.IsTrue(road.Blocks(e));
+    }
+
+    [Test]
+    public void Blocks_NoClosedTargets_False()
+    {
+        Assert.IsFalse(rain.Blocks(Errand("Konbini")));
+        Assert.IsFalse(rain.Closes(""));
+        Assert.IsFalse(rain.Blocks(null));
     }
 }

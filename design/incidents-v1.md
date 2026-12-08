@@ -1,7 +1,9 @@
 # Incidents v1 — design draft (waiting for Oput's decisions)
 
-Status: 2026-12-08. Oput decided Q1 (yes), Q2 (until the next phase), Q4 (c, road works). **Rain and RoadWorks are built**
-(waiting for the Unity test). Q3 (closed shops) and Q5 (dog) are still open, so those two are not built.
+Status: 2026-12-08. All of Q1–Q5 decided (Q1 yes, Q2 until next phase, Q3 Konbini/Bakery/Cafe, Q4 c = road works,
+Q5 knockback + stun OK). **All built** (Rain, RoadWorks, ClosedKonbini/Bakery/Cafe, LooseDog), waiting for the Unity test.
+Built differently from the draft: closed doors read `Door.spawnAtTarget` ("<id>/In") instead of a door/sign setup, and
+the dog picks its own spawn point (`LooseDog.spawnPoints`) instead of `IncidentTarget.pickOneAtRandom`.
 
 ## What exists today
 
