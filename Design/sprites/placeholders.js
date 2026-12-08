@@ -1,5 +1,5 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), five townspeople (1x2).
+// Player + family (Dad, Mom, GrandMother, Sibling options A/B/C, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), five townspeople (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/Placeholders/ (only after approval)
 const fs = require("fs");
@@ -99,6 +99,9 @@ function kid({ hair, top, bottom, hairStyle = "short", extras }) {
   b.pset(6, 13, [30, 25, 30]); b.pset(9, 13, [30, 25, 30]);                 // eyes
   b.rect(3, 7, 13, 10, hair[1]); b.rect(3, 7, 8, 8, hair[2]);
   if (hairStyle === "twintails") { b.rect(3, 10, 4, 13, hair[1]); b.rect(12, 10, 13, 13, hair[0]); b.rect(1, 9, 3, 15, hair[1]); b.rect(13, 9, 15, 15, hair[0]); }
+  else if (hairStyle === "bob") { b.rect(3, 10, 5, 16, hair[1]); b.rect(11, 10, 13, 16, hair[0]); b.rect(4, 9, 12, 11, hair[1]); }
+  else if (hairStyle === "sidetail") { b.rect(3, 10, 4, 13, hair[1]); b.rect(12, 10, 13, 13, hair[0]); b.rect(13, 8, 15, 10, [230, 90, 120]); b.rect(13, 10, 15, 17, hair[1]); b.rect(14, 17, 15, 19, hair[0]); }
+  else if (hairStyle === "bangs") { b.rect(3, 10, 4, 15, hair[1]); b.rect(12, 10, 13, 15, hair[0]); b.rect(4, 10, 12, 12, hair[1]); b.rect(6, 11, 7, 12, SKIN[1]); b.rect(9, 11, 10, 12, SKIN[1]); }
   else { b.rect(3, 10, 4, 13, hair[1]); b.rect(12, 10, 13, 13, hair[0]); }
   if (extras) extras(b);
   b.wall = 30;
@@ -125,12 +128,31 @@ const FAMILY = {
     top: ramp(3, 290, 0.3, [0.35, 0.58]), bottom: Object.assign(ramp(3, 230, 0.15, [0.22, 0.36]), { skirt: true }),
     extras: b => { b.rect(4, 26, 12, 29, ramp(3, 230, 0.15, [0.22, 0.36])[1]); },
   }),
-  // little sister: twin tails, yellow school hat, red randoseru straps
-  Sibling: () => kid({
-    hair: ramp(3, 20, 0.3, [0.12, 0.28]), hairStyle: "twintails",
-    top: ramp(3, 200, 0.2, [0.7, 0.9]), bottom: Object.assign(ramp(3, 340, 0.45, [0.4, 0.6]), { skirt: true }),
-    extras: b => { const hat = ramp(3, 52, 0.8, [0.5, 0.72]); b.rect(3, 6, 13, 9, hat[1]); b.rect(3, 6, 8, 7, hat[2]); b.rect(2, 9, 14, 10, hat[0]);
-                   b.rect(5, 18, 6, 23, [180, 40, 45]); b.rect(10, 18, 11, 23, [180, 40, 45]); },
+  // dad: short hair, glasses, light blue shirt with rolled sleeves, grey slacks, belt
+  Dad: () => person({
+    hair: ramp(3, 20, 0.2, [0.1, 0.24]),
+    top: ramp(3, 205, 0.3, [0.5, 0.78]), bottom: ramp(3, 220, 0.08, [0.3, 0.46]),
+    extras: b => { b.rect(5, 8, 11, 9, [50, 45, 50]); b.pset(6, 8, [200, 220, 240]); b.pset(9, 8, [200, 220, 240]);
+                   b.rect(4, 21, 12, 22, [60, 45, 35]); b.rect(2, 18, 4, 21, SKIN[1]); b.rect(12, 18, 14, 21, SKIN[0]); },
+  }),
+  // little sister, three options to pick from
+  // A: bob cut with a hair clip, yellow pinafore dress over a white shirt
+  Sibling_A: () => kid({
+    hair: ramp(3, 20, 0.3, [0.12, 0.28]), hairStyle: "bob",
+    top: ramp(3, 200, 0.1, [0.75, 0.92]), bottom: Object.assign(ramp(3, 48, 0.7, [0.5, 0.72]), { skirt: true }),
+    extras: b => { const d = ramp(3, 48, 0.7, [0.5, 0.72]); b.rect(5, 19, 11, 23, d[1]); b.rect(5, 19, 11, 20, d[2]); b.rect(10, 8, 12, 9, [230, 90, 120]); },
+  }),
+  // B: side ponytail, striped T-shirt, denim shorts
+  Sibling_B: () => kid({
+    hair: ramp(3, 25, 0.35, [0.15, 0.32]), hairStyle: "sidetail",
+    top: ramp(3, 340, 0.4, [0.6, 0.85]), bottom: ramp(3, 215, 0.4, [0.3, 0.5]),
+    extras: b => { b.rect(4, 20, 12, 21, [245, 240, 235]); b.rect(3, 20, 4, 21, [245, 240, 235]); b.rect(12, 20, 13, 21, [245, 240, 235]); },
+  }),
+  // C: short hair with bangs, light green hoodie, red skirt
+  Sibling_C: () => kid({
+    hair: ramp(3, 15, 0.3, [0.1, 0.24]), hairStyle: "bangs",
+    top: ramp(3, 135, 0.35, [0.5, 0.75]), bottom: Object.assign(ramp(3, 0, 0.5, [0.35, 0.55]), { skirt: true }),
+    extras: b => { const h = ramp(3, 135, 0.35, [0.5, 0.75]); b.rect(3, 16, 13, 18, h[0]); b.pset(7, 20, [250, 250, 250]); b.pset(8, 20, [250, 250, 250]); },
   }),
 };
 
