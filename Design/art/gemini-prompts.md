@@ -5,7 +5,8 @@ Gemini makes the **reference picture**; `Design/art/pixelize.js` turns it into t
 
 ## Workflow
 
-1. Copy the **base style** block below, then add one **template** and fill in the `[...]`.
+1. New chat: send the **chat setup** below once. Then per object: the template's Subject line (outside a set-up
+   chat: base style + template).
 2. One object per picture. Generate 2–4 variants, pick one.
 3. Save it in `Design/art/in/` (any format: Claude converts JPEG/WEBP), tell Claude the target size.
 4. Claude runs `node Design/art/pixelize.js Design/art/in/<file>.png <W>x<H>` → `Design/art/out/<name>_preview.png`.
@@ -14,7 +15,32 @@ Gemini makes the **reference picture**; `Design/art/pixelize.js` turns it into t
 Keep using **the same Gemini chat** for one group of assets (all shotengai shops, all townspeople) and attach an
 approved earlier picture with "match the style of this image". That keeps the look consistent.
 
-## Base style (paste every time)
+## Chat setup (first message of a new Gemini chat)
+
+Paste this once at the start of a chat, with `Design/art/palette.png` attached. After that, each request only needs
+the **Subject** part of a template below ("Next: a bakery, 4:5"). If the style drifts, paste the setup again.
+
+```
+For this whole chat you are making reference art for my original 2D game "Otsukai" (errands in a small Japanese
+town). Follow these rules for EVERY image unless I say otherwise:
+
+1. View: 3/4 top-down. We see the front face and a little of the top. No perspective, no vanishing point,
+   vertical lines stay vertical. Light from the top left.
+2. Style: clean pixel-art look, flat cel shading with 3-4 tones per colour, big simple shapes, no gradients,
+   no texture noise, no blur, no glow. Use only colours close to the attached palette.
+3. One object per image, centred, fully visible, nothing cut off. Plain flat light-grey background (#D0D0D0).
+   No ground, no cast shadow, no scenery, no other objects.
+4. No text, letters, numbers, logos or watermarks anywhere. Signs and shop curtains stay blank.
+5. Scale: the world is a square tile grid. A person is 1 tile wide and 2 tiles tall (chibi proportions, head
+   about one third of the height). A door is 1 tile wide and 1.5 tiles tall, so doors look tall compared to
+   real buildings. A house is 5x5 tiles. Keep roofs low and simple.
+6. I will give the size in tiles; draw the object to fill exactly that width-to-height ratio.
+7. Keep the same style, outline thickness and colours as the images you made earlier in this chat.
+
+Reply "OK" and wait for my first object.
+```
+
+## Base style (for a single request outside a set-up chat)
 
 ```
 Pixel-art style reference for a cozy, original 2D top-down game set in a small Japanese town. 3/4 top-down view: we see the front face and a little of the top, no perspective distortion, no
