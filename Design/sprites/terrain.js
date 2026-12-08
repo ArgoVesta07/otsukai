@@ -1,0 +1,85 @@
+// Blockout ground tiles for Otsukai (16 px, seamless): water (river, canal), rail gravel, rail track (horizontal).
+// Run: node Design/sprites/terrain.js          -> preview_terrain.png (tiles 4x + a mock of river, rail and a crossing)
+//      node Design/sprites/terrain.js export   -> Assets/Art/Terrain/Terrain_<Name>.png
+// Otsukai > Town > Paint Ground And Roads uses them: water for river rows, gravel for the rail rows and the track
+// on the middle row of the railway.
+const fs = require("fs");
+const path = require("path");
+const P = require(path.join(__dirname, "../../.claude/skills/codixel/core/pixel.js"));
+
+const T = 16;
+const ramp = (n, hue, sat, light, shift = 20) => P.hueRamp(n, { hue, sat, shift, light });
+const hash = (x, y, s) => { let h = (x * 374761393 + y * 668265263 + s * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+
+// Water: two blues in soft horizontal bands, short light ripple dashes (all within the tile, so it repeats cleanly)
+function water() {
+  const b = new P.Buf(T, T), c = ramp(4, 205, 0.5, [0.38, 0.72], 15);
+  for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) b.pset(x, y, Math.floor(y / 4) % 2 ? c[1] : c[2]);
+  for (const [x, y, w] of [[2, 2, 4], [10, 6, 3], [5, 10, 4], [12, 13, 3]]) {
+    b.rect(x, y, x + w, y + 1, c[3]);
+    b.rect(x + 1, y + 1, x + w + 1, y + 2, c[0]);
+  }
+  return b;
+}
+
+// Gravel (ballast): grey speckle
+function gravel() {
+  const b = new P.Buf(T, T), c = ramp(4, 30, 0.06, [0.38, 0.64], 8);
+  for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) {
+    const r = hash(x, y, 7);
+    b.pset(x, y, r < 0.15 ? c[0] : r < 0.55 ? c[1] : r < 0.9 ? c[2] : c[3]);
+  }
+  return b;
+}
+
+// Track: gravel with two wooden sleepers per tile and two steel rails running left-right
+function track() {
+  const b = gravel(), wood = ramp(3, 25, 0.4, [0.2, 0.4], 20), steel = ramp(3, 215, 0.08, [0.3, 0.82], 10);
+  for (const x of [2, 10]) {
+    b.rect(x, 1, x + 4, T - 1, wood[1]);
+    b.rect(x, 1, x + 4, 2, wood[2]);
+    b.rect(x + 3, 2, x + 4, T - 1, wood[0]);
+  }
+  for (const y of [4, 11]) {
+    b.rect(0, y, T, y + 1, steel[2]);
+    b.rect(0, y + 1, T, y + 2, steel[0]);
+  }
+  return b;
+}
+
+const TILES = { Water: water, Gravel: gravel, Track: track };
+module.exports = { TILES };
+
+if (require.main === module) {
+  if (process.argv[2] === "export") {
+    const out = path.join(__dirname, "../../Assets/Art/Terrain");
+    fs.mkdirSync(out, { recursive: true });
+    for (const [name, make] of Object.entries(TILES)) P.save(make(), path.join(out, "Terrain_" + name + ".png"));
+    console.log("exported", Object.keys(TILES).length, "tiles to", out);
+  } else {
+    // Mock 20x12 tiles: grass, a road down the middle (crossing), railway rows 3-5, river rows 9-11 with a bridge
+    const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
+    const grass = P.load(ph + "Tile_Grass_1x1.png"), road = P.load(ph + "Tile_Road_1x1.png");
+    const tiles = { g: grass, r: road, w: water(), v: gravel(), t: track() };
+    const rows = [];
+    for (let y = 0; y < 12; y++) {
+      let row = "";
+      for (let x = 0; x < 20; x++) {
+        const street = x >= 9 && x <= 11;
+        if (y >= 3 && y <= 5) row += street ? "r" : y === 4 ? "t" : "v";
+        else if (y >= 9) row += street ? "r" : "w";
+        else row += street || y === 7 ? "r" : "g";
+      }
+      rows.push(row);
+    }
+    const mock = new P.Buf(20 * T, 12 * T);
+    rows.forEach((row, ty) => [...row].forEach((k, tx) => {
+      const t = tiles[k];
+      for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) { const c = t.px[y * T + x]; if (c >>> 24) mock.pset(tx * T + x, ty * T + y, c); }
+    }));
+    const items = Object.entries(TILES).map(([name, make]) => ({ buf: make(), label: name, scale: 6 }));
+    items.push({ buf: mock, label: "mock: railway + crossing, river + bridge", scale: 2 });
+    P.save(P.sheet(items, { cols: 4, gap: 10 }), path.join(__dirname, "preview_terrain.png"));
+    console.log("preview written");
+  }
+}
