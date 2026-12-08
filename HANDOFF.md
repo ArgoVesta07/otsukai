@@ -36,7 +36,8 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1â
 - **Systems session** (this branch `ccr-73f745e8-79f8ab`): step 1 (Unity test fixes, PR into `main`), then Phase 2/3
   content. Owns `Assets/Scripts/`, `Assets/Data/`, `Assets/Localization/`, `Design/town-v2/`, `Design/localization/`,
   `docs/unity-todo.md`, `docs/content-summary.md`.
-- **Visual session** (own branch, started from `main` after the PR merges): steps 2 and 3. Owns `Design/art/`,
+- **Visual session** (own branch, started from `ccr-73f745e8-79f8ab`, since `main` lacks the art tools): step 3 now
+  (Gemini references, previews); step 2 only after the systems PR is merged into `main` (merge `main` in first). Owns `Design/art/`,
   `Design/sprites/`, `Assets/Art/`, `BuildingSpriteImporter.cs`, camera / Pixel Perfect settings.
 - Shared files (`HANDOFF.md`, `docs/otsukai-guide.md`): each session edits only its own section and fetches + merges
   before pushing. Code changes the visual work needs (a new tool, a script field) go to the systems session.
