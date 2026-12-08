@@ -24,7 +24,7 @@
   {
    "key": "4",
    "name": "Station",
-   "w": 14,
+   "w": 10,
    "h": 6,
    "wall": 4.31
   },
@@ -38,9 +38,9 @@
   {
    "key": "6",
    "name": "Hospital",
-   "w": 12,
-   "h": 8,
-   "wall": 5.75
+   "w": 10,
+   "h": 6,
+   "wall": 4.31
   },
   {
    "key": "8",
@@ -59,7 +59,7 @@
   {
    "key": "11",
    "name": "Library",
-   "w": 10,
+   "w": 8,
    "h": 6,
    "wall": 4.31
   },
@@ -162,6 +162,20 @@
    "wall": 3
   },
   {
+   "key": "28",
+   "name": "Castle",
+   "w": 8,
+   "h": 6,
+   "wall": 3.25
+  },
+  {
+   "key": "29",
+   "name": "Raikyu-ji Temple",
+   "w": 12,
+   "h": 6,
+   "wall": 2.69
+  },
+  {
    "key": "12a",
    "name": "Elementary School",
    "w": 14,
@@ -181,6 +195,48 @@
    "w": 11,
    "h": 7,
    "wall": 5.06
+  },
+  {
+   "key": "2p",
+   "name": "Samurai House",
+   "w": 6,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2q",
+   "name": "Samurai House",
+   "w": 6,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2r",
+   "name": "Samurai House",
+   "w": 6,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2s",
+   "name": "Samurai House",
+   "w": 6,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2t",
+   "name": "Samurai House",
+   "w": 6,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2u",
+   "name": "Samurai House",
+   "w": 6,
+   "h": 5,
+   "wall": 3
   },
   {
    "key": "2b",
@@ -247,6 +303,34 @@
   },
   {
    "key": "2k",
+   "name": "House",
+   "w": 5,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2l",
+   "name": "House",
+   "w": 5,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2m",
+   "name": "House",
+   "w": 5,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2n",
+   "name": "House",
+   "w": 5,
+   "h": 5,
+   "wall": 3
+  },
+  {
+   "key": "2o",
    "name": "House",
    "w": 5,
    "h": 5,
