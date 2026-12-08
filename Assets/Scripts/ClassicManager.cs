@@ -289,8 +289,16 @@ public class ClassicManager : MonoBehaviour
             return;
         }
 
-        otsukaiGiver = family[0];
-        otsukaiOffer = PickWeighted(pool);
+        ErrandData pick = PickWeighted(pool);
+        string giver = family.Find(id => pick.CanBeGivenBy(id));
+        if (giver == null)
+        {
+            Debug.Log("Classic: no free family member is in the Allowed Givers of otsukai " + pick.errandId + ".");
+            return;
+        }
+
+        otsukaiGiver = giver;
+        otsukaiOffer = pick;
         Debug.Log("Classic: otsukai " + otsukaiOffer.errandId + " from " + otsukaiGiver);
     }
 
@@ -408,13 +416,20 @@ public class ClassicManager : MonoBehaviour
             pool.Add(e);
         }
 
-        int count = Mathf.Min(wanted, freeGivers.Count);
-        for (int i = 0; i < count && pool.Count > 0; i++)
+        // Each free NPC (in random order) gets one errand it may give (Allowed Givers), until enough are out
+        bool noFit = false;
+        foreach (string giver in freeGivers)
         {
-            ErrandData pick = PickWeighted(pool);
+            if (offers.Count >= wanted || pool.Count == 0) break;
+
+            List<ErrandData> fits = pool.FindAll(e => e.CanBeGivenBy(giver));
+            if (fits.Count == 0) { noFit = true; continue; }
+
+            ErrandData pick = PickWeighted(fits);
             pool.Remove(pick);   // one NPC per errand
-            offers[freeGivers[i]] = pick;
+            offers[giver] = pick;
         }
+        int count = Mathf.Min(wanted, freeGivers.Count);
 
         if (offers.Count > 0)
             Debug.Log("Classic: " + offers.Count + " NPC(s) have an errand (" + string.Join(", ", offers.Keys) + ")");
@@ -422,6 +437,8 @@ public class ClassicManager : MonoBehaviour
             Debug.Log("Classic: no town people can give requests yet (Gives Errands + Role = Townsperson on NPCs).");
         else if (pool.Count == 0 && count > 0)
             Debug.Log("Classic: no request to offer. Make ErrandData with Kind = Request and Offer In Classic ticked.");
+        else if (noFit && count > 0)
+            Debug.Log("Classic: no free NPC is in the Allowed Givers of the requests left.");
     }
 
     static ErrandData PickWeighted(List<ErrandData> pool)

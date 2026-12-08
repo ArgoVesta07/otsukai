@@ -390,7 +390,14 @@ public class ChallengeManager : MonoBehaviour
             return;
         }
 
-        otsukaiGiver = family[0];
+        string giver = family.Find(id => pick.CanBeGivenBy(id));
+        if (giver == null)
+        {
+            Debug.LogWarning("Challenge: no free family member is in the Allowed Givers of otsukai " + pick.errandId + ".");
+            return;
+        }
+
+        otsukaiGiver = giver;
         otsukaiOffer = pick;
         Debug.Log("Challenge: otsukai " + pick.errandId + " from " + otsukaiGiver);
     }
@@ -402,13 +409,16 @@ public class ChallengeManager : MonoBehaviour
         List<ErrandData> used = new List<ErrandData>();
         int count = Mathf.Min(quota + extraOffers, givers.Count);
 
-        for (int i = 0; i < count; i++)
+        // Each free NPC (in random order) gets one request it may give (Allowed Givers), until enough are out
+        foreach (string giver in givers)
         {
-            ErrandData pick = PickErrand(quest, used, false, ErrandKind.Request);
-            if (pick == null) break;
+            if (offers.Count >= count) break;
+
+            ErrandData pick = PickErrand(quest, used, false, ErrandKind.Request, giver);
+            if (pick == null) continue;
 
             used.Add(pick);
-            offers[givers[i]] = pick;
+            offers[giver] = pick;
             phaseErrands.Add(pick.errandId);
         }
 
@@ -513,7 +523,8 @@ public class ChallengeManager : MonoBehaviour
         return best;
     }
 
-    ErrandData PickErrand(QuestManager quest, List<ErrandData> exclude, bool night, ErrandKind kind)
+    // giverId: only errands this NPC may give (Allowed Givers). Null = ignore.
+    ErrandData PickErrand(QuestManager quest, List<ErrandData> exclude, bool night, ErrandKind kind, string giverId = null)
     {
         if (quest.ErrandLibrary == null) return null;
 
@@ -528,6 +539,7 @@ public class ChallengeManager : MonoBehaviour
             if (exclude != null && exclude.Contains(e)) continue;             // already given out this phase
             if (night && !e.allowAtNight) continue;
             if (!quest.CanGiveNow(e)) continue;
+            if (giverId != null && !e.CanBeGivenBy(giverId)) continue;
             options.Add(e);
             total += e.weight;
         }

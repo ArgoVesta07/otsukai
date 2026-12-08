@@ -176,9 +176,9 @@ Layout concept (north → south):
 Walk = tiles door-to-door from the player's door (player speed 5 → divide by 5 for seconds).
 "Enter = no" buildings are decorative doors for now (can be changed). Map size may be tightened after playtest if walking feels too long.
 
-## 8. Next up — townspeople (agreed plan, not built yet)
+## 8. Townspeople (code + data done 2026-12-08, waiting for Oput's Unity test)
 
-Only one Townsperson (Neighbor) gives the 7 requests. Plan: `Assets/Data/Townspeople.asset` (name, id, position, Visual tint, 2 idle lines en+ja) + **Otsukai > Town > Place Townspeople** (NPC prefab instances, Townsperson + Gives Errands, NavTarget id = NPC id).
+Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, position, Visual tint, 2 idle lines en+ja) + **Otsukai > Town > Place Townspeople** (NPC prefab instances, Townsperson + Gives Errands, NavTarget id = NPC id).
 
 | Name (en / ja) | Who | Where (Unity x, y) |
 |---|---|---|
@@ -188,7 +188,7 @@ Only one Townsperson (Neighbor) gives the 7 requests. Plan: `Assets/Data/Townspe
 | Ms. Yamada / 山田さん | librarian | in front of the library (-30.5, 17.5) |
 | Ken / 健太 | high-school student | school hill path (22.5, 19.5) |
 
-Open question: tie requests to fitting givers (Tanaka → coffee, Kimura → medicine)? Needs a small code change; otherwise any townsperson gives any request. After that: more incidents (rain, closed shop, loose dog, train crossing).
+Givers (decided: option B): `ErrandData.allowedGivers` (NPC ids; empty = anyone with the role), used by Classic and Challenge for requests and otsukai. Coffee → Tanaka, Medicine → Kimura, Cake → Suzuki + Neighbor, Flowers → Kimura + Neighbor, Letter → Yamada, Umbrella / Wallet → anyone. Texts: `Design/localization/Townspeople_v1_ja.csv`. Next: more incidents (rain, closed shop, loose dog, train crossing).
 
 ## 9. Planned content (Phase 2) — errand ideas
 

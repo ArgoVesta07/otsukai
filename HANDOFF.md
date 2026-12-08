@@ -3,17 +3,16 @@
 Read `CLAUDE.md` and `docs/otsukai-guide.md` first. Talk to Oput in casual Indonesian, step by step, wait for "lanjut".
 
 ## Working on
-Phase 2 content. Next task: **townspeople NPCs** (plan in `docs/otsukai-guide.md` §8). Oput has not answered yet:
-1. Are the five townspeople (names, roles, positions) OK?
-2. Random requests from any townsperson, or tie requests to fitting givers (needs a small code change)?
+Phase 2 content. **Townspeople NPCs**: Oput approved the five people and option B (fitting givers). Code + data are
+pushed on `ccr-73f745e8-79f8ab` (`ErrandData.allowedGivers`, `TownspeopleData` + `Assets/Data/Townspeople.asset`,
+Otsukai > Town > Place Townspeople, `Design/localization/Townspeople_v1_ja.csv`). Waiting for Oput to test in Unity.
 
 ## Done
 - PR #1 and PR #2 merged into `main`: bug fixes (errand items, save giver, one action per E, data errors), town layout v2 (96×64) with editor tools, 17 otsukai + 7 townsperson requests with en/ja texts, Follower escorts, StairZone, How to Play text, blockout sprites for every building and prop, building name labels, signpost mode boards, in-scene doors, 15 interiors + House/Supermarket moved into `MainScene` and restyled, English names everywhere, folder `Design/town-v2`.
 - On branch `claude/compassionate-albattani-kdh3ix`, **not yet in `main`**: guide update (rooms, doors, tools, townspeople plan), CLAUDE.md commands/architecture/decisions, this file. Open a PR so a new session (which starts from `main`) sees them.
 
 ## Next steps
-1. PR the docs above into `main`.
-2. Townspeople: `Assets/Data/Townspeople.asset` + Otsukai > Town > Place Townspeople, idle lines en/ja CSV.
+1. Oput tests the townspeople in Unity (Place Townspeople, import CSV, Classic/Challenge); then PR into `main`.
 3. More incidents (rain, closed shop, loose dog, train crossing); only `RoadClosed` exists.
 4. Later: door-less decor house prefab for neighbour houses 2b–2k, placement / visual polish, static font atlas.
 

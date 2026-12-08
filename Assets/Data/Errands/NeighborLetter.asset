@@ -41,6 +41,8 @@ MonoBehaviour:
   allowAtNight: 0
   offerInClassic: 1
   classicWeight: 1
+  allowedGivers:
+  - Yamada
   offerLines:
   - "Could you drop this letter in a postbox for me?"
   allowInChallenge: 1

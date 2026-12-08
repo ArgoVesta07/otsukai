@@ -62,6 +62,10 @@ public class ErrandData : ScriptableObject
     [Tooltip("Higher = offered more often in classic mode.")]
     public float classicWeight = 1f;
 
+    [Tooltip("NPC ids (NPC Target Id, e.g. \"Tanaka\") who may give this errand in classic / challenge mode. " +
+             "Empty = anyone with the right role.")]
+    public string[] allowedGivers;
+
     [Tooltip("What the NPC says when giving this errand. Empty = the NPC's own Offer Lines.")]
     [GameText] [TextArea(2, 4)] public string[] offerLines;
 
@@ -80,6 +84,17 @@ public class ErrandData : ScriptableObject
 
     [Tooltip("Points for finishing it in challenge mode (plus a bonus for time left).")]
     [FormerlySerializedAs("classicScore")] public int challengeScore = 100;
+
+    // True if this NPC may hand out the errand (Allowed Givers empty = anyone)
+    public bool CanBeGivenBy(string npcId)
+    {
+        if (allowedGivers == null || allowedGivers.Length == 0) return true;
+        foreach (string id in allowedGivers)
+        {
+            if (!string.IsNullOrEmpty(id) && id == npcId) return true;
+        }
+        return false;
+    }
 
     // True if the clock time (minutes since midnight) is inside Earliest / Latest Hour
     public bool FitsHour(float clockMinutes)
