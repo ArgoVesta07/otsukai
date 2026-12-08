@@ -1,4 +1,4 @@
-# Incidents v1 — design draft (waiting for Oput's decisions)
+# Incidents v1 — design (built, waiting for the Unity test)
 
 Status: 2026-12-08. All of Q1–Q5 decided (Q1 yes, Q2 until next phase, Q3 Konbini/Bakery/Cafe, Q4 c = road works,
 Q5 knockback + stun OK). **All built** (Rain, RoadWorks, ClosedKonbini/Bakery/Cafe, LooseDog), waiting for the Unity test.
