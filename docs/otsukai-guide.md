@@ -204,11 +204,11 @@ Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, po
 
 | Name (en / ja) | Who | Where (Unity x, y) |
 |---|---|---|
-| Mrs. Suzuki / 鈴木さん | housewife | shotengai by the bakery (-12.5, 9.5) |
-| Mr. Tanaka / 田中さん | office worker | ekimae plaza (-5.5, 20.5) |
-| Grandpa Kimura / 木村のおじいさん | retiree | west park (-39.5, -19.5) |
-| Ms. Yamada / 山田さん | librarian | in front of the library (-30.5, 17.5) |
-| Ken / 健太 | high-school student | school hill path (22.5, 19.5) |
+| Mrs. Suzuki / 鈴木さん | housewife | shotengai arcade by the bakery (-30.5, 2.5) |
+| Mr. Tanaka / 田中さん | office worker | in front of the station (6.5, -10.5) |
+| Grandpa Kimura / 木村のおじいさん | retiree | west park (-47.5, -16.5) |
+| Ms. Yamada / 山田さん | librarian | next to the library door (19.5, -10.5) |
+| Ken / 健太 | high-school student | Kita-dori by the high school (33.5, 10.5) |
 
 Givers (decided: option B): `ErrandData.allowedGivers` (NPC ids; empty = anyone with the role), used by Classic and Challenge for requests and otsukai. Coffee → Tanaka, Medicine → Kimura, Cake → Suzuki + Neighbor, Flowers → Kimura + Neighbor, Letter → Yamada, Umbrella / Wallet → anyone. Texts: `Design/localization/Townspeople_v1_ja.csv`. Incidents: see `design/incidents-v1.md` (all built). Everything in the game at a glance: `docs/content-summary.md`.
 
