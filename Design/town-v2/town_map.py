@@ -1,7 +1,7 @@
 import csv, collections, math, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
+from matplotlib.patches import Rectangle, Circle
 
 OUT = sys.argv[1]
 W0, W1, H0, H1 = -48, 48, -32, 32
@@ -108,6 +108,11 @@ REQUEST_SPOTS = [("Park Tree","ParkTree",-45.5,-16.5),("River Bench","RiverBench
 ROAD_WORKS = [("SchoolPath",-7,-29,1,2),        # riverside path between the elementary school and the river
               ("ShotengaiCrossing",-2,11,4,1),  # Chuo-dori between the restaurant and the butcher
               ("KobanCorner",13,16,1,3)]        # Ekimae-dori between the koban and the drugstore
+# Loose dog (incident LooseDog): it appears at one of these (Unity x, y), then wanders and chases nearby.
+# Checked below: walkable ground. Written to Town_Map_v2_dogspawns.csv for Otsukai > Town > Place Loose Dog.
+DOG_SPAWNS = [("WestPark",-41.5,-18.5),        # west park, by Grandpa Kimura's bench
+              ("MinamiDori",-10.5,-12.5),      # Minami-dori in front of the houses
+              ("ShotengaiEntrance",-27.5,9.5)] # west entrance of the shotengai lane
 props = [("Postbox",-9.5,20.5),("Postbox",-4.5,1.5),("Postbox",-34.5,-26.5),("Postbox",-25.5,11.5),
          ("Bus Stop",7.5,20.5),("Bus Stop",29.5,0.5)]
 
@@ -172,6 +177,9 @@ for rid,x0,y0,w_,h_ in ROAD_WORKS:
     reach = bfs_blocked(door(home), blocked)
     assert all(d in reach for d in doors), ("road works cut a door off", rid)
 
+for did,x,y in DOG_SPAWNS:
+    assert walkable((math.floor(x),math.floor(y))), ("dog spawn not on walkable ground", did)
+
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
 # Later rows paint over earlier ones.
@@ -181,6 +189,10 @@ with open(OUT+"/Town_Map_v2_ground.csv","w",newline="") as f:
     w.writerow(["ground",W0,H0,W1-W0,H1-H0,"Whole map (Ground tilemap)"])
     for k,(x0,y0,w_,h_),lab in ground:
         w.writerow([k,x0,y0,w_,h_,lab])
+with open(OUT+"/Town_Map_v2_dogspawns.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Id","X","Y"])
+    for r in DOG_SPAWNS: w.writerow(r)
 with open(OUT+"/Town_Map_v2_roadworks.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y","W","H"])
@@ -229,13 +241,15 @@ for b in B:
         ax.text(x0+w_/2,y0+h_+0.45,f"{dist[no]}",ha="center",va="center",fontsize=6,color="#1d4f91",zorder=4)
 for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
+for did,x,y in DOG_SPAWNS:
+    ax.add_patch(Circle((x,y),0.6,facecolor="#8a5a2b",edgecolor="#333",lw=0.6,zorder=5))
 for rid,x0,y0,w_,h_ in ROAD_WORKS:
     ax.add_patch(Rectangle((x0,y0),w_,h_,facecolor="#f39c34",edgecolor="#333",hatch="///",lw=0.6,zorder=5))
 ax.set_xlim(W0,W1); ax.set_ylim(H0,H1); ax.set_aspect("equal")
 ax.set_xticks(range(W0,W1+1,8)); ax.set_yticks(range(H0,H1+1,8)); ax.tick_params(labelsize=7)
 ax.set_title("Otsukai town v2 · 96x64 tiles · blue numbers = walking distance from the player's door (tiles)",fontsize=10,loc="left")
 import matplotlib.patches as mp
-handles=[mp.Patch(color=c,label=l) for l,c in [("House","#f1c46d"),("Shop","#e8896a"),("Shotengai","#e7a1c4"),("Public","#91aee0"),("Trash point","#4f7d4f"),("Postbox","#d64545"),("Bus stop","#2f6db5"),("Door (enter)","#6b4423"),("Door (decor)","#9a9a9a"),("Road works (one at a time)","#f39c34")]]
+handles=[mp.Patch(color=c,label=l) for l,c in [("House","#f1c46d"),("Shop","#e8896a"),("Shotengai","#e7a1c4"),("Public","#91aee0"),("Trash point","#4f7d4f"),("Postbox","#d64545"),("Bus stop","#2f6db5"),("Door (enter)","#6b4423"),("Door (decor)","#9a9a9a"),("Road works (one at a time)","#f39c34"),("Loose dog spawn","#8a5a2b")]]
 ax.legend(handles=handles,loc="upper left",bbox_to_anchor=(1.01,1),fontsize=8,frameon=False)
 plt.tight_layout(); plt.savefig(OUT+"/Town_Map_v2.png")
 for b in sorted(B,key=lambda b: dist[b[0]]):

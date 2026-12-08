@@ -9,7 +9,8 @@ using UnityEngine;
 // (written by town_map.py, which checks every spot is on a street and leaves a way around).
 // Makes or updates "Incident_RoadWorks" (IncidentTarget, Incident Id RoadWorks, Pick One At Random) with one child per
 // spot: a solid BoxCollider2D over the closed tiles and one barrier sprite per tile. Positions come from the CSV,
-// so move spots in town_map.py, not in the scene. Spots no longer in the CSV are removed. The old
+// so move spots in town_map.py, not in the scene. Spots no longer in the CSV are removed. Also fills the Challenge
+// incident pool (IncidentPoolTool). The old
 // "Incident_RoadClosed" object is removed too. Running it again never duplicates anything; Undo works.
 public static class RoadWorksPlacer
 {
@@ -77,87 +78,8 @@ public static class RoadWorksPlacer
         target.pickOneAtRandom = true;
         target.showWhileActive = shown.ToArray();
 
-        FixIncidentPool();
+        IncidentPoolTool.Fill();
         EditorSceneManager.MarkSceneDirty(root.scene);
         Debug.Log("Road works: " + shown.Count + " spots under '" + RootName + "'.");
-    }
-
-    // ChallengeManager > Incident Pool: drop empty slots (the deleted RoadClosed asset) and add RoadWorks if missing.
-    static void FixIncidentPool()
-    {
-        ChallengeManager cm = Object.FindAnyObjectByType<ChallengeManager>(FindObjectsInactive.Include);
-        if (cm == null) { Debug.LogWarning("Road works: no ChallengeManager in the open scene; add RoadWorks to its Incident Pool by hand."); return; }
-
-        IncidentData roadWorks = null;
-        foreach (string guid in AssetDatabase.FindAssets("t:IncidentData"))
-        {
-            IncidentData d = AssetDatabase.LoadAssetAtPath<IncidentData>(AssetDatabase.GUIDToAssetPath(guid));
-            if (d != null && d.incidentId == IncidentId) { roadWorks = d; break; }
-        }
-
-        SerializedObject so = new SerializedObject(cm);
-        SerializedProperty pool = so.FindProperty("incidentPool");
-        bool has = false;
-        for (int i = pool.arraySize - 1; i >= 0; i--)
-        {
-            Object o = pool.GetArrayElementAtIndex(i).objectReferenceValue;
-            if (o == null) pool.DeleteArrayElementAtIndex(i);
-            else if (o == roadWorks) has = true;
-        }
-        if (!has && roadWorks != null)
-        {
-            pool.InsertArrayElementAtIndex(pool.arraySize);
-            pool.GetArrayElementAtIndex(pool.arraySize - 1).objectReferenceValue = roadWorks;
-        }
-        so.ApplyModifiedProperties();   // records Undo
-    }
-
-    // Root at the centre of the closed tiles, collider over all of them, one barrier sprite per tile.
-    static void Build(GameObject go, Spot s, Sprite sprite)
-    {
-        Undo.RecordObject(go.transform, UndoName);
-        go.transform.position = new Vector3(s.x + s.w / 2f, s.y + s.h / 2f, 0f);
-
-        BoxCollider2D box = go.GetComponent<BoxCollider2D>();
-        if (box == null) box = Undo.AddComponent<BoxCollider2D>(go);
-        Undo.RecordObject(box, UndoName);
-        box.isTrigger = false;
-        box.offset = Vector2.zero;
-        box.size = new Vector2(s.w, s.h);
-
-        for (int i = go.transform.childCount - 1; i >= 0; i--)
-            Undo.DestroyObjectImmediate(go.transform.GetChild(i).gameObject);
-        for (int dx = 0; dx < s.w; dx++)
-        for (int dy = 0; dy < s.h; dy++)
-        {
-            GameObject tile = new GameObject("Barrier");
-            Undo.RegisterCreatedObjectUndo(tile, UndoName);
-            Undo.SetTransformParent(tile.transform, go.transform, UndoName);
-            tile.transform.position = new Vector3(s.x + dx + 0.5f, s.y + dy + 0.5f, 0f);
-            tile.AddComponent<SpriteRenderer>().sprite = sprite;
-        }
-
-        Undo.RecordObject(go, UndoName);
-        go.SetActive(false);   // IncidentTarget shows it while the incident runs
-    }
-
-    static List<Spot> Read()
-    {
-        List<Spot> list = new List<Spot>();
-        string[] lines = File.ReadAllLines(CsvPath);
-        for (int i = 1; i < lines.Length; i++)
-        {
-            string[] v = lines[i].Split(',');
-            if (v.Length < 5 || string.IsNullOrWhiteSpace(v[0])) continue;
-            list.Add(new Spot
-            {
-                id = v[0].Trim(),
-                x = int.Parse(v[1], CultureInfo.InvariantCulture),
-                y = int.Parse(v[2], CultureInfo.InvariantCulture),
-                w = int.Parse(v[3], CultureInfo.InvariantCulture),
-                h = int.Parse(v[4], CultureInfo.InvariantCulture)
-            });
-        }
-        return list;
     }
 }
