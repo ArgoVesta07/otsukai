@@ -12,7 +12,8 @@ Go top to bottom; stop and report at the first red error. The previous to-do (A�
 4. Otsukai > Localization > Import CSV → `Design/localization/TownV3_v1_ja.csv` (Hanami Spot, Castle, Temple).
 
 ## C. Rebuild the town in `MainScene` (15 min). Run in this order, check the Console after each.
-5. **Otsukai > Town > Import Layout CSV**: buildings, doors, spots move to the new places.
+5. **Otsukai > Town > Import Layout CSV**: buildings, doors, spots move to the new places; also the House and
+   Supermarket prefabs, both mode boards, and the player + family standing in front of the house.
 6. **Paint Ground And Roads** (window → Paint): new ground, railway, canal.
 7. **Fit Map Bounds** (new): camera bounds 112×72, `MapBounds` edge ±56 / ±36.
    Console: "Map bounds: 112x72 around (0, 0)."

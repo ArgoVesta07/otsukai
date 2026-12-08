@@ -119,6 +119,8 @@ public static class TownLayoutImporter
             {
                 if (!PrefabUtility.IsOutermostPrefabInstanceRoot(t.gameObject) ||
                     PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject) != p.Value) continue;
+                Vector3 delta = pos - t.position;
+                if (p.Key == "2" && delta != Vector3.zero) MoveHomeGroup(t.position, delta);
                 Move(t, pos);
             }
         }
@@ -136,6 +138,21 @@ public static class TownLayoutImporter
             boards.Remove(nearest);
             Move(nearest, pos);
         }
+    }
+
+    // The player and the family stand in front of the house in town: they move along with it
+    // (only those within HomeRadius tiles of the old house, so nobody inside a room is moved)
+    const float HomeRadius = 8f;
+
+    static void MoveHomeGroup(Vector3 oldHouse, Vector3 delta)
+    {
+        List<Transform> group = new List<Transform>();
+        foreach (PlayerMovement pm in UnityEngine.Object.FindObjectsByType<PlayerMovement>(FindObjectsInactive.Include))
+            group.Add(pm.transform);
+        foreach (NPC npc in UnityEngine.Object.FindObjectsByType<NPC>(FindObjectsInactive.Include))
+            if (npc.role == NpcRole.Family) group.Add(npc.transform);
+        foreach (Transform t in group)
+            if (Vector2.Distance(t.position, oldHouse) <= HomeRadius) Move(t, t.position + delta);
     }
 
     static void Move(Transform t, Vector3 pos)
