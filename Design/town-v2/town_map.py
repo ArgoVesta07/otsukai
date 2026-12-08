@@ -24,7 +24,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("road",  (-56, 9, 112, 3), "Kita-dori"),
     ("plaza", (-30, 12, 14, 5), "Kita plaza"),
     ("hill",  (30, 12, 26, 24), "Castle hill (Gagyu-san)"),
-    ("river", (-56, 20, 86, 2), "Koya canal (cherry trees)"),
+    ("river", (-56, 20, 82, 2), "Koya canal (cherry trees)"),   # ends at the east street, below the castle hill
     ("path",  (-56, 22, 86, 2), ""),
     ("road",  (-56, 24, 86, 3), "Samurai street (Ishibiya-cho)"),
     ("path",  (30, 23, 26, 3), "Castle path (stairs)"),
