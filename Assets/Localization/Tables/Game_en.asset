@@ -1024,6 +1024,358 @@ MonoBehaviour:
     m_Localized: Riverside Park
     m_Metadata:
       m_Items: []
+  - m_Id: 17035318292344832
+    m_Localized: Mrs. Suzuki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676480
+    m_Localized: Mr. Tanaka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676481
+    m_Localized: Grandpa Kimura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676482
+    m_Localized: Ms. Yamada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676483
+    m_Localized: Ken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676484
+    m_Localized: The bread here smells wonderful in the morning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676485
+    m_Localized: Say hello to your mother for me.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676486
+    m_Localized: The train is late again...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676487
+    m_Localized: I could really use a coffee right now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676488
+    m_Localized: Nice weather for a walk, isn't it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676489
+    m_Localized: My knees aren't what they used to be.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676490
+    m_Localized: The library is quiet today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676491
+    m_Localized: Have you read anything good lately?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676492
+    m_Localized: This hill is the worst part of my day.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035318342676493
+    m_Localized: Exams next week... I haven't studied at all.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866816
+    m_Localized: Get the ball down from the tree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866817
+    m_Localized: It's stuck in the tree at the corner of the park.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866818
+    m_Localized: Give the ball back to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866819
+    m_Localized: My grandson kicked his ball into that tree. I'm too old to climb... Could you get it down?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866820
+    m_Localized: Find {giver}'s glasses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866821
+    m_Localized: He sat on a bench by the river, south of the park.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866822
+    m_Localized: Bring the glasses to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866823
+    m_Localized: I can't find my glasses... I sat by the river this morning. Could you look for them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866824
+    m_Localized: Find {giver}'s shopping list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866825
+    m_Localized: She came from the flower shop end of the shotengai.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866826
+    m_Localized: Bring the shopping list to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866827
+    m_Localized: Oh no, I dropped my shopping list somewhere in the shotengai. Could you help me look?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866828
+    m_Localized: Catch the oranges that rolled away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866829
+    m_Localized: They rolled down the main street toward Naka-dori.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866830
+    m_Localized: Bring the oranges to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866831
+    m_Localized: My bag tore and the oranges rolled down the street! I can't run with all this... Could you catch them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866832
+    m_Localized: Find {giver}'s train pass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866833
+    m_Localized: He walked from the konbini up the main street to the station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866834
+    m_Localized: Bring the train pass to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866835
+    m_Localized: My train pass is gone! I must have dropped it on the way from the konbini. My client is coming, I can't leave here...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866836
+    m_Localized: Pick up the library book at the bus stop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866837
+    m_Localized: The bus stop on the east side of the station plaza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866838
+    m_Localized: Bring the book to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866839
+    m_Localized: 'Someone called: a library book was left at the bus stop by the station. I can''t leave the desk... Could you bring it back?'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866840
+    m_Localized: Get the shuttlecock down from the tree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866841
+    m_Localized: The tree behind the junior high, at the top of the hill.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866842
+    m_Localized: Give the shuttlecock back to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866843
+    m_Localized: We were playing badminton after school and the shuttlecock got stuck in the tree behind the junior high. You're lighter than me, could you climb up?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866844
+    m_Localized: Find {giver}'s little brother's cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866845
+    m_Localized: He lost it while playing on the elementary school field.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866846
+    m_Localized: Bring the cap to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866847
+    m_Localized: My little brother lost his cap on the elementary school field. I've got club practice... Could you look for it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866848
+    m_Localized: Ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866849
+    m_Localized: Glasses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354136866850
+    m_Localized: Shopping list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354141061120
+    m_Localized: Oranges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354141061121
+    m_Localized: Train pass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354141061122
+    m_Localized: Shuttlecock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354141061123
+    m_Localized: Cap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354141061124
+    m_Localized: Tree
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354141061125
+    m_Localized: Bench
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035354141061126
+    m_Localized: Bus Stop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059840
+    m_Localized: It started to rain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059841
+    m_Localized: The rain stopped.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059842
+    m_Localized: Road works ahead!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059843
+    m_Localized: The road works are done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059844
+    m_Localized: Closed for now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059845
+    m_Localized: The konbini is closed for a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059846
+    m_Localized: The konbini is open again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059847
+    m_Localized: The bakery is closed for a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059848
+    m_Localized: The bakery is open again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059849
+    m_Localized: The coffee shop is closed for a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059850
+    m_Localized: The coffee shop is open again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059851
+    m_Localized: A dog got loose!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059852
+    m_Localized: The dog went home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035393169059853
+    m_Localized: Woof!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035421711298560
+    m_Localized: Pick a mode at the board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448844251136
+    m_Localized: Dad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448844251137
+    m_Localized: It's my day off. Finally some rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448844251138
+    m_Localized: Don't forget your homework.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448844251139
+    m_Localized: Good morning! Did you eat breakfast?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448844251140
+    m_Localized: The laundry dries fast on sunny mornings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448844251141
+    m_Localized: What should we have for dinner tonight?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448844251142
+    m_Localized: It's getting dark early these days.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448844251143
+    m_Localized: Time for bed soon. Tomorrow's another day.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448861028352
+    m_Localized: The morning air feels nice, doesn't it?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448861028353
+    m_Localized: When I was young, this town had a cinema.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448861028354
+    m_Localized: Shall we have some tea?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448861028355
+    m_Localized: Sleep well, dear.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448861028356
+    m_Localized: I wonder how the baseball game is going.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035448861028357
+    m_Localized: Don't stay up too late.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035479198429184
+    m_Localized: Could you post my letter? It's on the desk at home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17035544302415872
+    m_Localized: Game saved
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
