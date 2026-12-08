@@ -21,15 +21,11 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1â
 - On branch `claude/compassionate-albattani-kdh3ix`, **not yet in `main`**: guide update (rooms, doors, tools, townspeople plan), CLAUDE.md commands/architecture/decisions, this file. Open a PR so a new session (which starts from `main`) sees them.
 
 ## Next steps
-1. **Progress 2026-12-08 (session branch `claude/otsukai-unity-todo-test-yq2a3n`, merged from `ccr-73f745e8-79f8ab`):**
-   unity-todo Aâ€“C done and the scene is pushed (libraries 37 errands / 30 items, IncidentEffects, temp sprites incl.
-   tree/bench, all incident tools). Fixed on the way: ClassicManager duplicate Tooltip (CS0579), RoadWorksPlacer lost
-   `Build`/`Read`, ja for "Game saved", Apply Temp Sprites now dresses T11/T12/T16. EditMode tests: 40/40 green in Unity.
-   **Resume at D14** (play test, Oput plays manually and sends screenshots). After D: Collect Game Texts again, then PR.
-   Compile check that binds method bodies: NuGet `unityengine.modules` 2021.3.33 + `unity3d.sdk` UnityEditor.dll as
-   references, stubs for TMPro / UI / Localization / InputSystem (the plain net8.0 check skips bodies).
-   Oput runs `docs/unity-todo.md` (all tools are one click now: Place Family / Townspeople / Road Works / Loose Dog /
-   Rain Overlay / Umbrella Stand, Fill Incident Pool, Apply Temp Sprites). Fix what breaks, then PR into `main`.
+1. **Done 2026-12-08:** unity-todo Aâ€“D passed in Unity (Console clean, EditMode 40/40), fixes pushed, **PR #4 merged
+   into `main`**. Systems session continues Phase 2/3 content from `main`. Promised to Oput: a map of how the scripts in
+   `Assets/Scripts` connect (one diagram). Compile check that binds method bodies: NuGet `unityengine.modules`
+   2021.3.33 + `unity3d.sdk` UnityEditor.dll as references, stubs for TMPro / UI / Localization / InputSystem (the
+   plain net8.0 check skips bodies; Unity 6-only APIs still show as errors there).
 2. **32 px per tile migration** (decided 2026-12-08, after step 1): `BuildingSpriteImporter` PPU 32, regenerate
    `Design/sprites/buildings.js` and `placeholders.js` at 32 px (`T = 32`, scale drawing coordinates), Pixel Perfect
    Camera Assets PPU 32 + Reference 768Ã—432, check Visual Y offsets (Apply Temp Sprites recomputes them).
@@ -44,7 +40,7 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1â
   content. Owns `Assets/Scripts/`, `Assets/Data/`, `Assets/Localization/`, `Design/town-v2/`, `Design/localization/`,
   `docs/unity-todo.md`, `docs/content-summary.md`.
 - **Visual session** (own branch, started from `ccr-73f745e8-79f8ab`, since `main` lacks the art tools): step 3 now
-  (Gemini references, previews); step 2 only after the systems PR is merged into `main` (merge `main` in first). Owns `Design/art/`,
+  (Gemini references, previews); step 2 now that the systems PR (#4) is merged into `main` (merge `main` in first). Owns `Design/art/`,
   `Design/sprites/`, `Assets/Art/`, `BuildingSpriteImporter.cs`, camera / Pixel Perfect settings.
 - Shared files (`HANDOFF.md`, `docs/otsukai-guide.md`): each session edits only its own section and fetches + merges
   before pushing. Code changes the visual work needs (a new tool, a script field) go to the systems session.
