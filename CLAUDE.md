@@ -1,3 +1,7 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
 # Claude Code Game Studios -- Game Studio Agent Architecture
 
 Indie game development managed through 49 coordinated Claude Code subagents.
@@ -9,6 +13,32 @@ Project-specific rules (language, workflow with Oput, pixel standard, systems, t
 take priority for this game:
 
 @docs/otsukai-guide.md
+
+## Working on Otsukai (commands and architecture)
+
+**Commands.** Unity runs only on Oput's Windows machine (paths from `project.yaml`); a cloud session cannot open the Editor or play the game, so Oput tests in Unity and pushes.
+- Build: `"C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Unity.exe" -batchmode -quit -projectPath . -buildTarget StandaloneWindows64 -buildWindows64Player Builds/Win64/otsukai.exe`
+- EditMode tests: same exe with `-batchmode -runTests -projectPath . -testPlatform EditMode -testResults test-results/editmode.xml` (add `-testFilter <Name>` for one test). No test assembly is committed yet; tests belong in `Assets/Tests/EditMode/`.
+- Compile check without Unity: copy `Assets/Scripts/**/*.cs` into a scratch `net8.0` class library, `dotnet build`, and diff the errors against the same build of `HEAD`, ignoring CS0246/CS0234 (no UnityEngine). It catches syntax slips, not everything; Oput's Unity Console is the real check.
+- Town layout: `python3 Design/town-v2/town_map.py Design/town-v2` (matplotlib) rewrites `Town_Map_v2.csv`, `_ground.csv` and the PNG, and fails on overlaps or doors off the road.
+- Blockout sprites: `node Design/sprites/buildings.js` (preview sheet), `... export` (writes `Assets/Art/Buildings`, `Assets/Art/Interior` + json), `... interior` / `... signpost` (previews).
+
+**Architecture (the parts that span files).**
+- One gameplay scene, `MainScene`: town plus every interior. Rooms sit outside the 96×64 map; `Door` (Stay In Scene) fades and moves the player to a NavTarget id (`<id>/In`, `<id>/Out`), `RoomArea` gives the camera its bounds. Managers (`QuestManager` + `InventoryManager`, `WorldClock`, `ClassicManager`, `ChallengeManager`, `TimeManager`, `SceneTransition`) are DontDestroyOnLoad singletons.
+- Everything connects by **string ids**: `ErrandData` step `targetId` ↔ `ErrandSpot` / `NPC.targetId` ↔ `NavTarget.targetId` (HUD arrow, spawn points) ↔ `NpcRegistry`. `"Giver"` resolves to the NPC that gave the errand. Renaming an id means changing all of them.
+- Data is ScriptableObjects in `Assets/Data` (errands, items, `InteriorPlan`). New errands and items must also be added to `errandLibrary` / `itemLibrary` on the QuestManager object in `MainScene`, or saves and inventory cannot find them.
+- Content pipeline: `town_map.py` → CSV → **Otsukai > Town** menu tools (`Assets/Scripts/Editor`) → scene. `Town Layout` and `Interiors` are rebuilt by those tools (Build Interiors deletes and recreates `Interiors`), so lasting hand edits go into the data (CSV, `InteriorPlan`) or outside those roots.
+- Player-facing strings are `[GameText]` fields read through `Loc.T` / `Loc.F`; the English text is the localization key, so changing wording means editing the table, not the field.
+
+**Repo workflow.** Oput commits with GitHub Desktop, often to the same branch: fetch and merge his pushes before pushing. Claude works on its session branch and opens a PR when asked; Oput merges. A Stop hook expects a clean, pushed tree. Generated `*.csproj` / `*.slnx` and `production/session-logs/` are not tracked.
+
+**Standing decisions (keep following these).**
+- No new scenes for buildings: every interior is a room in `MainScene` (Build Interiors / `InteriorPlan`); doors use Stay In Scene + NavTarget spawn ids.
+- `InteractionState.TryUseInteract()` (one action per E press) is called only when the object really acts, so stacked components (ErrandSpot + ShopItem) still work.
+- Pixel art goes through the codixel skill: preview PNG first, export game files only after Oput approves. New import rules (`BuildingSpriteImporter`) must be committed before the PNGs they cover.
+- New player-facing text: add a `Key,en,ja` CSV in `Design/localization/` (keys copied from the assets) for Oput to import with Otsukai > Localization > Import CSV; Oput may revise the Japanese.
+- Editor tools must be safe to re-run (update in place, rename by id or number, never duplicate) and support Undo where they stay inside one scene.
+- Commits: the Stop hook wants a clean, pushed tree, so commit and push after each finished step even though the template says to ask first; never force-push or `rm -rf` (denied by the template).
 
 ## Technology Stack
 

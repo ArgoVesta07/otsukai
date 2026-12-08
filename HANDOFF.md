@@ -1,0 +1,33 @@
+# Handoff (session of 2026-11-23 → 12-08)
+
+Read `CLAUDE.md` and `docs/otsukai-guide.md` first. Talk to Oput in casual Indonesian, step by step, wait for "lanjut".
+
+## Working on
+Phase 2 content. Next task: **townspeople NPCs** (plan in `docs/otsukai-guide.md` §8). Oput has not answered yet:
+1. Are the five townspeople (names, roles, positions) OK?
+2. Random requests from any townsperson, or tie requests to fitting givers (needs a small code change)?
+
+## Done
+- PR #1 and PR #2 merged into `main`: bug fixes (errand items, save giver, one action per E, data errors), town layout v2 (96×64) with editor tools, 17 otsukai + 7 townsperson requests with en/ja texts, Follower escorts, StairZone, How to Play text, blockout sprites for every building and prop, building name labels, signpost mode boards, in-scene doors, 15 interiors + House/Supermarket moved into `MainScene` and restyled, English names everywhere, folder `Design/town-v2`.
+- On branch `claude/compassionate-albattani-kdh3ix`, **not yet in `main`**: guide update (rooms, doors, tools, townspeople plan), CLAUDE.md commands/architecture/decisions, this file. Open a PR so a new session (which starts from `main`) sees them.
+
+## Next steps
+1. PR the docs above into `main`.
+2. Townspeople: `Assets/Data/Townspeople.asset` + Otsukai > Town > Place Townspeople, idle lines en/ja CSV.
+3. More incidents (rain, closed shop, loose dog, train crossing); only `RoadClosed` exists.
+4. Later: door-less decor house prefab for neighbour houses 2b–2k, placement / visual polish, static font atlas.
+
+## Files changed this session (by area)
+- Gameplay: `Assets/Scripts/` QuestManager, ErrandData, SaveData/SaveSystem, InteractionState, NPC, Follower, Door, SceneTransition, NavTarget, RoomArea, CameraFoll, GameHud, PlayerMovement, StairZone, InteriorPlan, TownBuilding, ShoppingMemo, ErrandSpot, Classic/ChallengeManager, StaticReset.
+- Editor tools: `Assets/Scripts/Editor/` TownLayoutImporter, TownGroundPainter, TownSpritePlacer, BuildingSpriteImporter, InteriorBuilder, SceneRoomMover, RoomRestyler, RootVisualConverter, FloorFitter.
+- Data/art: `Assets/Data/Errands`, `Assets/Data/Item`, `Assets/Data/InteriorPlan.asset`, `Assets/Art/Buildings`, `Assets/Art/Interior`, `Assets/Scenes/MainScene.unity`, `Assets/Prefab/House|Supermarket.prefab`, localization tables; `House.unity` / `Supermarket.unity` deleted.
+- Design/docs: `Design/town-v2/`, `Design/sprites/buildings.js`, `Design/localization/*.csv`, `docs/otsukai-guide.md`, `CLAUDE.md`, `.claude/skills/codixel/`.
+
+## Open issues
+- `Follower` walks straight at the player (no pathfinding, can pass walls); companions jump to the player after a door.
+- DotGothic font atlas is dynamic: the font asset changes on most commits and logs a harmless "inconsistent result" warning.
+- Japanese texts written by Claude are not checked by a native speaker (Oput revised the errand CSV once).
+- Build Interiors deletes and rebuilds `Interiors`: hand edits there are lost; edit `InteriorPlan` or the builder instead.
+- Rooms share six templates, so same-type shops look alike; Supermarket shelf and counter positions may need hand tuning.
+- No EditMode tests in the repo; the dotnet compile check can miss Unity-only errors (it missed an out-var scope bug once).
+- Only one townsperson (Neighbor) exists, so challenge-mode request quotas cannot be filled yet.
