@@ -21,7 +21,7 @@ public static class FamilyPlacer
             return;
         }
 
-        NPC[] all = Object.FindObjectsByType<NPC>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        NPC[] all = Object.FindObjectsByType<NPC>(FindObjectsInactive.Include);
         int made = 0, updated = 0;
 
         foreach (FamilyMember m in data.members)

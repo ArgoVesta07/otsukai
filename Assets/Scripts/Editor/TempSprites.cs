@@ -45,10 +45,10 @@ public static class TempSprites
         PlayerMovement player = Object.FindAnyObjectByType<PlayerMovement>(FindObjectsInactive.Include);
         if (player != null && Apply(player.gameObject, AssetDatabase.LoadAssetAtPath<Sprite>(Folder + "Temp_Player.png"))) n++;
 
-        foreach (NPC npc in Object.FindObjectsByType<NPC>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (NPC npc in Object.FindObjectsByType<NPC>(FindObjectsInactive.Include))
             if (Apply(npc.gameObject, ForNpc(npc.targetId))) n++;
 
-        foreach (LooseDog dog in Object.FindObjectsByType<LooseDog>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (LooseDog dog in Object.FindObjectsByType<LooseDog>(FindObjectsInactive.Include))
             if (Apply(dog.gameObject, AssetDatabase.LoadAssetAtPath<Sprite>(Folder + "Temp_Dog.png"))) n++;
 
         GameObject layout = GameObject.Find("Town Layout");

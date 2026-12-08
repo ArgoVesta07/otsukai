@@ -20,7 +20,7 @@ public static class RainOverlayPlacer
     static void Place()
     {
         Canvas canvas = null;
-        foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
             if (c.name == CanvasName) { canvas = c; break; }
         if (canvas == null)
         {

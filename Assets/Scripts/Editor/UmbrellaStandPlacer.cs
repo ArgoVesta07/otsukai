@@ -22,7 +22,7 @@ public static class UmbrellaStandPlacer
         if (go == null)
         {
             Door exit = null;
-            foreach (Door d in Object.FindObjectsByType<Door>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (Door d in Object.FindObjectsByType<Door>(FindObjectsInactive.Include))
                 if (d.spawnAtTarget == ExitTarget) { exit = d; break; }
             if (exit == null)
             {
