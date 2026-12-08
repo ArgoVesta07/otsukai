@@ -82,4 +82,53 @@ public static class RoadWorksPlacer
         EditorSceneManager.MarkSceneDirty(root.scene);
         Debug.Log("Road works: " + shown.Count + " spots under '" + RootName + "'.");
     }
+
+    // Root at the centre of the closed tiles, collider over all of them, one barrier sprite per tile.
+    static void Build(GameObject go, Spot s, Sprite sprite)
+    {
+        Undo.RecordObject(go.transform, UndoName);
+        go.transform.position = new Vector3(s.x + s.w / 2f, s.y + s.h / 2f, 0f);
+
+        BoxCollider2D box = go.GetComponent<BoxCollider2D>();
+        if (box == null) box = Undo.AddComponent<BoxCollider2D>(go);
+        Undo.RecordObject(box, UndoName);
+        box.isTrigger = false;
+        box.offset = Vector2.zero;
+        box.size = new Vector2(s.w, s.h);
+
+        for (int i = go.transform.childCount - 1; i >= 0; i--)
+            Undo.DestroyObjectImmediate(go.transform.GetChild(i).gameObject);
+        for (int dx = 0; dx < s.w; dx++)
+        for (int dy = 0; dy < s.h; dy++)
+        {
+            GameObject tile = new GameObject("Barrier");
+            Undo.RegisterCreatedObjectUndo(tile, UndoName);
+            Undo.SetTransformParent(tile.transform, go.transform, UndoName);
+            tile.transform.position = new Vector3(s.x + dx + 0.5f, s.y + dy + 0.5f, 0f);
+            tile.AddComponent<SpriteRenderer>().sprite = sprite;
+        }
+
+        Undo.RecordObject(go, UndoName);
+        go.SetActive(false);   // IncidentTarget shows it while the incident runs
+    }
+
+    static List<Spot> Read()
+    {
+        List<Spot> list = new List<Spot>();
+        string[] lines = File.ReadAllLines(CsvPath);
+        for (int i = 1; i < lines.Length; i++)
+        {
+            string[] v = lines[i].Split(',');
+            if (v.Length < 5 || string.IsNullOrWhiteSpace(v[0])) continue;
+            list.Add(new Spot
+            {
+                id = v[0].Trim(),
+                x = int.Parse(v[1], CultureInfo.InvariantCulture),
+                y = int.Parse(v[2], CultureInfo.InvariantCulture),
+                w = int.Parse(v[3], CultureInfo.InvariantCulture),
+                h = int.Parse(v[4], CultureInfo.InvariantCulture)
+            });
+        }
+        return list;
+    }
 }
