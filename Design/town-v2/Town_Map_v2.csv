@@ -46,5 +46,12 @@ T5,Postbox,0x0,No,-9.5,20.5,-9.5,20.5,71,Mailbox,Yes,Postbox
 T6,Postbox,0x0,No,-4.5,1.5,-4.5,1.5,51,Mailbox,Yes,Postbox
 T7,Postbox,0x0,No,-34.5,-26.5,-34.5,-26.5,5,Mailbox,Yes,Postbox
 T8,Postbox,0x0,No,-25.5,11.5,-25.5,11.5,46,Mailbox,Yes,Postbox
-T9,Bus Stop,0x0,No,7.5,20.5,7.5,20.5,82,,No,
+T9,Bus Stop,0x0,No,7.5,20.5,7.5,20.5,82,BusStop,Yes,Bus Stop
 T10,Bus Stop,0x0,No,29.5,0.5,29.5,0.5,84,,No,
+T11,Park Tree,0x0,No,-45.5,-16.5,-45.5,-16.5,26,ParkTree,Yes,Tree
+T12,River Bench,0x0,No,-44.5,-28.5,-44.5,-28.5,15,RiverBench,Yes,Bench
+T13,Shotengai West End,0x0,No,-29.5,9.5,-29.5,9.5,40,ShotengaiWestEnd,Yes,
+T14,Chuo-dori South,0x0,No,0.5,4.5,0.5,4.5,59,ChuoDoriSouth,Yes,
+T15,Chuo-dori North,0x0,No,-1.5,13.5,-1.5,13.5,67,ChuoDoriNorth,Yes,
+T16,Hill Tree,0x0,No,44.5,24.5,44.5,24.5,123,HillTree,Yes,Tree
+T17,School Field,0x0,No,-12.5,-17.5,-12.5,-17.5,24,SchoolField,Yes,

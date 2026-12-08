@@ -135,6 +135,9 @@ public class ErrandStep
     [Tooltip("NavTarget id the HUD arrow points to. Empty = same as Target Id.")]
     public string navTargetId;
 
+    [Tooltip("No HUD arrow for this step: the player has to search (give a hint in Detail Text).")]
+    public bool hideArrow;
+
     [Header("Items")]
     [Tooltip("Item the player must carry to complete this step. Empty = none.")]
     public string requiredItem;

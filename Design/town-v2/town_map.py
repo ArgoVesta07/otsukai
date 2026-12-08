@@ -90,11 +90,17 @@ LABELS = {"Station":"Station","Koban":"Koban","HighSchool":"High School","Junior
           "Hospital":"Hospital","Pharmacy":"Pharmacy","Laundry":"Laundromat","HomeCenter":"Home Center",
           "TrashArea":"Trash Collection Point","TrashAreaEast":"Trash Collection Point","SchoolGate":"Elementary School",
           "Dagashiya":"Candy Shop","ATM":"ATM","ParkWest":"Park","Bridge":"Bridge","ParkRiverside":"Riverside Park",
-          "Mailbox":"Postbox"}
+          "Mailbox":"Postbox","BusStop":"Bus Stop","ParkTree":"Tree","HillTree":"Tree","RiverBench":"Bench"}
 HAS_INTERIOR = {"1","2","27","27b"}   # no ErrandSpot: their own script (Door / ModeSelectPoint) uses E
 # Extra errand spots that aren't building doors: name, id, x, y (tile centre)
 SPOTS = [("ATM","ATM",-6.5,0.5),("Park West","ParkWest",-41.5,-21.5),("Bridge","Bridge",-0.5,-27.5),
          ("Riverside Park","ParkRiverside",37.5,-27.5)]
+# Spots for townsperson requests, listed after the bus stops so the T numbers above stay the same.
+# Search spots (lost things) have no label on purpose: the player has to find them.
+REQUEST_SPOTS = [("Park Tree","ParkTree",-45.5,-16.5),("River Bench","RiverBench",-44.5,-28.5),
+                 ("Shotengai West End","ShotengaiWestEnd",-29.5,9.5),("Chuo-dori South","ChuoDoriSouth",0.5,4.5),
+                 ("Chuo-dori North","ChuoDoriNorth",-1.5,13.5),("Hill Tree","HillTree",44.5,24.5),
+                 ("School Field","SchoolField",-12.5,-17.5)]
 props = [("Postbox",-9.5,20.5),("Postbox",-4.5,1.5),("Postbox",-34.5,-26.5),("Postbox",-25.5,11.5),
          ("Bus Stop",7.5,20.5),("Bus Stop",29.5,0.5)]
 
@@ -163,7 +169,9 @@ with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
     # spots and mailboxes: size 0x0, root = the spot itself
     extra = SPOTS + [("Postbox","Mailbox",x,y) for n,x,y in props if n=="Postbox"]
     # Bus stops: decoration only (no Target Id, no errand spot), listed last so the T numbers above stay the same
-    extra += [("Bus Stop","",x,y) for n,x,y in props if n=="Bus Stop"]
+    # The ekimae bus stop is also an errand spot (a library book left there)
+    extra += [("Bus Stop","BusStop" if (x,y)==(7.5,20.5) else "",x,y) for n,x,y in props if n=="Bus Stop"]
+    extra += REQUEST_SPOTS
     for i,(name,tid,x,y) in enumerate(extra, 1):
         t = (math.floor(x), math.floor(y))
         assert t not in occupied, ("spot inside a building", name)

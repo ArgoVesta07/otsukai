@@ -10,12 +10,18 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
 
 ## B. Texts (5 min)
 4. Otsukai > Localization > Import CSV, one by one from `Design/localization/`:
-   `Townspeople_v1_ja.csv`, `Incidents_v1_ja.csv`, `Errands_v3_ja.csv`, `Hud_v1_ja.csv`.
+   `Townspeople_v1_ja.csv`, `Incidents_v1_ja.csv`, `Errands_v3_ja.csv`, `Hud_v1_ja.csv`, `Requests_v2_ja.csv`.
    (`Errands_v3` overwrites the Japanese of the PostLetter steps; skip those rows if you revised them before.)
 
 ## C. Scene setup in `MainScene` (20–30 min)
 5. **Townspeople:** select `Assets/Data/Townspeople.asset`, check **Npc Prefab** = `NPC` (drag `Assets/Prefab/NPC.prefab` if empty)
    → Otsukai > Town > **Place Townspeople** → Console says "5 placed".
+5b. **Request spots:** Otsukai > Town > **Import Layout CSV** → new objects T11–T17 under `Town Layout` (trees, bench,
+    search spots) and the ekimae bus stop (T9) becomes a spot. Existing objects only move/update.
+5c. **QuestManager object → Errand Library:** add the 8 new errands from `Assets/Data/Errands`: `KimuraBallInTree`,
+    `KimuraGlasses`, `SuzukiShoppingList`, `SuzukiOranges`, `TanakaTrainPass`, `YamadaLostBook`, `KenShuttlecock`,
+    `KenBrothersCap`. **Item Library:** add `Ball`, `Glasses`, `ShoppingList`, `Oranges`, `TrainPass`, `Shuttlecock`,
+    `Cap` from `Assets/Data/Item`. (Without this, saves and the bag can't find them.)
 6. **Player:** Add Component → `IncidentEffects`.
 7. **ChallengeManager → Incident Pool:** add `Rain`, `RoadWorks`, `ClosedKonbini`, `ClosedBakery`, `ClosedCafe`, `LooseDog`
    (from `Assets/Data/Incidents`).
@@ -36,6 +42,10 @@ Everything Claude built today that needs Unity. Go top to bottom; stop and repor
     Yamada, Ken: speech bubbles.
 15. **Classic:** "!" on townspeople; Tanaka only gives Coffee / Umbrella / Wallet, Kimura Medicine / Flowers / …
     Mom or Grandmother can give **PostLetter** (desk at home → postbox).
+15b. **New requests** (Classic, talk to each townsperson; Debug Panel can speed time):
+    - Tree / bus stop requests: arrow to the spot, [E] there, bring the item back.
+    - Search requests (Glasses, Shopping list, Oranges, Train pass, Cap): **no arrow**, the HUD detail gives the hint;
+      the [E] prompt appears only when you walk over the spot. Too hard to find? Tell Claude (spot box is 2×1.5 tiles).
 16. **Challenge** (DebugPanel > Challenge incidents > Start):
     - Rain: walking is slower; with an Umbrella in the bag, normal speed again. Ends at the next phase.
     - ClosedKonbini: konbini door says "Closed for now." and won't open. Inside the konbini, it is never picked at random.

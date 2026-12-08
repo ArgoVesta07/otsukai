@@ -393,6 +393,13 @@ public class GameHud : MonoBehaviour
             if (p != null) player = p.transform;
         }
 
+        // A search step: no arrow at all, the step's text gives the hint
+        if (tracked != null && tracked.CurrentStep != null && tracked.CurrentStep.hideArrow)
+        {
+            SetActive(navArrow.gameObject, false);
+            return;
+        }
+
         NavTarget target = null;
         string navId = tracked != null ? tracked.CurrentNavId : null;
 

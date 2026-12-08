@@ -52,7 +52,6 @@ MonoBehaviour:
   offerInClassic: 1
   classicWeight: 1
   allowedGivers:
-  - Suzuki
   - Neighbor
   offerLines:
   - "I ordered a cake for my grandson's birthday. Could you pick it up?"

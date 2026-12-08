@@ -41,6 +41,9 @@ MonoBehaviour:
   allowAtNight: 0
   offerInClassic: 1
   classicWeight: 1
+  allowedGivers:
+  - Suzuki
+  - Neighbor
   offerLines:
   - "My son forgot his umbrella. Could you take it to him at the station?"
   allowInChallenge: 1

@@ -104,16 +104,24 @@ public class ErrandAssignerTests
     [Test]
     public void Assign_RealGiverTable_EveryOneFits()
     {
-        // The table from docs/otsukai-guide.md section 8
+        // The table from docs/content-summary.md (15 requests)
         ErrandData[] pool =
         {
             TestErrands.Make("NeighborCoffee", "Tanaka"),
             TestErrands.Make("NeighborMedicine", "Kimura"),
-            TestErrands.Make("NeighborCake", "Suzuki", "Neighbor"),
+            TestErrands.Make("NeighborCake", "Neighbor"),
             TestErrands.Make("NeighborFlowers", "Kimura", "Neighbor"),
             TestErrands.Make("NeighborLetter", "Yamada"),
-            TestErrands.Make("ForgottenUmbrella"),
-            TestErrands.Make("FoundWallet"),
+            TestErrands.Make("ForgottenUmbrella", "Suzuki", "Neighbor"),
+            TestErrands.Make("FoundWallet", "Kimura", "Suzuki", "Yamada", "Neighbor"),
+            TestErrands.Make("KimuraBallInTree", "Kimura"),
+            TestErrands.Make("KimuraGlasses", "Kimura"),
+            TestErrands.Make("SuzukiShoppingList", "Suzuki"),
+            TestErrands.Make("SuzukiOranges", "Suzuki"),
+            TestErrands.Make("TanakaTrainPass", "Tanaka"),
+            TestErrands.Make("YamadaLostBook", "Yamada"),
+            TestErrands.Make("KenShuttlecock", "Ken"),
+            TestErrands.Make("KenBrothersCap", "Ken"),
         };
         string[] givers = { "Neighbor", "Suzuki", "Tanaka", "Kimura", "Yamada", "Ken" };
 

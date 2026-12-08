@@ -10,7 +10,8 @@ Also: Rain (`IncidentData` speed factor + counter item + ends at phase change, `
 `weather` roll) and RoadWorks assets, `Design/localization/Incidents_v1_ja.csv`. Then closed shops (`IncidentData.closedTargetIds`, Door refuses "<id>/In" while closed, QuestManager.CanGiveNow skips
 blocked errands) and `LooseDog`. Summary of all content: `docs/content-summary.md`. Follower now walks the player's path (`FollowTrail`) and
 comes through doors; free-mode HUD points at the mode board; DebugPanel can start challenge incidents.
-**Oput's Unity checklist: `docs/unity-todo.md`.** PostLetter is now an otsukai (Oput's choice),
+**Oput's Unity checklist: `docs/unity-todo.md`.** 8 new townsperson requests (favours, 5 of them search steps with
+`ErrandStep.hideArrow`), spots T11–T17 in `town_map.py`, 7 items, givers of Umbrella / Wallet / Cake narrowed. PostLetter is now an otsukai (Oput's choice),
 texts in `Design/localization/Errands_v3_ja.csv`.
 Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1–Q5 for Oput) and the first EditMode tests
 (`Assets/Tests/EditMode/Editor/`, 40 tests; giver assignment moved into `ErrandAssigner` so it can be tested).
