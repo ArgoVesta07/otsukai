@@ -166,7 +166,7 @@ public class AmbientPerson : MonoBehaviour
         float dist = heading.magnitude;
         if (dist < 0.001f) return false;
         Vector2 probe = pos + heading / dist * Mathf.Min(lookAhead, dist);
-        int n = Physics2D.OverlapCircle(probe, lookRadius, new ContactFilter2D().NoFilter(), hits);
+        int n = Physics2D.OverlapCircle(probe, lookRadius, ContactFilter2D.noFilter, hits);
         for (int i = 0; i < n; i++)
             if (!hits[i].isTrigger && !hits[i].transform.IsChildOf(transform)) return true;
         return false;
