@@ -8,7 +8,7 @@ using UnityEngine;
 // - one Point: stands still.
 // Errands win: while the NPC is the target of a running errand step, or walks along as a companion (Follower), it
 // does not move by itself.
-// Before each step it checks the half tile ahead for solid colliders (player, other people, crossing barriers,
+// Before each step it checks the half tile ahead for solid colliders (player, crossing barriers,
 // road works; other people do not count): blocked = wait, and after a while turn around. Talking is the NPC component's speech bubble.
 // Showing / hiding by the clock is asked by AmbientSchedule on the parent (EnterTown / LeaveTown).
 public class AmbientPerson : MonoBehaviour
