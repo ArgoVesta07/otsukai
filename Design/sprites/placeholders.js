@@ -366,12 +366,12 @@ if (require.main === module && process.argv[2] === "export") {
   const put = (src, x, y) => { for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) { const c = src.px[j * src.w + i]; if (c >>> 24) scene.pset(x + i, y + j, c); } };
   for (let ty = 0; ty < H; ty++) for (let tx = 0; tx < W; tx++)
     put(ty < 2 ? road : ty === 10 ? terrain.Hedge() : ty === 11 ? terrain.Track() : ty === 12 ? terrain.Gravel()
-        : (tx >= 5 && tx < 13 && ty >= 3 && ty < 8) ? terrain.Field() : grass, tx * T, ty * T);
+        : terrain.Field(), tx * T, ty * T);   // the whole ground is dirt
   for (let tx = 0; tx < W; tx++) put(net(), tx * T, 8 * T);           // net on the last outfield row, above the hedge
   for (const [x, y] of [[9, 4], [10, 6], [12, 5], [6, 5], [9, 7], [2, 4], [15, 4]]) put(ALL.NPC_Ken(), x * T, (y - 1) * T);
   put(bench(), 1 * T, 6 * T);
   P.save(P.sheet([{ buf: terrain.Field(), label: "Field", scale: 6 }, { buf: net(), label: "Net", scale: 6 },
-                  { buf: scene, label: "mock: Kita-dori, outfield, infield, ball net, hedge + railway", scale: 3 }], { cols: 3, gap: 10 }),
+                  { buf: scene, label: "mock: Kita-dori, dirt ground, ball net, hedge + railway", scale: 3 }], { cols: 3, gap: 10 }),
          path.join(__dirname, "preview_baseball.png"));
   console.log("baseball preview written");
 } else if (require.main === module && process.argv[2] === "hanami") {

@@ -36,8 +36,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
-    ("park",  (29, 1, 27, 8), ""),                        # sports park: baseball outfield
-    ("field", (37, 2, 11, 6), "Baseball diamond"),
+    ("field", (29, 1, 27, 8), "High school ground (baseball)"),   # all dirt, like a Japanese school ground
     ("bamboo",(-56, 33, 34, 3), "Bamboo grove"),
     ("grave", (-22, 33, 15, 3), "Temple graveyard"),
     ("paddy", (-1, 27, 5, 9), "Rice paddy"),
