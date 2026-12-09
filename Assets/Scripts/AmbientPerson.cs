@@ -9,7 +9,7 @@ using UnityEngine;
 // Errands win: while the NPC is the target of a running errand step, or walks along as a companion (Follower), it
 // does not move by itself.
 // Before each step it checks the half tile ahead for solid colliders (player, other people, crossing barriers,
-// road works): blocked = wait, and after a while turn around. Talking is the NPC component's speech bubble.
+// road works; other people do not count): blocked = wait, and after a while turn around. Talking is the NPC component's speech bubble.
 // Showing / hiding by the clock is asked by AmbientSchedule on the parent (EnterTown / LeaveTown).
 public class AmbientPerson : MonoBehaviour
 {
@@ -243,7 +243,8 @@ public class AmbientPerson : MonoBehaviour
         Vector2 probe = pos + heading / dist * Mathf.Min(lookAhead, dist);
         int n = Physics2D.OverlapCircle(probe, lookRadius, ContactFilter2D.noFilter, hits);
         for (int i = 0; i < n; i++)
-            if (!hits[i].isTrigger && !hits[i].transform.IsChildOf(transform)) return true;
+            if (!hits[i].isTrigger && !hits[i].transform.IsChildOf(transform)
+                && hits[i].GetComponentInParent<AmbientPerson>() == null) return true;   // people pass each other, so no queues
         return false;
     }
 

@@ -29,7 +29,9 @@ Builds on `design/ambient-people-v1.md` (fixed routes, hours, stop for the playe
 
 ## 3. Blocking (one rule for everything)
 Before each step the NPC checks the next half tile with a physics cast against solid colliders (not itself):
-- blocked by the **player** or another **NPC** → wait; after 3 s still blocked → pick another link (turn around);
+- blocked by the **player** → wait; after 3 s still blocked → pick another link (turn around);
+- other wandering NPCs do **not** block: they pass through each other (2026-12-09: waiting for each other made
+  long queues that never cleared);
 - blocked by a **closed crossing barrier** → wait until it opens (the barriers are solid only while closed);
 - blocked by **road works** → pick another link.
 
