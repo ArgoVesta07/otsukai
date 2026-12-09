@@ -6,7 +6,9 @@ const fs = require("fs");
 const path = require("path");
 const P = require(path.join(__dirname, "../../.claude/skills/codixel/core/pixel.js"));
 
-const T = 16; // pixels per tile
+const T = 16; // drawing grid: pixels per tile
+// Saved at 32 px per tile (sprite import PPU 32): each drawn pixel becomes 2x2. Blockout only; final art is drawn at 32.
+const OUT = 2;
 
 const ramp = (n, hue, sat, light, shift = 20) => P.hueRamp(n, { hue, sat, shift, light });
 const STONE = ramp(2, 220, 0.08, [0.35, 0.48], 10);
@@ -335,7 +337,7 @@ if (require.main === module) {
     const meta = [];
     for (const [key, [name, make]] of Object.entries(BUILDINGS)) {
       const buf = make();
-      P.save(buf, path.join(out, "Building_" + key + ".png"));
+      P.save(buf.scaled(OUT), path.join(out, "Building_" + key + ".png"));
       meta.push({ key, name, w: buf.w / T, h: buf.h / T, wall: Math.round((buf.wall ?? buf.h) / T * 100) / 100 });
     }
     fs.writeFileSync(path.join(out, "buildings.json"), JSON.stringify({ items: meta }, null, 1) + "\n");
@@ -520,7 +522,7 @@ if (require.main === module && process.argv[2] === "export") {
   const meta = [];
   for (const [key, [name, make]] of Object.entries(PROPS)) {
     const buf = make();
-    P.save(buf, path.join(out, "Interior_" + key + ".png"));
+    P.save(buf.scaled(OUT), path.join(out, "Interior_" + key + ".png"));
     meta.push({ key, name, w: buf.w / T, h: buf.h / T, wall: Math.round((buf.wall ?? buf.h) / T * 100) / 100 });
   }
   fs.writeFileSync(path.join(out, "interior.json"), JSON.stringify({ items: meta }, null, 1) + "\n");

@@ -6,7 +6,8 @@ const fs = require("fs");
 const path = require("path");
 const P = require(path.join(__dirname, "../../.claude/skills/codixel/core/pixel.js"));
 
-const T = 16;
+const T = 16;   // drawing grid; saved at 32 px per tile (2x2 per drawn pixel, sprite import PPU 32)
+const OUT = 2;
 const ramp = (n, hue, sat, light, shift = 20) => P.hueRamp(n, { hue, sat, shift, light });
 
 const LEAF = ramp(4, 110, 0.45, [0.18, 0.55], 40);
@@ -217,7 +218,7 @@ const ALL = {
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
   fs.mkdirSync(out, { recursive: true });
-  for (const [key, make] of Object.entries(ALL)) P.save(make(), path.join(out, "Temp_" + key + ".png"));
+  for (const [key, make] of Object.entries(ALL)) P.save(make().scaled(OUT), path.join(out, "Temp_" + key + ".png"));
   console.log("exported", Object.keys(ALL).length, "placeholders to", out);
 } else if (require.main === module) {
   const items = Object.entries(ALL).map(([k, make]) => ({ buf: make(), label: k, scale: 4 }));
