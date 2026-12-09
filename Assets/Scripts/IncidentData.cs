@@ -27,6 +27,13 @@ public class IncidentData : ScriptableObject
              "that go there aren't handed out). Never started while a running errand goes there.")]
     public string[] closedTargetIds;
 
+    [Tooltip("Errand target ids with a queue while active (e.g. \"Konbini\"): the step there only finishes after the " +
+             "player has stood at the counter for Queue Seconds. Walking away starts the wait again.")]
+    public string[] queueTargetIds;
+
+    [Tooltip("Seconds the player waits in line at a queued counter.")]
+    public float queueSeconds = 6f;
+
     [Header("Messages (pop-up, empty = none)")]
     [GameText] public string startMessage = "Something happened!";
     [GameText] public string endMessage = "";
@@ -46,6 +53,13 @@ public class IncidentData : ScriptableObject
     {
         return !string.IsNullOrEmpty(targetId) && closedTargetIds != null &&
                System.Array.IndexOf(closedTargetIds, targetId) >= 0;
+    }
+
+    /// <summary>Seconds the player waits in line at this errand target id (0 = no queue there).</summary>
+    public float QueueSecondsAt(string targetId)
+    {
+        return !string.IsNullOrEmpty(targetId) && queueTargetIds != null &&
+               System.Array.IndexOf(queueTargetIds, targetId) >= 0 ? Mathf.Max(0f, queueSeconds) : 0f;
     }
 
     /// <summary>True if any step of the errand goes to a target this incident closes.</summary>

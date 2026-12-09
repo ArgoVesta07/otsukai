@@ -80,7 +80,7 @@ Search spots have no label, so they can't be seen until an errand needs them.
 
 BuyEggs (Mom's first dialogue), ClassicBuyEggs.
 
-## Incidents (6)
+## Incidents (7)
 
 Challenge mode rolls one every 30 in-game minutes (chance 25% + 10%/day, max 2 at once). Classic only gets Rain, as mood.
 
@@ -92,5 +92,6 @@ Challenge mode rolls one every 30 in-game minutes (chance 25% + 10%/day, max 2 a
 | ClosedBakery | bakery door won't open; MelonPan not handed out | 90 s | 1 |
 | ClosedCafe | coffee shop door won't open; NeighborCoffee not handed out | 90 s | 1 |
 | LooseDog | dog at one of the spawn points, chases within 4 tiles; touch = pushed 1.5 tiles + 0.75 s frozen | 60 s | 2 |
+| BusyCounters | errand steps at the Konbini, Post Office and Pharmacy counters need 6 s standing in line (walking away restarts it) | until the next phase | 2 |
 
 A closed-shop incident never starts while a running errand goes to that shop, or while the player is inside it.

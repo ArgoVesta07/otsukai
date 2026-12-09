@@ -54,12 +54,14 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 - Not picked while the player is already carrying the item; not picked if no other shop stocks it.
 - Challenge (random) and Classic (low chance, like rain).
 
-## 7. Checkout queue (レジ待ち)
+## 7. Checkout queue (レジ待ち) — built 2026-12-09 (incident BusyCounters)
 
 - New `IncidentData.queueTargetIds` + `queueSeconds` (proposal 6 s).
 - At a busy counter the errand step does not finish on E: the player has to stand at the counter while a small
   bar fills ("Waiting in line…"). Walking away resets it.
-- Proposal: Supermarket, Konbini, Post Office, Pharmacy. Challenge only.
+- Built: Konbini, Post Office, Pharmacy, Challenge only, from day 2. The wait shows as a countdown in the [E] prompt
+  ("Waiting in line... 5") instead of a bar. Supermarket left out: shopping has no counter step (the list completes
+  when everything is in the bag).
 
 ## 8. Chatty neighbour (立ち話)
 

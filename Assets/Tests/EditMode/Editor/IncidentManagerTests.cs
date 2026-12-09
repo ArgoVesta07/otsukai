@@ -41,6 +41,23 @@ public class IncidentManagerTests
     }
 
     [Test]
+    public void QueueSeconds_BusyCounterActive_WaitAtListedTargetOnly()
+    {
+        road.queueTargetIds = new[] { "Konbini" };
+        road.queueSeconds = 6f;
+        IncidentManager.Begin(road, false);
+
+        Assert.AreEqual(6f, IncidentManager.QueueSeconds("Konbini"));
+        Assert.AreEqual(0f, IncidentManager.QueueSeconds("Library"));
+    }
+
+    [Test]
+    public void QueueSeconds_NothingActive_Zero()
+    {
+        Assert.AreEqual(0f, IncidentManager.QueueSeconds("Konbini"));
+    }
+
+    [Test]
     public void PlayerSpeedFactor_NothingActive_One()
     {
         Assert.AreEqual(1f, IncidentManager.PlayerSpeedFactor(id => false));

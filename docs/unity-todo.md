@@ -54,6 +54,13 @@ warnings in the Console; click one to select the object). Check Town alone can b
   2. Otsukai > **Fill Errand And Item Libraries** (Console: "2 added" in total: CastleBento + Bento).
   3. Ctrl+S. Test: DebugPanel / Classic morning, Mom gives "Bring Grandpa his bento", walk up the castle stairs,
      the Castle spot takes the bento.
+- Checkout queue, incident **BusyCounters** (new, 2026-12-09): Pull, then
+  1. Unity makes `Assets/Data/Incidents/BusyCounters.asset.meta` on import: commit it with the scene.
+  2. Otsukai > Localization > Import CSV → `Design/localization/BusyCounters_v1_ja.csv`.
+  3. Otsukai > Town > **Fill Incident Pool** (Console: one more incident).
+  4. Test: Test Runner, 46 green. Play: DebugPanel, start BusyCounters if the panel has incident buttons (otherwise
+     Challenge day 2+), take PayBills to the konbini counter, press E: "Waiting in line... 6" counts down,
+     the step finishes at 0; walk away halfway and it starts again.
 - Temple spot errands.
 - Challenge deadlines: retuned to the v3 distances (2026-12-09, `Design/town-v2/deadlines.py`); nothing to do in Unity.
 - Bell sound, TrainDelay incident (Challenge).
