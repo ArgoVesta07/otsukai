@@ -67,7 +67,7 @@ Width-to-height ratio [1:1 for a 5x5-tile house / 7:5 medium building / 4:3 shop
 Simple readable shape, at most [2] windows per floor, [details: bicycle parking, potted plant, awning].
 ```
 
-### Shotengai shop (4×5 tiles, 64×80)
+### Shotengai shop (4×5 tiles, 128×160)
 ```
 [base style]
 Subject: a narrow two-storey shop in a Japanese shopping arcade (shotengai): [bakery / butcher / greengrocer /
@@ -76,7 +76,7 @@ flower shop / café / cake shop]. Ground floor open shop front with a blank nore
 Width-to-height ratio 4:5. The shop front is at the bottom; same roofline height as its neighbours.
 ```
 
-### Character (1×2 tiles, 16×32)
+### Character (1×2 tiles, 32×64)
 ```
 [base style]
 Subject: a [high-school boy / housewife in her 40s / retired grandfather / ...], full body, standing,
@@ -114,6 +114,8 @@ crown made of a few big leaf clusters (not individual leaves). Width-to-height r
 | Bed / desk / shelf / tree / board | 1×2 / 2×1 / 2×2 / 2×3 / 2×2 | 32x64 / 64x32 / 64x64 / 64x96 / 64x64 |
 
 Other buildings: tiles × 32 from `Design/town-v2/Town_Map_v2.csv` (Size column).
+
+Full per-object list with ready Subject lines: `Design/art/gemini-object-list.md`.
 
 ## What not to ask Gemini for
 
