@@ -12,8 +12,9 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("bridge",(-2, -36, 4, 3), ""),
     ("path",  (-56, -33, 112, 2), "Riverside path (pet walks)"),
     ("road",  (-56, -31, 112, 3), "Route 180"),
-    ("field", (-8, -28, 6, 6), "School field"),
-    ("park",  (29, -28, 27, 6), "Riverside park"),
+    ("park",  (-23, -28, 21, 6), "Riverside park (hanami)"),   # v5: swapped with the elementary school
+    ("field", (43, -28, 6, 6), "School field"),
+    ("park",  (49, -28, 7, 6), "Pocket park"),
     ("road",  (-56, -21, 112, 3), "Minami-dori"),
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
@@ -35,7 +36,8 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
-    ("park",  (29, 1, 27, 8), "Sports park (playground)"),
+    ("park",  (29, 1, 27, 8), ""),                        # sports park: baseball outfield
+    ("field", (37, 2, 11, 6), "Baseball diamond"),
     ("bamboo",(-56, 33, 34, 3), "Bamboo grove"),
     ("grave", (-22, 33, 15, 3), "Temple graveyard"),
     ("paddy", (-1, 27, 5, 9), "Rice paddy"),
@@ -55,7 +57,7 @@ B = [
  ("2","Player House",5,5,-37,-28,True,"house"),
  ("19","Trash Point",3,2,-31,-28,True,"trash"),
  ("27","Mode Board",2,2,-27,-28,True,"civic"),   # ModeSelectPoint board, next to home
- ("12a","Elementary School",14,6,-23,-28,False,"civic"),
+ ("12a","Elementary School",14,6,29,-28,False,"civic"),
  ("26","Dagashiya",5,5,4,-28,True,"shop"),
  ("2g","House",5,5,11,-28,False,"house"),
  ("19b","Trash Point",3,2,18,-28,True,"trash"),
@@ -126,7 +128,7 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
-         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",40.5,-27.5),("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
+         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",-12.5,-27.5),("Bench",30.5,3.5),("Bench",46.5,3.5),("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
 IDS = {"4":"Station","17":"Koban","12c":"HighSchool","12b":"JuniorHigh","3":"Konbini","11":"Library",
@@ -148,13 +150,13 @@ LABELS = {"Station":"Station","Koban":"Koban","HighSchool":"High School","Junior
 HAS_INTERIOR = {"1","2","27","27b"}   # no ErrandSpot: their own script (Door / ModeSelectPoint) uses E
 # Extra errand spots that aren't building doors: name, id, x, y (tile centre)
 SPOTS = [("ATM","ATM",-15.5,-9.5),("Park West","ParkWest",-49.5,-15.5),("Bridge","Bridge",-0.5,-34.5),
-         ("Riverside Park","ParkRiverside",43.5,-24.5)]
+         ("Riverside Park","ParkRiverside",-12.5,-24.5)]
 # Spots for townsperson requests, listed after the bus stops so the T numbers above stay the same.
 # Search spots (lost things) have no label on purpose: the player has to find them.
 REQUEST_SPOTS = [("Park Tree","ParkTree",-53.5,-13.5),("River Bench","RiverBench",-50.5,-32.5),
                  ("Shotengai West End","ShotengaiWestEnd",-37.5,2.5),("Chuo-dori South","ChuoDoriSouth",0.5,-5.5),
                  ("Chuo-dori North","ChuoDoriNorth",-1.5,6.5),("Hill Tree","HillTree",37.5,25.5),
-                 ("School Field","SchoolField",-6.5,-25.5)]
+                 ("School Field","SchoolField",45.5,-25.5)]
 # Road works (incident RoadWorks): one of these is closed at random. Tile rects (x, y = bottom-left tile, w, h).
 # Put them where both sides are walls or water, so the player really has to take another way.
 # Checked below: on a street, no door blocked, every door still reachable. Written to Town_Map_v2_roadworks.csv
@@ -172,9 +174,9 @@ DOG_SPAWNS = [("WestPark",-50.5,-13.5),        # west park, by Grandpa Kimura's 
 STREET_X = {x for x in range(-42,-39)} | {x for x in range(-2,2)} | {x for x in range(26,29)}
 SAKURA = [(x+0.5,-32.5) for x in range(-54,55,5) if x not in STREET_X]
 SAKURA += [(x+0.5,22.5) for x in range(-54,29,5) if x not in STREET_X]
-SAKURA += [(33.5,-23.5),(37.5,-23.5),(49.5,-23.5),(53.5,-23.5),(33.5,-27.5),(53.5,-27.5)]
+SAKURA += [(-21.5,-23.5),(-17.5,-23.5),(-7.5,-23.5),(-3.5,-23.5),(-21.5,-27.5),(-3.5,-27.5)]
 # Picnic sheets under the trees (decoration; the riverside park spot is where hanami errands go)
-PICNIC = [(41.5,-25.5),(45.5,-25.5)]
+PICNIC = [(-14.5,-25.5),(-10.5,-25.5)]
 props = [("Postbox",-30.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
          ("Bus Stop",3.5,-9.5),("Bus Stop",40.5,-9.5)]   # first bus stop: the bus centre in front of the station
 
@@ -424,7 +426,7 @@ for rid,x0,y0,w_,h_ in ROAD_WORKS:
     ax.add_patch(Rectangle((x0,y0),w_,h_,facecolor="#f39c34",edgecolor="#333",hatch="///",lw=0.6,zorder=5))
 ax.set_xlim(W0,W1); ax.set_ylim(H0,H1); ax.set_aspect("equal")
 ax.set_xticks(range(W0,W1+1,8)); ax.set_yticks(range(H0,H1+1,8)); ax.tick_params(labelsize=7)
-ax.set_title("Otsukai town v4 (Takahashi) · 112x72 tiles · blue numbers = walking distance from the player's door (tiles)",fontsize=10,loc="left")
+ax.set_title("Otsukai town v5 (Takahashi) · 112x72 tiles · blue numbers = walking distance from the player's door (tiles)",fontsize=10,loc="left")
 import matplotlib.patches as mp
 handles=[mp.Patch(color=c,label=l) for l,c in [("House","#f1c46d"),("Shop","#e8896a"),("Shotengai","#e7a1c4"),("Public","#91aee0"),("Trash point","#4f7d4f"),("Postbox","#d64545"),("Bus stop","#2f6db5"),("Door (enter)","#6b4423"),("Door (decor)","#9a9a9a"),("Road works (one at a time)","#f39c34"),("Loose dog spawn","#8a5a2b"),("Level crossing","#f2d43a"),("Sakura","#f4b6c8"),("Picnic sheet (hanami)","#5b8fd6"),("House yard (hedge)","#b5d48f"),("Paved (shops, offices)","#cfcac0"),("Garden","#7fb069"),("Vegetable field","#b8935a"),("Rice paddy","#9fcf9a"),("Bamboo (solid)","#5f8f3a"),("Hedge / rail fence (solid)","#3f6b35"),("Graveyard","#a9a9a0")]]
 ax.legend(handles=handles,loc="upper left",bbox_to_anchor=(1.01,1),fontsize=8,frameon=False)
