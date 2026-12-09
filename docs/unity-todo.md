@@ -50,7 +50,7 @@ warnings in the Console; click one to select the object). Check Town alone can b
 
 ## Not done yet (next steps)
 - **Ambient people** (new, 2026-12-09, `design/ambient-people-v1.md`): 15 walkers / standers + a cat, decor only.
-  Wait until the cat sprite is exported (the first run writes the asset with the sprites it finds). Then Pull, and:
+  Pull (the cat sprite `Temp_Cat.png` is in), commit the new `.meta` files, then:
   1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv`.
   2. Otsukai > Town > **Place Ambient People** (also part of Rebuild Town). The first run makes
      `Assets/Data/AmbientPeople.asset` (edit people, routes, hours, lines there, then run it again). Ctrl+S.
