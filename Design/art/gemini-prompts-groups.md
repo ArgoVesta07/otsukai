@@ -952,3 +952,17 @@ close to the body (inside the character's width).
 5. a young office worker woman, grey suit jacket and skirt, short black bob hair, small shoulder bag (ratio 1:2)
 No text, no numbers, no labels. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
 ```
+
+## Redo interiors straight (front-facing), after batch 2 (2026-12-09)
+
+Batch 2 came out isometric (rotated 45°), which does not match the straight room floors and the buildings.
+Send this once in the "Interior" chat (attach `palette.png` and one approved building, e.g. `out/g08_shops_2_1_224x160.png`),
+then paste G31–G52 again unchanged and save each as `g<NN>b_<same name>.png`:
+
+```
+From now on draw every object in the same view as the attached building: STRAIGHT front-facing 3/4 top-down view.
+The front side faces the viewer straight on and is parallel to the bottom edge of the picture, the top surface is
+visible above it, left and right sides are NOT visible. NO isometric, NO diagonal, NO rotation, no perspective
+vanishing to the sides. Long counters and shelves are wide horizontal rectangles. Use ONLY colours from the attached
+palette. Reply "OK".
+```
