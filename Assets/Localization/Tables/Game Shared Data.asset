@@ -1705,6 +1705,62 @@ MonoBehaviour:
     m_Key: No bites yet...
     m_Metadata:
       m_Items: []
+  - m_Id: 17263324189388800
+    m_Key: Baseball club
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720448
+    m_Key: Coach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720449
+    m_Key: Track club
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720450
+    m_Key: Watch my fastball!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720451
+    m_Key: Next one's going over the fence!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720452
+    m_Key: Nice pitch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720453
+    m_Key: Throw it here!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720454
+    m_Key: Two more laps after this...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720455
+    m_Key: Koshien is our dream!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720456
+    m_Key: Fly ball! I've got it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720457
+    m_Key: It's hot out here...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720458
+    m_Key: Keep your eye on the ball!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720459
+    m_Key: Fight! Fight!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720460
+    m_Key: One more lap!
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

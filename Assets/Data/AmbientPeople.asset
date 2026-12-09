@@ -677,3 +677,214 @@ MonoBehaviour:
     tint: {r: 0.8, g: 0.95, b: 1, a: 1}
     lines:
     - No bites yet...
+  - id: Ambient_BBPitcher
+    displayName: Baseball club
+    points:
+    - {x: 42.5, y: 5.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.95, g: 0.95, b: 0.95, a: 1}
+    lines:
+    - Watch my fastball!
+  - id: Ambient_BBBatter
+    displayName: Baseball club
+    points:
+    - {x: 43.5, y: 2.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    lines:
+    - Next one's going over the fence!
+  - id: Ambient_BBCatcher
+    displayName: Baseball club
+    points:
+    - {x: 41.5, y: 2.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    lines:
+    - Nice pitch!
+  - id: Ambient_BBFirst
+    displayName: Baseball club
+    points:
+    - {x: 45.5, y: 4.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.95, g: 0.95, b: 0.9, a: 1}
+    lines:
+    - Throw it here!
+  - id: Ambient_BBSecond
+    displayName: Baseball club
+    points:
+    - {x: 42.5, y: 7.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.9, g: 0.95, b: 0.95, a: 1}
+    lines:
+    - Two more laps after this...
+  - id: Ambient_BBThird
+    displayName: Baseball club
+    points:
+    - {x: 39.5, y: 4.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.95, a: 1}
+    lines:
+    - Koshien is our dream!
+  - id: Ambient_BBLeft
+    displayName: Baseball club
+    points:
+    - {x: 33.5, y: 6.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.95, g: 1, b: 0.95, a: 1}
+    lines:
+    - Fly ball! I've got it!
+  - id: Ambient_BBRight
+    displayName: Baseball club
+    points:
+    - {x: 51.5, y: 6.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.9, g: 0.9, b: 0.95, a: 1}
+    lines:
+    - It's hot out here...
+  - id: Ambient_BBCoach
+    displayName: Coach
+    points:
+    - {x: 30.5, y: 2.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.8, g: 0.8, b: 0.9, a: 1}
+    lines:
+    - Keep your eye on the ball!
+  - id: Ambient_TrackA
+    displayName: Track club
+    points:
+    - {x: 0, y: 10.5}
+    - {x: 52, y: 10.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 3
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 1, g: 0.75, b: 0.75, a: 1}
+    lines:
+    - Fight! Fight!
+  - id: Ambient_TrackB
+    displayName: Track club
+    points:
+    - {x: 52, y: 10}
+    - {x: 0, y: 10}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 2.8
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.75, g: 0.85, b: 1, a: 1}
+    lines:
+    - One more lap!
