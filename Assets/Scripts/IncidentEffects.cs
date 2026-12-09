@@ -16,7 +16,9 @@ public class IncidentEffects : MonoBehaviour
 
     void Update()
     {
-        float factor = ChallengeManager.IsActive ? IncidentManager.PlayerSpeedFactor(hasItem) : 1f;
+        // Weather happens outside: no slow-down inside a room
+        bool outside = RoomArea.At(transform.position) == null;
+        float factor = ChallengeManager.IsActive && outside ? IncidentManager.PlayerSpeedFactor(hasItem) : 1f;
         if (factor < 1f) player.SetSpeedFactor(this, factor);
         else player.ClearSpeedFactor(this);
     }

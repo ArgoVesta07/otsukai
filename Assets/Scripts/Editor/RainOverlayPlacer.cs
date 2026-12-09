@@ -45,6 +45,7 @@ public static class RainOverlayPlacer
             img.color = Tint;
             img.raycastTarget = false;
         }
+        if (overlay.GetComponent<OutdoorsOnly>() == null) Undo.AddComponent<OutdoorsOnly>(overlay);   // no rain inside rooms
         Undo.RecordObject(overlay, UndoName);
         overlay.SetActive(false);
 
