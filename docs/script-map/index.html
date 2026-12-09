@@ -198,6 +198,9 @@ const DATA = {
    "name": "Other",
    "color": "#999999",
    "scripts": [
+    "AmbientPeopleData",
+    "AmbientPerson",
+    "AmbientSchedule",
     "DroppedMoney"
    ]
   },
@@ -205,6 +208,7 @@ const DATA = {
    "name": "Editor tools (Otsukai menu)",
    "color": "#8c8c5a",
    "scripts": [
+    "AmbientPeoplePlacer",
     "BuildingSpriteImporter",
     "DroppedMoneyPlacer",
     "FamilyPlacer",
@@ -330,6 +334,18 @@ const DATA = {
     "TimeManager",
     "TimeOfDayData",
     "WorldClock"
+   ]
+  },
+  "AmbientPerson": {
+   "desc": "An ambient townsperson (design/ambient-people-v1.md). With two or more points it walks back and forth along them,",
+   "path": "Assets/Scripts/AmbientPerson.cs",
+   "uses": [
+    "InteractionState",
+    "PlayerMovement"
+   ],
+   "usedBy": [
+    "AmbientPeoplePlacer",
+    "AmbientSchedule"
    ]
   },
   "LanguageToggle": {
@@ -484,6 +500,7 @@ const DATA = {
     "Toast"
    ],
    "usedBy": [
+    "AmbientSchedule",
     "Bed",
     "ChallengeManager",
     "ClassicManager",
@@ -575,6 +592,7 @@ const DATA = {
     "InteractionState"
    ],
    "usedBy": [
+    "AmbientPerson",
     "Bed",
     "ChallengeManager",
     "Door",
@@ -611,6 +629,14 @@ const DATA = {
    ],
    "usedBy": []
   },
+  "AmbientPeopleData": {
+   "desc": "The people who only make the town feel alive (walkers and standers): no errands, no marker, not saved.",
+   "path": "Assets/Scripts/AmbientPeopleData.cs",
+   "uses": [],
+   "usedBy": [
+    "AmbientPeoplePlacer"
+   ]
+  },
   "NPC": {
    "desc": "A person in town or at home: talks, gives errands (otsukai / requests), waits for an errand step.",
    "path": "Assets/Scripts/NPC.cs",
@@ -633,6 +659,7 @@ const DATA = {
     "WorldClock"
    ],
    "usedBy": [
+    "AmbientPeoplePlacer",
     "FamilyData",
     "FamilyPlacer",
     "Follower",
@@ -861,6 +888,7 @@ const DATA = {
    "path": "Assets/Scripts/InteractionState.cs",
    "uses": [],
    "usedBy": [
+    "AmbientPerson",
     "Bed",
     "ChallengeManager",
     "DebugPanel",
@@ -908,6 +936,7 @@ const DATA = {
     "RoomArea"
    ],
    "usedBy": [
+    "AmbientPeoplePlacer",
     "ChallengeManager",
     "FamilyPlacer",
     "GameHud",
@@ -1157,6 +1186,17 @@ const DATA = {
     "PauseMenu",
     "SavePoint",
     "TimeManager"
+   ]
+  },
+  "AmbientSchedule": {
+   "desc": "On the \"Ambient People\" root: shows each child AmbientPerson only during its hours (game clock). Outside a running",
+   "path": "Assets/Scripts/AmbientSchedule.cs",
+   "uses": [
+    "AmbientPerson",
+    "WorldClock"
+   ],
+   "usedBy": [
+    "AmbientPeoplePlacer"
    ]
   },
   "Door": {
@@ -1419,6 +1459,19 @@ const DATA = {
    ],
    "usedBy": []
   },
+  "AmbientPeoplePlacer": {
+   "desc": "Otsukai > Town > Place Ambient People: the decor people of Assets/Data/AmbientPeople.asset (design/ambient-people-v1.md)",
+   "path": "Assets/Scripts/Editor/AmbientPeoplePlacer.cs",
+   "uses": [
+    "AmbientPeopleData",
+    "AmbientPerson",
+    "AmbientSchedule",
+    "NPC",
+    "NavTarget",
+    "TempSprites"
+   ],
+   "usedBy": []
+  },
   "DroppedMoneyPlacer": {
    "desc": "Otsukai > Town > Place Dropped Money: the \"Incident_DroppedMoney\" object (DroppedMoney + a hidden \"Money On Road\"",
    "path": "Assets/Scripts/Editor/DroppedMoneyPlacer.cs",
@@ -1527,6 +1580,7 @@ const DATA = {
     "PlayerMovement"
    ],
    "usedBy": [
+    "AmbientPeoplePlacer",
     "FamilyPlacer",
     "TownspeoplePlacer"
    ]

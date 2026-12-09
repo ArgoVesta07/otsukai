@@ -184,6 +184,19 @@ function lantern() {
   return finish(b, stone[1], stone[0]);
 }
 
+// Cat sitting, front view: calico (white, orange and black patches), tail curled at the side. 1 x 1 tile
+function cat() {
+  const b = new P.Buf(T, T), white = [240, 236, 228], orange = [220, 140, 60], black = [45, 40, 40], pink = [230, 150, 160];
+  b.rect(4, 8, 12, 16, white); b.rect(4, 8, 7, 12, orange); b.rect(9, 12, 12, 16, black);   // body with patches
+  b.rect(4, 2, 12, 9, white); b.rect(4, 2, 8, 5, orange); b.rect(9, 2, 12, 4, black);       // head
+  b.rect(4, 0, 6, 2, orange); b.rect(10, 0, 12, 2, black);                                    // ears
+  b.pset(6, 5, black); b.pset(9, 5, black); b.pset(7, 7, pink); b.pset(8, 7, pink);           // eyes, nose
+  b.rect(12, 12, 15, 14, orange); b.rect(14, 10, 15, 12, orange);                             // tail
+  b.rect(5, 15, 7, 16, white); b.rect(9, 15, 11, 16, white);                                  // paws
+  b.wall = 0;
+  return finish(b, white, [150, 140, 130]);
+}
+
 // Townsperson, front view. 1 x 2 tiles. Feet at the bottom.
 // hair, top and bottom are ramps; extras draws role details on top.
 function person({ hair, top, bottom, hairStyle = "short", extras }) {
@@ -313,7 +326,7 @@ const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
   Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney,
-  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
@@ -330,9 +343,9 @@ if (require.main === module && process.argv[2] === "export") {
          path.join(__dirname, "preview_money.png"));
   console.log("money preview written");
 } else if (require.main === module && process.argv[2] === "decor") {
-  const items = ["Fountain", "Bench", "VendingMachine", "BikeRack", "Taxi", "Lantern"].map(k => ({ buf: ALL[k](), label: k, scale: 6 }));
+  const items = (process.argv[3] === "cat" ? ["Cat"] : ["Fountain", "Bench", "VendingMachine", "BikeRack", "Taxi", "Lantern"]).map(k => ({ buf: ALL[k](), label: k, scale: 6 }));
   items.push({ buf: ALL.Player(), label: "Player (scale)", scale: 6 });
-  P.save(P.sheet(items, { cols: 7, gap: 12 }), path.join(__dirname, "preview_decor.png"));
+  P.save(P.sheet(items, { cols: 7, gap: 12 }), path.join(__dirname, process.argv[3] === "cat" ? "preview_cat.png" : "preview_decor.png"));
   console.log("decor preview written");
 } else if (require.main === module && process.argv[2] === "hanami") {
   // Mock: riverside path with cherry trees, picnic sheets on the grass, the castle hill forest behind

@@ -89,7 +89,8 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 ### Editor tools (menu Otsukai)
 | Menu | What it does |
 |---|---|
-| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Dropped Money → Build Interiors → Townspeople → Railway → Trees → Apply Temp Sprites), one Undo step, then Check Town |
+| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Dropped Money → Build Interiors → Townspeople → Railway → Trees → Ambient People → Apply Temp Sprites), one Undo step, then Check Town |
+| Town > Place Ambient People | `Ambient People`: decor walkers / standers + cat from `Assets/Data/AmbientPeople.asset` (made once with defaults), hidden outside their hours |
 | Town > Place Trees | `Town Trees`: sakura, picnic sheets and the castle hill forest from `Town_Map_v2_trees.csv` (Temp sprites, no colliders) |
 | Check Town | reports problems in the open scene, no Play needed: walkable rail/water/forest, doors/spots/people the player can't reach, errand ids missing from the scene, crossings without barriers, rooms inside the map, camera/MapBounds size |
 | Town > Fit Map Bounds | CameraFollow bounds + `MapBounds` edge from the map size in `Town_Map_v2_ground.csv` |

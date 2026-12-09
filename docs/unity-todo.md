@@ -49,6 +49,13 @@ warnings in the Console; click one to select the object). Check Town alone can b
 22. Commit + push in GitHub Desktop (scene + whatever Unity changed), tell Claude.
 
 ## Not done yet (next steps)
+- **Ambient people** (new, 2026-12-09, `design/ambient-people-v1.md`): 15 walkers / standers + a cat, decor only.
+  Wait until the cat sprite is exported (the first run writes the asset with the sprites it finds). Then Pull, and:
+  1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv`.
+  2. Otsukai > Town > **Place Ambient People** (also part of Rebuild Town). The first run makes
+     `Assets/Data/AmbientPeople.asset` (edit people, routes, hours, lines there, then run it again). Ctrl+S.
+  3. Test Runner: 5 new tests green. Play: people walk on Naka-dori, Minami-dori, the river path, the shotengai...;
+     stand in front of one: it stops and waits; talk (E): one line in a bubble; DebugPanel jump to night: most go home.
 - Town layout **v4** (new, 2026-12-09: 13 more buildings, ground tiles yard/paved/garden/farm/paddy/bamboo/hedge/grave,
   decor fountain/benches/vending machines/bike racks/taxis/lanterns): Pull, then
   1. Commit the `.meta` files Unity makes for the new PNGs (`Assets/Art/Buildings`, `TempSprites`, `Terrain`).
