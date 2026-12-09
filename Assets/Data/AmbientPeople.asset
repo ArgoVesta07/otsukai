@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c664ddc494e47e4081ad2f74375cbfd, type: 3}
+  m_Name: AmbientPeople
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientPeopleData
+  npcPrefab: {fileID: 5391012562478522078, guid: a83cc595fac2faf48ab0955fd683f9fe, type: 3}
+  rootName: Ambient People
+  people:
+  - id: Ambient_OfficeWorker
+    displayName: Office worker
+    points:
+    - {x: -2, y: -10.5}
+    - {x: -24, y: -10.5}
+    speed: 2.2
+    hours:
+    - {x: 7, y: 19}
+    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
+    tint: {r: 0.8, g: 0.85, b: 1, a: 1}
+    lines:
+    - Late again... the train was full.
+  - id: Ambient_Mother
+    displayName: Mother
+    points:
+    - {x: 8, y: -19.5}
+    - {x: -22, y: -19.5}
+    speed: 1.8
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
+    tint: {r: 1, g: 0.9, b: 0.85, a: 1}
+    lines:
+    - Eggs are cheap at the supermarket today.
+  - id: Ambient_Schoolkids
+    displayName: Schoolkid
+    points:
+    - {x: -12, y: -29.5}
+    - {x: 5, y: -29.5}
+    speed: 2.5
+    hours:
+    - {x: 7, y: 9}
+    - {x: 14, y: 17}
+    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
+    tint: {r: 0.9, g: 1, b: 0.9, a: 1}
+    lines:
+    - Race you to the dagashiya!
+  - id: Ambient_Jogger
+    displayName: Jogger
+    points:
+    - {x: -50, y: -32}
+    - {x: 50, y: -32}
+    speed: 3
+    hours:
+    - {x: 6, y: 9}
+    - {x: 16, y: 19}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 1, g: 0.8, b: 0.8, a: 1}
+    lines:
+    - Good morning! Nice day for a run.
+  - id: Ambient_DogWalker
+    displayName: Old man
+    points:
+    - {x: 0, y: -32}
+    - {x: -45, y: -32}
+    speed: 1.5
+    hours:
+    - {x: 7, y: 11}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    lines:
+    - Pochi loves this path.
+  - id: Ambient_Shopper
+    displayName: Shopper
+    points:
+    - {x: -14, y: 2.5}
+    - {x: 8, y: 2.5}
+    speed: 1.8
+    hours:
+    - {x: 10, y: 19}
+    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
+    tint: {r: 1, g: 1, b: 0.85, a: 1}
+    lines:
+    - The croquettes at the butcher are the best.
+  - id: Ambient_Student
+    displayName: Student
+    points:
+    - {x: -26, y: 10.5}
+    - {x: 19, y: 10.5}
+    speed: 2.2
+    hours:
+    - {x: 7, y: 9}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.85, g: 0.85, b: 1, a: 1}
+    lines:
+    - Exams next week... I'm not ready.
+  - id: Ambient_Tourist
+    displayName: Tourist
+    points:
+    - {x: -20, y: 25.5}
+    - {x: 30, y: 25.5}
+    speed: 1.6
+    hours:
+    - {x: 9, y: 16}
+    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.8, a: 1}
+    lines:
+    - Is this the way to the castle?
+  - id: Ambient_BenchCouple
+    displayName: Couple
+    points:
+    - {x: -27.5, y: 15.5}
+    speed: 0
+    hours:
+    - {x: 10, y: 20}
+    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
+    tint: {r: 1, g: 0.85, b: 0.95, a: 1}
+    lines:
+    - The fountain is nice in the evening.
+  - id: Ambient_Grandma
+    displayName: Grandma
+    points:
+    - {x: -46.5, y: -15.5}
+    speed: 0
+    hours:
+    - {x: 8, y: 16}
+    sprite: {fileID: 21300000, guid: 07475a1fe31fb804797ffba50224cb83, type: 3}
+    tint: {r: 0.95, g: 0.9, b: 1, a: 1}
+    lines:
+    - My legs need a little rest.
+  - id: Ambient_VendingMan
+    displayName: Man
+    points:
+    - {x: 2.5, y: -6.5}
+    speed: 0
+    hours:
+    - {x: 6, y: 22}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.85, g: 1, b: 1, a: 1}
+    lines:
+    - Hmm, hot or cold coffee...
+  - id: Ambient_TaxiDriver
+    displayName: Taxi driver
+    points:
+    - {x: 9, y: -11.5}
+    speed: 0
+    hours: []
+    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
+    tint: {r: 0.8, g: 1, b: 0.85, a: 1}
+    lines:
+    - Need a taxi? Just kidding, you're too young.
+  - id: Ambient_Shopkeeper
+    displayName: Shopkeeper
+    points:
+    - {x: 20, y: 1.5}
+    speed: 0
+    hours:
+    - {x: 8, y: 18}
+    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
+    tint: {r: 0.85, g: 1, b: 0.85, a: 1}
+    lines:
+    - Welcome! We have new tea leaves.
+  - id: Ambient_Farmer
+    displayName: Farmer
+    points:
+    - {x: -49, y: 5}
+    speed: 0
+    hours:
+    - {x: 6, y: 17}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.75, a: 1}
+    lines:
+    - The radishes are almost ready.
+  - id: Ambient_Hanami
+    displayName: Hanami group
+    points:
+    - {x: 36, y: -26}
+    speed: 0
+    hours:
+    - {x: 10, y: 17}
+    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
+    tint: {r: 1, g: 0.85, b: 0.9, a: 1}
+    lines:
+    - Want a rice ball? Ha ha.
+  - id: Ambient_Cat
+    displayName: Cat
+    points:
+    - {x: -31.5, y: -23.5}
+    speed: 0
+    hours: []
+    sprite: {fileID: 21300000, guid: 149e970e7eecd944abd8e67c7a116831, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    lines:
+    - Nyaa.
+    - Purr...
