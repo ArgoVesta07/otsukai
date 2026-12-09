@@ -21,7 +21,9 @@ public class TownGroundPainter : EditorWindow
     TileBase waterTile;    // river
     TileBase railTile;     // railway (gravel)
     TileBase trackTile;    // railway middle row
-    // park, field and hill stay grass: they clear the Road tilemap
+    // park, field and hill stay grass: they clear the Road tilemap. Any other kind with an
+    // Assets/Art/Terrain/Terrain_<Kind>.png (yard, paved, garden, farm, paddy, bamboo, hedge, grave) uses that tile.
+    readonly System.Collections.Generic.Dictionary<string, TileBase> kindTiles = new System.Collections.Generic.Dictionary<string, TileBase>();
 
     [MenuItem("Otsukai/Town/Paint Ground And Roads")]
     static void Open() => GetWindow<TownGroundPainter>("Paint Town").LoadDefaults();
@@ -110,7 +112,10 @@ public class TownGroundPainter : EditorWindow
             case "field":
             case "hill":
             case "forest": return null;   // forest: grass until the visual session; Place Railway makes it solid   // grass from the Ground tilemap shows through
-            default: return roadTile;
+            default:
+                if (!kindTiles.TryGetValue(kind, out TileBase t))
+                    kindTiles[kind] = t = TerrainTile(char.ToUpperInvariant(kind[0]) + kind.Substring(1));
+                return t != null ? t : roadTile;
         }
     }
 

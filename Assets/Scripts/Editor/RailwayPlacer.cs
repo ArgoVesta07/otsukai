@@ -25,7 +25,7 @@ public static class RailwayPlacer
     const string UndoName = "Place railway";
     const float BarrierThickness = 0.3f;
 
-    internal static readonly HashSet<string> BlockedKinds = new HashSet<string> { "rail", "river", "forest" };
+    internal static readonly HashSet<string> BlockedKinds = new HashSet<string> { "rail", "river", "forest", "bamboo", "hedge" };
     static readonly Color TrainColor = new Color(0.25f, 0.45f, 0.35f);
     static readonly Color BarrierColor = new Color(0.95f, 0.8f, 0.2f);
     static readonly Color LightColor = new Color(0.9f, 0.15f, 0.15f);
