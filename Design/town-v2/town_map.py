@@ -36,8 +36,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
-    ("park",  (29, 1, 27, 8), ""),                        # sports park: baseball outfield
-    ("field", (37, 2, 11, 6), "Baseball diamond"),
+    ("field", (29, 1, 27, 8), "High school ground (baseball)"),   # all dirt, like a Japanese school ground
     ("bamboo",(-56, 33, 34, 3), "Bamboo grove"),
     ("grave", (-22, 33, 15, 3), "Temple graveyard"),
     ("paddy", (-1, 27, 5, 9), "Rice paddy"),
@@ -128,7 +127,9 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
-         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",-12.5,-27.5),("Bench",30.5,3.5),("Bench",46.5,3.5),("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
+         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",-12.5,-27.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
+DECOR += [("Net",x+0.5,1.5) for x in range(29,56)]   # ball net along the railway side of the high school ground
+DECOR += [("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
 IDS = {"4":"Station","17":"Koban","12c":"HighSchool","12b":"JuniorHigh","3":"Konbini","11":"Library",
@@ -409,7 +410,7 @@ for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
 for k,x,y in DECOR:
     assert (math.floor(x),math.floor(y)) not in occupied, ("decor inside a building", k, x, y)
-dc = {"Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
+dc = {"Net":"#4c8a55","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
       "Lantern":"#c9c3b5","ShrineGate":"#d9472b"}
 for k,x,y in DECOR:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,facecolor=dc[k],edgecolor="#222",lw=0.6,zorder=5.5))

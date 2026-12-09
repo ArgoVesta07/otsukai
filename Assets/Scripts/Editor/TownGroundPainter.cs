@@ -109,7 +109,6 @@ public class TownGroundPainter : EditorWindow
             case "river": return waterTile;
             case "rail": return railTile;
             case "park":
-            case "field":
             case "hill":
             case "forest": return null;   // forest: grass until the visual session; Place Railway makes it solid   // grass from the Ground tilemap shows through
             default:
