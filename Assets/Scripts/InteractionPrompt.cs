@@ -7,6 +7,10 @@ public class InteractionPrompt : MonoBehaviour
 {
     static InteractionPrompt instance;
 
+    // Everything that asked for the prompt and is still in range; the one nearest the player is shown.
+    // Only objects that call Hide(transform) take part (NPCs); Hide() without a target clears them all.
+    static readonly System.Collections.Generic.Dictionary<Transform, (string text, bool asLabel)> requests = new();
+
     [SerializeField] GameObject panel;
     [SerializeField] TMP_Text label;
 
@@ -79,6 +83,13 @@ public class InteractionPrompt : MonoBehaviour
     static void Open(string text, Transform target, bool asLabel)
     {
         if (instance == null) return;
+        if (target != null)
+        {
+            requests[target] = (text, asLabel);
+            // Someone nearer already shows the prompt: stay in the queue, it switches over in LateUpdate
+            if (instance.target != null && instance.target != target && requests.ContainsKey(instance.target)
+                && instance.Dist(instance.target) <= instance.Dist(target)) return;
+        }
 
         instance.ApplyStyle(asLabel);
         instance.label.text = Loc.T(text);   // prompt texts come straight from the Inspector
@@ -111,14 +122,57 @@ public class InteractionPrompt : MonoBehaviour
 
     public static void Hide()
     {
+        requests.Clear();
         if (instance == null) return;
 
         instance.target = null;
         instance.panel.SetActive(false);
     }
 
+    // Hides only this object's prompt; the next-nearest one still in range takes over.
+    public static void Hide(Transform target)
+    {
+        requests.Remove(target);
+        if (instance == null || instance.target != target) return;
+        instance.target = null;
+        instance.panel.SetActive(false);
+        instance.ShowNearest();
+    }
+
+    // True when this object may act on E: it shows the prompt, or no object shows one.
+    public static bool IsCurrent(Transform target)
+    {
+        return instance == null || instance.target == null || instance.target == target || !requests.ContainsKey(instance.target);
+    }
+
+    float Dist(Transform t)
+    {
+        FindPlayer();
+        return t == null || player == null ? float.MaxValue : ((Vector2)(t.position - player.position)).sqrMagnitude;
+    }
+
+    void ShowNearest()
+    {
+        Transform best = null;
+        foreach (var t in requests.Keys) if (t != null && t.gameObject.activeInHierarchy && (best == null || Dist(t) < Dist(best))) best = t;
+        if (best != null && best != target) { var r = requests[best]; Open(r.text, best, r.asLabel); }
+    }
+
+    // For StaticReset (Play mode without domain reload)
+    public static void ResetRequests() => requests.Clear();
+
     void LateUpdate()
     {
+        // Two or more NPCs in range: the prompt follows whoever is nearest (a little margin stops flicker)
+        if (requests.Count > 1 && target != null && requests.ContainsKey(target))
+        {
+            foreach (var t in new System.Collections.Generic.List<Transform>(requests.Keys))
+            {
+                if (t == null) { requests.Remove(t); continue; }   // destroyed while in range
+                if (t != target && Dist(t) + switchMargin < Dist(target)) { var r = requests[t]; Open(r.text, t, r.asLabel); break; }
+            }
+        }
+
         if (!panel.activeSelf) return;
 
         if (target != null)
