@@ -61,12 +61,12 @@ warnings in the Console; click one to select the object). Check Town alone can b
   4. Test: Test Runner, 46 green. Play in Challenge: DebugPanel → incident pool button **BusyCounters** (on),
      take PayBills to the konbini counter, press E: "Waiting in line... 6" counts down,
      the step finishes at 0; walk away halfway and it starts again.
-- Sold out, incidents **SoldOutEggs / SoldOutMilk / SoldOutBread** (new, 2026-12-09): Pull, then
+- Sold out, incidents **SoldOutEgg / SoldOutMilk / SoldOutBread** (new, 2026-12-09): Pull, then
   1. Commit the `.meta` files Unity makes for the 3 new incident assets.
   2. Import CSV → `Design/localization/SoldOut_v1_ja.csv`.
   3. Otsukai > Town > **Build Interiors** (the konbini gets ShopItems "Shelf Egg / Milk / Bread" on its shelves),
      then **Fill Incident Pool**. Ctrl+S.
-  4. Test Runner: 47 green. Play in Challenge: DebugPanel → SoldOutEggs on, take the eggs otsukai (Mom): the
+  4. Test Runner: 47 green. Play in Challenge: DebugPanel → SoldOutEgg on, take the eggs otsukai (Mom): the
      supermarket egg shelf says "Egg: sold out", the konbini egg shelf gives eggs, the step finishes.
 - Temple spot errands.
 - Challenge deadlines: retuned to the v3 distances (2026-12-09, `Design/town-v2/deadlines.py`); nothing to do in Unity.

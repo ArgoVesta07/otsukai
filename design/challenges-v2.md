@@ -45,7 +45,7 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 | `closedSeconds` | 8 |
 | Challenge only: incident **TrainDelay** | crossings stay closed 20 s once (rare) |
 
-## 4a. Sold out (売り切れ) — built 2026-12-09 (incidents SoldOutEggs / Milk / Bread)
+## 4a. Sold out (売り切れ) — built 2026-12-09 (incidents SoldOutEgg / Milk / Bread)
 
 - New `IncidentData.soldOut`: list of (shop id, item id), e.g. Supermarket / Egg.
 - The `ShopItem` shelf for that item in that shop shows "Sold out" and gives nothing.
