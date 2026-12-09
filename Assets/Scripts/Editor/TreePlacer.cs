@@ -3,6 +3,7 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // Otsukai > Town > Place Trees: decoration from Design/town-v2/Town_Map_v2_trees.csv (written by town_map.py):
 // cherry trees (Sakura) by the river, the canal and the hanami park, picnic sheets, and the castle hill forest.
@@ -52,7 +53,9 @@ public static class TreePlacer
             visual.transform.localPosition = new Vector3(0f, sprite.bounds.size.y / 2f, 0f);
             SpriteRenderer sr = visual.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
-            if (kind == "PicnicSheet") sr.sortingOrder = GroundSortingOrder;
+            // Y-sort by the root (feet), not by the sprite centre, so people walk behind the crown and in front of the trunk
+            SortingGroup group = go.AddComponent<SortingGroup>();
+            if (kind == "PicnicSheet") group.sortingOrder = GroundSortingOrder;
             placed++;
         }
 
