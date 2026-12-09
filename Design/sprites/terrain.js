@@ -80,6 +80,14 @@ function garden() {
   return b;
 }
 
+// Field: packed light-brown dirt with small pebbles (school field, baseball infield)
+function field() {
+  const dirt = ramp(3, 32, 0.38, [0.55, 0.72], 12);
+  const b = speckle(dirt, 57, [0.05, 0.9, 0.05]);
+  for (const [x, y] of [[3, 4], [11, 9], [6, 13]]) { b.pset(x, y, [150, 140, 125]); b.pset(x + 1, y, [190, 180, 165]); }
+  return b;
+}
+
 // Farm: brown soil with two rows of green sprouts
 function farm() {
   const soil = ramp(3, 28, 0.45, [0.3, 0.5], 15), leaf = ramp(2, 105, 0.55, [0.38, 0.55], 15), b = speckle(soil, 41, [0.2, 0.6, 0.2]);
@@ -123,7 +131,7 @@ function grave() {
 }
 
 const TILES = { Water: water, Gravel: gravel, Track: track,
-                Yard: yard, Paved: paved, Garden: garden, Farm: farm, Paddy: paddy, Bamboo: bamboo, Hedge: hedge, Grave: grave };
+                Yard: yard, Paved: paved, Field: field, Garden: garden, Farm: farm, Paddy: paddy, Bamboo: bamboo, Hedge: hedge, Grave: grave };
 module.exports = { TILES };
 
 if (require.main === module) {
@@ -132,6 +140,15 @@ if (require.main === module) {
     fs.mkdirSync(out, { recursive: true });
     for (const [name, make] of Object.entries(TILES)) P.save(make(), path.join(out, "Terrain_" + name + ".png"));
     console.log("exported", Object.keys(TILES).length, "tiles to", out);
+  } else if (process.argv[2] === "field") {
+    const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
+    const grass = P.load(ph + "Tile_Grass_1x1.png"), road = P.load(ph + "Tile_Road_1x1.png");
+    const mock = new P.Buf(14 * T, 8 * T);
+    const put = (t, tx, ty) => { for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) mock.pset(tx * T + x, ty * T + y, t.px[y * T + x]); };
+    for (let ty = 0; ty < 8; ty++) for (let tx = 0; tx < 14; tx++) put(ty === 0 ? road : (tx >= 4 && tx < 11 && ty >= 2 && ty < 7) ? field() : grass, tx, ty);
+    P.save(P.sheet([{ buf: field(), label: "Field", scale: 8 }, { buf: mock, label: "mock: infield (dirt) in the outfield grass, road above", scale: 3 }], { cols: 2, gap: 10 }),
+           path.join(__dirname, "preview_terrain_field.png"));
+    console.log("field preview written");
   } else if (process.argv[2] === "v4") {
     // Mock: each new kind as a 4x3 patch beside a road, the town grass for comparison
     const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
