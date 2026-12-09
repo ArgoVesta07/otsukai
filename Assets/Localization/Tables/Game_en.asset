@@ -1448,6 +1448,138 @@ MonoBehaviour:
     m_Localized: The lines at the counters are gone.
     m_Metadata:
       m_Items: []
+  - m_Id: 17258016981348352
+    m_Localized: Office worker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097088
+    m_Localized: Mother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097089
+    m_Localized: Schoolkid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097090
+    m_Localized: Jogger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097091
+    m_Localized: Old man
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097092
+    m_Localized: Shopper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097093
+    m_Localized: Student
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097094
+    m_Localized: Tourist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097095
+    m_Localized: Couple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097096
+    m_Localized: Grandma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097097
+    m_Localized: Man
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097098
+    m_Localized: Taxi driver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097099
+    m_Localized: Shopkeeper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097100
+    m_Localized: Farmer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097101
+    m_Localized: Hanami group
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097102
+    m_Localized: Cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097103
+    m_Localized: Late again... the train was full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097104
+    m_Localized: Eggs are cheap at the supermarket today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097105
+    m_Localized: Race you to the dagashiya!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097106
+    m_Localized: Good morning! Nice day for a run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097107
+    m_Localized: Pochi loves this path.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097108
+    m_Localized: The croquettes at the butcher are the best.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097109
+    m_Localized: Exams next week... I'm not ready.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097110
+    m_Localized: Is this the way to the castle?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097111
+    m_Localized: The fountain is nice in the evening.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097112
+    m_Localized: My legs need a little rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097113
+    m_Localized: Hmm, hot or cold coffee...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097114
+    m_Localized: Need a taxi? Just kidding, you're too young.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097115
+    m_Localized: Welcome! We have new tea leaves.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097116
+    m_Localized: The radishes are almost ready.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097117
+    m_Localized: Want a rice ball? Ha ha.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097118
+    m_Localized: Nyaa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097119
+    m_Localized: Purr...
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
