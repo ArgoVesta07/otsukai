@@ -25,8 +25,14 @@ public class AmbientPersonEntry
     [Tooltip("Name shown with the speech bubble.")]
     [GameText] public string displayName = "Passer-by";
 
-    [Tooltip("Unity x, y (root = feet). One point = stands still; two or more = walks back and forth along them.")]
+    [Tooltip("Unity x, y (root = feet). One point = stands still (or the start when wandering); two or more = walks back and forth along them.")]
     public Vector2[] points;
+
+    [Tooltip("Walk around town on the wander network (design/npc-wander-v1.md); the first point is only the start.")]
+    public bool wander;
+
+    [Tooltip("Favourite area while wandering (world rect: x, y = bottom-left). Zero size = the whole town.")]
+    public Rect area;
 
     [Tooltip("Walking speed in tiles per second (player: 5).")]
     public float speed = 2f;

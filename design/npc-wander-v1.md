@@ -1,4 +1,4 @@
-# NPC wandering v1 (draft, 2026-12-09)
+# NPC wandering v1 (approved 2026-12-09: all open questions as drafted)
 
 Goal: people move around town by themselves, so the town feels alive, while errands still find them.
 Builds on `design/ambient-people-v1.md` (fixed routes, hours, stop for the player).
@@ -9,7 +9,7 @@ Builds on `design/ambient-people-v1.md` (fixed routes, hours, stop for the playe
   Every **door of an enterable building** gets a point linked to the nearest street point.
 - Written to `Design/town-v2/Town_Map_v2_wander.csv` (`Id,X,Y,Door,Links`; `Door` = building Target Id or empty).
 - Picture: `design/wander-network-v1.png` (pink = street points and links, blue squares = shop doors).
-  Draft numbers: 289 points, 393 links, 24 doors, all connected in one piece.
+  Built by `town_map.py` (it fails if the network falls apart): 297 points incl. 24 doors and 8 rest points (benches, fountain).
 - Editor tool **Place Wander Network** stores it on a `WanderNetwork` component in the scene (part of Rebuild Town),
   so a layout change only needs the town pipeline again.
 

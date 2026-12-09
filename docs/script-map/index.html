@@ -201,7 +201,8 @@ const DATA = {
     "AmbientPeopleData",
     "AmbientPerson",
     "AmbientSchedule",
-    "DroppedMoney"
+    "DroppedMoney",
+    "WanderNetwork"
    ]
   },
   {
@@ -233,7 +234,8 @@ const DATA = {
     "TownSpritePlacer",
     "TownspeoplePlacer",
     "TreePlacer",
-    "UmbrellaStandPlacer"
+    "UmbrellaStandPlacer",
+    "WanderNetworkPlacer"
    ]
   }
  ],
@@ -337,11 +339,12 @@ const DATA = {
    ]
   },
   "AmbientPerson": {
-   "desc": "An ambient townsperson (design/ambient-people-v1.md). With two or more points it walks back and forth along them,",
+   "desc": "An ambient townsperson (design/ambient-people-v1.md, design/npc-wander-v1.md). Three ways to move:",
    "path": "Assets/Scripts/AmbientPerson.cs",
    "uses": [
     "InteractionState",
-    "PlayerMovement"
+    "RailwayPlacer",
+    "WanderNetwork"
    ],
    "usedBy": [
     "AmbientPeoplePlacer",
@@ -592,7 +595,6 @@ const DATA = {
     "InteractionState"
    ],
    "usedBy": [
-    "AmbientPerson",
     "Bed",
     "ChallengeManager",
     "Door",
@@ -632,7 +634,9 @@ const DATA = {
   "AmbientPeopleData": {
    "desc": "The people who only make the town feel alive (walkers and standers): no errands, no marker, not saved.",
    "path": "Assets/Scripts/AmbientPeopleData.cs",
-   "uses": [],
+   "uses": [
+    "RailwayPlacer"
+   ],
    "usedBy": [
     "AmbientPeoplePlacer"
    ]
@@ -1189,7 +1193,7 @@ const DATA = {
    ]
   },
   "AmbientSchedule": {
-   "desc": "On the \"Ambient People\" root: shows each child AmbientPerson only during its hours (game clock). Outside a running",
+   "desc": "On the \"Ambient People\" root: shows each child AmbientPerson only during its hours (game clock): EnterTown when",
    "path": "Assets/Scripts/AmbientSchedule.cs",
    "uses": [
     "AmbientPerson",
@@ -1317,6 +1321,15 @@ const DATA = {
     "TimeManager"
    ]
   },
+  "WanderNetwork": {
+   "desc": "The street graph NPCs wander on (design/npc-wander-v1.md), made by town_map.py (Town_Map_v2_wander.csv) and",
+   "path": "Assets/Scripts/WanderNetwork.cs",
+   "uses": [],
+   "usedBy": [
+    "AmbientPerson",
+    "WanderNetworkPlacer"
+   ]
+  },
   "SceneTransition": {
    "desc": "Black fade, and moves the player to a NavTarget spawn point (doors).",
    "path": "Assets/Scripts/SceneTransition.cs",
@@ -1421,6 +1434,14 @@ const DATA = {
     "TownRebuilder"
    ]
   },
+  "WanderNetworkPlacer": {
+   "desc": "Otsukai > Town > Place Wander Network: reads Design/town-v2/Town_Map_v2_wander.csv (written by town_map.py) into",
+   "path": "Assets/Scripts/Editor/WanderNetworkPlacer.cs",
+   "uses": [
+    "WanderNetwork"
+   ],
+   "usedBy": []
+  },
   "TownspeoplePlacer": {
    "desc": "Otsukai > Town > Place Townspeople: one NPC per entry of the TownspeopleData asset (Assets/Data/Townspeople.asset),",
    "path": "Assets/Scripts/Editor/TownspeoplePlacer.cs",
@@ -1468,6 +1489,7 @@ const DATA = {
     "AmbientSchedule",
     "NPC",
     "NavTarget",
+    "RailwayPlacer",
     "TempSprites"
    ],
    "usedBy": []
@@ -1515,6 +1537,9 @@ const DATA = {
     "TrainSchedule"
    ],
    "usedBy": [
+    "AmbientPeopleData",
+    "AmbientPeoplePlacer",
+    "AmbientPerson",
     "DebugPanel",
     "MapBoundsFitter",
     "TownChecker"

@@ -335,6 +335,52 @@ with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
         assert near < 10**9, ("spot not reachable", name)
         w.writerow([f"T{i}",name,"0x0","No",x,y,x,y,near,tid,"Yes" if tid else "No",LABELS.get(tid,"")])
 
+# ---- wander network for NPCs (design/npc-wander-v1.md): points on street centre lines every 4 tiles + both ends,
+# links between points that see each other (<= 3.6 tiles), a point at every enterable door and a few rest points
+# (benches, fountain) linked to the nearest street point. Must stay one connected piece.
+WANDER_STREETS = ("road","arcade","path","bridge")
+def _tile(p): return (math.floor(p[0]), math.floor(p[1]))
+def clear_line(a, b):
+    n = int(max(abs(b[0]-a[0]), abs(b[1]-a[1]))*3)+1
+    return all(walkable(_tile((a[0]+(b[0]-a[0])*s/n, a[1]+(b[1]-a[1])*s/n))) for s in range(n+1))
+wnodes, wtag, wlinks = [], [], set()
+def wadd(p, tag=""):
+    for i,q in enumerate(wnodes):
+        if abs(q[0]-p[0])<0.6 and abs(q[1]-p[1])<0.6: return i
+    wnodes.append(p); wtag.append(tag); return len(wnodes)-1
+for k,(x0,y0,w_,h_),_ in ground:
+    if k not in WANDER_STREETS: continue
+    if w_ >= h_: line = [(x0+0.5+i, y0+h_/2) for i in range(0, w_, 4)] + [(x0+w_-0.5, y0+h_/2)]
+    else:        line = [(x0+w_/2, y0+0.5+i) for i in range(0, h_, 4)] + [(x0+w_/2, y0+h_-0.5)]
+    ids = [wadd(p) for p in line if walkable(_tile(p))]
+    for a,b in zip(ids, ids[1:]):
+        if clear_line(wnodes[a], wnodes[b]): wlinks.add((min(a,b),max(a,b)))
+street_count = len(wnodes)
+for a in range(street_count):
+    for b in range(a+1, street_count):
+        if math.dist(wnodes[a],wnodes[b]) <= 3.6 and clear_line(wnodes[a],wnodes[b]): wlinks.add((a,b))
+def wlink_nearest(p, tag, reach):
+    best = min(range(street_count), key=lambda i: math.dist(wnodes[i],p))
+    assert math.dist(wnodes[best],p) <= reach and clear_line(wnodes[best],p), ("wander point not linked", tag, p)
+    i = wadd(p, tag); wlinks.add((min(i,best),max(i,best)))
+for b in B:
+    if b[6] and IDS.get(b[0]):
+        d = door(b); wlink_nearest((d[0]+0.5, d[1]+0.5), "Door:"+IDS[b[0]], 5)
+for k,x,y in DECOR:
+    if k == "Bench": wlink_nearest((x, y-1), "Rest", 9)
+    if k == "Fountain": wlink_nearest((x, y-1.5), "Rest", 9)
+wadj = {i:set() for i in range(len(wnodes))}
+for a,b in wlinks: wadj[a].add(b); wadj[b].add(a)
+_seen, _st = set(), [0]
+while _st:
+    v = _st.pop()
+    if v not in _seen: _seen.add(v); _st.extend(wadj[v])
+assert len(_seen) == len(wnodes), ("wander network in pieces", len(_seen), len(wnodes))
+with open(OUT+"/Town_Map_v2_wander.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Id","X","Y","Tag","Links"])
+    for i,(x,y) in enumerate(wnodes): w.writerow([i, x, y, wtag[i], " ".join(str(j) for j in sorted(wadj[i]))])
+
 # ---- picture
 col = {"hedge":"#3f6b35","farm":"#b8935a","bamboo":"#5f8f3a","grave":"#a9a9a0","paddy":"#9fcf9a","garden":"#7fb069",
        "yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3",
