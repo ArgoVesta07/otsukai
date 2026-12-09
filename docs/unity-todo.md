@@ -53,8 +53,7 @@ warnings in the Console; click one to select the object). Check Town alone can b
   next to home, baseball diamond in front of the high schools, baseball club + track club (7–8 and 15–18).
   Pull, then:
   1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv` (club lines added).
-  2. Otsukai > Town > **Rebuild Town** (Console: "added 11 new default people"), then **Place Townspeople**
-     and **Place Family** again only if Rebuild moved them. Read **Check Town**. Ctrl+S, commit + push.
+  2. Otsukai > Town > **Rebuild Town** (Console: "added 11 new default people"). Read **Check Town**. Ctrl+S, commit + push.
   3. Play: SD and the hanami park swapped places; at 15:00 the baseball team stands on the diamond and two runners
      go up and down Kita-dori. SiblingToSchool deadline is now 80 min (Challenge).
 - **Wandering people, part 1** (new, 2026-12-09, `design/npc-wander-v1.md`): 20 new ambient people walk around town
