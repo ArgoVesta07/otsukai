@@ -27,7 +27,8 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
   hall, flower/cake shops, schools, temple and castle are across the tracks, so most townsperson requests cross once.
 - Rail tiles are not walkable except at the crossings (`town_map.py` checks every door is still reachable).
 - Crossings are written to `Design/town-v2/Town_Map_v2_crossings.csv` (Id, X, Y, W, H in tiles): West, Chuo, East.
-- Walking distances and Challenge deadlines are re-printed by `town_map.py` (castle 137 tiles from home).
+- Walking distances are printed by `town_map.py` (castle 141 tiles from home); Challenge deadlines come from
+  `deadlines.py` (0.8 × route tiles + 10 per step + 10, +40 for search requests).
 
 **Crossing behaviour** (`LevelCrossing` on each crossing, one shared `TrainSchedule` in the scene):
 - Every `trainEveryMinutes` in-game minutes a train comes. All crossings close together:
@@ -44,7 +45,7 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 | `closedSeconds` | 8 |
 | Challenge only: incident **TrainDelay** | crossings stay closed 20 s once (rare) |
 
-## 4a. Sold out (売り切れ)
+## 4a. Sold out (売り切れ) — built 2026-12-09 (incidents SoldOutEgg / Milk / Bread)
 
 - New `IncidentData.soldOut`: list of (shop id, item id), e.g. Supermarket / Egg.
 - The `ShopItem` shelf for that item in that shop shows "Sold out" and gives nothing.
@@ -52,13 +53,18 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 - **Konbini gets shelves** (Egg, Milk, Bread) so there is always another shop. Konbini prices / smaller stock: not in v2.
 - Not picked while the player is already carrying the item; not picked if no other shop stocks it.
 - Challenge (random) and Classic (low chance, like rain).
+- Built: Challenge only for now (Classic only rolls the weather; adding more Classic incidents is its own step).
+  The shelf shows "Egg: sold out" instead of a HUD line; the start message names the konbini. OtsukaiBuyEggs became a
+  shopping-list step so konbini eggs count. Not-carrying / other-shop checks skipped: the konbini always stocks all three.
 
-## 7. Checkout queue (レジ待ち)
+## 7. Checkout queue (レジ待ち) — built 2026-12-09 (incident BusyCounters)
 
 - New `IncidentData.queueTargetIds` + `queueSeconds` (proposal 6 s).
 - At a busy counter the errand step does not finish on E: the player has to stand at the counter while a small
   bar fills ("Waiting in line…"). Walking away resets it.
-- Proposal: Supermarket, Konbini, Post Office, Pharmacy. Challenge only.
+- Built: Konbini, Post Office, Pharmacy, Challenge only, from day 2. The wait shows as a countdown in the [E] prompt
+  ("Waiting in line... 5") instead of a bar. Supermarket left out: shopping has no counter step (the list completes
+  when everything is in the bag).
 
 ## 8. Chatty neighbour (立ち話)
 
@@ -81,13 +87,14 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 - They stop at a closed level crossing like everyone else.
 - Challenge only.
 
-## 11. Dropped money (財布を落とした / お金を落とした)
+## 11. Dropped money (財布を落とした / お金を落とした) — built 2026-12-09 (incident DroppedMoney)
 
 - Only while the player carries **Money** (from the ATM step of an errand such as BuyFertilizer).
 - The Money item disappears and lands **somewhere on the path the player just walked** (20–40 tiles back,
   on walkable ground), as a search spot: no arrow, the HUD says "You dropped the money somewhere on the way…".
 - Picking it up gives the Money back. Not picked inside rooms, not more than once per errand.
 - Challenge + Classic (low chance).
+- Built: Challenge only for now (same reason as sold out). Picked up by walking over it (no E).
 
 ## Questions for Oput (all answered "OK" on 2026-12-08)
 

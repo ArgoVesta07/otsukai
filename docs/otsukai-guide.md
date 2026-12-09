@@ -89,7 +89,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 ### Editor tools (menu Otsukai)
 | Menu | What it does |
 |---|---|
-| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Build Interiors → Townspeople → Railway → Trees → Apply Temp Sprites), one Undo step, then Check Town |
+| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Dropped Money → Build Interiors → Townspeople → Railway → Trees → Apply Temp Sprites), one Undo step, then Check Town |
 | Town > Place Trees | `Town Trees`: sakura, picnic sheets and the castle hill forest from `Town_Map_v2_trees.csv` (Temp sprites, no colliders) |
 | Check Town | reports problems in the open scene, no Play needed: walkable rail/water/forest, doors/spots/people the player can't reach, errand ids missing from the scene, crossings without barriers, rooms inside the map, camera/MapBounds size |
 | Town > Fit Map Bounds | CameraFollow bounds + `MapBounds` edge from the map size in `Town_Map_v2_ground.csv` |
@@ -101,7 +101,9 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Townspeople | townspeople NPCs from `Assets/Data/Townspeople.asset` |
 | Town > Place Family | family small talk + sprites from `Assets/Data/Family.asset`, makes missing members (Dad) |
 | Town > Place Loose Dog | `Incident_LooseDog`: dog + spawn points from `Town_Map_v2_dogspawns.csv` |
+| Town > Place Dropped Money | `Incident_DroppedMoney` (DroppedMoney + hidden envelope sprite) for the DroppedMoney incident |
 | Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
+| Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
 | Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain |
 | Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
@@ -130,7 +132,7 @@ Inventory (`InventoryManager/UI/Row`, `ItemData`), `Door` + `SceneTransition` (s
 |---|---|---|
 | 1 | Core systems (above) | **Done** |
 | 1.5 | Tidy map, sizes, prefabs | **Done** (2026-11-25) |
-| 2 | Content: more errands, requests, incidents, NPCs | **In progress** (17 otsukai + 7 requests done) |
+| 2 | Content: more errands, requests, incidents, NPCs | **In progress** (21 otsukai + 15 requests done) |
 | 3 | Story mode flow | Later |
 | 4 | Final visuals (art, layered art, time-of-day lighting) | Later |
 | 5 | Polish: UI animation, sound | Later |
@@ -196,8 +198,8 @@ Layout concept (north → south):
 if it goes through the pipeline: edit `town_map.py` → run it (it fails on overlaps, doors off the road, road works off the
 street or cutting a door off) → Import Layout CSV → Paint Ground And Roads → Place Building Sprites → Place Road Works → Place Loose Dog →
 Build Interiors. New spots go at the **end** of the spot lists so T numbers don't shift. Placed by hand or kept elsewhere,
-so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`, tuned to today's walking
-distances, printed by `town_map.py`). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
+so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`: run `python3 Design/town-v2/deadlines.py write`, formula in
+the script). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
 and rooms must stay outside the map (Build Interiors places them).
 
 Walk = tiles door-to-door from the player's door (player speed 5 → divide by 5 for seconds).

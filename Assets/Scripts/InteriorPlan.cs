@@ -21,6 +21,10 @@ public class InteriorPlan : ScriptableObject
 
         [Tooltip("Floor size in tiles (even width). 0 = the template's size.")]
         public Vector2Int size;
+
+        [Tooltip("Item ids sold from the room's shelves, one per shelf in layout order (e.g. Egg, Milk, Bread). " +
+                 "Each gets a ShopItem in front of its shelf.")]
+        public string[] shelfItems;
     }
 
     [Tooltip("Where the first room goes (far outside the town map), and the space between rooms.")]

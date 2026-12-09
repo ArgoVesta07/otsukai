@@ -49,7 +49,30 @@ warnings in the Console; click one to select the object). Check Town alone can b
 22. Commit + push in GitHub Desktop (scene + whatever Unity changed), tell Claude.
 
 ## Not done yet (next steps)
-- Sakura trees and picnic sheets: `Design/town-v2/Town_Map_v2_trees.csv` is ready, the placing tool and sprites come next.
-- Castle errand (lunch for grandpa), temple spot errands.
-- Challenge deadlines (`challengeDeadlineMinutes`) still use the old distances; retune after this test.
+- Castle errand **CastleBento** (new, 2026-12-09): Pull, then
+  1. Otsukai > Localization > Import CSV → `Design/localization/CastleBento_v1_ja.csv`.
+  2. Otsukai > **Fill Errand And Item Libraries** (Console: "2 added" in total: CastleBento + Bento).
+  3. Ctrl+S. Test: DebugPanel / Classic morning, Mom gives "Bring Grandpa his bento", walk up the castle stairs,
+     the Castle spot takes the bento.
+- Checkout queue, incident **BusyCounters** (new, 2026-12-09): Pull, then
+  1. Unity makes `Assets/Data/Incidents/BusyCounters.asset.meta` on import: commit it with the scene.
+  2. Otsukai > Localization > Import CSV → `Design/localization/BusyCounters_v1_ja.csv`.
+  3. Otsukai > Town > **Fill Incident Pool** (Console: one more incident).
+  4. Test: Test Runner, 46 green. Play in Challenge: DebugPanel → incident pool button **BusyCounters** (on),
+     take PayBills to the konbini counter, press E: "Waiting in line... 6" counts down,
+     the step finishes at 0; walk away halfway and it starts again.
+- Sold out, incidents **SoldOutEgg / SoldOutMilk / SoldOutBread** (new, 2026-12-09): Pull, then
+  1. Commit the `.meta` files Unity makes for the 3 new incident assets.
+  2. Import CSV → `Design/localization/SoldOut_v1_ja.csv`.
+  3. Otsukai > Town > **Build Interiors** (the konbini gets ShopItems "Shelf Egg / Milk / Bread" on its shelves),
+     then **Fill Incident Pool**. Ctrl+S.
+  4. Test Runner: 47 green. Play in Challenge: DebugPanel → SoldOutEgg on, take the eggs otsukai (Mom): the
+     supermarket egg shelf says "Egg: sold out", the konbini egg shelf gives eggs, the step finishes.
+- Dropped money, incident **DroppedMoney** (new, 2026-12-09), after Oput approves the envelope sprite:
+  Pull, commit the new `.meta` files, Import CSV → `Design/localization/DroppedMoney_v1_ja.csv`,
+  Otsukai > Town > **Place Dropped Money**, then **Fill Incident Pool**, Ctrl+S. Test Runner: 48 green.
+  Play in Challenge: DebugPanel → DroppedMoney on, take WithdrawCash (ATM gives Money), walk ~40 tiles:
+  "You dropped the money..." and the Money leaves the bag; walk back along the way, step on the envelope: money back.
+- Temple spot errands.
+- Challenge deadlines: retuned to the v3 distances (2026-12-09, `Design/town-v2/deadlines.py`); nothing to do in Unity.
 - Bell sound, TrainDelay incident (Challenge).

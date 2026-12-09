@@ -13,6 +13,7 @@ public static class TownRebuilder
         "Otsukai/Town/Place Building Sprites",
         "Otsukai/Town/Place Road Works",
         "Otsukai/Town/Place Loose Dog",
+        "Otsukai/Town/Place Dropped Money",
     };
     static readonly string[] Last =
     {
@@ -27,7 +28,7 @@ public static class TownRebuilder
     {
         if (!EditorUtility.DisplayDialog("Rebuild town",
                 "Runs Import Layout CSV, Paint Ground And Roads, Fit Map Bounds, Place Building Sprites, Place Road Works, " +
-                "Place Loose Dog, Build Interiors, Place Townspeople, Place Railway, Place Trees and Apply Temp Sprites, then Check Town. " +
+                "Place Loose Dog, Place Dropped Money, Build Interiors, Place Townspeople, Place Railway, Place Trees and Apply Temp Sprites, then Check Town. " +
                 "Ctrl+Z undoes all of it.", "Rebuild", "Cancel"))
             return;
 

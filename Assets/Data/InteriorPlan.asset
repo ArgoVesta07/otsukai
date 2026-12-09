@@ -20,6 +20,10 @@ MonoBehaviour:
     placeName: Convenience Store
     template: 1
     size: {x: 0, y: 0}
+    shelfItems:
+    - Egg
+    - Milk
+    - Bread
   - buildingId: Daiso
     placeName: 100-Yen Shop
     template: 1
