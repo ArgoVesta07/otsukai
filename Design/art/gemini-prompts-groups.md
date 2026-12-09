@@ -898,3 +898,57 @@ Save as `Design/art/in/g58_items_6.png` → Claude: `node Design/art/split.js De
 ## UI
 
 UI mocks are whole screens, one per picture: section 12 of `gemini-prompts-ready.md` (11 prompts).
+
+## Redo after batch 1 (2026-12-09)
+
+Lesson from batch 1: thin wires, mesh, see-through frames and thin poles break at 32 px (the grey background
+shows through and the shape falls apart). Ask for **solid, chunky shapes with thick parts** for small props.
+Paste in the same chat as the original group, with its approved sheet attached.
+
+### G01b Home extras redo (chat "Home") → `Design/art/in/g01b_home_extras.png`, sizes `96x64,32x48`
+```
+Next: a SHEET of 2 separate objects side by side, wide empty gap between them, nothing touching.
+Draw them with SOLID, CHUNKY shapes: no see-through mesh, no thin wires, no gaps you can see the background through,
+thick simple parts, readable when shrunk to a tiny sprite. 3/4 top-down view, light from the top left.
+1. a Japanese neighbourhood garbage station: a low wide box with SOLID green metal panels (no mesh) and a closed
+   green lid, three tied white garbage bags piled on top of the lid (ratio 3:2)
+2. a SOLID grey metal umbrella stand shaped like a small box (closed sides, no bars), with two folded umbrellas,
+   one blue and one white, sticking out of the top (ratio 2:3)
+No text, no numbers, no labels. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+
+### G24b / G25b Props redo (chat "Props") → `Design/art/in/g25b_props_redo.png`, sizes `64x32,32x64`
+```
+Next: a SHEET of 2 separate objects side by side, wide empty gap between them, nothing touching.
+Draw them with SOLID, CHUNKY shapes: thick posts and frames (at least as thick as a finger on a person), no thin
+wires, no see-through gaps, readable when shrunk to a tiny sprite. 3/4 top-down view, light from the top left.
+1. a short bicycle parking rack made of thick grey metal loops, with ONE red bicycle parked in it, seen from the
+   front-side (ratio 2:1)
+2. a Japanese railway crossing signal: ONE thick black-and-yellow striped post, a big black X sign near the top,
+   TWO big round red lamps under it, and a short thick yellow-black barrier arm pointing to the side (ratio 1:2)
+No text, no numbers, no labels. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+
+### G20b Young couple redo (chat "People") → `Design/art/in/g20b_couple.png`, size `32x64`
+```
+Next: a SHEET of 2 separate characters side by side, wide empty gap between them, NOT holding hands, not touching.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the
+height), two dot eyes, the SAME scale and height as the characters in the attached image.
+1. a young man in his 20s, casual red jacket, jeans (ratio 1:2)
+2. a young woman in her 20s, light pink coat, long brown hair (ratio 1:2)
+No text, no numbers, no labels. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+
+### G17 People 2 (not made yet; Ken already exists as `single_ken`) → `Design/art/in/g17_people_2.png`, size `32x64`
+```
+Next: a SHEET of 5 separate characters in one row, wide empty gaps between them, nothing touching.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the
+height), two dot eyes, the SAME scale and height as the characters in the attached image. Items they carry stay
+close to the body (inside the character's width).
+1. Mrs. Suzuki: a housewife in her 40s, short curly brown hair, beige coat, small shopping basket in one hand (ratio 1:2)
+2. Mr. Tanaka: an office worker in his 30s, navy suit, red tie, briefcase in one hand (ratio 1:2)
+3. Grandpa Kimura: a retired grandfather, white hair, green knitted vest over a white shirt, brown walking cane (ratio 1:2)
+4. Ms. Yamada: a librarian in her 30s, long black hair, round glasses, pale yellow cardigan, two books held at the chest (ratio 1:2)
+5. a young office worker woman, grey suit jacket and skirt, short black bob hair, small shoulder bag (ratio 1:2)
+No text, no numbers, no labels. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
