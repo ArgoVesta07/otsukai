@@ -49,7 +49,7 @@ public class Door : MonoBehaviour
         if (other.GetComponent<PlayerMovement>() != null)
         {
             playerNear = true;
-            InteractionPrompt.Show(PromptLine, transform, promptOffset);
+            InteractionPrompt.Show(PromptLine, this, transform, PromptPriority);
         }
     }
 
@@ -58,19 +58,25 @@ public class Door : MonoBehaviour
         if (other.GetComponent<PlayerMovement>() != null)
         {
             playerNear = false;
-            InteractionPrompt.Hide();   // NEW
+            InteractionPrompt.Hide(this);
         }
     }
 
     void Update()
     {
-        if (Keyboard.current == null) return;
         if (!playerNear) return;
-        if (InteractionState.IsInteracting) return;
-
-        if (Keyboard.current.eKey.wasPressedThisFrame && InteractionState.TryUseInteract())
+        if (InteractionState.IsInteracting)
         {
-            InteractionPrompt.Hide();   // NEW: required; see the note below
+            InteractionPrompt.Hide(this);
+            return;
+        }
+
+        InteractionPrompt.Show(PromptLine, this, transform, PromptPriority);
+        if (Keyboard.current == null) return;
+
+        if (Keyboard.current.eKey.wasPressedThisFrame && InteractionState.TryUseInteract(this))
+        {
+            InteractionPrompt.Hide(this);
 
             if (Closed)
             {
@@ -88,5 +94,24 @@ public class Door : MonoBehaviour
                 Debug.LogWarning("SceneTransitionManager was not found!");
             }
         }
+    }
+
+    int PromptPriority
+    {
+        get
+        {
+            QuestManager quest = QuestManager.Instance;
+            if (quest == null || string.IsNullOrEmpty(spawnAtTarget)) return 0;
+
+            int slash = spawnAtTarget.IndexOf('/');
+            string targetId = slash > 0 ? spawnAtTarget.Substring(0, slash) : spawnAtTarget;
+            return quest.IsCurrentTarget(targetId) ? 100 : 0;
+        }
+    }
+
+    void OnDisable()
+    {
+        playerNear = false;
+        InteractionPrompt.Hide(this);
     }
 }

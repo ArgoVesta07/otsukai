@@ -29,8 +29,6 @@ public class ErrandSpot : MonoBehaviour
 
     bool playerNear;
     float queueLeft = -1f;   // < 0 = not waiting in line
-    string shownText;      // what this spot is showing in the shared prompt (null = nothing)
-    bool shownAsLabel;
 
     bool HasInspectLines => inspectLines != null && inspectLines.Length > 0;
 
@@ -46,7 +44,7 @@ public class ErrandSpot : MonoBehaviour
         {
             playerNear = false;
             queueLeft = -1f;   // left the line: start again next time
-            SetPrompt(null, false);
+            SetPrompt(null, false, 0);
         }
     }
 
@@ -54,7 +52,7 @@ public class ErrandSpot : MonoBehaviour
     {
         playerNear = false;
         queueLeft = -1f;
-        SetPrompt(null, false);
+        SetPrompt(null, false, 0);
     }
 
     void Update()
@@ -66,22 +64,23 @@ public class ErrandSpot : MonoBehaviour
 
         if (queueLeft >= 0f)
         {
-            if (!needed) { queueLeft = -1f; return; }
+            if (!needed) { queueLeft = -1f; SetPrompt(null, false, 0); return; }
             queueLeft -= Time.deltaTime;
-            if (queueLeft > 0f) { SetPrompt(Loc.F(queueText, Mathf.CeilToInt(queueLeft)), false); return; }
+            if (queueLeft > 0f) { SetPrompt(Loc.F(queueText, Mathf.CeilToInt(queueLeft)), false, 100); return; }
             queueLeft = -1f;
             CompleteStep();
             return;
         }
 
-        if (busy) SetPrompt(null, false);
-        else if (needed) SetPrompt(promptText, false);
-        else SetPrompt(idleLabel, true);
+        int promptPriority = IsCurrentErrandTarget ? 100 : 0;
+        if (busy) SetPrompt(null, false, 0);
+        else if (needed) SetPrompt(promptText, false, promptPriority);
+        else SetPrompt(idleLabel, true, 0);
 
         var k = Keyboard.current;
         if (k == null || !k.eKey.wasPressedThisFrame) return;
         // Only take the press when this spot does something, so a ShopItem on the same shelf still gets it
-        if (busy || (!needed && !HasInspectLines) || !InteractionState.TryUseInteract()) return;
+        if (busy || (!needed && !HasInspectLines) || !InteractionState.TryUseInteract(this)) return;
 
         if (needed)
         {
@@ -116,28 +115,31 @@ public class ErrandSpot : MonoBehaviour
         return quest != null && quest.IsCurrentTarget(targetId);
     }
 
-    // Only touches the shared prompt when our own state changes,
-    // so we don't hide a prompt that belongs to a nearby NPC or door.
-    void SetPrompt(string text, bool asLabel)
+    bool IsCurrentErrandTarget
+    {
+        get
+        {
+            QuestManager quest = QuestManager.Instance;
+            return quest != null && quest.IsCurrentTarget(targetId);
+        }
+    }
+
+    // Updates this spot's prompt candidate without affecting nearby interactables.
+    void SetPrompt(string text, bool asLabel, int priority)
     {
         if (string.IsNullOrEmpty(text)) text = null;
-        if (text == shownText && asLabel == shownAsLabel) return;
-
-        bool wasShown = shownText != null;
-        shownText = text;
-        shownAsLabel = asLabel;
 
         if (text == null)
         {
-            if (wasShown) InteractionPrompt.Hide();
+            InteractionPrompt.Hide(this);
         }
         else if (asLabel)
         {
-            InteractionPrompt.ShowLabel(text, transform);
+            InteractionPrompt.ShowLabel(text, this, transform, priority);
         }
         else
         {
-            InteractionPrompt.Show(text, transform);
+            InteractionPrompt.Show(text, this, transform, priority);
         }
     }
 }

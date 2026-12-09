@@ -12,7 +12,6 @@ public class ModeSelectPoint : MonoBehaviour
     [GameText] public string promptTextInMode = "[E] Back to free mode";
 
     bool playerNear;
-    string shownText;   // what this object shows in the shared prompt (null = nothing)
 
     static bool InFreeMode =>
         (TimeManager.Instance == null || !TimeManager.Instance.InStory) && !ChallengeManager.IsActive && !ClassicManager.IsActive;
@@ -49,23 +48,19 @@ public class ModeSelectPoint : MonoBehaviour
         if (string.IsNullOrEmpty(text)) return;
 
         var k = Keyboard.current;
-        if (k != null && k.eKey.wasPressedThisFrame && InteractionState.TryUseInteract())
+        if (k != null && k.eKey.wasPressedThisFrame && InteractionState.TryUseInteract(this))
         {
             SetPrompt(null);
             ModeSelectUI.Open();   // the menu itself decides: mode list, or "back to free mode?"
         }
     }
 
-    // Only touches the shared prompt when our own state changes
+    // Updates this board's prompt candidate without affecting nearby interactables.
     void SetPrompt(string text)
     {
         if (string.IsNullOrEmpty(text)) text = null;
-        if (text == shownText) return;
 
-        bool wasShown = shownText != null;
-        shownText = text;
-
-        if (text != null) InteractionPrompt.Show(text, transform);
-        else if (wasShown) InteractionPrompt.Hide();
+        if (text != null) InteractionPrompt.Show(text, this, transform);
+        else InteractionPrompt.Hide(this);
     }
 }

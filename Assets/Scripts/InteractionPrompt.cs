@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -7,12 +8,16 @@ public class InteractionPrompt : MonoBehaviour
 {
     static InteractionPrompt instance;
 
-    // Everything that asked for the prompt and is still in range; the one nearest the player is shown.
-    // Only objects that call Hide(transform) take part (NPCs); Hide() without a target clears them all.
-    static readonly System.Collections.Generic.Dictionary<Transform, (string text, bool asLabel)> requests = new();
-
     [SerializeField] GameObject panel;
     [SerializeField] TMP_Text label;
+
+    sealed class Candidate
+    {
+        public MonoBehaviour owner;
+        public string text;
+        public Transform target;
+        public bool asLabel;
+    }
 
     [Header("Position")]
     [SerializeField] float gap = 0.15f;            // gap between the panel and the object (world units)
@@ -38,6 +43,10 @@ public class InteractionPrompt : MonoBehaviour
     Vector2 targetCenterOffset;  // object's center relative to its position
     Vector2 offsetNow;
     int currentSide;
+    readonly List<Candidate> candidates = new List<Candidate>();
+    MonoBehaviour shownOwner;
+    string shownText;
+    bool shownAsLabel;
 
     // The normal look, remembered so ShowLabel can be undone
     Graphic panelGraphic;
@@ -67,44 +76,50 @@ public class InteractionPrompt : MonoBehaviour
         panel.SetActive(false);
     }
 
-    // If target is empty, the prompt stays at a fixed screen position (bottom center).
-    // The offset parameter is no longer used; the distance is calculated automatically.
-    public static void Show(string text, Transform target = null, Vector2 offset = default)
+    /// <summary>Registers an actionable prompt and positions it beside its interaction target.</summary>
+    public static void Show(string text, MonoBehaviour owner, Transform target = null, int priority = 0)
     {
-        Open(text, target, false);
+        Open(text, owner, target, priority, false);
     }
 
     // A quieter version for just naming an object ("Postbox"). Style is set in the Inspector.
-    public static void ShowLabel(string text, Transform target = null)
+    /// <summary>Registers a non-actionable label with lower focus priority than actionable prompts.</summary>
+    public static void ShowLabel(string text, MonoBehaviour owner, Transform target = null, int priority = 0)
     {
-        Open(text, target, true);
+        Open(text, owner, target, priority - 1, true);
     }
 
-    static void Open(string text, Transform target, bool asLabel)
+    static void Open(string text, MonoBehaviour owner, Transform target, int priority, bool asLabel)
     {
-        if (instance == null) return;
-        if (target != null)
+        if (owner == null || string.IsNullOrEmpty(text))
         {
-            requests[target] = (text, asLabel);
-            // Someone nearer already shows the prompt: stay in the queue, it switches over in LateUpdate
-            if (instance.target != null && instance.target != target && requests.ContainsKey(instance.target)
-                && instance.Dist(instance.target) <= instance.Dist(target)) return;
+            Hide(owner);
+            return;
         }
 
-        instance.ApplyStyle(asLabel);
-        instance.label.text = Loc.T(text);   // prompt texts come straight from the Inspector
-        instance.target = target;
-        instance.panel.SetActive(true);
-
-        if (target != null)
+        float distanceSquared = 0f;
+        if (target != null && instance != null)
         {
-            instance.MeasureTarget();
             instance.FindPlayer();
-            instance.currentSide = instance.BestSide();
-            instance.offsetNow = instance.OffsetForSide(instance.currentSide);
+            if (instance.player != null)
+                distanceSquared = ((Vector2)target.position - (Vector2)instance.player.position).sqrMagnitude;
         }
 
-        instance.UpdatePosition();
+        InteractionState.Register(owner, priority, distanceSquared);
+        if (instance != null)
+        {
+            Candidate candidate = new Candidate
+            {
+                owner = owner,
+                text = text,
+                target = target,
+                asLabel = asLabel
+            };
+            int existingIndex = instance.candidates.FindIndex(item => item.owner == owner);
+            if (existingIndex >= 0) instance.candidates[existingIndex] = candidate;
+            else instance.candidates.Add(candidate);
+            instance.RefreshFocus();
+        }
     }
 
     void ApplyStyle(bool asLabel)
@@ -120,59 +135,22 @@ public class InteractionPrompt : MonoBehaviour
         }
     }
 
-    public static void Hide()
+    /// <summary>Removes the prompt candidate owned by an interactable.</summary>
+    public static void Hide(MonoBehaviour owner)
     {
-        requests.Clear();
+        if (owner == null) return;
+
+        InteractionState.Unregister(owner);
         if (instance == null) return;
 
-        instance.target = null;
-        instance.panel.SetActive(false);
+        instance.candidates.RemoveAll(candidate => candidate.owner == owner);
+        instance.RefreshFocus();
     }
-
-    // Hides only this object's prompt; the next-nearest one still in range takes over.
-    public static void Hide(Transform target)
-    {
-        requests.Remove(target);
-        if (instance == null || instance.target != target) return;
-        instance.target = null;
-        instance.panel.SetActive(false);
-        instance.ShowNearest();
-    }
-
-    // True when this object may act on E: it shows the prompt, or no object shows one.
-    public static bool IsCurrent(Transform target)
-    {
-        return instance == null || instance.target == null || instance.target == target || !requests.ContainsKey(instance.target);
-    }
-
-    float Dist(Transform t)
-    {
-        FindPlayer();
-        return t == null || player == null ? float.MaxValue : ((Vector2)(t.position - player.position)).sqrMagnitude;
-    }
-
-    void ShowNearest()
-    {
-        Transform best = null;
-        foreach (var t in requests.Keys) if (t != null && t.gameObject.activeInHierarchy && (best == null || Dist(t) < Dist(best))) best = t;
-        if (best != null && best != target) { var r = requests[best]; Open(r.text, best, r.asLabel); }
-    }
-
-    // For StaticReset (Play mode without domain reload)
-    public static void ResetRequests() => requests.Clear();
 
     void LateUpdate()
     {
-        // Two or more NPCs in range: the prompt follows whoever is nearest (a little margin stops flicker)
-        if (requests.Count > 1 && target != null && requests.ContainsKey(target))
-        {
-            foreach (var t in new System.Collections.Generic.List<Transform>(requests.Keys))
-            {
-                if (t == null) { requests.Remove(t); continue; }   // destroyed while in range
-                if (t != target && Dist(t) + switchMargin < Dist(target)) { var r = requests[t]; Open(r.text, t, r.asLabel); break; }
-            }
-        }
-
+        PruneCandidates();
+        RefreshFocus();
         if (!panel.activeSelf) return;
 
         if (target != null)
@@ -183,6 +161,58 @@ public class InteractionPrompt : MonoBehaviour
             Vector2 desired = OffsetForSide(currentSide);
             float t = 1f - Mathf.Exp(-moveSpeed * Time.deltaTime);
             offsetNow = Vector2.Lerp(offsetNow, desired, t);
+        }
+
+        UpdatePosition();
+    }
+
+    void PruneCandidates()
+    {
+        for (int i = candidates.Count - 1; i >= 0; i--)
+        {
+            Candidate candidate = candidates[i];
+            if (candidate.owner != null && candidate.owner.isActiveAndEnabled) continue;
+
+            InteractionState.Unregister(candidate.owner);
+            candidates.RemoveAt(i);
+        }
+    }
+
+    void RefreshFocus()
+    {
+        Candidate candidate = null;
+        MonoBehaviour owner = InteractionState.FocusedOwner as MonoBehaviour;
+        if (owner != null)
+            candidate = candidates.Find(item => item.owner == owner);
+
+        if (candidate == null)
+        {
+            shownOwner = null;
+            shownText = null;
+            shownAsLabel = false;
+            target = null;
+            if (panel.activeSelf) panel.SetActive(false);
+            return;
+        }
+
+        if (shownOwner == candidate.owner && shownText == candidate.text &&
+            shownAsLabel == candidate.asLabel && target == candidate.target)
+            return;
+
+        shownOwner = candidate.owner;
+        shownText = candidate.text;
+        shownAsLabel = candidate.asLabel;
+        ApplyStyle(candidate.asLabel);
+        label.text = Loc.T(candidate.text);
+        target = candidate.target;
+        panel.SetActive(true);
+
+        if (target != null)
+        {
+            MeasureTarget();
+            FindPlayer();
+            currentSide = BestSide();
+            offsetNow = OffsetForSide(currentSide);
         }
 
         UpdatePosition();

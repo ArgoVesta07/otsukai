@@ -83,6 +83,10 @@ public class GameHud : MonoBehaviour
     bool expanded;
     float collapseTimer;
     string shownShort;   // what the card currently shows, to avoid rebuilding every frame
+    string shownDetail;
+    ActiveErrand shownErrand;
+    int shownStepIndex = -1;
+    bool holdDetailOpen;
     Color normalShortColor = Color.white;
     Color normalDetailColor = Color.white;
     readonly List<TMP_Text> otherRows = new List<TMP_Text>();
@@ -110,7 +114,7 @@ public class GameHud : MonoBehaviour
     void Update()
     {
         // Auto-collapse the expanded errand card after a delay
-        if (expanded && autoCollapseSeconds > 0f)
+        if (expanded && autoCollapseSeconds > 0f && !holdDetailOpen)
         {
             collapseTimer -= Time.deltaTime;
             if (collapseTimer <= 0f)
@@ -319,6 +323,16 @@ public class GameHud : MonoBehaviour
             detailText = shortText;
         }
 
+        int stepIndex = tracked != null ? tracked.stepIndex : -1;
+        if (tracked != shownErrand || stepIndex != shownStepIndex)
+        {
+            shownErrand = tracked;
+            shownStepIndex = stepIndex;
+            holdDetailOpen = tracked != null && tracked.CurrentStep != null &&
+                             !string.IsNullOrEmpty(tracked.CurrentStep.detailText);
+            SetExpanded(holdDetailOpen);
+        }
+
         if (errandShortText != null) errandShortText.color = otsukai ? otsukaiTextColor : normalShortColor;
         if (errandDetailText != null) errandDetailText.color = otsukai ? otsukaiTextColor : normalDetailColor;
 
@@ -326,9 +340,10 @@ public class GameHud : MonoBehaviour
         SetActive(errandRow, show);
         if (!show) return;
 
-        if (shownShort != shortText)
+        if (shownShort != shortText || shownDetail != detailText)
         {
             shownShort = shortText;
+            shownDetail = detailText;
             errandShortText.text = shortText;
             errandDetailText.text = detailText;
             RebuildLayout();
@@ -393,8 +408,9 @@ public class GameHud : MonoBehaviour
             if (p != null) player = p.transform;
         }
 
-        // A search step: no arrow at all, the step's text gives the hint
-        if (tracked != null && tracked.CurrentStep != null && tracked.CurrentStep.hideArrow)
+        // A search step with an area target keeps its arrow; the detail text supplies the clue.
+        if (tracked != null && tracked.CurrentStep != null && tracked.CurrentStep.hideArrow &&
+            (string.IsNullOrEmpty(tracked.CurrentNavId) || string.IsNullOrEmpty(tracked.CurrentStep.detailText)))
         {
             SetActive(navArrow.gameObject, false);
             return;
@@ -406,7 +422,10 @@ public class GameHud : MonoBehaviour
         if (navId == null)
             navId = OtsukaiGiverId();   // go to the family member with an otsukai
 
-        if (navId == null && ChallengeManager.IsActive && player != null && ChallengeManager.Instance.RequestsNeeded > 0)
+        if (navId == null && ClassicManager.IsActive && player != null && ClassicManager.Instance.CanTakeMore)
+            navId = ClassicManager.Instance.NearestOfferNavId(player.position);
+
+        if (navId == null && ChallengeManager.IsActive && player != null && ChallengeManager.Instance.OffersLeft > 0)
             navId = ChallengeManager.Instance.NearestOfferNavId(player.position);
 
         if (navId == null && WantsBed() && WorldClock.Instance != null)

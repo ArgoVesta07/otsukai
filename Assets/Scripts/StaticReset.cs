@@ -9,7 +9,6 @@ public static class StaticReset
     static void ResetOnPlay()
     {
         InteractionState.Reset();
-        InteractionPrompt.ResetRequests();
         GameFlags.Clear();
         IncidentManager.Clear();
         Time.timeScale = 1f;
