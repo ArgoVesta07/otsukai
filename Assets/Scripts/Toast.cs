@@ -1,8 +1,10 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 // Short pop-up message on screen ("Saved", "Got Egg", ...). Call Toast.Show("text") from any script.
 // Put this on a root canvas (e.g. HudCanvas). Position, size and look live on the UI objects.
+// Messages wait their turn, so one never hides another; the same text twice in a row is shown once.
 public class Toast : MonoBehaviour
 {
     static Toast instance;
@@ -13,6 +15,7 @@ public class Toast : MonoBehaviour
     [SerializeField] float fadeSeconds = 0.25f;
 
     float timeLeft;
+    readonly Queue<KeyValuePair<string, float>> waiting = new Queue<KeyValuePair<string, float>>();
 
     void Awake()
     {
@@ -41,17 +44,28 @@ public class Toast : MonoBehaviour
             return;
         }
 
-        instance.label.text = text;
-        instance.timeLeft = seconds > 0f ? seconds : instance.showSeconds;
+        float time = seconds > 0f ? seconds : instance.showSeconds;
+        if (instance.timeLeft > 0f && instance.label.text == text) return;   // already showing
+        foreach (KeyValuePair<string, float> m in instance.waiting)
+            if (m.Key == text) return;                                       // already waiting
+        instance.waiting.Enqueue(new KeyValuePair<string, float>(text, time));
     }
 
     void Update()
     {
-        if (group == null) return;
-
         // Unscaled time so it still works if the game is paused later
         float dt = Time.unscaledDeltaTime;
         if (timeLeft > 0f) timeLeft -= dt;
+
+        // Next message once the last one has faded out (straight away if nothing is showing)
+        if (timeLeft <= 0f && (group == null || group.alpha <= 0f) && waiting.Count > 0)
+        {
+            KeyValuePair<string, float> next = waiting.Dequeue();
+            label.text = next.Key;
+            timeLeft = next.Value;
+        }
+
+        if (group == null) return;
 
         float target = timeLeft > 0f ? 1f : 0f;
         float speed = fadeSeconds > 0f ? dt / fadeSeconds : 1f;

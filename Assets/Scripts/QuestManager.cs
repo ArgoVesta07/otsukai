@@ -56,6 +56,12 @@ public class QuestManager : MonoBehaviour
     // Step Target Id meaning "the NPC who gave this errand" (classic mode)
     public const string GiverTarget = "Giver";
 
+    [Header("Pop-ups (Toast)")]
+    [Tooltip("When a step is done and another follows. {0} = the step just done, {1} = the next one. Empty = none.")]
+    [GameText] [SerializeField] string stepDoneFormat = "Done: {0}  Next: {1}";
+    [Tooltip("When the last step is done. Empty = none.")]
+    [GameText] [SerializeField] string errandCompleteText = "Errand complete!";
+
     [Tooltip("Stop errand timers while the player is locked (dialogue box, loading screen).")]
     [SerializeField] bool pauseTimerWhileInteracting = true;
 
@@ -154,6 +160,8 @@ public class QuestManager : MonoBehaviour
             errand.stepIndex++;
             if (errand.stepIndex >= errand.data.steps.Length)
                 Complete(errand);
+            else
+                AnnounceStep(errand, step);
         }
     }
 
@@ -381,6 +389,8 @@ public class QuestManager : MonoBehaviour
 
             if (errand.stepIndex >= errand.data.steps.Length)
                 Complete(errand);
+            else
+                AnnounceStep(errand, step);
 
             return true;   // one step per interaction
         }
@@ -490,7 +500,15 @@ public class QuestManager : MonoBehaviour
         SetFlags(errand.data.flagsOnComplete);
 
         Debug.Log("ERRAND COMPLETE: " + errand.data.errandId);
+        if (!string.IsNullOrEmpty(errandCompleteText)) Toast.Show(Loc.T(errandCompleteText));
         ErrandCompleted?.Invoke(errand);
+    }
+
+    // "Done: Buy eggs  Next: Bring the eggs to Mom"
+    void AnnounceStep(ActiveErrand errand, ErrandStep done)
+    {
+        if (string.IsNullOrEmpty(stepDoneFormat) || errand.CurrentStep == null) return;
+        Toast.Show(Loc.F(stepDoneFormat, errand.Fill(Loc.T(done.shortText)), errand.Fill(Loc.T(errand.CurrentStep.shortText))));
     }
 
     void Fail(ActiveErrand errand)

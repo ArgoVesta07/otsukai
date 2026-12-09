@@ -28,6 +28,9 @@ public class GameHud : MonoBehaviour
     [SerializeField] GameObject errandDetail;      // the detail text object, hidden when collapsed
     [SerializeField] TMP_Text errandDetailText;
     [SerializeField] float autoCollapseSeconds = 1f;   // 0 = stays open until toggled again
+    [Tooltip("The errand card grows and shrinks back when a new errand or step shows (seconds, 0 = off).")]
+    [SerializeField] float pulseSeconds = 0.5f;
+    [SerializeField] float pulseScale = 1.15f;
 
     [Header("Other errands (when more than one is running)")]
     [SerializeField] Transform otherErrandsParent;     // rows are created under this
@@ -87,6 +90,7 @@ public class GameHud : MonoBehaviour
     ActiveErrand shownErrand;
     int shownStepIndex = -1;
     bool holdDetailOpen;
+    float pulseLeft;
     Color normalShortColor = Color.white;
     Color normalDetailColor = Color.white;
     readonly List<TMP_Text> otherRows = new List<TMP_Text>();
@@ -113,6 +117,13 @@ public class GameHud : MonoBehaviour
 
     void Update()
     {
+        if (pulseLeft > 0f && errandRow != null)
+        {
+            pulseLeft = Mathf.Max(0f, pulseLeft - Time.deltaTime);
+            float t = Mathf.Sin(pulseLeft / pulseSeconds * Mathf.PI);   // 0 -> 1 -> 0
+            errandRow.transform.localScale = Vector3.one * Mathf.Lerp(1f, pulseScale, t);
+        }
+
         // Auto-collapse the expanded errand card after a delay
         if (expanded && autoCollapseSeconds > 0f && !holdDetailOpen)
         {
@@ -326,6 +337,7 @@ public class GameHud : MonoBehaviour
         int stepIndex = tracked != null ? tracked.stepIndex : -1;
         if (tracked != shownErrand || stepIndex != shownStepIndex)
         {
+            if (tracked != null && pulseSeconds > 0f) pulseLeft = pulseSeconds;   // new errand or next step
             shownErrand = tracked;
             shownStepIndex = stepIndex;
             holdDetailOpen = tracked != null && tracked.CurrentStep != null &&
