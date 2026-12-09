@@ -169,6 +169,8 @@ public static class InteriorBuilder
                 if (piece.key == "Shelf" && r.shelfItems != null && shelf < r.shelfItems.Length)
                     ShelfItem(room.transform, piece, r.shelfItems[shelf++], r.buildingId);
             }
+            if (r.furniture != null)
+                foreach (InteriorPlan.Furniture f in r.furniture) ExtraFurniture(room.transform, f, r.buildingId);
             if (r.shelfItems != null && shelf < r.shelfItems.Length)
                 Debug.LogWarning("Interiors: " + r.buildingId + " has " + r.shelfItems.Length + " shelf items but only " + shelf + " shelves.");
 
@@ -263,6 +265,17 @@ public static class InteriorBuilder
         visual.AddComponent<SpriteRenderer>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>(ArtFolder + "Interior_" + piece.key + ".png");
         go.AddComponent<SortingGroup>();
         AddBox(go, new Vector2(0f, item.wall / 2f), new Vector2(item.w, item.wall));
+    }
+
+    // Per-room furniture from the plan: root at the bottom-centre, sprite on a Visual child (Y offset = half height)
+    static void ExtraFurniture(Transform room, InteriorPlan.Furniture f, string buildingId)
+    {
+        if (f == null || f.sprite == null) { Debug.LogWarning("Interiors: " + buildingId + " has a furniture entry without a sprite."); return; }
+        GameObject go = Child(room, f.sprite.name, room.position + (Vector3)f.position);
+        GameObject visual = Child(go.transform, "Visual", go.transform.position + new Vector3(0f, f.size.y / 2f, 0f));
+        visual.AddComponent<SpriteRenderer>().sprite = f.sprite;
+        go.AddComponent<SortingGroup>();
+        if (f.solidDepth > 0f) AddBox(go, new Vector2(0f, f.solidDepth / 2f), new Vector2(f.size.x, f.solidDepth));
     }
 
     static GameObject Child(Transform parent, string name, Vector3 worldPos)

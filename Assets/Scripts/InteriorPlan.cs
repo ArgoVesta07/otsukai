@@ -25,6 +25,24 @@ public class InteriorPlan : ScriptableObject
         [Tooltip("Item ids sold from the room's shelves, one per shelf in layout order (e.g. Egg, Milk, Bread). " +
                  "Each gets a ShopItem in front of its shelf.")]
         public string[] shelfItems;
+
+        [Tooltip("Extra furniture for this room only, placed after the template's pieces (sprites from Assets/Art/Interior).")]
+        public Furniture[] furniture;
+    }
+
+    [Serializable]
+    public class Furniture
+    {
+        public Sprite sprite;
+
+        [Tooltip("Size in tiles (sprite pixels / PPU).")]
+        public Vector2 size = new Vector2(2f, 2f);
+
+        [Tooltip("Bottom-centre in tiles from the room origin (the middle of the bottom floor row, where the exit is).")]
+        public Vector2 position;
+
+        [Tooltip("Solid depth in tiles from the bottom (0 = walk through).")]
+        public float solidDepth = 1f;
     }
 
     [Tooltip("Where the first room goes (far outside the town map), and the space between rooms.")]
