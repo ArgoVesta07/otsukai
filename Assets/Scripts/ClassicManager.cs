@@ -31,7 +31,7 @@ public class ClassicManager : MonoBehaviour
     [Header("Requests (from town people)")]
     [Tooltip("How many NPCs get an errand to offer at the start of each phase.")]
     [SerializeField] int offersPerPhase = 2;
-    [Tooltip("The player can't take more errands than this at once.")]
+    [Tooltip("The player can't take more errands than this at once.")]              
     [SerializeField] int maxActiveErrands = 3;
     [Tooltip("Seconds to finish an NPC errand. 0 = no timer (it still fails when the phase ends).")]
     [SerializeField] float errandTimeLimit = 0f;
@@ -368,6 +368,31 @@ public class ClassicManager : MonoBehaviour
     public ErrandData OfferFor(string npcId)
     {
         return HasOffer(npcId) ? offers[npcId] : null;
+    }
+
+    /// <summary>Returns the nearest available request giver's navigation id, or null when no offers remain.</summary>
+    public string NearestOfferNavId(Vector3 from)
+    {
+        string best = null;
+        float bestDistance = float.MaxValue;
+
+        foreach (string id in offers.Keys)
+        {
+            NavTarget target = NavTarget.Find(id);
+            if (target == null) continue;
+
+            float distance = (target.transform.position - from).sqrMagnitude;
+            if (distance < bestDistance)
+            {
+                bestDistance = distance;
+                best = id;
+            }
+        }
+
+        if (best != null) return best;
+
+        foreach (string id in offers.Keys) return id;
+        return null;
     }
 
     // The player talked to an NPC with an offer: start the errand, with that NPC as the giver

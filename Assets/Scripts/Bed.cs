@@ -13,9 +13,6 @@ public class Bed : MonoBehaviour
     [GameText] public string idleLabel = "Bed";
 
     bool playerNear;
-    string shownText;
-    bool shownAsLabel;
-
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.GetComponent<PlayerMovement>() != null)
@@ -27,14 +24,14 @@ public class Bed : MonoBehaviour
         if (other.GetComponent<PlayerMovement>() != null)
         {
             playerNear = false;
-            SetPrompt(null, false);
+            SetPrompt(null, false, 0);
         }
     }
 
     void OnDisable()
     {
         playerNear = false;
-        SetPrompt(null, false);
+        SetPrompt(null, false, 0);
     }
 
     void Update()
@@ -45,42 +42,34 @@ public class Bed : MonoBehaviour
         bool story = TimeManager.Instance != null && TimeManager.Instance.AwaitingSleep;
         bool clock = WorldClock.IsActive;
         bool usable = story || clock;
+        int priority = WantsSleep ? 100 : 0;
 
-        if (busy) SetPrompt(null, false);
-        else if (usable) SetPrompt(promptText, false);
-        else SetPrompt(idleLabel, true);
+        if (busy) SetPrompt(null, false, 0);
+        else if (usable) SetPrompt(promptText, false, priority);
+        else SetPrompt(idleLabel, true, priority);
 
         if (busy || !usable) return;
 
         var k = Keyboard.current;
-        if (k != null && k.eKey.wasPressedThisFrame && InteractionState.TryUseInteract())
+        if (k != null && k.eKey.wasPressedThisFrame && InteractionState.TryUseInteract(this))
         {
             bool slept = story ? TimeManager.Instance.Sleep() : WorldClock.Instance.TrySleep();
-            if (slept) SetPrompt(null, false);
+            if (slept) SetPrompt(null, false, 0);
         }
     }
 
-    // Only touches the shared prompt when our own state changes
-    void SetPrompt(string text, bool asLabel)
+    bool WantsSleep =>
+        (WorldClock.IsActive && WorldClock.Instance != null && WorldClock.Instance.WantsBed) ||
+        (TimeManager.Instance != null && TimeManager.Instance.AwaitingSleep);
+
+    void SetPrompt(string text, bool asLabel, int priority)
     {
         if (string.IsNullOrEmpty(text)) text = null;
-        if (text == shownText && asLabel == shownAsLabel) return;
-
-        bool wasShown = shownText != null;
-        shownText = text;
-        shownAsLabel = asLabel;
-
         if (text == null)
-        {
-            if (wasShown) InteractionPrompt.Hide();
-        }
+            InteractionPrompt.Hide(this);
         else if (asLabel)
-        {
-            InteractionPrompt.ShowLabel(text, transform);
-        }
+            InteractionPrompt.ShowLabel(text, this, transform, priority);
         else
-        {
-            InteractionPrompt.Show(text, transform);
-        }
+            InteractionPrompt.Show(text, this, transform, priority);
     }
 }

@@ -457,6 +457,12 @@ public class ChallengeManager : MonoBehaviour
         return active && otsukaiGiver != null && otsukaiGiver == npcId;
     }
 
+    /// <summary>Returns the current otsukai for its giver, if that NPC has one.</summary>
+    public ErrandData OtsukaiFor(string npcId)
+    {
+        return HasOtsukai(npcId) ? otsukaiOffer : null;
+    }
+
     // The player talked to the family member: the otsukai starts, its deadline counts from here
     public bool AcceptOtsukai(string npcId)
     {
@@ -471,6 +477,12 @@ public class ChallengeManager : MonoBehaviour
     public bool HasOffer(string npcId)
     {
         return active && !string.IsNullOrEmpty(npcId) && offers.ContainsKey(npcId);
+    }
+
+    /// <summary>Returns the current request offer for an NPC, if one is assigned.</summary>
+    public ErrandData OfferFor(string npcId)
+    {
+        return HasOffer(npcId) ? offers[npcId] : null;
     }
 
     // The player talked to an NPC with a request: start it now, the deadline counts from here

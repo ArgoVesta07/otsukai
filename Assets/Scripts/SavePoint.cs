@@ -14,7 +14,6 @@ public class SavePoint : MonoBehaviour
     public bool allowDuringErrand = false;
 
     bool playerNear;
-    bool promptShown;
 
     static bool InStory => TimeManager.Instance != null && TimeManager.Instance.InStory;
 
@@ -43,7 +42,7 @@ public class SavePoint : MonoBehaviour
         if (InteractionState.IsInteracting) return;
 
         var k = Keyboard.current;
-        if (k == null || !k.eKey.wasPressedThisFrame || !InteractionState.TryUseInteract()) return;
+        if (k == null || !k.eKey.wasPressedThisFrame || !InteractionState.TryUseInteract(this)) return;
 
         QuestManager quest = QuestManager.Instance;
         bool errandRunning = quest != null && quest.Active.Count > 0;
@@ -57,13 +56,16 @@ public class SavePoint : MonoBehaviour
         Toast.Show(Loc.T(SaveSystem.Save() ? savedText : failedText));
     }
 
-    // Only touches the shared prompt when our own state changes
+    // Updates this save point's prompt candidate without affecting nearby interactables.
     void SetPrompt(bool show)
     {
-        if (show == promptShown) return;
-        promptShown = show;
+        if (show) InteractionPrompt.Show(promptText, this, transform);
+        else InteractionPrompt.Hide(this);
+    }
 
-        if (show) InteractionPrompt.Show(promptText, transform);
-        else InteractionPrompt.Hide();
+    void OnDisable()
+    {
+        playerNear = false;
+        SetPrompt(false);
     }
 }
