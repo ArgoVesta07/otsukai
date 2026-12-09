@@ -1,4 +1,4 @@
-import csv, collections, math, sys
+import csv, collections, math, random, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
@@ -285,6 +285,10 @@ for x,y in SAKURA + PICNIC:
 FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%2, W1-1, 3)
           if all(kind_at.get((x+dx, y+dy)) == "forest" and (x+dx, y+dy) not in occupied
                  for dx in (-1, 0, 1) for dy in (0, 1, 2))]
+# Nudge each tree a little (fixed seed, same result every run) so the forest doesn't look planted in rows.
+# x +-0.5 keeps the 2-wide sprite inside the 3 columns checked above; y only down, so the top stays in the forest.
+_jitter = random.Random(7)
+FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0, 0.5), 2)) for x, y in FOREST]
 
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.

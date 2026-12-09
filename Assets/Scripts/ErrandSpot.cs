@@ -23,6 +23,10 @@ public class ErrandSpot : MonoBehaviour
 
     public float secondsPerInspectLine = 2.5f;
 
+    [Tooltip("Shown only while an errand step needs this spot (e.g. the lost wallet on the ground), hidden " +
+             "otherwise. Empty = none.")]
+    public GameObject visualWhileNeeded;
+
     [Header("Queue (incident with Queue Target Ids)")]
     [Tooltip("Shown while the player waits in line here. {0} = seconds left.")]
     [GameText] public string queueText = "Waiting in line... {0}";
@@ -57,6 +61,12 @@ public class ErrandSpot : MonoBehaviour
 
     void Update()
     {
+        if (visualWhileNeeded != null)
+        {
+            bool show = IsCurrentErrandTarget;
+            if (visualWhileNeeded.activeSelf != show) visualWhileNeeded.SetActive(show);
+        }
+
         if (!playerNear) return;
 
         bool busy = InteractionState.IsInteracting;

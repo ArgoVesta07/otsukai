@@ -651,7 +651,7 @@ public class QuestManager : MonoBehaviour
 
         // Steps that go back to "Giver" need someone: a family member for an otsukai, a townsperson for a request
         List<string> givers = NpcRegistry.FreeGiversShuffled(data.kind == ErrandKind.Otsukai ? NpcRole.Family : NpcRole.Townsperson);
-        string giver = givers.Count > 0 ? givers[0] : null;
+        string giver = givers.Find(data.CanBeGivenBy) ?? (givers.Count > 0 ? givers[0] : null);   // follow Allowed Givers
         StartErrand(data, -1f, null, true, giver, giver != null ? NpcRegistry.NameOf(giver) : null);
         restrictToAvailable = wasRestricted;
     }
