@@ -1204,5 +1204,5 @@ Match the style of the attached image.
 Replace [ITEM] with: a ball · a bento box · a bill envelope with a window · a loaf of bread · a cake box · a cap ·
 folded clean laundry · a paper coffee cup · a bag of dirty laundry · an egg pack · a fertilizer bag · a flower bouquet ·
 glasses · a letter · a library book · a wrapped meat pack · a pharmacy paper bag · a melon pan · a milk carton ·
-yen notes · oranges in a net bag · a parcel box with string · a printed sheet · a small shopping memo · a
+yen notes · three loose mandarin oranges · a parcel box with string · a printed sheet · a small shopping memo · a
 shuttlecock · a kitchen sponge · a train pass card · a tied trash bag · a USB stick · a folded umbrella · a wallet.
