@@ -125,6 +125,65 @@ function droppedMoney() {
   return finish(b, paper[1], paper[0]);
 }
 
+// Plaza fountain: round stone basin with water and a centre spout. 3 x 2 tiles
+function fountain() {
+  const W = 3 * T, H = 2 * T, b = new P.Buf(W, H), stone = ramp(3, 30, 0.08, [0.45, 0.75], 10), water = ramp(3, 200, 0.55, [0.45, 0.75]);
+  b.rect(2, 12, W - 2, H - 2, stone[1]); b.rect(2, 12, W - 2, 14, stone[2]); b.rect(2, H - 4, W - 2, H - 2, stone[0]); // basin rim
+  b.rect(5, 14, W - 5, H - 6, water[1]); for (const x of [10, 22, 34]) b.rect(x, 18, x + 4, 19, water[2]);       // water + ripples
+  b.rect(21, 4, 27, 16, stone[1]); b.rect(21, 4, 23, 16, stone[2]);                                              // spout column
+  b.rect(19, 0, 29, 4, water[2]); b.rect(17, 3, 19, 8, water[1]); b.rect(29, 3, 31, 8, water[1]);                // spray
+  b.wall = 20;
+  return finish(b, stone[1], stone[0]);
+}
+
+// Vending machine (jidouhanbaiki): white body, lit drink rows, coin slot. 1 x 2 tiles
+function vendingMachine() {
+  const b = new P.Buf(T, 2 * T), body = ramp(3, 210, 0.1, [0.6, 0.92], 10), cans = [[200, 50, 50], [60, 120, 200], [240, 200, 60], [70, 160, 90]];
+  b.rect(1, 2, 15, 31, body[1]); b.rect(1, 2, 3, 31, body[2]); b.rect(13, 2, 15, 31, body[0]);
+  b.rect(3, 4, 13, 16, [200, 225, 240]);                                                                           // lit window
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 4; i++) b.rect(4 + i * 2 + (i > 1 ? 1 : 0), 5 + row * 4, 5 + i * 2 + (i > 1 ? 1 : 0), 7 + row * 4, cans[(i + row) % 4]);
+  b.rect(10, 19, 12, 22, IRON[0]);                                                                                 // coin slot
+  b.rect(3, 25, 13, 28, IRON[0]); b.rect(1, 31, 15, 32, IRON[0]);                                                  // pickup flap, base
+  b.wall = 32;
+  return finish(b, body[1], body[0]);
+}
+
+// Bicycle rack with two parked bicycles, side view. 2 x 1 tiles
+function bikeRack() {
+  const W = 2 * T, b = new P.Buf(W, T), frames = [ramp(3, 210, 0.5, [0.35, 0.6]), ramp(3, 120, 0.4, [0.35, 0.6])];
+  b.rect(0, 13, W, 15, IRON[1]);                                                                                   // rail
+  frames.forEach((f, i) => {
+    const x = 2 + i * 15;
+    for (const wx of [x, x + 9]) { b.rect(wx, 8, wx + 6, 9, IRON[0]); b.rect(wx, 13, wx + 6, 14, IRON[0]); b.rect(wx, 9, wx + 1, 13, IRON[0]); b.rect(wx + 5, 9, wx + 6, 13, IRON[0]); b.pset(wx + 3, 11, IRON[1]); } // wheels (rings)
+    b.rect(x + 3, 6, x + 11, 8, f[1]); b.rect(x + 2, 4, x + 4, 6, IRON[0]); b.rect(x + 10, 3, x + 13, 5, f[2]);         // frame, seat, handlebar
+  });
+  b.wall = 4;
+  return finish(b);
+}
+
+// Taxi waiting at the station: dark green sedan with a roof sign, side view. 2.5 x 1.5 tiles
+function taxi() {
+  const W = 40, H = 24, b = new P.Buf(W, H), body = ramp(3, 150, 0.45, [0.22, 0.42]), glass = [150, 190, 210];
+  b.rect(1, 11, W - 1, 20, body[1]); b.rect(1, 11, W - 1, 12, body[2]); b.rect(1, 19, W - 1, 20, body[0]);       // lower body
+  b.rect(9, 4, 31, 11, body[1]); b.rect(11, 5, 19, 10, glass); b.rect(21, 5, 29, 10, glass);                       // cabin + windows
+  b.rect(17, 1, 23, 4, [240, 210, 80]);                                                                            // roof sign
+  b.rect(1, 13, 3, 15, [250, 240, 180]); b.rect(W - 3, 13, W - 1, 15, [210, 60, 60]);                             // lights
+  for (const x of [6, 28]) { b.rect(x, 17, x + 7, 24, IRON[0]); b.rect(x + 2, 19, x + 5, 22, IRON[1]); }          // wheels
+  b.wall = 24;
+  return finish(b, body[1], body[0]);
+}
+
+// Stone lantern (tourou) at the temple: base, post, light box, roof. 1 x 2 tiles
+function lantern() {
+  const b = new P.Buf(T, 2 * T), stone = ramp(3, 40, 0.06, [0.4, 0.7], 10);
+  b.rect(3, 27, 13, 32, stone[1]); b.rect(3, 27, 13, 28, stone[2]);   // base
+  b.rect(6, 15, 10, 27, stone[1]); b.rect(6, 15, 7, 27, stone[2]);    // post
+  b.rect(3, 9, 13, 15, stone[1]); b.rect(6, 10, 10, 13, [250, 220, 140]); // light box
+  b.rect(1, 6, 15, 9, stone[0]); b.rect(3, 4, 13, 6, stone[1]); b.rect(7, 1, 9, 4, stone[2]); // roof + knob
+  b.wall = 32;
+  return finish(b, stone[1], stone[0]);
+}
+
 // Townsperson, front view. 1 x 2 tiles. Feet at the bottom.
 // hair, top and bottom are ramps; extras draws role details on top.
 function person({ hair, top, bottom, hairStyle = "short", extras }) {
@@ -253,7 +312,8 @@ const PEOPLE = {
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney,
+  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
@@ -269,6 +329,11 @@ if (require.main === module && process.argv[2] === "export") {
   P.save(P.sheet([{ buf: droppedMoney(), label: "DroppedMoney", scale: 8 }, { buf: scene, label: "mock: on the road, player for scale", scale: 4 }], { cols: 2, gap: 10 }),
          path.join(__dirname, "preview_money.png"));
   console.log("money preview written");
+} else if (require.main === module && process.argv[2] === "decor") {
+  const items = ["Fountain", "Bench", "VendingMachine", "BikeRack", "Taxi", "Lantern"].map(k => ({ buf: ALL[k](), label: k, scale: 6 }));
+  items.push({ buf: ALL.Player(), label: "Player (scale)", scale: 6 });
+  P.save(P.sheet(items, { cols: 7, gap: 12 }), path.join(__dirname, "preview_decor.png"));
+  console.log("decor preview written");
 } else if (require.main === module && process.argv[2] === "hanami") {
   // Mock: riverside path with cherry trees, picnic sheets on the grass, the castle hill forest behind
   const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");

@@ -366,6 +366,18 @@ BUILDINGS["28"] = ["Castle", () => castle(8, 6)];
   BUILDINGS[no] = ["House", () => house(5, 5, NEIGHBOUR_ROOFS[i % 3])];
 });
 BUILDINGS["19b"] = ["Trash Point", () => gomi(3, 2)];
+// Layout v4: buildings that fill the empty lots (decor, not enterable)
+BUILDINGS["2z"] = ["Samurai House", () => house(6, 5, SAMURAI)];
+["2w", "2x", "2y"].forEach((no, i) => { BUILDINGS[no] = ["House", () => house(4, 5, NEIGHBOUR_ROOFS[(i + 1) % 3])]; });
+BUILDINGS["2v"] = ["Apartment", () => civic(6, 6, { wallHue: 35, wallSat: 0.2, wallLight: [0.6, 0.82], doorTiles: 1, roofShare: 0.2 })];
+BUILDINGS["30"] = ["Izakaya", () => house(5, 5, { wood: true, roofHue: 215, roofSat: 0.12, roofShift: 20, lamp: true, awning: 230, awningSat: 0.4 })];
+BUILDINGS["31"] = ["Bookstore", () => house(4, 5, { roofShare: 0.34, awning: 140, awningSat: 0.4, roofHue: 215, noWindows: true })];
+BUILDINGS["32"] = ["Ramen Shop", () => house(4, 5, { roofShare: 0.34, awning: 0, awningSat: 0.65, roofHue: 20, roofSat: 0.3, roofShift: 18, lamp: true, noWindows: true })];
+BUILDINGS["33"] = ["Barber", () => house(4, 5, { roofShare: 0.34, awning: 215, awningSat: 0.55, roofHue: 215, noWindows: true })];
+BUILDINGS["34"] = ["Tea Shop", () => house(4, 5, { roofShare: 0.34, awning: 95, awningSat: 0.4, roofHue: 150, roofSat: 0.25, roofShift: 30, wood: true, noWindows: true })];
+BUILDINGS["35"] = ["Bike Shop", () => store(4, 5, { signHue: 50, signSat: 0.7, signLight: [0.4, 0.62], roofShare: 0.3, signH: 6 })];
+BUILDINGS["36"] = ["Shrine", () => house(5, 5, { wood: true, roofShare: 0.5, roofHue: 5, roofSat: 0.55, roofShift: 15, doorTiles: 2, noWindows: true })];
+BUILDINGS["37"] = ["Tea House", () => house(6, 5, { wood: true, roofShare: 0.45, roofHue: 215, roofSat: 0.1, roofShift: 20, namako: 6 })];
 // Props from the town layout spots
 BUILDINGS["Mailbox"] = ["Postbox", mailbox];
 BUILDINGS["BusStop"] = ["Bus Stop", busStop];
@@ -382,6 +394,11 @@ if (require.main === module) {
     for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x++) { const c = s.px[y * s.w + x]; if (c >>> 24) scene.px[(y + 8) * scene.w + x + 16] = c; }
     P.save(P.sheet([{ buf: scene, label: "1x", scale: 2 }, { buf: s, label: "6x", scale: 6 }]), path.join(__dirname, "preview_signpost.png"));
     console.log("edge", JSON.stringify(P.edgeCheck(s)).slice(0, 80));
+  } else if (process.argv[2] === "v4") {
+    const v4 = ["2v", "30", "31", "32", "33", "34", "35", "2w", "2x", "2y", "36", "37", "2z"];
+    P.save(P.sheet(v4.map(no => ({ buf: BUILDINGS[no][1](), label: no + " " + BUILDINGS[no][0] })), { cols: 7, scale: 3, gap: 8 }),
+           path.join(__dirname, "preview_buildings_v4.png"));
+    console.log("v4 preview written");
   } else if (process.argv[2] === "export") {
     const out = path.join(__dirname, "../../Assets/Art/Buildings");
     fs.mkdirSync(out, { recursive: true });
