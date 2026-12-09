@@ -20,6 +20,13 @@ MonoBehaviour:
     points:
     - {x: -2, y: -10.5}
     - {x: -24, y: -10.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 2.2
     hours:
     - {x: 7, y: 19}
@@ -32,6 +39,13 @@ MonoBehaviour:
     points:
     - {x: 8, y: -19.5}
     - {x: -22, y: -19.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 1.8
     hours:
     - {x: 9, y: 17}
@@ -44,6 +58,13 @@ MonoBehaviour:
     points:
     - {x: -12, y: -29.5}
     - {x: 5, y: -29.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 2.5
     hours:
     - {x: 7, y: 9}
@@ -57,6 +78,13 @@ MonoBehaviour:
     points:
     - {x: -50, y: -32}
     - {x: 50, y: -32}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 3
     hours:
     - {x: 6, y: 9}
@@ -70,6 +98,13 @@ MonoBehaviour:
     points:
     - {x: 0, y: -32}
     - {x: -45, y: -32}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 1.5
     hours:
     - {x: 7, y: 11}
@@ -83,6 +118,13 @@ MonoBehaviour:
     points:
     - {x: -14, y: 2.5}
     - {x: 8, y: 2.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 1.8
     hours:
     - {x: 10, y: 19}
@@ -95,6 +137,13 @@ MonoBehaviour:
     points:
     - {x: -26, y: 10.5}
     - {x: 19, y: 10.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 2.2
     hours:
     - {x: 7, y: 9}
@@ -108,6 +157,13 @@ MonoBehaviour:
     points:
     - {x: -20, y: 25.5}
     - {x: 30, y: 25.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 1.6
     hours:
     - {x: 9, y: 16}
@@ -119,6 +175,13 @@ MonoBehaviour:
     displayName: Couple
     points:
     - {x: -27.5, y: 15.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 0
     hours:
     - {x: 10, y: 20}
@@ -130,6 +193,13 @@ MonoBehaviour:
     displayName: Grandma
     points:
     - {x: -46.5, y: -15.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 0
     hours:
     - {x: 8, y: 16}
@@ -141,6 +211,13 @@ MonoBehaviour:
     displayName: Man
     points:
     - {x: 2.5, y: -6.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 0
     hours:
     - {x: 6, y: 22}
@@ -152,6 +229,13 @@ MonoBehaviour:
     displayName: Taxi driver
     points:
     - {x: 9, y: -11.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 0
     hours: []
     sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
@@ -162,6 +246,13 @@ MonoBehaviour:
     displayName: Shopkeeper
     points:
     - {x: 20, y: 1.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 0
     hours:
     - {x: 8, y: 18}
@@ -173,6 +264,13 @@ MonoBehaviour:
     displayName: Farmer
     points:
     - {x: -49, y: 5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 0
     hours:
     - {x: 6, y: 17}
@@ -184,6 +282,13 @@ MonoBehaviour:
     displayName: Hanami group
     points:
     - {x: 36, y: -26}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 0
     hours:
     - {x: 10, y: 17}
@@ -195,6 +300,13 @@ MonoBehaviour:
     displayName: Cat
     points:
     - {x: -31.5, y: -23.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     speed: 0
     hours: []
     sprite: {fileID: 21300000, guid: 149e970e7eecd944abd8e67c7a116831, type: 3}
@@ -202,3 +314,366 @@ MonoBehaviour:
     lines:
     - Nyaa.
     - Purr...
+  - id: Ambient_Commuter
+    displayName: Commuter
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 2.4
+    hours:
+    - {x: 6, y: 10}
+    - {x: 16, y: 21}
+    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
+    tint: {r: 0.75, g: 0.8, b: 0.9, a: 1}
+    lines:
+    - The 8:12 train is always late.
+  - id: Ambient_Salaryman
+    displayName: Office worker
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 2.2
+    hours:
+    - {x: 7, y: 20}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    lines:
+    - One more meeting today...
+  - id: Ambient_StationGirl
+    displayName: Student
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 2
+    hours:
+    - {x: 7, y: 9}
+    - {x: 15, y: 19}
+    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
+    tint: {r: 0.9, g: 0.85, b: 1, a: 1}
+    lines:
+    - I left my umbrella on the train again.
+  - id: Ambient_Traveller
+    displayName: Traveller
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 1.8
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
+    tint: {r: 1, g: 0.9, b: 0.75, a: 1}
+    lines:
+    - Which bus goes to the castle?
+  - id: Ambient_Grandpa2
+    displayName: Old man
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 1.6
+    hours:
+    - {x: 8, y: 16}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 0.85, g: 0.95, b: 0.85, a: 1}
+    lines:
+    - The station was wooden when I was young.
+  - id: Ambient_ShopperA
+    displayName: Shopper
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 1.8
+    hours:
+    - {x: 10, y: 18}
+    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
+    tint: {r: 1, g: 0.8, b: 0.8, a: 1}
+    lines:
+    - The bakery smells so good.
+  - id: Ambient_ShopperB
+    displayName: Shopper
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 1.9
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 0591f55436c67e343ae13641b13426dd, type: 3}
+    tint: {r: 0.8, g: 0.9, b: 1, a: 1}
+    lines:
+    - Tomatoes are on sale at the greengrocer.
+  - id: Ambient_Teen
+    displayName: Teenager
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 2.3
+    hours:
+    - {x: 15, y: 20}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 1, g: 1, b: 0.8, a: 1}
+    lines:
+    - Let's get crepes!
+  - id: Ambient_Granny
+    displayName: Old woman
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 1.5
+    hours:
+    - {x: 9, y: 15}
+    sprite: {fileID: 21300000, guid: 07475a1fe31fb804797ffba50224cb83, type: 3}
+    tint: {r: 1, g: 0.9, b: 0.9, a: 1}
+    lines:
+    - I come here every morning.
+  - id: Ambient_Delivery
+    displayName: Delivery man
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 2.4
+    hours:
+    - {x: 8, y: 18}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.8, g: 1, b: 0.8, a: 1}
+    lines:
+    - Excuse me, coming through!
+  - id: Ambient_MinamiMom
+    displayName: Mother
+    points:
+    - {x: 0, y: -19}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -25
+      y: -22
+      width: 50
+      height: 6
+    speed: 1.9
+    hours:
+    - {x: 9, y: 18}
+    sprite: {fileID: 21300000, guid: 0591f55436c67e343ae13641b13426dd, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.8, a: 1}
+    lines:
+    - Did I turn off the iron?
+  - id: Ambient_MinamiKid
+    displayName: Kid
+    points:
+    - {x: 0, y: -19}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -25
+      y: -22
+      width: 50
+      height: 6
+    speed: 2.4
+    hours:
+    - {x: 14, y: 18}
+    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
+    tint: {r: 0.8, g: 0.9, b: 1, a: 1}
+    lines:
+    - I got a hundred on my test!
+  - id: Ambient_MinamiDad
+    displayName: Father
+    points:
+    - {x: 0, y: -19}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -25
+      y: -22
+      width: 50
+      height: 6
+    speed: 2
+    hours:
+    - {x: 17, y: 20}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.95, g: 0.85, b: 0.8, a: 1}
+    lines:
+    - Home at last.
+  - id: Ambient_KitaWorker
+    displayName: Clerk
+    points:
+    - {x: -15, y: 14}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 8
+      width: 60
+      height: 12
+    speed: 2.1
+    hours:
+    - {x: 8, y: 18}
+    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
+    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    lines:
+    - City Hall closes at five.
+  - id: Ambient_Reader
+    displayName: Book lover
+    points:
+    - {x: -15, y: 14}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 8
+      width: 60
+      height: 12
+    speed: 1.7
+    hours:
+    - {x: 9, y: 18}
+    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
+    tint: {r: 0.85, g: 1, b: 0.95, a: 1}
+    lines:
+    - The library got new books today.
+  - id: Ambient_PlazaKid
+    displayName: Kid
+    points:
+    - {x: -15, y: 14}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 8
+      width: 60
+      height: 12
+    speed: 2.5
+    hours:
+    - {x: 14, y: 18}
+    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
+    tint: {r: 1, g: 0.85, b: 0.85, a: 1}
+    lines:
+    - Let's play by the fountain!
+  - id: Ambient_Sightseer
+    displayName: Tourist
+    points:
+    - {x: 0, y: 26}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 22
+      width: 90
+      height: 8
+    speed: 1.6
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
+    tint: {r: 0.9, g: 1, b: 0.9, a: 1}
+    lines:
+    - These old houses are beautiful.
+  - id: Ambient_Monk
+    displayName: Monk
+    points:
+    - {x: 0, y: 26}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 22
+      width: 90
+      height: 8
+    speed: 1.4
+    hours:
+    - {x: 6, y: 18}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+    lines:
+    - Good day to you.
+  - id: Ambient_Walker
+    displayName: Walker
+    points:
+    - {x: 0, y: -31}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -56
+      y: -35
+      width: 112
+      height: 8
+    speed: 1.8
+    hours:
+    - {x: 6, y: 10}
+    - {x: 15, y: 19}
+    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
+    tint: {r: 0.85, g: 0.9, b: 1, a: 1}
+    lines:
+    - The river is calm today.
+  - id: Ambient_Fisher
+    displayName: Angler
+    points:
+    - {x: 0, y: -31}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -56
+      y: -35
+      width: 112
+      height: 8
+    speed: 1.5
+    hours:
+    - {x: 5, y: 11}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 0.8, g: 0.95, b: 1, a: 1}
+    lines:
+    - No bites yet...
