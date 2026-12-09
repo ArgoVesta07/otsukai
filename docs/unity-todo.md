@@ -49,6 +49,12 @@ warnings in the Console; click one to select the object). Check Town alone can b
 22. Commit + push in GitHub Desktop (scene + whatever Unity changed), tell Claude.
 
 ## Not done yet (next steps)
+- Town layout **v4** (new, 2026-12-09: 13 more buildings, ground tiles yard/paved/garden/farm/paddy/bamboo/hedge/grave,
+  decor fountain/benches/vending machines/bike racks/taxis/lanterns): Pull, then
+  1. Commit the `.meta` files Unity makes for the new PNGs (`Assets/Art/Buildings`, `TempSprites`, `Terrain`).
+  2. Otsukai > Town > **Rebuild Town** (one click), then read the **Check Town** result at the end of the Console.
+  3. Look at the map: no plain grass left, decor on the plaza / station / parks. Ctrl+S, commit + push.
+  Decor has no collider yet (you can walk through the fountain and taxis).
 - Castle errand **CastleBento** (new, 2026-12-09): Pull, then
   1. Otsukai > Localization > Import CSV → `Design/localization/CastleBento_v1_ja.csv`.
   2. Otsukai > **Fill Errand And Item Libraries** (Console: "2 added" in total: CastleBento + Bento).
