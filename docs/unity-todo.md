@@ -55,5 +55,5 @@ warnings in the Console; click one to select the object). Check Town alone can b
   3. Ctrl+S. Test: DebugPanel / Classic morning, Mom gives "Bring Grandpa his bento", walk up the castle stairs,
      the Castle spot takes the bento.
 - Temple spot errands.
-- Challenge deadlines (`challengeDeadlineMinutes`) still use the old distances; retune after this test.
+- Challenge deadlines: retuned to the v3 distances (2026-12-09, `Design/town-v2/deadlines.py`); nothing to do in Unity.
 - Bell sound, TrainDelay incident (Challenge).

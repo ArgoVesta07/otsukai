@@ -27,7 +27,8 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
   hall, flower/cake shops, schools, temple and castle are across the tracks, so most townsperson requests cross once.
 - Rail tiles are not walkable except at the crossings (`town_map.py` checks every door is still reachable).
 - Crossings are written to `Design/town-v2/Town_Map_v2_crossings.csv` (Id, X, Y, W, H in tiles): West, Chuo, East.
-- Walking distances and Challenge deadlines are re-printed by `town_map.py` (castle 137 tiles from home).
+- Walking distances are printed by `town_map.py` (castle 141 tiles from home); Challenge deadlines come from
+  `deadlines.py` (0.8 × route tiles + 10 per step + 10, +40 for search requests).
 
 **Crossing behaviour** (`LevelCrossing` on each crossing, one shared `TrainSchedule` in the scene):
 - Every `trainEveryMinutes` in-game minutes a train comes. All crossings close together:

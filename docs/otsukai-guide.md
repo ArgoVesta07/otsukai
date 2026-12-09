@@ -197,8 +197,8 @@ Layout concept (north → south):
 if it goes through the pipeline: edit `town_map.py` → run it (it fails on overlaps, doors off the road, road works off the
 street or cutting a door off) → Import Layout CSV → Paint Ground And Roads → Place Building Sprites → Place Road Works → Place Loose Dog →
 Build Interiors. New spots go at the **end** of the spot lists so T numbers don't shift. Placed by hand or kept elsewhere,
-so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`, tuned to today's walking
-distances, printed by `town_map.py`). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
+so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`: run `python3 Design/town-v2/deadlines.py write`, formula in
+the script). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
 and rooms must stay outside the map (Build Interiors places them).
 
 Walk = tiles door-to-door from the player's door (player speed 5 → divide by 5 for seconds).
