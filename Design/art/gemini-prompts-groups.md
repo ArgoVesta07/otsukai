@@ -851,14 +851,14 @@ Save as `Design/art/in/g55_items_3.png` → Claude: `node Design/art/split.js De
 
 ### G56 Items 4 (chat "Items")
 
-Contents: 1 milk carton `32x32` · 2 yen notes `32x32` · 3 oranges in a net bag `32x32` · 4 parcel box with string `32x32` · 5 printed sheet `32x32` · 6 small shopping memo `32x32`
+Contents: 1 milk carton `32x32` · 2 yen notes `32x32` · 3 three loose mandarin oranges `32x32` · 4 parcel box with string `32x32` · 5 printed sheet `32x32` · 6 small shopping memo `32x32`
 
 ```
 Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
 Every item: a single small object for an inventory icon, 3/4 top-down view, light from the top left, bold simple shape readable at 16x16, no hands.
 1. a milk carton (ratio 1:1)
 2. yen notes (ratio 1:1)
-3. oranges in a net bag (ratio 1:1)
+3. three loose mandarin oranges lying apart on their own, no bag (ratio 1:1)
 4. a parcel box with string (ratio 1:1)
 5. a printed sheet (ratio 1:1)
 6. a small shopping memo (ratio 1:1)
