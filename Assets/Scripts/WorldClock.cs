@@ -110,6 +110,20 @@ public class WorldClock : MonoBehaviour
         }
     }
 
+    // In-game minutes until the next phase of today starts (0 when none is left). Phases are in hour order.
+    public float MinutesUntilNextPhase
+    {
+        get
+        {
+            if (timeOfDay == null || timeOfDay.phases == null) return 0f;
+            foreach (TimeOfDayData.Phase p in timeOfDay.phases)
+            {
+                if (p != null && p.startHour * 60f > clock) return p.startHour * 60f - clock;
+            }
+            return 0f;
+        }
+    }
+
     // Night and nothing left to do: the player should go to bed
     public bool WantsBed
     {
