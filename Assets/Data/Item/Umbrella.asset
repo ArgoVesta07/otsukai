@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Umbrella
   displayName: Umbrella
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 95f7028803f745440a67a26a5a4ed41c, type: 3}
   description: 

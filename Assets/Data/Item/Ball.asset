@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Ball
   displayName: Ball
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ca4ae6718c23c5e4a9615dd5c4736835, type: 3}
   description: 

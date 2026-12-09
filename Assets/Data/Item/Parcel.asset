@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Parcel
   displayName: Parcel
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 6a10b93026a70b64685ae2d968c8c9e5, type: 3}
   description: 

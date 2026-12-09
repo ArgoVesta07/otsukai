@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Oranges
   displayName: Oranges
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c555a86bfeca39249bc67a6ee5b036e7, type: 3}
   description: 

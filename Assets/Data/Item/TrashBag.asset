@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: TrashBag
   displayName: Trash bag
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d08647d545cfa3941a78713b1e3189a0, type: 3}
   description: 
