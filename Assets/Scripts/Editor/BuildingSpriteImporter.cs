@@ -3,11 +3,12 @@ using UnityEngine;
 
 // Import settings for the blockout sprites in Assets/Art/Buildings and Assets/Art/Interior (Design/sprites/buildings.js)
 // the temporary characters / props in Assets/Art/TempSprites (Design/sprites/placeholders.js) and the ground tiles in
-// Assets/Art/Terrain (Design/sprites/terrain.js):
+// Assets/Art/Terrain (Design/sprites/terrain.js) and the item icons in Assets/Art/Items (Design/art, Gemini + pixelize):
 // pixel-art sprites at 32 pixels per unit (1 tile = 1 unit = 32 px), point filter, no compression, centre pivot (Visual sits at half height).
 public class BuildingSpriteImporter : AssetPostprocessor
 {
-    static readonly string[] Folders = { "Assets/Art/Buildings/", "Assets/Art/Interior/", "Assets/Art/TempSprites/", "Assets/Art/Terrain/" };
+    static readonly string[] Folders = { "Assets/Art/Buildings/", "Assets/Art/Interior/", "Assets/Art/TempSprites/", "Assets/Art/Terrain/",
+                                              "Assets/Art/Items/" };
     const float PixelsPerUnit = 32f;
 
     // Bump when the settings change, so Unity reimports every texture in these folders.
