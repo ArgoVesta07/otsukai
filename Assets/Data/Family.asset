@@ -20,6 +20,7 @@ MonoBehaviour:
     placeNextTo: GrandMother
     offset: {x: 2, y: 0}
     sprite: {fileID: 0}
+    roam: 1
     smallTalk:
     - phase: 0
       lines:
@@ -40,6 +41,7 @@ MonoBehaviour:
     placeNextTo: GrandMother
     offset: {x: 2, y: 0}
     sprite: {fileID: 0}
+    roam: 1
     smallTalk:
     - phase: 0
       lines:
@@ -59,6 +61,7 @@ MonoBehaviour:
     placeNextTo: GrandMother
     offset: {x: 2, y: 0}
     sprite: {fileID: 0}
+    roam: 1
     smallTalk:
     - phase: 0
       lines:

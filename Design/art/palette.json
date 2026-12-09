@@ -83,6 +83,30 @@
     "896b5c",
     "bdb89d"
    ]
+  },
+  {
+   "name": "Paint green",
+   "colors": [
+    "344b44",
+    "508e6a",
+    "8cb092"
+   ]
+  },
+  {
+   "name": "Cream",
+   "colors": [
+    "c5a996",
+    "e0cbae",
+    "e9e5d7"
+   ]
+  },
+  {
+   "name": "Soft glass",
+   "colors": [
+    "58677f",
+    "7699b2",
+    "b1c4c9"
+   ]
   }
  ]
 }

@@ -1373,6 +1373,394 @@ MonoBehaviour:
     m_Key: Game saved
     m_Metadata:
       m_Items: []
+  - m_Id: 17090329747615744
+    m_Key: Hanami Spot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17090329760198656
+    m_Key: Castle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17090329760198657
+    m_Key: Temple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152295780352
+    m_Key: '{0}: sold out'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152337723392
+    m_Key: Buy eggs at the supermarket or the konbini.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152337723393
+    m_Key: The supermarket is out of eggs! The konbini still has some.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152337723394
+    m_Key: The supermarket is out of milk! The konbini still has some.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152337723395
+    m_Key: The supermarket is out of bread! The konbini still has some.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252175960043520
+    m_Key: You dropped the money somewhere on the way...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252175960043521
+    m_Key: Found the money!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378496
+    m_Key: Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378497
+    m_Key: Grandpa's lunch box, wrapped in a cloth.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378498
+    m_Key: Bring Grandpa his bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378499
+    m_Key: Grandpa is a volunteer guide at the castle today. It's at the top of the stairs on the castle hill.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378500
+    m_Key: Grandpa forgot his bento! He's guiding visitors at the castle today. Could you take it to him?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252210940538880
+    m_Key: Waiting in line... {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252210940538881
+    m_Key: The shops are busy. Expect lines at the counters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252210940538882
+    m_Key: The lines at the counters are gone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258016981348352
+    m_Key: Office worker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097088
+    m_Key: Mother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097089
+    m_Key: Schoolkid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097090
+    m_Key: Jogger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097091
+    m_Key: Old man
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097092
+    m_Key: Shopper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097093
+    m_Key: Student
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097094
+    m_Key: Tourist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097095
+    m_Key: Couple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097096
+    m_Key: Grandma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097097
+    m_Key: Man
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097098
+    m_Key: Taxi driver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097099
+    m_Key: Shopkeeper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097100
+    m_Key: Farmer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097101
+    m_Key: Hanami group
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097102
+    m_Key: Cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097103
+    m_Key: Late again... the train was full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097104
+    m_Key: Eggs are cheap at the supermarket today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097105
+    m_Key: Race you to the dagashiya!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097106
+    m_Key: Good morning! Nice day for a run.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097107
+    m_Key: Pochi loves this path.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097108
+    m_Key: The croquettes at the butcher are the best.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097109
+    m_Key: Exams next week... I'm not ready.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097110
+    m_Key: Is this the way to the castle?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097111
+    m_Key: The fountain is nice in the evening.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097112
+    m_Key: My legs need a little rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097113
+    m_Key: Hmm, hot or cold coffee...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097114
+    m_Key: Need a taxi? Just kidding, you're too young.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097115
+    m_Key: Welcome! We have new tea leaves.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097116
+    m_Key: The radishes are almost ready.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097117
+    m_Key: Want a rice ball? Ha ha.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097118
+    m_Key: Nyaa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17258017019097119
+    m_Key: Purr...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381067243520
+    m_Key: Commuter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632128
+    m_Key: Traveller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632129
+    m_Key: Teenager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632130
+    m_Key: Old woman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632131
+    m_Key: Delivery man
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632132
+    m_Key: Kid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632133
+    m_Key: Father
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632134
+    m_Key: Clerk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632135
+    m_Key: Book lover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632136
+    m_Key: Monk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632137
+    m_Key: Walker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632138
+    m_Key: Angler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632139
+    m_Key: The 8:12 train is always late.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632140
+    m_Key: One more meeting today...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632141
+    m_Key: I left my umbrella on the train again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632142
+    m_Key: Which bus goes to the castle?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632143
+    m_Key: The station was wooden when I was young.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632144
+    m_Key: The bakery smells so good.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632145
+    m_Key: Tomatoes are on sale at the greengrocer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632146
+    m_Key: Let's get crepes!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632147
+    m_Key: I come here every morning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632148
+    m_Key: Excuse me, coming through!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632149
+    m_Key: Did I turn off the iron?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632150
+    m_Key: I got a hundred on my test!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632151
+    m_Key: Home at last.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632152
+    m_Key: City Hall closes at five.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632153
+    m_Key: The library got new books today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632154
+    m_Key: Let's play by the fountain!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632155
+    m_Key: These old houses are beautiful.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632156
+    m_Key: Good day to you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632157
+    m_Key: The river is calm today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17260381075632158
+    m_Key: No bites yet...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324189388800
+    m_Key: Baseball club
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720448
+    m_Key: Coach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720449
+    m_Key: Track club
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720450
+    m_Key: Watch my fastball!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720451
+    m_Key: Next one's going over the fence!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720452
+    m_Key: Nice pitch!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720453
+    m_Key: Throw it here!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720454
+    m_Key: Two more laps after this...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720455
+    m_Key: Koshien is our dream!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720456
+    m_Key: Fly ball! I've got it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720457
+    m_Key: It's hot out here...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720458
+    m_Key: Keep your eye on the ball!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720459
+    m_Key: Fight! Fight!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17263324239720460
+    m_Key: One more lap!
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

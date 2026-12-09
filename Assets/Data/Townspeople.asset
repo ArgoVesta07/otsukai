@@ -17,36 +17,76 @@ MonoBehaviour:
   people:
   - id: Suzuki
     displayName: Mrs. Suzuki
-    position: {x: -12.5, y: 9.5}
+    position: {x: -30.5, y: 2.5}
     tint: {r: 1, g: 0.72, b: 0.8, a: 1}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 30
+      height: 6
+    speed: 1.5
     idleLines:
     - The bread here smells wonderful in the morning.
     - Say hello to your mother for me.
   - id: Tanaka
     displayName: Mr. Tanaka
-    position: {x: -5.5, y: 20.5}
+    position: {x: 6.5, y: -10.5}
     tint: {r: 0.6, g: 0.7, b: 1, a: 1}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 1.5
     idleLines:
     - The train is late again...
     - I could really use a coffee right now.
   - id: Kimura
     displayName: Grandpa Kimura
-    position: {x: -39.5, y: -19.5}
+    position: {x: -47.5, y: -16.5}
     tint: {r: 0.75, g: 0.95, b: 0.7, a: 1}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -56
+      y: -22
+      width: 25
+      height: 10
+    speed: 1.5
     idleLines:
     - Nice weather for a walk, isn't it?
     - My knees aren't what they used to be.
   - id: Yamada
     displayName: Ms. Yamada
-    position: {x: -30.5, y: 17.5}
+    position: {x: 19.5, y: -10.5}
     tint: {r: 1, g: 0.9, b: 0.6, a: 1}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: 5
+      y: -14
+      width: 25
+      height: 8
+    speed: 1.5
     idleLines:
     - The library is quiet today.
     - Have you read anything good lately?
   - id: Ken
     displayName: Ken
-    position: {x: 22.5, y: 19.5}
+    position: {x: 33.5, y: 10.5}
     tint: {r: 0.75, g: 0.65, b: 1, a: 1}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: 10
+      y: 8
+      width: 46
+      height: 6
+    speed: 1.5
     idleLines:
     - This hill is the worst part of my day.
     - Exams next week... I haven't studied at all.

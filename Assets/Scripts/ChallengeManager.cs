@@ -5,8 +5,8 @@ using UnityEngine.Serialization;
 // Challenge mode: endless random days on the shared WorldClock.
 // Every day phase has one otsukai from family (star) and a quota of requests from town people ("!");
 // a few more requests than the quota are offered, so the player can choose. Talking to the NPC starts the
-// errand and its deadline. When the phase ends: an otsukai not done (late, unfinished or never picked up)
-// is a strike, and every request missing from the quota is a strike. Too many strikes = game over.
+// errand and its deadline. At phase end, active errands keep running until their deadlines; unaccepted
+// otsukai and requests still missing from the quota are strikes. Too many strikes = game over.
 // Night sometimes has an otsukai (chance grows each day, needs Allow At Night); the player can't sleep
 // until it's done. Each day gets harder (bigger quota, shorter deadlines). Only the best score is kept.
 // Put this on its own object in the game scene (e.g. next to the WorldClock).
@@ -84,11 +84,18 @@ public class ChallengeManager : MonoBehaviour
 
     readonly Dictionary<string, float> incidentTimeLeft = new Dictionary<string, float>();
 
+    sealed class DeferredRequestPhase
+    {
+        public int requiredCompletions;
+        public readonly HashSet<string> activeErrandIds = new HashSet<string>();
+    }
+
     bool active;         // challenge mode is on
     float nextIncidentCheckAt;   // clock minutes
 
     readonly Dictionary<string, ErrandData> offers = new Dictionary<string, ErrandData>();   // NPC id -> request
     readonly HashSet<string> phaseErrands = new HashSet<string>();   // request ids given out this phase
+    readonly List<DeferredRequestPhase> deferredRequestPhases = new List<DeferredRequestPhase>();
     string otsukaiGiver;      // family member waiting with this phase's otsukai (null = none / taken)
     ErrandData otsukaiOffer;
 
@@ -162,6 +169,7 @@ public class ChallengeManager : MonoBehaviour
         Score = 0;
         Strikes = 0;
         ClearPhase();
+        deferredRequestPhases.Clear();
         EndAllIncidents();
 
         float start = startHour * 60f;
@@ -201,7 +209,7 @@ public class ChallengeManager : MonoBehaviour
         EndAllIncidents();
     }
 
-    // New phase: settle the last one (strikes), then give out this phase's otsukai and requests
+    // New phase: settle missed work, then give out this phase's otsukai and requests
     void OnPhaseChanged()
     {
         if (!active) return;
@@ -220,19 +228,43 @@ public class ChallengeManager : MonoBehaviour
         EndPhase();
     }
 
-    // Running errands fail (an otsukai is a strike), then a strike for the missed otsukai / requests
+    // Active errands keep their own deadlines across phase changes. Unaccepted work is settled here.
     void EndPhase()
     {
-        FailRunningErrands();
-        if (!active) return;
-
-        int missed = (otsukaiGiver != null ? 1 : 0) + RequestsNeeded;
+        int requestsNeeded = RequestsNeeded;
+        int deferredRequests = DeferActiveRequests(requestsNeeded);
+        int missed = (otsukaiGiver != null ? 1 : 0) + requestsNeeded - deferredRequests;
         ClearPhase();
         if (missed == 0) return;
 
         Toast.Show(Loc.F(missedErrandsFormat, missed));
         for (int i = 0; i < missed && active; i++)
             AddStrike();
+    }
+
+    int DeferActiveRequests(int requestsNeeded)
+    {
+        if (requestsNeeded <= 0) return 0;
+
+        QuestManager quest = QuestManager.Instance;
+        if (quest == null) return 0;
+
+        DeferredRequestPhase deferred = new DeferredRequestPhase();
+        foreach (ActiveErrand errand in quest.Active)
+        {
+            if (errand == null || errand.IsOtsukai || errand.data == null) continue;
+
+            string id = errand.data.errandId;
+            if (phaseErrands.Contains(id))
+                deferred.activeErrandIds.Add(id);
+        }
+
+        int required = Mathf.Min(requestsNeeded, deferred.activeErrandIds.Count);
+        if (required == 0) return 0;
+
+        deferred.requiredCompletions = required;
+        deferredRequestPhases.Add(deferred);
+        return required;
     }
 
     void ClearPhase()
@@ -245,30 +277,18 @@ public class ChallengeManager : MonoBehaviour
         PhaseDone = 0;
     }
 
-    // Night: no new errands; the ones still open count as late
+    // Night ends phase incidents; active errands continue until their deadlines.
     void OnNightStarted()
     {
         if (!active) return;
-        EndAllIncidents();   // running errands are handled in OnPhaseChanged
-    }
-
-    void FailRunningErrands()
-    {
-        QuestManager quest = QuestManager.Instance;
-        if (quest == null) return;
-
-        List<ActiveErrand> open = new List<ActiveErrand>(quest.Active);
-        foreach (ActiveErrand e in open)
-        {
-            if (!active) return;
-            quest.ForceFail(e.data);   // an otsukai fires a strike in OnErrandFailed (may end the run)
-        }
+        EndAllIncidents();
     }
 
     void GameOver()
     {
         active = false;
         ClearPhase();
+        deferredRequestPhases.Clear();
         EndAllIncidents();
         int day = Day;
         if (Clock != null) Clock.Stop();   // nothing else happens on the clock (e.g. the sleep banner)
@@ -303,6 +323,7 @@ public class ChallengeManager : MonoBehaviour
     {
         active = false;
         ClearPhase();
+        deferredRequestPhases.Clear();
         EndAllIncidents();
         Unhook();
     }
@@ -436,6 +457,12 @@ public class ChallengeManager : MonoBehaviour
         return active && otsukaiGiver != null && otsukaiGiver == npcId;
     }
 
+    /// <summary>Returns the current otsukai for its giver, if that NPC has one.</summary>
+    public ErrandData OtsukaiFor(string npcId)
+    {
+        return HasOtsukai(npcId) ? otsukaiOffer : null;
+    }
+
     // The player talked to the family member: the otsukai starts, its deadline counts from here
     public bool AcceptOtsukai(string npcId)
     {
@@ -450,6 +477,12 @@ public class ChallengeManager : MonoBehaviour
     public bool HasOffer(string npcId)
     {
         return active && !string.IsNullOrEmpty(npcId) && offers.ContainsKey(npcId);
+    }
+
+    /// <summary>Returns the current request offer for an NPC, if one is assigned.</summary>
+    public ErrandData OfferFor(string npcId)
+    {
+        return HasOffer(npcId) ? offers[npcId] : null;
     }
 
     // The player talked to an NPC with a request: start it now, the deadline counts from here
@@ -565,14 +598,40 @@ public class ChallengeManager : MonoBehaviour
         int points = errand.data.challengeScore + Mathf.RoundToInt(minutesLeft * bonusPerMinuteLeft);
         Score += points;
         if (!errand.IsOtsukai && phaseErrands.Contains(errand.data.errandId)) PhaseDone++;
+        ResolveDeferredRequest(errand.data.errandId, true);
         Toast.Show(Loc.F(scoreFormat, points));
     }
 
-    // A failed otsukai is a strike right away. A failed request just doesn't count toward the quota.
+    void ResolveDeferredRequest(string errandId, bool completed)
+    {
+        for (int i = deferredRequestPhases.Count - 1; i >= 0; i--)
+        {
+            DeferredRequestPhase deferred = deferredRequestPhases[i];
+            if (!deferred.activeErrandIds.Remove(errandId)) continue;
+
+            if (completed)
+                deferred.requiredCompletions--;
+
+            int missed = Mathf.Max(0, deferred.requiredCompletions - deferred.activeErrandIds.Count);
+            deferred.requiredCompletions -= missed;
+            if (deferred.requiredCompletions == 0)
+                deferredRequestPhases.RemoveAt(i);
+
+            for (int strike = 0; strike < missed && active; strike++)
+                AddStrike();
+            if (!active) return;
+        }
+    }
+
+    // A failed otsukai is a strike right away. A deferred request is a strike only if no active alternative remains.
     void OnErrandFailed(ActiveErrand errand)
     {
-        if (!active || !errand.IsOtsukai) return;
-        AddStrike();
+        if (!active) return;
+
+        if (errand.IsOtsukai)
+            AddStrike();
+        else
+            ResolveDeferredRequest(errand.data.errandId, false);
     }
 
     void AddStrike()

@@ -1,4 +1,4 @@
-// Otsukai master palette: every final sprite uses only these colours (34), so art from different sources matches.
+// Otsukai master palette: every final sprite uses only these colours (43), so art from different sources matches.
 // Warm, soft Japanese-town look, light from the top left; ramps shift toward blue in the shadows, yellow in the light.
 // Run: node Design/art/palette.js -> palette.png (swatches), otsukai.hex (Lospec / Aseprite), otsukai.gpl (GIMP,
 //      Aseprite, Krita), palette.json (used by pixelize.js). Change a ramp here, run again, re-pixelize.
@@ -20,6 +20,9 @@ const RAMPS = [
   ["Water / glass", ramp(2, 195, 0.45, [0.55, 0.78], 15)],
   ["Sakura",        ramp(2, 340, 0.5, [0.6, 0.82], 15)],   // shotengai, flowers, Mom's apron
   ["Earth",         ramp(2, 35, 0.3, [0.45, 0.68], 15)],   // paths, field, tatami
+  ["Paint green",   ramp(3, 145, 0.28, [0.25, 0.62], 15)], // painted metal, awnings, noren, vests
+  ["Cream",         ramp(3, 35, 0.45, [0.68, 0.88], 10)],  // plaster walls, paper, beige clothes
+  ["Soft glass",    ramp(3, 205, 0.28, [0.42, 0.74], 12)], // shop windows, glass doors, pale blue cloth
 ];
 
 const ALL = RAMPS.flatMap(([, cols]) => cols);

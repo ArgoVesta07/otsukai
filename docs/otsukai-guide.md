@@ -29,11 +29,11 @@ Repo: https://github.com/ArgoVesta07/otsukai — Oput commits with GitHub Deskto
 - **32 px per tile** (decided 2026-12-08, was 16: keeps the detail of Gemini references, see `Design/art/`).
   Sprite import: PPU 32, Filter **Point**, Compression **None**. 1 tile is still 1 Unity unit, so code, colliders,
   the town layout and tilemaps keep their sizes; only sprites and the camera reference change.
-  **Migration pending** (after Oput's Unity test of the systems): `BuildingSpriteImporter` PPU 32, blockout and temp
-  sprites regenerated at 32 px, Pixel Perfect Camera Assets PPU 32 + Reference 768×432. Until then the game still
-  runs the 16 px art.
+  **Migrated 2026-12-09** (branch `claude/gemini-pixelize-preview-ebx7pd`, waiting for Oput's Unity check):
+  `BuildingSpriteImporter` PPU 32, blockout and temp sprites saved at 32 px (still drawn on the 16 px grid, 2×2 per
+  pixel), Pixel Perfect Camera Assets PPU 32 + Reference 768×432. Terrain tiles (`Assets/Art/Terrain`) too; the old tiles in `Assets/Art/Placeholders` stay 16 px.
 - **Pixel Perfect Camera** (URP): Assets PPU 32, Reference 768×432 (same view as 384×216 at 16), Upscale Render Texture on.
-- Palette: 34 colours, `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these.
+- Palette: 43 colours, `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these.
 - Renderer2D: Transparency Sort Mode = **Custom Axis (0, 1, 0)** (Y-sort).
 - Object structure: **root** (scale 1, Sorting Group, colliders, scripts) + child **Visual** (SpriteRenderer, Y offset = half height). Swapping final art = only replace the sprite in Visual.
 - Buildings: root at **bottom-centre**; wall collider covers only the lower (wall) part, not the roof.
@@ -89,6 +89,13 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 ### Editor tools (menu Otsukai)
 | Menu | What it does |
 |---|---|
+| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Dropped Money → Build Interiors → Townspeople → Railway → Trees → Wander Network → Ambient People → Apply Temp Sprites), one Undo step, then Check Town |
+| Town > Place Wander Network | `Wander Network`: street graph for wandering NPCs from `Town_Map_v2_wander.csv` (behaviour chances on the component) |
+| Town > Place Ambient People | `Ambient People`: decor walkers / standers + cat from `Assets/Data/AmbientPeople.asset` (made once with defaults), hidden outside their hours |
+| Town > Place Trees | `Town Trees`: sakura, picnic sheets and the castle hill forest from `Town_Map_v2_trees.csv` (Temp sprites, no colliders) |
+| Check Town | reports problems in the open scene, no Play needed: walkable rail/water/forest, doors/spots/people the player can't reach, errand ids missing from the scene, crossings without barriers, rooms inside the map, camera/MapBounds size |
+| Town > Fit Map Bounds | CameraFollow bounds + `MapBounds` edge from the map size in `Town_Map_v2_ground.csv` |
+| Town > Place Railway | `Railway`: TrainSchedule + blockout train, `Blocked Ground` (rail, water, castle forest solid), `Crossing_<Id>` (LevelCrossing, barriers, lights) from `Town_Map_v2_crossings.csv` |
 | Town > Import Layout CSV | `Design/town-v2/Town_Map_v2.csv` → `Town Layout` placeholders, NavTargets, ErrandSpots + labels (renames by layout number) |
 | Town > Paint Ground And Roads | Ground/Road tilemaps from `Town_Map_v2_ground.csv` |
 | Town > Place Building Sprites | blockout sprites + wall colliders on `Town Layout`, House/Supermarket prefab sprites, signpost mode boards |
@@ -96,7 +103,9 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Townspeople | townspeople NPCs from `Assets/Data/Townspeople.asset` |
 | Town > Place Family | family small talk + sprites from `Assets/Data/Family.asset`, makes missing members (Dad) |
 | Town > Place Loose Dog | `Incident_LooseDog`: dog + spawn points from `Town_Map_v2_dogspawns.csv` |
+| Town > Place Dropped Money | `Incident_DroppedMoney` (DroppedMoney + hidden envelope sprite) for the DroppedMoney incident |
 | Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
+| Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
 | Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain |
 | Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
@@ -125,7 +134,7 @@ Inventory (`InventoryManager/UI/Row`, `ItemData`), `Door` + `SceneTransition` (s
 |---|---|---|
 | 1 | Core systems (above) | **Done** |
 | 1.5 | Tidy map, sizes, prefabs | **Done** (2026-11-25) |
-| 2 | Content: more errands, requests, incidents, NPCs | **In progress** (17 otsukai + 7 requests done) |
+| 2 | Content: more errands, requests, incidents, NPCs | **In progress** (21 otsukai + 15 requests done) |
 | 3 | Story mode flow | Later |
 | 4 | Final visuals (art, layered art, time-of-day lighting) | Later |
 | 5 | Polish: UI animation, sound | Later |
@@ -191,8 +200,8 @@ Layout concept (north → south):
 if it goes through the pipeline: edit `town_map.py` → run it (it fails on overlaps, doors off the road, road works off the
 street or cutting a door off) → Import Layout CSV → Paint Ground And Roads → Place Building Sprites → Place Road Works → Place Loose Dog →
 Build Interiors. New spots go at the **end** of the spot lists so T numbers don't shift. Placed by hand or kept elsewhere,
-so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`, tuned to today's walking
-distances, printed by `town_map.py`). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
+so check them after a move: townspeople positions (`Townspeople.asset`, then Place Townspeople), Neighbor NPC, `StairZone_Hill`, Classic/Challenge deadlines (`challengeDeadlineMinutes`: run `python3 Design/town-v2/deadlines.py write`, formula in
+the script). If the map size changes: CameraFollow `boundsSize`, `MapBounds` edge collider,
 and rooms must stay outside the map (Build Interiors places them).
 
 Walk = tiles door-to-door from the player's door (player speed 5 → divide by 5 for seconds).
@@ -204,11 +213,11 @@ Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, po
 
 | Name (en / ja) | Who | Where (Unity x, y) |
 |---|---|---|
-| Mrs. Suzuki / 鈴木さん | housewife | shotengai by the bakery (-12.5, 9.5) |
-| Mr. Tanaka / 田中さん | office worker | ekimae plaza (-5.5, 20.5) |
-| Grandpa Kimura / 木村のおじいさん | retiree | west park (-39.5, -19.5) |
-| Ms. Yamada / 山田さん | librarian | in front of the library (-30.5, 17.5) |
-| Ken / 健太 | high-school student | school hill path (22.5, 19.5) |
+| Mrs. Suzuki / 鈴木さん | housewife | shotengai arcade by the bakery (-30.5, 2.5) |
+| Mr. Tanaka / 田中さん | office worker | in front of the station (6.5, -10.5) |
+| Grandpa Kimura / 木村のおじいさん | retiree | west park (-47.5, -16.5) |
+| Ms. Yamada / 山田さん | librarian | next to the library door (19.5, -10.5) |
+| Ken / 健太 | high-school student | Kita-dori by the high school (33.5, 10.5) |
 
 Givers (decided: option B): `ErrandData.allowedGivers` (NPC ids; empty = anyone with the role), used by Classic and Challenge for requests and otsukai. Coffee → Tanaka, Medicine → Kimura, Cake → Suzuki + Neighbor, Flowers → Kimura + Neighbor, Letter → Yamada, Umbrella / Wallet → anyone. Texts: `Design/localization/Townspeople_v1_ja.csv`. Incidents: see `design/incidents-v1.md` (all built). Everything in the game at a glance: `docs/content-summary.md`.
 

@@ -1,12 +1,13 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
+// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree, sakura and forest tree (2x3), picnic sheet (2x2), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
 const fs = require("fs");
 const path = require("path");
 const P = require(path.join(__dirname, "../../.claude/skills/codixel/core/pixel.js"));
 
-const T = 16;
+const T = 16;   // drawing grid; saved at 32 px per tile (2x2 per drawn pixel, sprite import PPU 32)
+const OUT = 2;
 const ramp = (n, hue, sat, light, shift = 20) => P.hueRamp(n, { hue, sat, shift, light });
 
 const LEAF = ramp(4, 110, 0.45, [0.18, 0.55], 40);
@@ -19,8 +20,8 @@ const LINE = [[70, 60, 70], [35, 30, 40]]; // outline: lit side, shaded side
 const finish = (b, lit = LINE[0], shade = LINE[1]) => { const o = P.crop(P.selout(b, lit, shade), 1, 1, b.w, b.h); o.wall = b.wall; return o; };
 
 // Round leafy tree: trunk at the bottom centre, crown lit from the top left. 2 x 3 tiles
-function tree() {
-  const W = 2 * T, H = 3 * T, b = new P.Buf(W, H);
+function tree(leaf = LEAF) {
+  const LEAF = leaf, W = 2 * T, H = 3 * T, b = new P.Buf(W, H);
   b.rect(13, 30, 19, H - 3, BARK[1]); b.rect(13, 30, 14, H - 3, BARK[2]); b.rect(18, 30, 19, H - 3, BARK[0]);
   b.rect(12, H - 4, 20, H - 2, BARK[0]);                       // roots
   const clumps = [[16, 17, 13], [9, 21, 8], [23, 21, 8], [12, 11, 8], [20, 10, 8]];
@@ -30,6 +31,37 @@ function tree() {
   b.blob(10, 8, 2.5, LEAF[3]); b.blob(17, 6, 2, LEAF[3]);    // highlights
   b.wall = 8;                                                   // only the trunk blocks
   return finish(b, LEAF[1], LEAF[0]);
+}
+
+// Cherry tree in bloom (hanami): the round tree with a pink crown. 2 x 3 tiles
+const sakura = () => tree(ramp(4, 345, 0.55, [0.55, 0.9], 15));
+
+// Hill forest tree (castle hill, not walkable): dark cedar, stacked triangles. 2 x 3 tiles
+function forestTree() {
+  const W = 2 * T, H = 3 * T, b = new P.Buf(W, H), dark = ramp(4, 140, 0.35, [0.12, 0.38], 30);
+  b.rect(14, H - 10, 18, H - 3, BARK[1]); b.rect(14, H - 10, 15, H - 3, BARK[2]);
+  for (const [top, half, bottom] of [[2, 6, 16], [10, 10, 28], [20, 13, H - 9]]) {
+    for (let y = top; y < bottom; y++) {
+      const w = Math.round(half * (y - top + 1) / (bottom - top));
+      b.rect(16 - w, y, 16 + w, y + 1, dark[1]);
+      b.rect(16 - w, y, 16 - Math.max(0, w - 3), y + 1, dark[2]);   // lit left edge
+      b.rect(16 + Math.max(0, w - 2), y, 16 + w, y + 1, dark[0]);
+    }
+  }
+  b.wall = 8;
+  return finish(b, dark[1], dark[0]);
+}
+
+// Picnic sheet (hanami): blue and white check with a bento box and two cups, seen from above. 2 x 2 tiles
+function picnicSheet() {
+  const W = 2 * T, H = 2 * T, b = new P.Buf(W, H), blue = ramp(2, 210, 0.55, [0.42, 0.6]), white = [235, 235, 228];
+  for (let y = 6; y < H - 2; y++) for (let x = 1; x < W - 1; x++)
+    b.pset(x, y, (Math.floor(x / 5) + Math.floor(y / 5)) % 2 ? blue[1] : white);
+  b.rect(1, H - 2, W - 1, H - 1, blue[0]);                                   // front edge
+  const box = ramp(3, 10, 0.6, [0.3, 0.55]); b.rect(9, 12, 19, 19, box[1]); b.rect(9, 12, 19, 13, box[2]); b.rect(9, 18, 19, 19, box[0]);
+  for (const x of [22, 26]) { b.rect(x, 14, x + 3, 18, [220, 220, 210]); b.rect(x, 14, x + 3, 15, [150, 200, 120]); }
+  b.wall = 0;
+  return b;
 }
 
 // Park bench: wooden slats on iron legs, seen from the front. 2 x 1 tiles
@@ -82,6 +114,98 @@ function umbrellaStand() {
   b.rect(3, 12, 13, 13, pot[2]); b.rect(3, 22, 13, 23, pot[0]);
   b.wall = 12;
   return finish(b);
+}
+
+// Dropped money (incident DroppedMoney): a brown paper envelope with a red yen mark, lying on the road. 1 x 1 tile
+function droppedMoney() {
+  const b = new P.Buf(T, T), paper = ramp(3, 35, 0.45, [0.45, 0.72], 10), red = [200, 45, 45];
+  b.rect(2, 8, 14, 15, paper[1]); b.rect(2, 8, 14, 9, paper[2]); b.rect(2, 14, 14, 15, paper[0]);   // envelope
+  for (let i = 0; i < 6; i++) { b.pset(2 + i, 9 + (i >> 1), paper[0]); b.pset(13 - i, 9 + (i >> 1), paper[0]); } // flap
+  b.rect(7, 11, 10, 14, red); b.pset(7, 11, paper[1]); b.pset(9, 11, paper[1]);                     // yen mark
+  b.wall = 0;
+  return finish(b, paper[1], paper[0]);
+}
+
+// Plaza fountain: round stone basin with water and a centre spout. 3 x 2 tiles
+function fountain() {
+  const W = 3 * T, H = 2 * T, b = new P.Buf(W, H), stone = ramp(3, 30, 0.08, [0.45, 0.75], 10), water = ramp(3, 200, 0.55, [0.45, 0.75]);
+  b.rect(2, 12, W - 2, H - 2, stone[1]); b.rect(2, 12, W - 2, 14, stone[2]); b.rect(2, H - 4, W - 2, H - 2, stone[0]); // basin rim
+  b.rect(5, 14, W - 5, H - 6, water[1]); for (const x of [10, 22, 34]) b.rect(x, 18, x + 4, 19, water[2]);       // water + ripples
+  b.rect(21, 4, 27, 16, stone[1]); b.rect(21, 4, 23, 16, stone[2]);                                              // spout column
+  b.rect(19, 0, 29, 4, water[2]); b.rect(17, 3, 19, 8, water[1]); b.rect(29, 3, 31, 8, water[1]);                // spray
+  b.wall = 20;
+  return finish(b, stone[1], stone[0]);
+}
+
+// Vending machine (jidouhanbaiki): white body, lit drink rows, coin slot. 1 x 2 tiles
+function vendingMachine() {
+  const b = new P.Buf(T, 2 * T), body = ramp(3, 210, 0.1, [0.6, 0.92], 10), cans = [[200, 50, 50], [60, 120, 200], [240, 200, 60], [70, 160, 90]];
+  b.rect(1, 2, 15, 31, body[1]); b.rect(1, 2, 3, 31, body[2]); b.rect(13, 2, 15, 31, body[0]);
+  b.rect(3, 4, 13, 16, [200, 225, 240]);                                                                           // lit window
+  for (let row = 0; row < 3; row++) for (let i = 0; i < 4; i++) b.rect(4 + i * 2 + (i > 1 ? 1 : 0), 5 + row * 4, 5 + i * 2 + (i > 1 ? 1 : 0), 7 + row * 4, cans[(i + row) % 4]);
+  b.rect(10, 19, 12, 22, IRON[0]);                                                                                 // coin slot
+  b.rect(3, 25, 13, 28, IRON[0]); b.rect(1, 31, 15, 32, IRON[0]);                                                  // pickup flap, base
+  b.wall = 32;
+  return finish(b, body[1], body[0]);
+}
+
+// Bicycle rack with two parked bicycles, side view. 2 x 1 tiles
+function bikeRack() {
+  const W = 2 * T, b = new P.Buf(W, T), frames = [ramp(3, 210, 0.5, [0.35, 0.6]), ramp(3, 120, 0.4, [0.35, 0.6])];
+  b.rect(0, 13, W, 15, IRON[1]);                                                                                   // rail
+  frames.forEach((f, i) => {
+    const x = 2 + i * 15;
+    for (const wx of [x, x + 9]) { b.rect(wx, 8, wx + 6, 9, IRON[0]); b.rect(wx, 13, wx + 6, 14, IRON[0]); b.rect(wx, 9, wx + 1, 13, IRON[0]); b.rect(wx + 5, 9, wx + 6, 13, IRON[0]); b.pset(wx + 3, 11, IRON[1]); } // wheels (rings)
+    b.rect(x + 3, 6, x + 11, 8, f[1]); b.rect(x + 2, 4, x + 4, 6, IRON[0]); b.rect(x + 10, 3, x + 13, 5, f[2]);         // frame, seat, handlebar
+  });
+  b.wall = 4;
+  return finish(b);
+}
+
+// Taxi waiting at the station: dark green sedan with a roof sign, side view. 2.5 x 1.5 tiles
+function taxi() {
+  const W = 40, H = 24, b = new P.Buf(W, H), body = ramp(3, 150, 0.45, [0.22, 0.42]), glass = [150, 190, 210];
+  b.rect(1, 11, W - 1, 20, body[1]); b.rect(1, 11, W - 1, 12, body[2]); b.rect(1, 19, W - 1, 20, body[0]);       // lower body
+  b.rect(9, 4, 31, 11, body[1]); b.rect(11, 5, 19, 10, glass); b.rect(21, 5, 29, 10, glass);                       // cabin + windows
+  b.rect(17, 1, 23, 4, [240, 210, 80]);                                                                            // roof sign
+  b.rect(1, 13, 3, 15, [250, 240, 180]); b.rect(W - 3, 13, W - 1, 15, [210, 60, 60]);                             // lights
+  for (const x of [6, 28]) { b.rect(x, 17, x + 7, 24, IRON[0]); b.rect(x + 2, 19, x + 5, 22, IRON[1]); }          // wheels
+  b.wall = 24;
+  return finish(b, body[1], body[0]);
+}
+
+// Stone lantern (tourou) at the temple: base, post, light box, roof. 1 x 2 tiles
+function lantern() {
+  const b = new P.Buf(T, 2 * T), stone = ramp(3, 40, 0.06, [0.4, 0.7], 10);
+  b.rect(3, 27, 13, 32, stone[1]); b.rect(3, 27, 13, 28, stone[2]);   // base
+  b.rect(6, 15, 10, 27, stone[1]); b.rect(6, 15, 7, 27, stone[2]);    // post
+  b.rect(3, 9, 13, 15, stone[1]); b.rect(6, 10, 10, 13, [250, 220, 140]); // light box
+  b.rect(1, 6, 15, 9, stone[0]); b.rect(3, 4, 13, 6, stone[1]); b.rect(7, 1, 9, 4, stone[2]); // roof + knob
+  b.wall = 32;
+  return finish(b, stone[1], stone[0]);
+}
+
+// Ball net (baseball field fence): green mesh on a grey post, one segment per tile, repeated in a row. 1 x 2 tiles
+function net() {
+  const b = new P.Buf(T, 2 * T), mesh = [70, 130, 80], post = IRON;
+  for (let y = 2; y < 2 * T; y++) for (let x = 0; x < T; x++) if ((x + y) % 4 === 0 || (x - y + 64) % 4 === 0) b.pset(x, y, mesh);
+  b.rect(0, 0, T, 2, mesh);                                   // top rope
+  b.rect(0, 0, 2, 2 * T, post[0]); b.rect(0, 0, 1, 2 * T, post[1]); // post on the left edge
+  b.wall = 2 * T;
+  return b;
+}
+
+// Cat sitting, front view: calico (white, orange and black patches), tail curled at the side. 1 x 1 tile
+function cat() {
+  const b = new P.Buf(T, T), white = [240, 236, 228], orange = [220, 140, 60], black = [45, 40, 40], pink = [230, 150, 160];
+  b.rect(4, 8, 12, 16, white); b.rect(4, 8, 7, 12, orange); b.rect(9, 12, 12, 16, black);   // body with patches
+  b.rect(4, 2, 12, 9, white); b.rect(4, 2, 8, 5, orange); b.rect(9, 2, 12, 4, black);       // head
+  b.rect(4, 0, 6, 2, orange); b.rect(10, 0, 12, 2, black);                                    // ears
+  b.pset(6, 5, black); b.pset(9, 5, black); b.pset(7, 7, pink); b.pset(8, 7, pink);           // eyes, nose
+  b.rect(12, 12, 15, 14, orange); b.rect(14, 10, 15, 12, orange);                             // tail
+  b.rect(5, 15, 7, 16, white); b.rect(9, 15, 11, 16, white);                                  // paws
+  b.wall = 0;
+  return finish(b, white, [150, 140, 130]);
 }
 
 // Townsperson, front view. 1 x 2 tiles. Feet at the bottom.
@@ -212,13 +336,60 @@ const PEOPLE = {
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: tree, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney,
+  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
   fs.mkdirSync(out, { recursive: true });
-  for (const [key, make] of Object.entries(ALL)) P.save(make(), path.join(out, "Temp_" + key + ".png"));
+  for (const [key, make] of Object.entries(ALL)) P.save(make().scaled(OUT), path.join(out, "Temp_" + key + ".png"));
   console.log("exported", Object.keys(ALL).length, "placeholders to", out);
+} else if (require.main === module && process.argv[2] === "money") {
+  const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
+  const road = P.load(ph + "Tile_Road_1x1.png"), scene = new P.Buf(6 * T, 3 * T);
+  const put = (src, x, y) => { for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) { const c = src.px[j * src.w + i]; if (c >>> 24) scene.pset(x + i, y + j, c); } };
+  for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 6; tx++) put(road, tx * T, ty * T);
+  put(droppedMoney(), 2 * T, T); put(ALL.Player(), 4 * T, T - T);
+  P.save(P.sheet([{ buf: droppedMoney(), label: "DroppedMoney", scale: 8 }, { buf: scene, label: "mock: on the road, player for scale", scale: 4 }], { cols: 2, gap: 10 }),
+         path.join(__dirname, "preview_money.png"));
+  console.log("money preview written");
+} else if (require.main === module && process.argv[2] === "decor") {
+  const items = (process.argv[3] === "cat" ? ["Cat"] : process.argv[3] === "net" ? ["Net"] : ["Fountain", "Bench", "VendingMachine", "BikeRack", "Taxi", "Lantern"]).map(k => ({ buf: ALL[k](), label: k, scale: 6 }));
+  items.push({ buf: ALL.Player(), label: "Player (scale)", scale: 6 });
+  P.save(P.sheet(items, { cols: 7, gap: 12 }), path.join(__dirname, process.argv[3] ? "preview_" + process.argv[3] + ".png" : "preview_decor.png"));
+  console.log("decor preview written");
+} else if (require.main === module && process.argv[2] === "baseball") {
+  // Mock: Kita-dori on top, outfield grass, dirt infield, ball net along the bottom, hedge + railway below
+  const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
+  const terrain = require(path.join(__dirname, "terrain.js")).TILES;
+  const grass = P.load(ph + "Tile_Grass_1x1.png"), road = P.load(ph + "Tile_Road_1x1.png");
+  const W = 18, H = 13, scene = new P.Buf(W * T, H * T);
+  const put = (src, x, y) => { for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) { const c = src.px[j * src.w + i]; if (c >>> 24) scene.pset(x + i, y + j, c); } };
+  for (let ty = 0; ty < H; ty++) for (let tx = 0; tx < W; tx++)
+    put(ty < 2 ? road : ty === 10 ? terrain.Hedge() : ty === 11 ? terrain.Track() : ty === 12 ? terrain.Gravel()
+        : terrain.Field(), tx * T, ty * T);   // the whole ground is dirt
+  for (let tx = 0; tx < W; tx++) put(net(), tx * T, 8 * T);           // net on the last outfield row, above the hedge
+  for (const [x, y] of [[9, 4], [10, 6], [12, 5], [6, 5], [9, 7], [2, 4], [15, 4]]) put(ALL.NPC_Ken(), x * T, (y - 1) * T);
+  put(bench(), 1 * T, 6 * T);
+  P.save(P.sheet([{ buf: terrain.Field(), label: "Field", scale: 6 }, { buf: net(), label: "Net", scale: 6 },
+                  { buf: scene, label: "mock: Kita-dori, dirt ground, ball net, hedge + railway", scale: 3 }], { cols: 3, gap: 10 }),
+         path.join(__dirname, "preview_baseball.png"));
+  console.log("baseball preview written");
+} else if (require.main === module && process.argv[2] === "hanami") {
+  // Mock: riverside path with cherry trees, picnic sheets on the grass, the castle hill forest behind
+  const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
+  const terrain = require(path.join(__dirname, "terrain.js")).TILES;
+  const grass = P.load(ph + "Tile_Grass_1x1.png"), road = P.load(ph + "Tile_Road_1x1.png"), water = terrain.Water();
+  const scene = new P.Buf(24 * T, 12 * T);
+  const put = (src, x, y) => { for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) { const c = src.px[j * src.w + i]; if (c >>> 24) scene.pset(x + i, y + j, c); } };
+  for (let ty = 0; ty < 12; ty++) for (let tx = 0; tx < 24; tx++) put(ty >= 10 ? water : ty === 8 || ty === 9 ? road : grass, tx * T, ty * T);
+  for (let tx = 0; tx < 24; tx += 3) for (const ty of [0, 1.5]) put(forestTree(), (tx + (ty ? 1.5 : 0)) * T, ty * T);
+  for (let tx = 1; tx < 24; tx += 5) put(sakura(), tx * T, 5 * T);
+  put(picnicSheet(), 4 * T, 6 * T); put(picnicSheet(), 14 * T, 6 * T);
+  const items = [["Sakura", sakura], ["PicnicSheet", picnicSheet], ["ForestTree", forestTree]].map(([k, f]) => ({ buf: f(), label: k, scale: 4 }));
+  items.push({ buf: scene, label: "mock: forest, sakura by the river path, picnic sheets", scale: 2 });
+  P.save(P.sheet(items, { cols: 4, gap: 10 }), path.join(__dirname, "preview_hanami.png"));
+  console.log("hanami preview written");
 } else if (require.main === module) {
   const items = Object.entries(ALL).map(([k, make]) => ({ buf: make(), label: k, scale: 4 }));
   P.save(P.sheet(items, { cols: 8, gap: 8 }), path.join(__dirname, "preview_placeholders.png"));
