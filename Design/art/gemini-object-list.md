@@ -71,7 +71,7 @@ Same two-storey shop body for all; only the ground floor changes.
 | 4 Station | 10×6 | 320x192 | a small rural Japanese train station building, white walls, grey tiled roof, wide entrance with a canopy, a clock |
 | 8 Post office | 7×5 | 224x160 | a Japanese post office, white walls, red trim stripe, an ATM corner by the door |
 | 6 Hospital | 10×6 | 320x192 | a small three-storey hospital, white walls, many windows, glass entrance with a canopy |
-| 11 Library | 8×6 | 320x192 → use 256x192 | a modern library, brick walls, big windows, wide steps to the door |
+| 11 Library | 8×6 | 256x192 | a modern library, brick walls, big windows, wide steps to the door |
 | 23 City hall | 12×7 | 384x224 | a four-storey city office, grey concrete, rows of windows, flag poles |
 | 17 Koban | 4×4 | 128x128 | a tiny Japanese police box, white walls, red lamp over the door |
 | 12a Elementary school | 14×6 | 448x192 | a two-storey Japanese elementary school, cream walls, long rows of windows, a clock in the middle |
