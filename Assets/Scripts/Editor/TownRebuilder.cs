@@ -18,6 +18,7 @@ public static class TownRebuilder
     {
         "Otsukai/Town/Place Townspeople",
         "Otsukai/Town/Place Railway",
+        "Otsukai/Town/Place Trees",
         "Otsukai/Tools/Apply Temp Sprites",
     };
 
@@ -26,7 +27,7 @@ public static class TownRebuilder
     {
         if (!EditorUtility.DisplayDialog("Rebuild town",
                 "Runs Import Layout CSV, Paint Ground And Roads, Fit Map Bounds, Place Building Sprites, Place Road Works, " +
-                "Place Loose Dog, Build Interiors, Place Townspeople, Place Railway and Apply Temp Sprites, then Check Town. " +
+                "Place Loose Dog, Build Interiors, Place Townspeople, Place Railway, Place Trees and Apply Temp Sprites, then Check Town. " +
                 "Ctrl+Z undoes all of it.", "Rebuild", "Cancel"))
             return;
 

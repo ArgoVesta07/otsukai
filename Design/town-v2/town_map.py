@@ -227,6 +227,12 @@ for x,y in SAKURA + PICNIC:
     assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
     assert t not in doors, ("tree on a door", x, y)
 
+# Hill forest trees (decoration on the solid castle-hill forest): a staggered grid, only where the tree and the
+# 3x3 tiles its sprite covers are all forest, so the stairs and the castle stay clear. Kind ForestTree in the CSV.
+FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%2, W1-1, 3)
+          if all(kind_at.get((x+dx, y+dy)) == "forest" and (x+dx, y+dy) not in occupied
+                 for dx in (-1, 0, 1) for dy in (0, 1, 2))]
+
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
 # Later rows paint over earlier ones.
@@ -245,6 +251,7 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     w.writerow(["Kind","X","Y"])
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
+    for x,y in FOREST: w.writerow(["ForestTree",x,y])
 # Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
 with open(OUT+"/Town_Map_v2_crossings.csv","w",newline="") as f:
     w = csv.writer(f)
@@ -302,6 +309,8 @@ for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
 for x,y in SAKURA:
     ax.add_patch(Circle((x,y),0.9,facecolor="#f4b6c8",edgecolor="#b55a7a",lw=0.6,zorder=5))
+for x,y in FOREST:
+    ax.add_patch(Circle((x,y),0.9,facecolor="#2f5a33",edgecolor="#1c3a20",lw=0.6,zorder=5))
 for x,y in PICNIC:
     ax.add_patch(Rectangle((x-1,y-0.75),2,1.5,facecolor="#5b8fd6",edgecolor="#333",lw=0.6,zorder=5))
 for did,x,y in DOG_SPAWNS:
