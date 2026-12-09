@@ -30,8 +30,6 @@ public class ShopItem : MonoBehaviour
     [GameText] public string soldOutFormat = "{0}: sold out";
 
     bool playerNear;
-    string shownText;
-    bool shownAsLabel;
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -44,14 +42,14 @@ public class ShopItem : MonoBehaviour
         if (other.GetComponent<PlayerMovement>() != null)
         {
             playerNear = false;
-            SetPrompt(null, false);
+            SetPrompt(null, false, 0);
         }
     }
 
     void OnDisable()
     {
         playerNear = false;
-        SetPrompt(null, false);
+        SetPrompt(null, false, 0);
     }
 
     bool Needed
@@ -74,18 +72,19 @@ public class ShopItem : MonoBehaviour
         bool needed = Needed;
 
         bool soldOut = needed && IncidentManager.IsSoldOut(ShopId, itemId);
+        QuestManager quest = QuestManager.Instance;
+        int promptPriority = needed && quest != null && quest.ShoppingNeed(itemId) > 0 ? 100 : 0;
 
-        if (busy) SetPrompt(null, false);
-        else if (soldOut) SetPrompt(Loc.F(soldOutFormat, ItemName()), true);
-        else if (needed) SetPrompt(Loc.F(promptFormat, ItemName()), false);
-        else SetPrompt(idleLabel, true);
+        if (busy) SetPrompt(null, false, 0);
+        else if (soldOut) SetPrompt(Loc.F(soldOutFormat, ItemName()), true, promptPriority);
+        else if (needed) SetPrompt(Loc.F(promptFormat, ItemName()), false, promptPriority);
+        else SetPrompt(idleLabel, true, 0);
 
         if (busy || !needed || soldOut) return;
 
         var k = Keyboard.current;
-        if (k == null || !k.eKey.wasPressedThisFrame || !InteractionState.TryUseInteract()) return;
+        if (k == null || !k.eKey.wasPressedThisFrame || !InteractionState.TryUseInteract(this)) return;
 
-        QuestManager quest = QuestManager.Instance;
         if (quest == null || quest.Inventory == null) return;
 
         quest.Inventory.AddItem(itemId, amountPerTake);
@@ -113,28 +112,22 @@ public class ShopItem : MonoBehaviour
         return data != null && !string.IsNullOrEmpty(data.displayName) ? Loc.T(data.displayName) : itemId;
     }
 
-    // Only touches the shared prompt when our own state changes. The prompt text is already translated,
-    // so it goes through Loc.T again harmlessly (no match = shown as is).
-    void SetPrompt(string text, bool asLabel)
+    // The prompt text is already translated, so Loc.T receives it again harmlessly.
+    void SetPrompt(string text, bool asLabel, int priority)
     {
         if (string.IsNullOrEmpty(text)) text = null;
-        if (text == shownText && asLabel == shownAsLabel) return;
-
-        bool wasShown = shownText != null;
-        shownText = text;
-        shownAsLabel = asLabel;
 
         if (text == null)
         {
-            if (wasShown) InteractionPrompt.Hide();
+            InteractionPrompt.Hide(this);
         }
         else if (asLabel)
         {
-            InteractionPrompt.ShowLabel(text, transform);
+            InteractionPrompt.ShowLabel(text, this, transform, priority);
         }
         else
         {
-            InteractionPrompt.Show(text, transform);
+            InteractionPrompt.Show(text, this, transform, priority);
         }
     }
 }

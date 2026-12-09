@@ -140,7 +140,7 @@ public class NPC : MonoBehaviour
             playerNear = true;
 
             if (!bubbleActive && !Quiet)
-                InteractionPrompt.Show(promptText, transform);
+                InteractionPrompt.Show(promptText, this, transform, PromptPriority);
         }
     }
 
@@ -149,7 +149,7 @@ public class NPC : MonoBehaviour
         if (other.GetComponent<PlayerMovement>() != null)
         {
             playerNear = false;
-            InteractionPrompt.Hide(transform);
+            InteractionPrompt.Hide(this);
 
             if (bubbleActive)
             {
@@ -175,35 +175,38 @@ public class NPC : MonoBehaviour
         bool quiet = Quiet;
         if (quiet != wasQuiet && playerNear && !inDialogue && !bubbleActive)
         {
-            if (quiet) InteractionPrompt.Hide(transform);
-            else InteractionPrompt.Show(promptText, transform);
+            if (quiet || InteractionState.IsInteracting) InteractionPrompt.Hide(this);
+            else InteractionPrompt.Show(promptText, this, transform, PromptPriority);
         }
         wasQuiet = quiet;
+
+        if (playerNear && !inDialogue && !bubbleActive && !quiet && !InteractionState.IsInteracting)
+            InteractionPrompt.Show(promptText, this, transform, PromptPriority);
+        else if (playerNear && !inDialogue && !bubbleActive && InteractionState.IsInteracting)
+            InteractionPrompt.Hide(this);
 
         var k = Keyboard.current;
         if (k == null) return;
         if (!k.eKey.wasPressedThisFrame) return;
 
-        // Advancing our own dialogue always works, and takes the press so nothing else acts on it
-        // in the same frame (e.g. a door right after the box closes)
+        // Dialogue input takes the press so nothing else acts on it in the same frame.
         if (inDialogue)
         {
-            InteractionState.TryUseInteract();
-            DialogBox.Next();
+            if (InteractionState.TryUseInteract(this, true))
+                DialogBox.Next();
             return;
         }
 
         if (!playerNear || quiet) return;
-        if (!InteractionPrompt.IsCurrent(transform)) return;   // another NPC is nearer and has the prompt
 
         if (bubbleActive)
         {
-            if (InteractionState.TryUseInteract()) SpeechBubble.Skip();
+            if (InteractionState.TryUseInteract(this)) SpeechBubble.Skip();
             return;
         }
 
         if (InteractionState.IsInteracting) return;
-        if (!InteractionState.TryUseInteract()) return;
+        if (!InteractionState.TryUseInteract(this)) return;
 
         StartTalk();
     }
@@ -321,13 +324,21 @@ public class NPC : MonoBehaviour
         ChallengeManager challenge = ChallengeManager.IsActive ? ChallengeManager.Instance : null;
         if (challenge != null && challenge.HasOtsukai(targetId))
         {
-            Say(offerLines, DialogueStyle.Box, () => challenge.AcceptOtsukai(targetId));
+            ErrandData otsukai = challenge.OtsukaiFor(targetId);
+            string[] lines = otsukai != null && otsukai.offerLines != null && otsukai.offerLines.Length > 0
+                ? otsukai.offerLines
+                : offerLines;
+            Say(lines, DialogueStyle.Box, () => challenge.AcceptOtsukai(targetId));
             return true;
         }
 
         if (challenge != null && challenge.HasOffer(targetId))
         {
-            Say(offerLines, DialogueStyle.Box, () => challenge.AcceptOffer(targetId));
+            ErrandData challengeOffer = challenge.OfferFor(targetId);
+            string[] lines = challengeOffer != null && challengeOffer.offerLines != null && challengeOffer.offerLines.Length > 0
+                ? challengeOffer.offerLines
+                : offerLines;
+            Say(lines, DialogueStyle.Box, () => challenge.AcceptOffer(targetId));
             return true;
         }
 
@@ -393,7 +404,7 @@ public class NPC : MonoBehaviour
             return;
         }
 
-        InteractionPrompt.Hide();
+        InteractionPrompt.Hide(this);
 
         if (style == DialogueStyle.Bubble)
             StartBubble(lines, after);
@@ -412,7 +423,7 @@ public class NPC : MonoBehaviour
             InteractionState.IsInteracting = false;
 
             if (playerNear)
-                InteractionPrompt.Show(promptText, transform);
+                InteractionPrompt.Show(promptText, this, transform, PromptPriority);
 
             after?.Invoke();
         });
@@ -421,16 +432,33 @@ public class NPC : MonoBehaviour
     void StartBubble(string[] lines, System.Action after)
     {
         bubbleActive = true;   // the player is NOT locked
+        InteractionState.Register(this, int.MaxValue, 0f);
 
         SpeechBubble.Show(transform, lines, secondsPerBubbleLine, () =>
         {
             bubbleActive = false;
+            InteractionState.Unregister(this);
 
             if (playerNear)
-                InteractionPrompt.Show(promptText, transform);
+                InteractionPrompt.Show(promptText, this, transform, PromptPriority);
 
             after?.Invoke();
         });
+    }
+
+    int PromptPriority
+    {
+        get
+        {
+            QuestManager quest = QuestManager.Instance;
+            return quest != null && quest.IsCurrentTarget(targetId) ? 100 : 0;
+        }
+    }
+
+    void OnDisable()
+    {
+        playerNear = false;
+        InteractionPrompt.Hide(this);
     }
 
     void Finish(DialogueEntry entry)
