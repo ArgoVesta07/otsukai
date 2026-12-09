@@ -49,6 +49,16 @@ warnings in the Console; click one to select the object). Check Town alone can b
 22. Commit + push in GitHub Desktop (scene + whatever Unity changed), tell Claude.
 
 ## Not done yet (next steps)
+- **Wandering people, part 1** (new, 2026-12-09, `design/npc-wander-v1.md`): 20 new ambient people walk around town
+  on the street network (favourite area, shop visits, rest on benches, wait when blocked, walk to a door when their
+  hours end). Pull, then:
+  1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv` (new lines added).
+  2. Otsukai > Town > **Rebuild Town** (new step: Place Wander Network makes `Wander Network`; Place Ambient People
+     adds the 20 new people to your `AmbientPeople.asset`, Console "added 20 new default people"). Ctrl+S.
+  3. Test Runner: 4 new WanderGraph tests green.
+  4. Play: people walk along streets and through the shotengai, sometimes vanish into a shop and come out again,
+     stop in front of you, wait at a closed crossing (P → Train now). Evening: they walk to a door and disappear.
+  Part 2 (townspeople wander + stop when they are an errand target, family home spots) comes next.
 - **Ambient people** (new, 2026-12-09, `design/ambient-people-v1.md`): 15 walkers / standers + a cat, decor only.
   Pull (the cat sprite `Temp_Cat.png` is in), commit the new `.meta` files, then:
   1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv`.

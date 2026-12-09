@@ -1,7 +1,8 @@
 using UnityEngine;
 
-// On the "Ambient People" root: shows each child AmbientPerson only during its hours (game clock). Outside a running
-// clock (main menu, story) everyone is shown. Checks once a second.
+// On the "Ambient People" root: shows each child AmbientPerson only during its hours (game clock): EnterTown when
+// they start, LeaveTown when they end (wanderers walk to a door first). Outside a running clock (main menu, story)
+// everyone is shown. Checks once a second.
 public class AmbientSchedule : MonoBehaviour
 {
     [Tooltip("Seconds between checks.")]
@@ -21,7 +22,8 @@ public class AmbientSchedule : MonoBehaviour
             AmbientPerson person = child.GetComponent<AmbientPerson>();
             if (person == null) continue;
             bool show = !clock || AmbientHours.IsOut(person.hours, hour % 24f);
-            if (child.gameObject.activeSelf != show) child.gameObject.SetActive(show);
+            if (show && !child.gameObject.activeSelf) person.EnterTown();
+            else if (!show && child.gameObject.activeSelf && !person.Leaving) person.LeaveTown();
         }
     }
 }

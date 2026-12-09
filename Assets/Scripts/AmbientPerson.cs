@@ -1,51 +1,185 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-// An ambient townsperson (design/ambient-people-v1.md). With two or more points it walks back and forth along them,
-// waits a moment at each end, and stops while the player is right in front (it never pushes). Talking is the NPC
-// component's speech bubble. Showing / hiding by the clock is done by AmbientSchedule on the parent, because a
-// hidden object can't update itself.
+// An ambient townsperson (design/ambient-people-v1.md, design/npc-wander-v1.md). Three ways to move:
+// - Wander on: random walk on the WanderNetwork, mostly inside its favourite Area, sometimes into a shop for a while;
+// - two or more Points: back and forth along them, resting at each end;
+// - one Point: stands still.
+// Before each step it checks the half tile ahead for solid colliders (player, other people, crossing barriers,
+// road works): blocked = wait, and after a while turn around. Talking is the NPC component's speech bubble.
+// Showing / hiding by the clock is asked by AmbientSchedule on the parent (EnterTown / LeaveTown).
 public class AmbientPerson : MonoBehaviour
 {
-    [Tooltip("Route in world space. One point = stands still.")]
+    [Tooltip("Route in world space. One point = stands still. Ignored while Wander is on (except the first point = start).")]
     public Vector2[] points;
     [Tooltip("Tiles per second.")]
     public float speed = 2f;
     [Tooltip("Seconds of rest at each end of the route (random between x and y).")]
     public Vector2 waitAtEnds = new Vector2(1f, 3f);
-    [Tooltip("Stops when the player is closer than this (tiles) and in front of it.")]
-    public float stopDistance = 1.4f;
     [Tooltip("Hour ranges when the person is out (see AmbientHours). Empty = always.")]
     public Vector2[] hours;
+    [Tooltip("Walk around town on the WanderNetwork instead of a fixed route.")]
+    public bool wander;
+    [Tooltip("Favourite area (world rect) while wandering; zero size = the whole town.")]
+    public Rect area;
+    [Tooltip("How far ahead (tiles) it looks for something in the way, and how wide.")]
+    public float lookAhead = 0.5f, lookRadius = 0.3f;
 
-    int target = 1, dir = 1;
-    float waitLeft;
-    static Transform player;
+    /// <summary>Set by errand logic: stand still where you are (e.g. you are the target of the active step).</summary>
+    [System.NonSerialized] public bool holdStill;
+
+    public bool Leaving { get; private set; }
+
+    int target = 1, dir = 1;                 // route
+    int cur = -1, prev = -1, next = -1;      // wander
+    List<int> exitPath;
+    float waitLeft, shopLeft, blockedFor;
+    bool hiddenInShop;
+    System.Random rnd;
+    readonly Collider2D[] hits = new Collider2D[8];
+
+    WanderNetwork Net => WanderNetwork.Instance;
+    bool Wandering => wander && Net != null && Net.Count > 0;
+
+    void Awake() { rnd = new System.Random(GetInstanceID()); }
+
+    void Start()
+    {
+        if (Wandering && cur < 0) StartAt(Net.Nearest(transform.position));
+    }
 
     void Update()
     {
-        if (points == null || points.Length < 2) return;
-        if (waitLeft > 0f) { waitLeft -= Time.deltaTime; return; }
+        float dt = Time.deltaTime;
+        if (shopLeft > 0f) { shopLeft -= dt; if (shopLeft <= 0f) SetVisible(true); return; }
+        if (waitLeft > 0f) { waitLeft -= dt; return; }
+        if (holdStill || InteractionState.IsInteracting) return;
 
         Vector2 pos = transform.position;
-        Vector2 heading = points[target] - pos;
-        if (Blocked(pos, heading) || InteractionState.IsInteracting) return;
+        Vector2 goal;
+        if (Wandering) { if (next < 0) return; goal = Net.points[next]; }
+        else if (points != null && points.Length >= 2) goal = points[target];
+        else return;
 
-        bool turned;
-        transform.position = AmbientRoute.Step(points, pos, speed * Time.deltaTime, ref target, ref dir, out turned);
-        if (turned) waitLeft = Random.Range(waitAtEnds.x, waitAtEnds.y);
+        if (Blocked(pos, goal - pos))
+        {
+            blockedFor += dt;
+            float limit = Net != null ? Net.blockedTurnSeconds : 3f;
+            if (blockedFor >= limit) { blockedFor = 0f; TurnAround(); }
+            return;
+        }
+        blockedFor = 0f;
+
+        if (!Wandering)
+        {
+            bool turned;
+            transform.position = AmbientRoute.Step(points, pos, speed * dt, ref target, ref dir, out turned);
+            if (turned) waitLeft = Rand(waitAtEnds);
+            return;
+        }
+
+        Vector2 moved = Vector2.MoveTowards(pos, goal, speed * dt);
+        transform.position = moved;
+        if ((moved - goal).sqrMagnitude < 0.0001f) Arrive(next);
     }
+
+    // ---- schedule
+
+    /// <summary>Called when its hours start: wanderers appear at a door in their area, others just show.</summary>
+    public void EnterTown()
+    {
+        Leaving = false; exitPath = null; shopLeft = 0f; waitLeft = 0f;
+        gameObject.SetActive(true);
+        SetVisible(true);
+        if (!Wandering) return;
+        int door = RandomDoor();
+        if (door >= 0) { transform.position = Net.points[door]; StartAt(door); }
+    }
+
+    /// <summary>Called when its hours end: wanderers walk to the nearest door and disappear there.</summary>
+    public void LeaveTown()
+    {
+        if (!Wandering || hiddenInShop || next < 0) { gameObject.SetActive(false); return; }
+        Leaving = true;
+        exitPath = Net.IsDoor(next) ? new List<int>()
+                 : WanderGraph.PathTo(next, Net.IsDoor, i => Net.Neighbours(i), Net.Count);
+        if (exitPath == null) { Leaving = false; gameObject.SetActive(false); }
+    }
+
+    // ---- wandering
+
+    void StartAt(int point)
+    {
+        if (point < 0) return;
+        cur = point; prev = -1;
+        next = Pick();
+    }
+
+    void Arrive(int point)
+    {
+        prev = cur; cur = point;
+        if (Leaving)
+        {
+            if (exitPath.Count == 0) { Leaving = false; gameObject.SetActive(false); return; }
+            next = exitPath[0]; exitPath.RemoveAt(0);
+            return;
+        }
+        if (Net.IsDoor(cur) && rnd.NextDouble() < Net.shopVisitChance) { SetVisible(false); shopLeft = Rand(Net.shopVisitSeconds); }
+        else if (Net.IsRest(cur)) waitLeft = 2f * Rand(Net.pauseSeconds);
+        else if (rnd.NextDouble() < Net.pauseChance) waitLeft = Rand(Net.pauseSeconds);
+        next = Pick();
+    }
+
+    int Pick()
+    {
+        System.Func<int, bool> inside = area.width > 0f && area.height > 0f ? i => area.Contains(Net.points[i]) : (System.Func<int, bool>)null;
+        return WanderGraph.PickNext(Net.Neighbours(cur), prev, inside, Net.areaBias, rnd);
+    }
+
+    int RandomDoor()
+    {
+        var doors = new List<int>();
+        for (int i = 0; i < Net.Count; i++)
+            if (Net.IsDoor(i) && (area.width <= 0f || area.Contains(Net.points[i]))) doors.Add(i);
+        if (doors.Count == 0) return Net.Nearest(area.width > 0f ? area.center : (Vector2)transform.position, Net.IsDoor);
+        return doors[rnd.Next(doors.Count)];
+    }
+
+    void TurnAround()
+    {
+        if (Wandering)
+        {
+            if (cur < 0) return;
+            int back = cur; cur = next; prev = next; next = back;   // walk back to the last point, then not this way again
+            if (Leaving) exitPath = WanderGraph.PathTo(next, Net.IsDoor, i => Net.Neighbours(i), Net.Count) ?? new List<int>();
+            return;
+        }
+        if (points == null || points.Length < 2) return;
+        dir = -dir;
+        target = Mathf.Clamp(target + dir, 0, points.Length - 1);
+    }
+
+    // ---- helpers
 
     bool Blocked(Vector2 pos, Vector2 heading)
     {
-        if (player == null)
-        {
-            PlayerMovement p = FindAnyObjectByType<PlayerMovement>();
-            if (p == null) return false;
-            player = p.transform;
-        }
-        Vector2 toPlayer = (Vector2)player.position - pos;
-        return toPlayer.sqrMagnitude < stopDistance * stopDistance && Vector2.Dot(toPlayer, heading) > 0f;
+        float dist = heading.magnitude;
+        if (dist < 0.001f) return false;
+        Vector2 probe = pos + heading / dist * Mathf.Min(lookAhead, dist);
+        int n = Physics2D.OverlapCircleNonAlloc(probe, lookRadius, hits);
+        for (int i = 0; i < n; i++)
+            if (!hits[i].isTrigger && !hits[i].transform.IsChildOf(transform)) return true;
+        return false;
     }
+
+    void SetVisible(bool on)
+    {
+        hiddenInShop = !on;
+        foreach (Renderer r in GetComponentsInChildren<Renderer>(true)) r.enabled = on;
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>(true)) c.enabled = on;
+    }
+
+    float Rand(Vector2 range) => range.x + (float)rnd.NextDouble() * (range.y - range.x);
 }
 
 // Pure helpers, tested in AmbientPeopleTests.
