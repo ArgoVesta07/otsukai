@@ -30,8 +30,8 @@ MonoBehaviour:
     speed: 2.2
     hours:
     - {x: 7, y: 19}
-    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
-    tint: {r: 0.8, g: 0.85, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: b0455b8f385a4ff0a9a2c7ff232dc91a, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Late again... the train was full.
   - id: Ambient_Mother
@@ -49,8 +49,8 @@ MonoBehaviour:
     speed: 1.8
     hours:
     - {x: 9, y: 17}
-    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
-    tint: {r: 1, g: 0.9, b: 0.85, a: 1}
+    sprite: {fileID: 21300000, guid: 70f4f89588c344d7a45b37a99db3f519, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Eggs are cheap at the supermarket today.
   - id: Ambient_Schoolkids
@@ -69,8 +69,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 9}
     - {x: 14, y: 17}
-    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
-    tint: {r: 0.9, g: 1, b: 0.9, a: 1}
+    sprite: {fileID: 21300000, guid: f01e19a3d0a7423282d14374a7c070f9, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Race you to the dagashiya!
   - id: Ambient_Jogger
@@ -89,8 +89,8 @@ MonoBehaviour:
     hours:
     - {x: 6, y: 9}
     - {x: 16, y: 19}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 1, g: 0.8, b: 0.8, a: 1}
+    sprite: {fileID: 21300000, guid: 7c2edc3ed41c45ccaaf29f6d2eff7da3, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Good morning! Nice day for a run.
   - id: Ambient_DogWalker
@@ -109,8 +109,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 11}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
-    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: ca90f912408145b8ac54e4914f8dc9e7, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Pochi loves this path.
   - id: Ambient_Shopper
@@ -128,8 +128,8 @@ MonoBehaviour:
     speed: 1.8
     hours:
     - {x: 10, y: 19}
-    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
-    tint: {r: 1, g: 1, b: 0.85, a: 1}
+    sprite: {fileID: 21300000, guid: aa2920a273714b94af60a37ab6397fe8, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - The croquettes at the butcher are the best.
   - id: Ambient_Student
@@ -148,8 +148,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 9}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.85, g: 0.85, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: f01e19a3d0a7423282d14374a7c070f9, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Exams next week... I'm not ready.
   - id: Ambient_Tourist
@@ -167,8 +167,8 @@ MonoBehaviour:
     speed: 1.6
     hours:
     - {x: 9, y: 16}
-    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
-    tint: {r: 1, g: 0.95, b: 0.8, a: 1}
+    sprite: {fileID: 21300000, guid: 5151636c093343b18c108ea92f4f7378, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Is this the way to the castle?
   - id: Ambient_BenchCouple
@@ -186,7 +186,7 @@ MonoBehaviour:
     hours:
     - {x: 10, y: 20}
     sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
-    tint: {r: 1, g: 0.85, b: 0.95, a: 1}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - The fountain is nice in the evening.
   - id: Ambient_Grandma
@@ -203,8 +203,8 @@ MonoBehaviour:
     speed: 0
     hours:
     - {x: 8, y: 16}
-    sprite: {fileID: 21300000, guid: 07475a1fe31fb804797ffba50224cb83, type: 3}
-    tint: {r: 0.95, g: 0.9, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: b990b666e2bc49c4997f20aea97fd426, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - My legs need a little rest.
   - id: Ambient_VendingMan
@@ -221,8 +221,8 @@ MonoBehaviour:
     speed: 0
     hours:
     - {x: 6, y: 22}
-    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
-    tint: {r: 0.85, g: 1, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: 443aa3b3f1ac4a4ab16b69b048af8cfb, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Hmm, hot or cold coffee...
   - id: Ambient_TaxiDriver
@@ -238,8 +238,8 @@ MonoBehaviour:
       height: 0
     speed: 0
     hours: []
-    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
-    tint: {r: 0.8, g: 1, b: 0.85, a: 1}
+    sprite: {fileID: 21300000, guid: b1ef4ca16c9941d8aec4d2434d58525b, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Need a taxi? Just kidding, you're too young.
   - id: Ambient_Shopkeeper
@@ -256,8 +256,8 @@ MonoBehaviour:
     speed: 0
     hours:
     - {x: 8, y: 18}
-    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
-    tint: {r: 0.85, g: 1, b: 0.85, a: 1}
+    sprite: {fileID: 21300000, guid: 60980bb0ff954d0ca46fdfddb451345d, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Welcome! We have new tea leaves.
   - id: Ambient_Farmer
@@ -274,8 +274,8 @@ MonoBehaviour:
     speed: 0
     hours:
     - {x: 6, y: 17}
-    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
-    tint: {r: 1, g: 0.95, b: 0.75, a: 1}
+    sprite: {fileID: 21300000, guid: 0f4065696cbf4465a227d955b8a49411, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - The radishes are almost ready.
   - id: Ambient_Hanami
@@ -292,8 +292,8 @@ MonoBehaviour:
     speed: 0
     hours:
     - {x: 10, y: 17}
-    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
-    tint: {r: 1, g: 0.85, b: 0.9, a: 1}
+    sprite: {fileID: 21300000, guid: 2b79d7e927764440b41af68006c93d6b, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Want a rice ball? Ha ha.
   - id: Ambient_Cat
@@ -329,8 +329,8 @@ MonoBehaviour:
     hours:
     - {x: 6, y: 10}
     - {x: 16, y: 21}
-    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
-    tint: {r: 0.75, g: 0.8, b: 0.9, a: 1}
+    sprite: {fileID: 21300000, guid: b0455b8f385a4ff0a9a2c7ff232dc91a, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - The 8:12 train is always late.
   - id: Ambient_Salaryman
@@ -348,7 +348,7 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 20}
     sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
-    tint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - One more meeting today...
   - id: Ambient_StationGirl
@@ -366,8 +366,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 9}
     - {x: 15, y: 19}
-    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
-    tint: {r: 0.9, g: 0.85, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: 482551a4eba942328685132d67a6c0a6, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - I left my umbrella on the train again.
   - id: Ambient_Traveller
@@ -384,8 +384,8 @@ MonoBehaviour:
     speed: 1.8
     hours:
     - {x: 9, y: 17}
-    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
-    tint: {r: 1, g: 0.9, b: 0.75, a: 1}
+    sprite: {fileID: 21300000, guid: 13dc32ff85a1473fa3d612c4642ed634, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Which bus goes to the castle?
   - id: Ambient_Grandpa2
@@ -402,8 +402,8 @@ MonoBehaviour:
     speed: 1.6
     hours:
     - {x: 8, y: 16}
-    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
-    tint: {r: 0.85, g: 0.95, b: 0.85, a: 1}
+    sprite: {fileID: 21300000, guid: 5eb5646333da424e9d76c9f648491b19, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - The station was wooden when I was young.
   - id: Ambient_ShopperA
@@ -420,8 +420,8 @@ MonoBehaviour:
     speed: 1.8
     hours:
     - {x: 10, y: 18}
-    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
-    tint: {r: 1, g: 0.8, b: 0.8, a: 1}
+    sprite: {fileID: 21300000, guid: aa2920a273714b94af60a37ab6397fe8, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - The bakery smells so good.
   - id: Ambient_ShopperB
@@ -438,8 +438,8 @@ MonoBehaviour:
     speed: 1.9
     hours:
     - {x: 9, y: 17}
-    sprite: {fileID: 21300000, guid: 0591f55436c67e343ae13641b13426dd, type: 3}
-    tint: {r: 0.8, g: 0.9, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: 19aaecc7e0d344758d3e08a0d0cd6484, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Tomatoes are on sale at the greengrocer.
   - id: Ambient_Teen
@@ -456,8 +456,8 @@ MonoBehaviour:
     speed: 2.3
     hours:
     - {x: 15, y: 20}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 1, g: 1, b: 0.8, a: 1}
+    sprite: {fileID: 21300000, guid: 9c6f5ca55e0345b3b79fdff89331f74e, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Let's get crepes!
   - id: Ambient_Granny
@@ -474,8 +474,8 @@ MonoBehaviour:
     speed: 1.5
     hours:
     - {x: 9, y: 15}
-    sprite: {fileID: 21300000, guid: 07475a1fe31fb804797ffba50224cb83, type: 3}
-    tint: {r: 1, g: 0.9, b: 0.9, a: 1}
+    sprite: {fileID: 21300000, guid: 90c7c20e66034dd9bf5c47fe97a6c435, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - I come here every morning.
   - id: Ambient_Delivery
@@ -492,8 +492,8 @@ MonoBehaviour:
     speed: 2.4
     hours:
     - {x: 8, y: 18}
-    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
-    tint: {r: 0.8, g: 1, b: 0.8, a: 1}
+    sprite: {fileID: 21300000, guid: 443aa3b3f1ac4a4ab16b69b048af8cfb, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Excuse me, coming through!
   - id: Ambient_MinamiMom
@@ -510,8 +510,8 @@ MonoBehaviour:
     speed: 1.9
     hours:
     - {x: 9, y: 18}
-    sprite: {fileID: 21300000, guid: 0591f55436c67e343ae13641b13426dd, type: 3}
-    tint: {r: 1, g: 0.95, b: 0.8, a: 1}
+    sprite: {fileID: 21300000, guid: 70f4f89588c344d7a45b37a99db3f519, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Did I turn off the iron?
   - id: Ambient_MinamiKid
@@ -528,8 +528,8 @@ MonoBehaviour:
     speed: 2.4
     hours:
     - {x: 14, y: 18}
-    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
-    tint: {r: 0.8, g: 0.9, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: 4a70f2f37e624eadb6cd68c6011e940f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - I got a hundred on my test!
   - id: Ambient_MinamiDad
@@ -546,8 +546,8 @@ MonoBehaviour:
     speed: 2
     hours:
     - {x: 17, y: 20}
-    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
-    tint: {r: 0.95, g: 0.85, b: 0.8, a: 1}
+    sprite: {fileID: 21300000, guid: 5776937dea0541939805a4aebdb227db, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Home at last.
   - id: Ambient_KitaWorker
@@ -564,8 +564,8 @@ MonoBehaviour:
     speed: 2.1
     hours:
     - {x: 8, y: 18}
-    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
-    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: b0455b8f385a4ff0a9a2c7ff232dc91a, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - City Hall closes at five.
   - id: Ambient_Reader
@@ -582,8 +582,8 @@ MonoBehaviour:
     speed: 1.7
     hours:
     - {x: 9, y: 18}
-    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
-    tint: {r: 0.85, g: 1, b: 0.95, a: 1}
+    sprite: {fileID: 21300000, guid: 19aaecc7e0d344758d3e08a0d0cd6484, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - The library got new books today.
   - id: Ambient_PlazaKid
@@ -600,8 +600,8 @@ MonoBehaviour:
     speed: 2.5
     hours:
     - {x: 14, y: 18}
-    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
-    tint: {r: 1, g: 0.85, b: 0.85, a: 1}
+    sprite: {fileID: 21300000, guid: 4a70f2f37e624eadb6cd68c6011e940f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Let's play by the fountain!
   - id: Ambient_Sightseer
@@ -618,8 +618,8 @@ MonoBehaviour:
     speed: 1.6
     hours:
     - {x: 9, y: 17}
-    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
-    tint: {r: 0.9, g: 1, b: 0.9, a: 1}
+    sprite: {fileID: 21300000, guid: 5151636c093343b18c108ea92f4f7378, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - These old houses are beautiful.
   - id: Ambient_Monk
@@ -636,8 +636,8 @@ MonoBehaviour:
     speed: 1.4
     hours:
     - {x: 6, y: 18}
-    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
-    tint: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+    sprite: {fileID: 21300000, guid: 8d9f065b6dbf41248e556a12865bc692, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Good day to you.
   - id: Ambient_Walker
@@ -655,8 +655,8 @@ MonoBehaviour:
     hours:
     - {x: 6, y: 10}
     - {x: 15, y: 19}
-    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
-    tint: {r: 0.85, g: 0.9, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: ca90f912408145b8ac54e4914f8dc9e7, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - The river is calm today.
   - id: Ambient_Fisher
@@ -673,8 +673,8 @@ MonoBehaviour:
     speed: 1.5
     hours:
     - {x: 5, y: 11}
-    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
-    tint: {r: 0.8, g: 0.95, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: f38fbc0c0f374279aa51ebc7c6a92bdc, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - No bites yet...
   - id: Ambient_BBPitcher
@@ -692,8 +692,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.95, g: 0.95, b: 0.95, a: 1}
+    sprite: {fileID: 21300000, guid: b5cedddeac6e49c39b93c5b507e0e34f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Watch my fastball!
   - id: Ambient_BBBatter
@@ -711,8 +711,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: b5cedddeac6e49c39b93c5b507e0e34f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Next one's going over the fence!
   - id: Ambient_BBCatcher
@@ -730,8 +730,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    sprite: {fileID: 21300000, guid: b5cedddeac6e49c39b93c5b507e0e34f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Nice pitch!
   - id: Ambient_BBFirst
@@ -749,8 +749,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.95, g: 0.95, b: 0.9, a: 1}
+    sprite: {fileID: 21300000, guid: b5cedddeac6e49c39b93c5b507e0e34f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Throw it here!
   - id: Ambient_BBSecond
@@ -768,8 +768,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.9, g: 0.95, b: 0.95, a: 1}
+    sprite: {fileID: 21300000, guid: b5cedddeac6e49c39b93c5b507e0e34f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Two more laps after this...
   - id: Ambient_BBThird
@@ -787,8 +787,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 1, g: 0.95, b: 0.95, a: 1}
+    sprite: {fileID: 21300000, guid: b5cedddeac6e49c39b93c5b507e0e34f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Koshien is our dream!
   - id: Ambient_BBLeft
@@ -806,8 +806,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.95, g: 1, b: 0.95, a: 1}
+    sprite: {fileID: 21300000, guid: b5cedddeac6e49c39b93c5b507e0e34f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Fly ball! I've got it!
   - id: Ambient_BBRight
@@ -825,8 +825,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.9, g: 0.9, b: 0.95, a: 1}
+    sprite: {fileID: 21300000, guid: b5cedddeac6e49c39b93c5b507e0e34f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - It's hot out here...
   - id: Ambient_BBCoach
@@ -844,8 +844,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
-    tint: {r: 0.8, g: 0.8, b: 0.9, a: 1}
+    sprite: {fileID: 21300000, guid: 447000f3b3bc4ac381ea9cabbf7a1873, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Keep your eye on the ball!
   - id: Ambient_TrackA
@@ -864,8 +864,8 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 1, g: 0.75, b: 0.75, a: 1}
+    sprite: {fileID: 21300000, guid: 7e01fbaef17943ccb1eba62a41b3df29, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - Fight! Fight!
   - id: Ambient_TrackB
@@ -884,7 +884,7 @@ MonoBehaviour:
     hours:
     - {x: 7, y: 8}
     - {x: 15, y: 18}
-    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
-    tint: {r: 0.75, g: 0.85, b: 1, a: 1}
+    sprite: {fileID: 21300000, guid: 7e01fbaef17943ccb1eba62a41b3df29, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - One more lap!
