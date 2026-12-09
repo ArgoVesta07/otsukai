@@ -184,6 +184,16 @@ function lantern() {
   return finish(b, stone[1], stone[0]);
 }
 
+// Ball net (baseball field fence): green mesh on a grey post, one segment per tile, repeated in a row. 1 x 2 tiles
+function net() {
+  const b = new P.Buf(T, 2 * T), mesh = [70, 130, 80], post = IRON;
+  for (let y = 2; y < 2 * T; y++) for (let x = 0; x < T; x++) if ((x + y) % 4 === 0 || (x - y + 64) % 4 === 0) b.pset(x, y, mesh);
+  b.rect(0, 0, T, 2, mesh);                                   // top rope
+  b.rect(0, 0, 2, 2 * T, post[0]); b.rect(0, 0, 1, 2 * T, post[1]); // post on the left edge
+  b.wall = 2 * T;
+  return b;
+}
+
 // Cat sitting, front view: calico (white, orange and black patches), tail curled at the side. 1 x 1 tile
 function cat() {
   const b = new P.Buf(T, T), white = [240, 236, 228], orange = [220, 140, 60], black = [45, 40, 40], pink = [230, 150, 160];
@@ -326,7 +336,7 @@ const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
   Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney,
-  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
@@ -343,10 +353,27 @@ if (require.main === module && process.argv[2] === "export") {
          path.join(__dirname, "preview_money.png"));
   console.log("money preview written");
 } else if (require.main === module && process.argv[2] === "decor") {
-  const items = (process.argv[3] === "cat" ? ["Cat"] : ["Fountain", "Bench", "VendingMachine", "BikeRack", "Taxi", "Lantern"]).map(k => ({ buf: ALL[k](), label: k, scale: 6 }));
+  const items = (process.argv[3] === "cat" ? ["Cat"] : process.argv[3] === "net" ? ["Net"] : ["Fountain", "Bench", "VendingMachine", "BikeRack", "Taxi", "Lantern"]).map(k => ({ buf: ALL[k](), label: k, scale: 6 }));
   items.push({ buf: ALL.Player(), label: "Player (scale)", scale: 6 });
-  P.save(P.sheet(items, { cols: 7, gap: 12 }), path.join(__dirname, process.argv[3] === "cat" ? "preview_cat.png" : "preview_decor.png"));
+  P.save(P.sheet(items, { cols: 7, gap: 12 }), path.join(__dirname, process.argv[3] ? "preview_" + process.argv[3] + ".png" : "preview_decor.png"));
   console.log("decor preview written");
+} else if (require.main === module && process.argv[2] === "baseball") {
+  // Mock: Kita-dori on top, outfield grass, dirt infield, ball net along the bottom, hedge + railway below
+  const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
+  const terrain = require(path.join(__dirname, "terrain.js")).TILES;
+  const grass = P.load(ph + "Tile_Grass_1x1.png"), road = P.load(ph + "Tile_Road_1x1.png");
+  const W = 18, H = 13, scene = new P.Buf(W * T, H * T);
+  const put = (src, x, y) => { for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) { const c = src.px[j * src.w + i]; if (c >>> 24) scene.pset(x + i, y + j, c); } };
+  for (let ty = 0; ty < H; ty++) for (let tx = 0; tx < W; tx++)
+    put(ty < 2 ? road : ty === 10 ? terrain.Hedge() : ty === 11 ? terrain.Track() : ty === 12 ? terrain.Gravel()
+        : (tx >= 5 && tx < 13 && ty >= 3 && ty < 8) ? terrain.Field() : grass, tx * T, ty * T);
+  for (let tx = 0; tx < W; tx++) put(net(), tx * T, 8 * T);           // net on the last outfield row, above the hedge
+  for (const [x, y] of [[9, 4], [10, 6], [12, 5], [6, 5], [9, 7], [2, 4], [15, 4]]) put(ALL.NPC_Ken(), x * T, (y - 1) * T);
+  put(bench(), 1 * T, 6 * T);
+  P.save(P.sheet([{ buf: terrain.Field(), label: "Field", scale: 6 }, { buf: net(), label: "Net", scale: 6 },
+                  { buf: scene, label: "mock: Kita-dori, outfield, infield, ball net, hedge + railway", scale: 3 }], { cols: 3, gap: 10 }),
+         path.join(__dirname, "preview_baseball.png"));
+  console.log("baseball preview written");
 } else if (require.main === module && process.argv[2] === "hanami") {
   // Mock: riverside path with cherry trees, picnic sheets on the grass, the castle hill forest behind
   const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
