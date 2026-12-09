@@ -56,8 +56,8 @@ MonoBehaviour:
   - id: Ambient_Schoolkids
     displayName: Schoolkid
     points:
-    - {x: -12, y: -29.5}
     - {x: 5, y: -29.5}
+    - {x: 35, y: -29.5}
     wander: 0
     area:
       serializedVersion: 2
@@ -281,7 +281,7 @@ MonoBehaviour:
   - id: Ambient_Hanami
     displayName: Hanami group
     points:
-    - {x: 36, y: -26}
+    - {x: -12, y: -26}
     wander: 0
     area:
       serializedVersion: 2

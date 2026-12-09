@@ -142,7 +142,7 @@ public static class AmbientPeoplePlacer
         {
             E("OfficeWorker", "Office worker", "NPC_Tanaka", C(.8f, .85f, 1f), 2.2f, H(7, 19), new[] { "Late again... the train was full." }, V(-2, -10.5f), V(-24, -10.5f)),
             E("Mother", "Mother", "NPC_Suzuki", C(1f, .9f, .85f), 1.8f, H(9, 17), new[] { "Eggs are cheap at the supermarket today." }, V(8, -19.5f), V(-22, -19.5f)),
-            E("Schoolkids", "Schoolkid", "NPC_Sibling", C(.9f, 1f, .9f), 2.5f, H(7, 9, 14, 17), new[] { "Race you to the dagashiya!" }, V(-12, -29.5f), V(5, -29.5f)),
+            E("Schoolkids", "Schoolkid", "NPC_Sibling", C(.9f, 1f, .9f), 2.5f, H(7, 9, 14, 17), new[] { "Race you to the dagashiya!" }, V(5, -29.5f), V(35, -29.5f)),
             E("Jogger", "Jogger", "NPC_Ken", C(1f, .8f, .8f), 3f, H(6, 9, 16, 19), new[] { "Good morning! Nice day for a run." }, V(-50, -32), V(50, -32)),
             E("DogWalker", "Old man", "NPC_Kimura", C(.9f, .9f, 1f), 1.5f, H(7, 11, 15, 18), new[] { "Pochi loves this path." }, V(0, -32), V(-45, -32)),
             E("Shopper", "Shopper", "NPC_Yamada", C(1f, 1f, .85f), 1.8f, H(10, 19), new[] { "The croquettes at the butcher are the best." }, V(-14, 2.5f), V(8, 2.5f)),
@@ -154,7 +154,7 @@ public static class AmbientPeoplePlacer
             E("TaxiDriver", "Taxi driver", "NPC_Tanaka", C(.8f, 1f, .85f), 0f, H(), new[] { "Need a taxi? Just kidding, you're too young." }, V(9, -11.5f)),
             E("Shopkeeper", "Shopkeeper", "NPC_Suzuki", C(.85f, 1f, .85f), 0f, H(8, 18), new[] { "Welcome! We have new tea leaves." }, V(20, 1.5f)),
             E("Farmer", "Farmer", "NPC_Kimura", C(1f, .95f, .75f), 0f, H(6, 17), new[] { "The radishes are almost ready." }, V(-49, 5)),
-            E("Hanami", "Hanami group", "NPC_Neighbor", C(1f, .85f, .9f), 0f, H(10, 17), new[] { "Want a rice ball? Ha ha." }, V(36, -26)),
+            E("Hanami", "Hanami group", "NPC_Neighbor", C(1f, .85f, .9f), 0f, H(10, 17), new[] { "Want a rice ball? Ha ha." }, V(-12, -26)),
             E("Cat", "Cat", "Cat", Color.white, 0f, H(), new[] { "Nyaa.", "Purr..." }, V(-31.5f, -23.5f)),
             // wanderers (design/npc-wander-v1.md): station / Naka-dori 5, shotengai 5, Minami-dori 3, Kita-dori 3, samurai 2, river 2
             W("Commuter", "Commuter", "NPC_Tanaka", C(.75f, .8f, .9f), 2.4f, station, H(6, 10, 16, 21), "The 8:12 train is always late."),
@@ -177,6 +177,18 @@ public static class AmbientPeoplePlacer
             W("Monk", "Monk", "NPC_Kimura", C(.7f, .7f, .7f), 1.4f, samurai, H(6, 18), "Good day to you."),
             W("Walker", "Walker", "NPC_Suzuki", C(.85f, .9f, 1f), 1.8f, river, H(6, 10, 15, 19), "The river is calm today."),
             W("Fisher", "Angler", "NPC_Kimura", C(.8f, .95f, 1f), 1.5f, river, H(5, 11), "No bites yet..."),
+            // school clubs (layout v5): baseball on the diamond in front of the high schools, track club on Kita-dori
+            E("BBPitcher", "Baseball club", "NPC_Ken", C(.95f, .95f, .95f), 0f, H(7, 8, 15, 18), new[] { "Watch my fastball!" }, V(42.5f, 5.5f)),
+            E("BBBatter", "Baseball club", "NPC_Ken", C(.9f, .9f, 1f), 0f, H(7, 8, 15, 18), new[] { "Next one's going over the fence!" }, V(43.5f, 2.5f)),
+            E("BBCatcher", "Baseball club", "NPC_Ken", C(.85f, .85f, .85f), 0f, H(7, 8, 15, 18), new[] { "Nice pitch!" }, V(41.5f, 2.5f)),
+            E("BBFirst", "Baseball club", "NPC_Ken", C(.95f, .95f, .9f), 0f, H(7, 8, 15, 18), new[] { "Throw it here!" }, V(45.5f, 4.5f)),
+            E("BBSecond", "Baseball club", "NPC_Ken", C(.9f, .95f, .95f), 0f, H(7, 8, 15, 18), new[] { "Two more laps after this..." }, V(42.5f, 7.5f)),
+            E("BBThird", "Baseball club", "NPC_Ken", C(1f, .95f, .95f), 0f, H(7, 8, 15, 18), new[] { "Koshien is our dream!" }, V(39.5f, 4.5f)),
+            E("BBLeft", "Baseball club", "NPC_Ken", C(.95f, 1f, .95f), 0f, H(7, 8, 15, 18), new[] { "Fly ball! I've got it!" }, V(33.5f, 6.5f)),
+            E("BBRight", "Baseball club", "NPC_Ken", C(.9f, .9f, .95f), 0f, H(7, 8, 15, 18), new[] { "It's hot out here..." }, V(51.5f, 6.5f)),
+            E("BBCoach", "Coach", "NPC_Dad", C(.8f, .8f, .9f), 0f, H(7, 8, 15, 18), new[] { "Keep your eye on the ball!" }, V(30.5f, 2.5f)),
+            E("TrackA", "Track club", "NPC_Ken", C(1f, .75f, .75f), 3f, H(7, 8, 15, 18), new[] { "Fight! Fight!" }, V(0, 10.5f), V(52, 10.5f)),
+            E("TrackB", "Track club", "NPC_Ken", C(.75f, .85f, 1f), 2.8f, H(7, 8, 15, 18), new[] { "One more lap!" }, V(52, 10f), V(0, 10f)),
         };
     }
 }

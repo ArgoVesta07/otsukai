@@ -49,6 +49,13 @@ warnings in the Console; click one to select the object). Check Town alone can b
 22. Commit + push in GitHub Desktop (scene + whatever Unity changed), tell Claude.
 
 ## Not done yet (next steps)
+- **Town layout v5** (new, 2026-12-09): elementary school moved east on Route 180 (70 tiles from home), hanami park
+  next to home, baseball diamond in front of the high schools, baseball club + track club (7–8 and 15–18).
+  Pull, then:
+  1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv` (club lines added).
+  2. Otsukai > Town > **Rebuild Town** (Console: "added 11 new default people"). Read **Check Town**. Ctrl+S, commit + push.
+  3. Play: SD and the hanami park swapped places; at 15:00 the baseball team stands on the diamond and two runners
+     go up and down Kita-dori. SiblingToSchool deadline is now 80 min (Challenge).
 - **Wandering people, part 1** (new, 2026-12-09, `design/npc-wander-v1.md`): 20 new ambient people walk around town
   on the street network (favourite area, shop visits, rest on benches, wait when blocked, walk to a door when their
   hours end). Pull, then:
