@@ -5,6 +5,9 @@ Gemini makes the **reference picture**; `Design/art/pixelize.js` turns it into t
 
 ## Workflow
 
+Faster: `gemini-prompts-groups.md` (2–6 objects per picture, cut by `node Design/art/split.js`). One object per
+picture: `gemini-prompts-ready.md`. Full list and rules: `gemini-object-list.md`.
+
 1. New chat: send the **chat setup** below once. Then per object: the template's Subject line (outside a set-up
    chat: base style + template).
 2. One object per picture. Generate 2–4 variants, pick one.
