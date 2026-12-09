@@ -149,7 +149,7 @@ public class NPC : MonoBehaviour
         if (other.GetComponent<PlayerMovement>() != null)
         {
             playerNear = false;
-            InteractionPrompt.Hide();
+            InteractionPrompt.Hide(transform);
 
             if (bubbleActive)
             {
@@ -175,7 +175,7 @@ public class NPC : MonoBehaviour
         bool quiet = Quiet;
         if (quiet != wasQuiet && playerNear && !inDialogue && !bubbleActive)
         {
-            if (quiet) InteractionPrompt.Hide();
+            if (quiet) InteractionPrompt.Hide(transform);
             else InteractionPrompt.Show(promptText, transform);
         }
         wasQuiet = quiet;
@@ -194,6 +194,7 @@ public class NPC : MonoBehaviour
         }
 
         if (!playerNear || quiet) return;
+        if (!InteractionPrompt.IsCurrent(transform)) return;   // another NPC is nearer and has the prompt
 
         if (bubbleActive)
         {
