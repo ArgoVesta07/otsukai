@@ -1,5 +1,5 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree (2x3), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
+// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree, sakura and forest tree (2x3), picnic sheet (2x2), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
 const fs = require("fs");
@@ -19,8 +19,8 @@ const LINE = [[70, 60, 70], [35, 30, 40]]; // outline: lit side, shaded side
 const finish = (b, lit = LINE[0], shade = LINE[1]) => { const o = P.crop(P.selout(b, lit, shade), 1, 1, b.w, b.h); o.wall = b.wall; return o; };
 
 // Round leafy tree: trunk at the bottom centre, crown lit from the top left. 2 x 3 tiles
-function tree() {
-  const W = 2 * T, H = 3 * T, b = new P.Buf(W, H);
+function tree(leaf = LEAF) {
+  const LEAF = leaf, W = 2 * T, H = 3 * T, b = new P.Buf(W, H);
   b.rect(13, 30, 19, H - 3, BARK[1]); b.rect(13, 30, 14, H - 3, BARK[2]); b.rect(18, 30, 19, H - 3, BARK[0]);
   b.rect(12, H - 4, 20, H - 2, BARK[0]);                       // roots
   const clumps = [[16, 17, 13], [9, 21, 8], [23, 21, 8], [12, 11, 8], [20, 10, 8]];
@@ -30,6 +30,37 @@ function tree() {
   b.blob(10, 8, 2.5, LEAF[3]); b.blob(17, 6, 2, LEAF[3]);    // highlights
   b.wall = 8;                                                   // only the trunk blocks
   return finish(b, LEAF[1], LEAF[0]);
+}
+
+// Cherry tree in bloom (hanami): the round tree with a pink crown. 2 x 3 tiles
+const sakura = () => tree(ramp(4, 345, 0.55, [0.55, 0.9], 15));
+
+// Hill forest tree (castle hill, not walkable): dark cedar, stacked triangles. 2 x 3 tiles
+function forestTree() {
+  const W = 2 * T, H = 3 * T, b = new P.Buf(W, H), dark = ramp(4, 140, 0.35, [0.12, 0.38], 30);
+  b.rect(14, H - 10, 18, H - 3, BARK[1]); b.rect(14, H - 10, 15, H - 3, BARK[2]);
+  for (const [top, half, bottom] of [[2, 6, 16], [10, 10, 28], [20, 13, H - 9]]) {
+    for (let y = top; y < bottom; y++) {
+      const w = Math.round(half * (y - top + 1) / (bottom - top));
+      b.rect(16 - w, y, 16 + w, y + 1, dark[1]);
+      b.rect(16 - w, y, 16 - Math.max(0, w - 3), y + 1, dark[2]);   // lit left edge
+      b.rect(16 + Math.max(0, w - 2), y, 16 + w, y + 1, dark[0]);
+    }
+  }
+  b.wall = 8;
+  return finish(b, dark[1], dark[0]);
+}
+
+// Picnic sheet (hanami): blue and white check with a bento box and two cups, seen from above. 2 x 2 tiles
+function picnicSheet() {
+  const W = 2 * T, H = 2 * T, b = new P.Buf(W, H), blue = ramp(2, 210, 0.55, [0.42, 0.6]), white = [235, 235, 228];
+  for (let y = 6; y < H - 2; y++) for (let x = 1; x < W - 1; x++)
+    b.pset(x, y, (Math.floor(x / 5) + Math.floor(y / 5)) % 2 ? blue[1] : white);
+  b.rect(1, H - 2, W - 1, H - 1, blue[0]);                                   // front edge
+  const box = ramp(3, 10, 0.6, [0.3, 0.55]); b.rect(9, 12, 19, 19, box[1]); b.rect(9, 12, 19, 13, box[2]); b.rect(9, 18, 19, 19, box[0]);
+  for (const x of [22, 26]) { b.rect(x, 14, x + 3, 18, [220, 220, 210]); b.rect(x, 14, x + 3, 15, [150, 200, 120]); }
+  b.wall = 0;
+  return b;
 }
 
 // Park bench: wooden slats on iron legs, seen from the front. 2 x 1 tiles
@@ -212,13 +243,28 @@ const PEOPLE = {
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: tree, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
   fs.mkdirSync(out, { recursive: true });
   for (const [key, make] of Object.entries(ALL)) P.save(make(), path.join(out, "Temp_" + key + ".png"));
   console.log("exported", Object.keys(ALL).length, "placeholders to", out);
+} else if (require.main === module && process.argv[2] === "hanami") {
+  // Mock: riverside path with cherry trees, picnic sheets on the grass, the castle hill forest behind
+  const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
+  const terrain = require(path.join(__dirname, "terrain.js")).TILES;
+  const grass = P.load(ph + "Tile_Grass_1x1.png"), road = P.load(ph + "Tile_Road_1x1.png"), water = terrain.Water();
+  const scene = new P.Buf(24 * T, 12 * T);
+  const put = (src, x, y) => { for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) { const c = src.px[j * src.w + i]; if (c >>> 24) scene.pset(x + i, y + j, c); } };
+  for (let ty = 0; ty < 12; ty++) for (let tx = 0; tx < 24; tx++) put(ty >= 10 ? water : ty === 8 || ty === 9 ? road : grass, tx * T, ty * T);
+  for (let tx = 0; tx < 24; tx += 3) for (const ty of [0, 1.5]) put(forestTree(), (tx + (ty ? 1.5 : 0)) * T, ty * T);
+  for (let tx = 1; tx < 24; tx += 5) put(sakura(), tx * T, 5 * T);
+  put(picnicSheet(), 4 * T, 6 * T); put(picnicSheet(), 14 * T, 6 * T);
+  const items = [["Sakura", sakura], ["PicnicSheet", picnicSheet], ["ForestTree", forestTree]].map(([k, f]) => ({ buf: f(), label: k, scale: 4 }));
+  items.push({ buf: scene, label: "mock: forest, sakura by the river path, picnic sheets", scale: 2 });
+  P.save(P.sheet(items, { cols: 4, gap: 10 }), path.join(__dirname, "preview_hanami.png"));
+  console.log("hanami preview written");
 } else if (require.main === module) {
   const items = Object.entries(ALL).map(([k, make]) => ({ buf: make(), label: k, scale: 4 }));
   P.save(P.sheet(items, { cols: 8, gap: 8 }), path.join(__dirname, "preview_placeholders.png"));
