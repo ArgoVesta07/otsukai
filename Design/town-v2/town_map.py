@@ -4,84 +4,140 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
 OUT = sys.argv[1]
-W0, W1, H0, H1 = -48, 48, -32, 32
+W0, W1, H0, H1 = -56, 56, -36, 36
 
 # (x0, y0, w, h) in tiles; y0 = bottom
-ground = [  # kind, rect, label
-    ("rail",  (-48, 29, 96, 3), "Railway"),
-    ("river", (-48, -32, 96, 3), "River"),
-    ("bridge",(-2, -32, 4, 3), ""),
-    ("path",  (-48, -29, 96, 2), "Riverside path (pet walks)"),
-    ("road",  (-48, 16, 96, 3), "Ekimae-dori"),
-    ("plaza", (-10, 19, 20, 4), "Ekimae plaza (bus stop, taxis)"),
-    ("arcade",(-31, 8, 56, 3), "Shotengai (pedestrians)"),
-    ("road",  (-48, -2, 96, 3), "Naka-dori"),
-    ("road",  (-48, -14, 96, 3), "Minami-dori"),
-    ("road",  (-2, -29, 4, 45), ""),          # Chuo-dori, station -> bridge
-    ("road",  (-34, -27, 3, 43), ""),         # west street
-    ("road",  (25, -27, 3, 43), ""),          # east street
-    ("park",  (-47, -21, 12, 6), "Park (pet walks)"),
-    ("park",  (30, -27, 17, 12), "Riverside park"),
-    ("lot",   (12, -11, 10, 6), "Supermarket parking"),
-    ("lot",   (29, -11, 3, 7), ""),
-    ("field", (-19, -19, 14, 4), "School field"),
-    ("hill",  (12, 19, 36, 10), ""),
-    ("path",  (14, 19, 34, 2), ""),
+ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river south, castle hill north-east)
+    ("river", (-56, -36, 112, 3), "Takahashi River"),
+    ("bridge",(-2, -36, 4, 3), ""),
+    ("path",  (-56, -33, 112, 2), "Riverside path (pet walks)"),
+    ("road",  (-56, -31, 112, 3), "Route 180"),
+    ("park",  (-23, -28, 21, 6), "Riverside park (hanami)"),   # v5: swapped with the elementary school
+    ("field", (43, -28, 6, 6), "School field"),
+    ("park",  (49, -28, 7, 6), "Pocket park"),
+    ("road",  (-56, -21, 112, 3), "Minami-dori"),
+    ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
+    ("lot",   (12, -18, 10, 6), "Supermarket parking"),
+    ("lot",   (44, -18, 8, 6), "Home center parking"),
+    ("road",  (-56, -12, 112, 3), "Naka-dori"),
+    ("rail",  (-56, -3, 112, 3), "JR line"),
+    ("arcade",(-39, 1, 65, 3), "Sakaemachi shotengai (pedestrians)"),
+    ("road",  (-56, 9, 112, 3), "Kita-dori"),
+    ("plaza", (-30, 12, 14, 8), "Kita plaza"),
+    ("hill",  (30, 12, 26, 24), "Castle hill (Gagyu-san)"),
+    ("river", (-56, 20, 82, 2), "Koya canal (cherry trees)"),   # ends at the east street, below the castle hill
+    ("path",  (-56, 22, 82, 2), ""),
+    ("road",  (-56, 24, 86, 3), "Samurai street (Ishibiya-cho)"),
+    ("forest",(30, 20, 26, 16), "Castle hill forest (steep, not walkable)"),
+    ("path",  (30, 24, 8, 2), "Castle path (stairs)"),   # zigzag up the hill: east, north, east to the castle gate
+    ("path",  (36, 26, 2, 2), ""),
+    ("path",  (36, 28, 14, 2), ""),
+    # ---- v4: no plain grass left
+    ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
+    ("hedge", (-56, -4, 112, 1), ""),
+    ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
+    ("field", (29, 1, 27, 8), "High school ground (baseball)"),   # all dirt, like a Japanese school ground
+    ("bamboo",(-56, 33, 34, 3), "Bamboo grove"),
+    ("grave", (-22, 33, 15, 3), "Temple graveyard"),
+    ("paddy", (-1, 27, 5, 9), "Rice paddy"),
+    ("bamboo",(4, 33, 25, 3), "Bamboo grove"),
+    ("paddy", (25, 27, 5, 6), "Rice paddy"),
+    ("garden",(-29, -23, 3, 2), "Home garden"),
+    ("road",  (-42, -31, 3, 58), ""),         # west street, Route 180 -> samurai street (crosses the railway)
+    ("road",  (-2, -33, 4, 60), ""),          # Chuo-dori, bridge -> samurai street (crosses the railway)
+    ("road",  (26, -31, 3, 58), ""),          # east street (crosses the railway)
 ]
 
 # No, name, w, h, x0, y0, enterable, category
 B = [
- ("4","Station",14,6,-7,23,False,"civic"),
- ("17","Koban",4,4,10,19,False,"civic"),
- ("12c","High School",11,7,14,21,False,"civic"),
- ("12b","Junior High",11,7,29,21,False,"civic"),
- ("2i","House",5,5,-17,19,False,"house"),
- ("11","Library",10,6,-31,19,True,"civic"),
- ("23","City Hall",12,7,-47,19,True,"civic"),
- # shotengai, west -> east of Chuo-dori
- ("13","Flower Shop",4,5,-24,11,True,"shotengai"),
- ("24","Cake Shop",4,5,-20,11,True,"shotengai"),
- ("20","Bakery",4,5,-16,11,True,"shotengai"),
- ("25","Coffee Shop",4,5,-12,11,True,"shotengai"),
- ("14","Restaurant",6,5,-8,11,True,"shotengai"),
- ("21","Butcher",4,5,2,11,True,"shotengai"),
- ("22","Greengrocer",4,5,6,11,True,"shotengai"),
- ("16","Drugstore",8,5,10,11,True,"shop"),
- # Naka-dori north side
- ("3","Konbini",7,5,-29,1,True,"shop"),
- ("2j","House",5,5,-22,1,False,"house"),
- ("8","Post Office",7,5,-12,1,True,"civic"),
- ("27b","Mode Board",2,2,2,1,True,"civic"),   # second ModeSelectPoint board, town centre crossing
- ("5","Daiso",8,5,4,1,True,"shop"),
- ("2k","House",5,5,15,1,False,"house"),
- ("6","Hospital",12,8,30,1,True,"civic"),
- ("10","Pharmacy",4,4,43,1,True,"shop"),
- # Minami-dori north side
- ("2b","House",5,5,-47,-11,False,"house"),
- ("2c","House",5,5,-41,-11,False,"house"),
- ("2d","House",5,5,-31,-11,False,"house"),
- ("15","Laundromat",4,5,-24,-11,True,"shop"),
- ("2h","House",5,5,-19,-11,False,"house"),
- ("1","Supermarket",8,6,4,-11,True,"shop"),
- ("18","Home Center",12,7,32,-11,True,"shop"),
- # riverside
- ("2e","House",5,5,-47,-27,False,"house"),
- ("2f","House",5,5,-41,-27,False,"house"),
- ("2","Player House",5,5,-31,-27,True,"house"),
- ("19","Trash Point",3,2,-25,-27,True,"trash"),
- ("27","Mode Board",2,2,-22,-27,True,"civic"),   # ModeSelectPoint board, next to home
- ("12a","Elementary School",14,8,-19,-27,False,"civic"),
- ("26","Dagashiya",5,5,3,-27,True,"shop"),
- ("2g","House",5,5,10,-27,False,"house"),
- ("19b","Trash Point",3,2,17,-27,True,"trash"),
+ # Route 180, north side (doors on Route 180)
+ ("2e","House",5,5,-55,-28,False,"house"),
+ ("2f","House",5,5,-49,-28,False,"house"),
+ ("2","Player House",5,5,-37,-28,True,"house"),
+ ("19","Trash Point",3,2,-31,-28,True,"trash"),
+ ("27","Mode Board",2,2,-27,-28,True,"civic"),   # ModeSelectPoint board, next to home
+ ("12a","Elementary School",14,6,29,-28,False,"civic"),
+ ("26","Dagashiya",5,5,4,-28,True,"shop"),
+ ("2g","House",5,5,11,-28,False,"house"),
+ ("19b","Trash Point",3,2,18,-28,True,"trash"),
+ # Minami-dori, north side
+ ("2b","House",5,5,-37,-18,False,"house"),
+ ("15","Laundromat",4,5,-31,-18,True,"shop"),
+ ("2c","House",5,5,-26,-18,False,"house"),
+ ("2d","House",5,5,-20,-18,False,"house"),
+ ("2h","House",5,5,-14,-18,False,"house"),
+ ("1","Supermarket",8,6,4,-18,True,"shop"),
+ ("18","Home Center",12,6,32,-18,True,"shop"),
+ # Naka-dori, north side (home side of the railway)
+ ("2l","House",5,5,-55,-9,False,"house"),
+ ("2m","House",5,5,-49,-9,False,"house"),
+ ("3","Konbini",7,5,-37,-9,True,"shop"),
+ ("2j","House",5,5,-29,-9,False,"house"),
+ ("8","Post Office",7,5,-22,-9,True,"civic"),
+ ("2k","House",5,5,-13,-9,False,"house"),
+ ("27b","Mode Board",2,2,-6,-9,True,"civic"),   # second ModeSelectPoint board, by the Chuo-dori crossing
+ ("4","Station",10,6,4,-9,False,"civic"),       # station + library complex on the railway (like Bitchu-Takahashi)
+ ("11","Library",8,6,14,-9,True,"civic"),
+ ("5","Daiso",8,5,31,-9,True,"shop"),
+ ("6","Hospital",10,6,41,-9,True,"civic"),
+ ("10","Pharmacy",4,4,52,-9,True,"shop"),
+ # Sakaemachi shotengai (doors on the arcade lane)
+ ("13","Flower Shop",4,5,-37,4,True,"shotengai"),
+ ("24","Cake Shop",4,5,-33,4,True,"shotengai"),
+ ("20","Bakery",4,5,-29,4,True,"shotengai"),
+ ("25","Coffee Shop",4,5,-25,4,True,"shotengai"),
+ ("14","Restaurant",6,5,-21,4,True,"shotengai"),
+ ("21","Butcher",4,5,4,4,True,"shotengai"),
+ ("22","Greengrocer",4,5,8,4,True,"shotengai"),
+ ("16","Drugstore",8,5,12,4,True,"shop"),
+ # Kita-dori, north side
+ ("23","City Hall",12,7,-55,12,True,"civic"),
+ ("2i","House",5,5,-37,12,False,"house"),
+ ("17","Koban",4,4,-8,12,False,"civic"),
+ ("2n","House",5,5,5,12,False,"house"),
+ ("2o","House",5,5,12,12,False,"house"),
+ ("12c","High School",11,7,31,12,False,"civic"),
+ ("12b","Junior High",11,7,44,12,False,"civic"),
+ # Samurai street (Ishibiya-cho) and the castle
+ ("2p","Samurai House",6,5,-55,27,False,"house"),
+ ("2q","Samurai House",6,5,-48,27,False,"house"),
+ ("2r","Samurai House",6,5,-37,27,False,"house"),
+ ("2s","Samurai House",6,5,-30,27,False,"house"),
+ ("29","Raikyu-ji Temple",12,6,-20,27,False,"civic"),
+ ("2t","Samurai House",6,5,5,27,False,"house"),
+ ("2u","Samurai House",6,5,12,27,False,"house"),
+ ("28","Castle",8,6,45,30,False,"civic"),       # Bitchu-Matsuyama style castle on the hill: errand goal
+ # ---- v4 fill: more houses and small shops so the town doesn't look empty (decor, not enterable)
+ ("2v","Apartment",6,6,-15,12,False,"house"),     # Kita-dori, between the plaza and the koban
+ ("30","Izakaya",5,5,19,12,False,"shop"),         # Kita-dori east
+ ("31","Bookstore",4,5,-14,4,False,"shotengai"),  # shotengai west, after the restaurant
+ ("32","Ramen Shop",4,5,-10,4,False,"shotengai"),
+ ("33","Barber",4,5,-6,4,False,"shotengai"),
+ ("34","Tea Shop",4,5,20,4,False,"shotengai"),    # shotengai east, after the drugstore
+ ("35","Bike Shop",4,5,22,-9,False,"shop"),       # Naka-dori, next to the library
+ ("2w","House",4,5,-9,-18,False,"house"),         # Minami-dori
+ ("2x","House",4,5,22,-18,False,"house"),
+ ("2y","House",4,5,52,-18,False,"house"),
+ ("36","Shrine",5,5,21,-28,False,"civic"),        # small Inari shrine on Route 180
+ ("37","Tea House",6,5,-7,27,False,"shop"),       # samurai street, by the Chuo-dori end
+ ("2z","Samurai House",6,5,19,27,False,"house"),
 ]
+# Decoration (no collider for now, placed like the trees): kind, x, y (tile centre)
+DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Bench",-27.5,13.5),("Bench",-19.5,13.5),
+         ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
+         ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
+         ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
+         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",-12.5,-27.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
+DECOR += [("Net",x+0.5,1.5) for x in range(29,56)]   # ball net along the railway side of the high school ground
+DECOR += [("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
 IDS = {"4":"Station","17":"Koban","12c":"HighSchool","12b":"JuniorHigh","3":"Konbini","11":"Library",
        "23":"CityHall","13":"FlowerShop","24":"CakeShop","20":"Bakery","25":"Cafe","14":"Restaurant",
        "21":"Butcher","22":"Greengrocer","16":"Drugstore","8":"PostOffice","5":"Daiso","6":"Hospital",
        "10":"Pharmacy","15":"Laundry","1":"Supermarket","18":"HomeCenter","2":"Home","19":"TrashArea",
-       "19b":"TrashAreaEast","12a":"SchoolGate","26":"Dagashiya","27":"ModeBoard","27b":"ModeBoard"}
+       "19b":"TrashAreaEast","12a":"SchoolGate","26":"Dagashiya","27":"ModeBoard","27b":"ModeBoard",
+       "28":"Castle","29":"Temple"}
 # Name shown when the player stands at the spot (ErrandSpot Idle Label; English = localization key)
 LABELS = {"Station":"Station","Koban":"Koban","HighSchool":"High School","JuniorHigh":"Junior High School",
           "Konbini":"Convenience Store","Library":"Library","CityHall":"City Hall","FlowerShop":"Flower Shop",
@@ -89,32 +145,41 @@ LABELS = {"Station":"Station","Koban":"Koban","HighSchool":"High School","Junior
           "Greengrocer":"Greengrocer","Drugstore":"Drugstore","PostOffice":"Post Office","Daiso":"100-Yen Shop",
           "Hospital":"Hospital","Pharmacy":"Pharmacy","Laundry":"Laundromat","HomeCenter":"Home Center",
           "TrashArea":"Trash Collection Point","TrashAreaEast":"Trash Collection Point","SchoolGate":"Elementary School",
-          "Dagashiya":"Candy Shop","ATM":"ATM","ParkWest":"Park","Bridge":"Bridge","ParkRiverside":"Riverside Park",
-          "Mailbox":"Postbox","BusStop":"Bus Stop","ParkTree":"Tree","HillTree":"Tree","RiverBench":"Bench"}
+          "Dagashiya":"Candy Shop","ATM":"ATM","ParkWest":"Park","Bridge":"Bridge","ParkRiverside":"Hanami Spot",
+          "Mailbox":"Postbox","BusStop":"Bus Stop","ParkTree":"Tree","HillTree":"Tree","RiverBench":"Bench",
+          "Castle":"Castle","Temple":"Temple"}
 HAS_INTERIOR = {"1","2","27","27b"}   # no ErrandSpot: their own script (Door / ModeSelectPoint) uses E
 # Extra errand spots that aren't building doors: name, id, x, y (tile centre)
-SPOTS = [("ATM","ATM",-6.5,0.5),("Park West","ParkWest",-41.5,-21.5),("Bridge","Bridge",-0.5,-27.5),
-         ("Riverside Park","ParkRiverside",37.5,-27.5)]
+SPOTS = [("ATM","ATM",-15.5,-9.5),("Park West","ParkWest",-49.5,-15.5),("Bridge","Bridge",-0.5,-34.5),
+         ("Riverside Park","ParkRiverside",-12.5,-24.5)]
 # Spots for townsperson requests, listed after the bus stops so the T numbers above stay the same.
 # Search spots (lost things) have no label on purpose: the player has to find them.
-REQUEST_SPOTS = [("Park Tree","ParkTree",-45.5,-16.5),("River Bench","RiverBench",-44.5,-28.5),
-                 ("Shotengai West End","ShotengaiWestEnd",-29.5,9.5),("Chuo-dori South","ChuoDoriSouth",0.5,4.5),
-                 ("Chuo-dori North","ChuoDoriNorth",-1.5,13.5),("Hill Tree","HillTree",44.5,24.5),
-                 ("School Field","SchoolField",-12.5,-17.5)]
+REQUEST_SPOTS = [("Park Tree","ParkTree",-53.5,-13.5),("River Bench","RiverBench",-50.5,-32.5),
+                 ("Shotengai West End","ShotengaiWestEnd",-37.5,2.5),("Chuo-dori South","ChuoDoriSouth",0.5,-5.5),
+                 ("Chuo-dori North","ChuoDoriNorth",-1.5,6.5),("Hill Tree","HillTree",37.5,25.5),
+                 ("School Field","SchoolField",45.5,-25.5)]
 # Road works (incident RoadWorks): one of these is closed at random. Tile rects (x, y = bottom-left tile, w, h).
 # Put them where both sides are walls or water, so the player really has to take another way.
 # Checked below: on a street, no door blocked, every door still reachable. Written to Town_Map_v2_roadworks.csv
 # for Otsukai > Town > Place Road Works.
-ROAD_WORKS = [("SchoolPath",-7,-29,1,2),        # riverside path between the elementary school and the river
-              ("ShotengaiCrossing",-2,11,4,1),  # Chuo-dori between the restaurant and the butcher
-              ("KobanCorner",13,16,1,3)]        # Ekimae-dori between the koban and the drugstore
+ROAD_WORKS = [("MinamiDoriSchool",-6,-21,1,3),  # Minami-dori behind the school field
+              ("ShotengaiCrossing",-2,5,4,1),   # Chuo-dori between the restaurant and the butcher
+              ("KitaDoriKoban",-4,9,1,3)]       # Kita-dori by the koban
 # Loose dog (incident LooseDog): it appears at one of these (Unity x, y), then wanders and chases nearby.
 # Checked below: walkable ground. Written to Town_Map_v2_dogspawns.csv for Otsukai > Town > Place Loose Dog.
-DOG_SPAWNS = [("WestPark",-41.5,-18.5),        # west park, by Grandpa Kimura's bench
-              ("MinamiDori",-10.5,-12.5),      # Minami-dori in front of the houses
-              ("ShotengaiEntrance",-27.5,9.5)] # west entrance of the shotengai lane
-props = [("Postbox",-9.5,20.5),("Postbox",-4.5,1.5),("Postbox",-34.5,-26.5),("Postbox",-25.5,11.5),
-         ("Bus Stop",7.5,20.5),("Bus Stop",29.5,0.5)]
+DOG_SPAWNS = [("WestPark",-50.5,-13.5),        # west park, by Grandpa Kimura's bench
+              ("MinamiDori",-10.5,-19.5),      # Minami-dori in front of the houses
+              ("ShotengaiEntrance",-36.5,2.5)] # west entrance of the shotengai lane
+# Cherry trees (sakura, decoration only: no collider, the player walks under them), written to Town_Map_v2_trees.csv.
+# Along the river bank, along the Koya canal path, and a grove in the riverside park (hanami / picnic spot).
+STREET_X = {x for x in range(-42,-39)} | {x for x in range(-2,2)} | {x for x in range(26,29)}
+SAKURA = [(x+0.5,-32.5) for x in range(-54,55,5) if x not in STREET_X]
+SAKURA += [(x+0.5,22.5) for x in range(-54,29,5) if x not in STREET_X]
+SAKURA += [(-21.5,-23.5),(-17.5,-23.5),(-7.5,-23.5),(-3.5,-23.5),(-21.5,-27.5),(-3.5,-27.5)]
+# Picnic sheets under the trees (decoration; the riverside park spot is where hanami errands go)
+PICNIC = [(-14.5,-25.5),(-10.5,-25.5)]
+props = [("Postbox",-30.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
+         ("Bus Stop",3.5,-9.5),("Bus Stop",40.5,-9.5)]   # first bus stop: the bus centre in front of the station
 
 def tiles(r):
     x0,y0,w,h = r
@@ -133,7 +198,26 @@ for k,r,_ in ground:
 for b in B:
     for t in tiles((b[4],b[5],b[2],b[3])):
         assert kind_at.get(t) not in ("road","arcade","plaza","path","river","rail"), ("building on road", b[0], t, kind_at.get(t))
-WALK = ("road","arcade","plaza","path","bridge","lot","park","field","hill",None)
+def _near(t, b):
+    return max(b[4]-t[0], 0, t[0]-(b[4]+b[2]-1), b[5]-t[1], 0, t[1]-(b[5]+b[3]-1)) if False else \
+        max(max(b[4]-t[0], 0, t[0]-(b[4]+b[2]-1)), max(b[5]-t[1], 0, t[1]-(b[5]+b[3]-1)))
+FILL = {"house":"yard","trash":"paved","shop":"paved","shotengai":"paved","civic":"paved"}
+SCHOOLS = {"12a","12b","12c"}
+fill = []
+for x in range(W0, W1):
+    for y in range(H0, H1):
+        t = (x, y)
+        if t in occupied or kind_at.get(t) not in (None, "hill"): continue
+        b = min(B, key=lambda b: _near(t, b))
+        k = "field" if b[0] in SCHOOLS else ("garden" if b[0] in ("29","36","37","28") else FILL[b[7]])
+        kind_at[t] = k; fill.append((k, x, y))
+# merge horizontal runs into rects for the ground CSV
+runs = []
+for k, x, y in sorted(fill, key=lambda f: (f[2], f[1])):
+    if runs and runs[-1][0] == k and runs[-1][2] == y and runs[-1][1] + runs[-1][3] == x: runs[-1][3] += 1
+    else: runs.append([k, x, y, 1])
+ground += [(k, (x, y, w_, 1), "") for k, x, y, w_ in runs]
+WALK = ("road","arcade","plaza","path","bridge","lot","park","field","hill","yard","paved","garden","grave","farm","paddy",None)
 def door(b):
     cx = b[4] + b[2]/2
     return (math.floor(cx - 0.01), b[5]-1)
@@ -180,6 +264,28 @@ for rid,x0,y0,w_,h_ in ROAD_WORKS:
 for did,x,y in DOG_SPAWNS:
     assert walkable((math.floor(x),math.floor(y))), ("dog spawn not on walkable ground", did)
 
+# level crossings: where a street runs over the railway (rail rect x road rects). One rect per street.
+rail = next(r for k,r,_ in ground if k == "rail")
+CROSSING_NAMES = {-42: "West", -2: "Chuo", 26: "East"}   # by the street's x; written to Town_Map_v2_crossings.csv
+CROSSINGS = []
+for k,(x0,y0,w_,h_),_ in ground:
+    if k != "road": continue
+    xa, xb = max(x0, rail[0]), min(x0+w_, rail[0]+rail[2])
+    ya, yb = max(y0, rail[1]), min(y0+h_, rail[1]+rail[3])
+    if xa < xb and ya < yb: CROSSINGS.append((CROSSING_NAMES.get(x0, "Crossing%d" % x0), xa, ya, xb-xa, yb-ya))
+assert len(CROSSINGS) >= 2, ("the railway needs at least two crossings", CROSSINGS)
+
+for x,y in SAKURA + PICNIC:
+    t=(math.floor(x),math.floor(y))
+    assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
+    assert t not in doors, ("tree on a door", x, y)
+
+# Hill forest trees (decoration on the solid castle-hill forest): a staggered grid, only where the tree and the
+# 3x3 tiles its sprite covers are all forest, so the stairs and the castle stay clear. Kind ForestTree in the CSV.
+FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%2, W1-1, 3)
+          if all(kind_at.get((x+dx, y+dy)) == "forest" and (x+dx, y+dy) not in occupied
+                 for dx in (-1, 0, 1) for dy in (0, 1, 2))]
+
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
 # Later rows paint over earlier ones.
@@ -193,6 +299,18 @@ with open(OUT+"/Town_Map_v2_dogspawns.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y"])
     for r in DOG_SPAWNS: w.writerow(r)
+with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Kind","X","Y"])
+    for x,y in SAKURA: w.writerow(["Sakura",x,y])
+    for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
+    for x,y in FOREST: w.writerow(["ForestTree",x,y])
+    for k,x,y in DECOR: w.writerow([k,x,y])
+# Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
+with open(OUT+"/Town_Map_v2_crossings.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Id","X","Y","W","H"])
+    for r in CROSSINGS: w.writerow(r)
 with open(OUT+"/Town_Map_v2_roadworks.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y","W","H"])
@@ -210,8 +328,8 @@ with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
     # spots and mailboxes: size 0x0, root = the spot itself
     extra = SPOTS + [("Postbox","Mailbox",x,y) for n,x,y in props if n=="Postbox"]
     # Bus stops: decoration only (no Target Id, no errand spot), listed last so the T numbers above stay the same
-    # The ekimae bus stop is also an errand spot (a library book left there)
-    extra += [("Bus Stop","BusStop" if (x,y)==(7.5,20.5) else "",x,y) for n,x,y in props if n=="Bus Stop"]
+    # The bus stop in front of the station is also an errand spot (a library book left there)
+    extra += [("Bus Stop","BusStop" if (x,y)==(3.5,-9.5) else "",x,y) for n,x,y in props if n=="Bus Stop"]
     extra += REQUEST_SPOTS
     for i,(name,tid,x,y) in enumerate(extra, 1):
         t = (math.floor(x), math.floor(y))
@@ -220,17 +338,66 @@ with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
         assert near < 10**9, ("spot not reachable", name)
         w.writerow([f"T{i}",name,"0x0","No",x,y,x,y,near,tid,"Yes" if tid else "No",LABELS.get(tid,"")])
 
+# ---- wander network for NPCs (design/npc-wander-v1.md): points on street centre lines every 4 tiles + both ends,
+# links between points that see each other (<= 3.6 tiles), a point at every enterable door and a few rest points
+# (benches, fountain) linked to the nearest street point. Must stay one connected piece.
+WANDER_STREETS = ("road","arcade","path","bridge")
+def _tile(p): return (math.floor(p[0]), math.floor(p[1]))
+def clear_line(a, b):
+    n = int(max(abs(b[0]-a[0]), abs(b[1]-a[1]))*3)+1
+    return all(walkable(_tile((a[0]+(b[0]-a[0])*s/n, a[1]+(b[1]-a[1])*s/n))) for s in range(n+1))
+wnodes, wtag, wlinks = [], [], set()
+def wadd(p, tag=""):
+    for i,q in enumerate(wnodes):
+        if abs(q[0]-p[0])<0.6 and abs(q[1]-p[1])<0.6: return i
+    wnodes.append(p); wtag.append(tag); return len(wnodes)-1
+for k,(x0,y0,w_,h_),_ in ground:
+    if k not in WANDER_STREETS: continue
+    if w_ >= h_: line = [(x0+0.5+i, y0+h_/2) for i in range(0, w_, 4)] + [(x0+w_-0.5, y0+h_/2)]
+    else:        line = [(x0+w_/2, y0+0.5+i) for i in range(0, h_, 4)] + [(x0+w_/2, y0+h_-0.5)]
+    ids = [wadd(p) for p in line if walkable(_tile(p))]
+    for a,b in zip(ids, ids[1:]):
+        if clear_line(wnodes[a], wnodes[b]): wlinks.add((min(a,b),max(a,b)))
+street_count = len(wnodes)
+for a in range(street_count):
+    for b in range(a+1, street_count):
+        if math.dist(wnodes[a],wnodes[b]) <= 3.6 and clear_line(wnodes[a],wnodes[b]): wlinks.add((a,b))
+def wlink_nearest(p, tag, reach):
+    best = min(range(street_count), key=lambda i: math.dist(wnodes[i],p))
+    assert math.dist(wnodes[best],p) <= reach and clear_line(wnodes[best],p), ("wander point not linked", tag, p)
+    i = wadd(p, tag); wlinks.add((min(i,best),max(i,best)))
+for b in B:
+    if b[6] and IDS.get(b[0]):
+        d = door(b); wlink_nearest((d[0]+0.5, d[1]+0.5), "Door:"+IDS[b[0]], 5)
+for k,x,y in DECOR:
+    if k == "Bench": wlink_nearest((x, y-1), "Rest", 9)
+    if k == "Fountain": wlink_nearest((x, y-1.5), "Rest", 9)
+wadj = {i:set() for i in range(len(wnodes))}
+for a,b in wlinks: wadj[a].add(b); wadj[b].add(a)
+_seen, _st = set(), [0]
+while _st:
+    v = _st.pop()
+    if v not in _seen: _seen.add(v); _st.extend(wadj[v])
+assert len(_seen) == len(wnodes), ("wander network in pieces", len(_seen), len(wnodes))
+with open(OUT+"/Town_Map_v2_wander.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Id","X","Y","Tag","Links"])
+    for i,(x,y) in enumerate(wnodes): w.writerow([i, x, y, wtag[i], " ".join(str(j) for j in sorted(wadj[i]))])
+
 # ---- picture
-col = {"rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3",
-       "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","hill":"#9cc583"}
+col = {"hedge":"#3f6b35","farm":"#b8935a","bamboo":"#5f8f3a","grave":"#a9a9a0","paddy":"#9fcf9a","garden":"#7fb069",
+       "yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3",
+       "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","hill":"#9cc583","forest":"#4f7a45"}
 bc = {"house":"#f1c46d","shop":"#e8896a","shotengai":"#e7a1c4","civic":"#91aee0","trash":"#4f7d4f"}
-fig, ax = plt.subplots(figsize=(19.2,11.2), dpi=100)
-ax.add_patch(Rectangle((W0,H0),96,64,color="#97c46d",zorder=0))
+fig, ax = plt.subplots(figsize=(21,12.6), dpi=100)
+ax.add_patch(Rectangle((W0,H0),W1-W0,H1-H0,color="#97c46d",zorder=0))
 for k,(x0,y0,w_,h_),lab in ground:
     ax.add_patch(Rectangle((x0,y0),w_,h_,color=col[k],zorder=1))
     if lab: ax.text(x0+w_/2,y0+h_/2,lab,ha="center",va="center",fontsize=7,color="#3a3a3a",zorder=2)
 for x in range(W0,W1+1): ax.plot([x,x],[H0,H1],color="#00000014",lw=0.4,zorder=2)
 for y in range(H0,H1+1): ax.plot([W0,W1],[y,y],color="#00000014",lw=0.4,zorder=2)
+for _,x0,y0,w_,h_ in CROSSINGS:
+    ax.add_patch(Rectangle((x0,y0),w_,h_,facecolor="#f2d43a",edgecolor="#222",hatch="\\\\",lw=0.8,zorder=2.5))
 for b in B:
     no,name,w_,h_,x0,y0,ent,cat = b
     ax.add_patch(Rectangle((x0,y0),w_,h_,facecolor=bc[cat],edgecolor="#333",lw=1.4,zorder=3))
@@ -241,19 +408,32 @@ for b in B:
         ax.text(x0+w_/2,y0+h_+0.45,f"{dist[no]}",ha="center",va="center",fontsize=6,color="#1d4f91",zorder=4)
 for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
+for k,x,y in DECOR:
+    assert (math.floor(x),math.floor(y)) not in occupied, ("decor inside a building", k, x, y)
+dc = {"Net":"#4c8a55","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
+      "Lantern":"#c9c3b5","ShrineGate":"#d9472b"}
+for k,x,y in DECOR:
+    ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,facecolor=dc[k],edgecolor="#222",lw=0.6,zorder=5.5))
+    ax.text(x,y+0.95,k if k!="Bench" else "",ha="center",va="center",fontsize=4.5,zorder=5.6)
+for x,y in SAKURA:
+    ax.add_patch(Circle((x,y),0.9,facecolor="#f4b6c8",edgecolor="#b55a7a",lw=0.6,zorder=5))
+for x,y in FOREST:
+    ax.add_patch(Circle((x,y),0.9,facecolor="#2f5a33",edgecolor="#1c3a20",lw=0.6,zorder=5))
+for x,y in PICNIC:
+    ax.add_patch(Rectangle((x-1,y-0.75),2,1.5,facecolor="#5b8fd6",edgecolor="#333",lw=0.6,zorder=5))
 for did,x,y in DOG_SPAWNS:
     ax.add_patch(Circle((x,y),0.6,facecolor="#8a5a2b",edgecolor="#333",lw=0.6,zorder=5))
 for rid,x0,y0,w_,h_ in ROAD_WORKS:
     ax.add_patch(Rectangle((x0,y0),w_,h_,facecolor="#f39c34",edgecolor="#333",hatch="///",lw=0.6,zorder=5))
 ax.set_xlim(W0,W1); ax.set_ylim(H0,H1); ax.set_aspect("equal")
 ax.set_xticks(range(W0,W1+1,8)); ax.set_yticks(range(H0,H1+1,8)); ax.tick_params(labelsize=7)
-ax.set_title("Otsukai town v2 · 96x64 tiles · blue numbers = walking distance from the player's door (tiles)",fontsize=10,loc="left")
+ax.set_title("Otsukai town v5 (Takahashi) · 112x72 tiles · blue numbers = walking distance from the player's door (tiles)",fontsize=10,loc="left")
 import matplotlib.patches as mp
-handles=[mp.Patch(color=c,label=l) for l,c in [("House","#f1c46d"),("Shop","#e8896a"),("Shotengai","#e7a1c4"),("Public","#91aee0"),("Trash point","#4f7d4f"),("Postbox","#d64545"),("Bus stop","#2f6db5"),("Door (enter)","#6b4423"),("Door (decor)","#9a9a9a"),("Road works (one at a time)","#f39c34"),("Loose dog spawn","#8a5a2b")]]
+handles=[mp.Patch(color=c,label=l) for l,c in [("House","#f1c46d"),("Shop","#e8896a"),("Shotengai","#e7a1c4"),("Public","#91aee0"),("Trash point","#4f7d4f"),("Postbox","#d64545"),("Bus stop","#2f6db5"),("Door (enter)","#6b4423"),("Door (decor)","#9a9a9a"),("Road works (one at a time)","#f39c34"),("Loose dog spawn","#8a5a2b"),("Level crossing","#f2d43a"),("Sakura","#f4b6c8"),("Picnic sheet (hanami)","#5b8fd6"),("House yard (hedge)","#b5d48f"),("Paved (shops, offices)","#cfcac0"),("Garden","#7fb069"),("Vegetable field","#b8935a"),("Rice paddy","#9fcf9a"),("Bamboo (solid)","#5f8f3a"),("Hedge / rail fence (solid)","#3f6b35"),("Graveyard","#a9a9a0")]]
 ax.legend(handles=handles,loc="upper left",bbox_to_anchor=(1.01,1),fontsize=8,frameon=False)
 plt.tight_layout(); plt.savefig(OUT+"/Town_Map_v2.png")
 for b in sorted(B,key=lambda b: dist[b[0]]):
-    if b[6] or b[0] in ("12a","4"): print(f"{b[0]:>4} {b[1]:<13} {dist[b[0]]:>3} tile  ~{dist[b[0]]/5:4.1f}s @speed5")
+    if b[6] or b[0] in ("12a","4","28","29"): print(f"{b[0]:>4} {b[1]:<13} {dist[b[0]]:>3} tile  ~{dist[b[0]]/5:4.1f}s @speed5")
 
 routes = [
  ("1 Return library book", ["2","11","2"]),
@@ -273,6 +453,7 @@ routes = [
  ("15 Sister to dagashiya", ["2","26","2"]),
  ("16 Sister to school", ["2","12a","2"]),
  ("17 Dad to city hall", ["2","23","2"]),
+ ("Castle: lunch for grandpa", ["2","28","2"]),
  ("Shotengai shopping: bread+meat+veg", ["2","20","21","22","2"]),
 ]
 byno = {b[0]:b for b in B}

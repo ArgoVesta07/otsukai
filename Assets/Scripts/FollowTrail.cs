@@ -31,6 +31,14 @@ public class FollowTrail
         if (points.Count > maxPoints) points.RemoveAt(0);
     }
 
+    /// <summary>The point Back points before the newest one (0 = newest). False when the trail is shorter.</summary>
+    public bool Back(int back, out Vector2 point)
+    {
+        int i = points.Count - 1 - back;
+        point = i >= 0 && back >= 0 ? points[i] : Vector2.zero;
+        return i >= 0 && back >= 0;
+    }
+
     /// <summary>The point to walk to next: drops the points the follower already reached (within reach).
     /// False when the trail is empty.</summary>
     public bool Next(Vector2 followerPos, float reach, out Vector2 target)

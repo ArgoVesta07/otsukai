@@ -43,6 +43,7 @@ public static class FamilyPlacer
             PrefabUtility.RecordPrefabInstancePropertyModifications(npc);
 
             TempSprites.Apply(npc.gameObject, m.sprite != null ? m.sprite : TempSprites.ForNpc(m.id));
+            AmbientPeoplePlacer.SetMover(npc.gameObject, m.roam, false, true, default, 1.5f, UndoName);
             EditorSceneManager.MarkSceneDirty(npc.gameObject.scene);
         }
 

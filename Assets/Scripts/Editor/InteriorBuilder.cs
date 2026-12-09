@@ -94,7 +94,9 @@ public static class InteriorBuilder
     static bool TileFloor(InteriorPlan.Template t) => t == InteriorPlan.Template.Office || t == InteriorPlan.Template.Library;
 
     [MenuItem("Otsukai/Town/Build Interiors")]
-    static void Build()
+    static void Build() => Build(true);
+
+    internal static void Build(bool ask)
     {
         InteriorPlan plan = AssetDatabase.LoadAssetAtPath<InteriorPlan>(PlanPath);
         if (plan == null || plan.rooms == null) { Debug.LogWarning("Interiors: " + PlanPath + " not found."); return; }
@@ -103,15 +105,14 @@ public static class InteriorBuilder
         Dictionary<string, Item> items = new Dictionary<string, Item>();
         foreach (Item it in JsonUtility.FromJson<Meta>(File.ReadAllText(ArtFolder + "interior.json")).items) items[it.key] = it;
 
-        GameObject gridGo = GameObject.Find("Grid");
-        Grid grid = gridGo != null ? gridGo.GetComponent<Grid>() : null;
+        Grid grid = TownGrid();
         GameObject town = GameObject.Find(TownRoot);
         if (grid == null || town == null)
         {
             Debug.LogWarning("Interiors: open MainScene first (needs 'Grid' and '" + TownRoot + "').");
             return;
         }
-        if (!EditorUtility.DisplayDialog("Build interiors", "Rebuilds every room in " + PlanPath +
+        if (ask && !EditorUtility.DisplayDialog("Build interiors", "Rebuilds every room in " + PlanPath +
                                          " and turns the matching town doors into doors to those rooms. Ctrl+Z undoes it.", "Build", "Cancel"))
             return;
 
@@ -160,11 +161,16 @@ public static class InteriorBuilder
             AddBox(walls, new Vector2(w / 2f + 0.5f, -1f + (h + 4) / 2f), new Vector2(1, h + 4));
 
             List<Piece> pieces = Layout(r.template, w, h, out Vector2 spot);
+            int shelf = 0;
             foreach (Piece piece in pieces)
             {
                 if (!items.TryGetValue(piece.key, out Item item)) continue;
                 Furniture(room.transform, piece, item);
+                if (piece.key == "Shelf" && r.shelfItems != null && shelf < r.shelfItems.Length)
+                    ShelfItem(room.transform, piece, r.shelfItems[shelf++], r.buildingId);
             }
+            if (r.shelfItems != null && shelf < r.shelfItems.Length)
+                Debug.LogWarning("Interiors: " + r.buildingId + " has " + r.shelfItems.Length + " shelf items but only " + shelf + " shelves.");
 
             // Errand spot in front of the counter: the building's errand steps happen here
             GameObject spotGo = Child(room.transform, "Counter Spot", room.transform.position + (Vector3)spot);
@@ -237,6 +243,19 @@ public static class InteriorBuilder
         return false;
     }
 
+    // Stand in front of the shelf and press E to take the item (shopping lists)
+    static void ShelfItem(Transform room, Piece piece, string itemId, string shopId)
+    {
+        if (string.IsNullOrEmpty(itemId)) return;
+        GameObject go = Child(room, "Shelf " + itemId, room.position + new Vector3(piece.x, piece.y - 0.5f, 0f));
+        BoxCollider2D trig = go.AddComponent<BoxCollider2D>();
+        trig.isTrigger = true;
+        trig.size = new Vector2(2f, 1f);
+        ShopItem shop = go.AddComponent<ShopItem>();
+        shop.itemId = itemId;
+        shop.shopId = shopId;
+    }
+
     static void Furniture(Transform room, Piece piece, Item item)
     {
         GameObject go = Child(room, piece.key, room.position + new Vector3(piece.x, piece.y, 0f));
@@ -269,8 +288,25 @@ public static class InteriorBuilder
         map.SetTilesBlock(new BoundsInt(x, y, 0, w, h, 1), arr);
     }
 
+    // The town's "Grid" at the scene root. The rooms moved in from the old scenes (Room Home / Room Supermarket)
+    // have their own "Grid" children, so a plain GameObject.Find("Grid") could pick one of those.
+    static Grid TownGrid()
+    {
+        foreach (Grid g in UnityEngine.Object.FindObjectsByType<Grid>(FindObjectsInactive.Include))
+            if (g.transform.parent == null && g.name == "Grid") return g;
+        return null;
+    }
+
     static Tilemap InteriorTilemap(Grid grid)
     {
+        // an InteriorTiles made under a room's own Grid by the old lookup: remove it
+        foreach (Tilemap stray in UnityEngine.Object.FindObjectsByType<Tilemap>(FindObjectsInactive.Include))
+            if (stray.name == TilemapName && stray.transform.parent != grid.transform)
+            {
+                Debug.Log("Interiors: removed a stray '" + TilemapName + "' under '" + stray.transform.parent.name + "'.");
+                Undo.DestroyObjectImmediate(stray.gameObject);
+            }
+
         Transform t = grid.transform.Find(TilemapName);
         if (t != null) return t.GetComponent<Tilemap>();
 

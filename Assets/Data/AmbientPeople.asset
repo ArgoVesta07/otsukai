@@ -1,0 +1,890 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c664ddc494e47e4081ad2f74375cbfd, type: 3}
+  m_Name: AmbientPeople
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientPeopleData
+  npcPrefab: {fileID: 5391012562478522078, guid: a83cc595fac2faf48ab0955fd683f9fe, type: 3}
+  rootName: Ambient People
+  people:
+  - id: Ambient_OfficeWorker
+    displayName: Office worker
+    points:
+    - {x: -2, y: -10.5}
+    - {x: -24, y: -10.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 2.2
+    hours:
+    - {x: 7, y: 19}
+    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
+    tint: {r: 0.8, g: 0.85, b: 1, a: 1}
+    lines:
+    - Late again... the train was full.
+  - id: Ambient_Mother
+    displayName: Mother
+    points:
+    - {x: 8, y: -19.5}
+    - {x: -22, y: -19.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 1.8
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
+    tint: {r: 1, g: 0.9, b: 0.85, a: 1}
+    lines:
+    - Eggs are cheap at the supermarket today.
+  - id: Ambient_Schoolkids
+    displayName: Schoolkid
+    points:
+    - {x: 5, y: -29.5}
+    - {x: 35, y: -29.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 2.5
+    hours:
+    - {x: 7, y: 9}
+    - {x: 14, y: 17}
+    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
+    tint: {r: 0.9, g: 1, b: 0.9, a: 1}
+    lines:
+    - Race you to the dagashiya!
+  - id: Ambient_Jogger
+    displayName: Jogger
+    points:
+    - {x: -50, y: -32}
+    - {x: 50, y: -32}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 3
+    hours:
+    - {x: 6, y: 9}
+    - {x: 16, y: 19}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 1, g: 0.8, b: 0.8, a: 1}
+    lines:
+    - Good morning! Nice day for a run.
+  - id: Ambient_DogWalker
+    displayName: Old man
+    points:
+    - {x: 0, y: -32}
+    - {x: -45, y: -32}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 1.5
+    hours:
+    - {x: 7, y: 11}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    lines:
+    - Pochi loves this path.
+  - id: Ambient_Shopper
+    displayName: Shopper
+    points:
+    - {x: -14, y: 2.5}
+    - {x: 8, y: 2.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 1.8
+    hours:
+    - {x: 10, y: 19}
+    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
+    tint: {r: 1, g: 1, b: 0.85, a: 1}
+    lines:
+    - The croquettes at the butcher are the best.
+  - id: Ambient_Student
+    displayName: Student
+    points:
+    - {x: -26, y: 10.5}
+    - {x: 19, y: 10.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 2.2
+    hours:
+    - {x: 7, y: 9}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.85, g: 0.85, b: 1, a: 1}
+    lines:
+    - Exams next week... I'm not ready.
+  - id: Ambient_Tourist
+    displayName: Tourist
+    points:
+    - {x: -20, y: 25.5}
+    - {x: 30, y: 25.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 1.6
+    hours:
+    - {x: 9, y: 16}
+    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.8, a: 1}
+    lines:
+    - Is this the way to the castle?
+  - id: Ambient_BenchCouple
+    displayName: Couple
+    points:
+    - {x: -27.5, y: 15.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 10, y: 20}
+    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
+    tint: {r: 1, g: 0.85, b: 0.95, a: 1}
+    lines:
+    - The fountain is nice in the evening.
+  - id: Ambient_Grandma
+    displayName: Grandma
+    points:
+    - {x: -46.5, y: -15.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 8, y: 16}
+    sprite: {fileID: 21300000, guid: 07475a1fe31fb804797ffba50224cb83, type: 3}
+    tint: {r: 0.95, g: 0.9, b: 1, a: 1}
+    lines:
+    - My legs need a little rest.
+  - id: Ambient_VendingMan
+    displayName: Man
+    points:
+    - {x: 2.5, y: -6.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 6, y: 22}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.85, g: 1, b: 1, a: 1}
+    lines:
+    - Hmm, hot or cold coffee...
+  - id: Ambient_TaxiDriver
+    displayName: Taxi driver
+    points:
+    - {x: 9, y: -11.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours: []
+    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
+    tint: {r: 0.8, g: 1, b: 0.85, a: 1}
+    lines:
+    - Need a taxi? Just kidding, you're too young.
+  - id: Ambient_Shopkeeper
+    displayName: Shopkeeper
+    points:
+    - {x: 20, y: 1.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 8, y: 18}
+    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
+    tint: {r: 0.85, g: 1, b: 0.85, a: 1}
+    lines:
+    - Welcome! We have new tea leaves.
+  - id: Ambient_Farmer
+    displayName: Farmer
+    points:
+    - {x: -49, y: 5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 6, y: 17}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.75, a: 1}
+    lines:
+    - The radishes are almost ready.
+  - id: Ambient_Hanami
+    displayName: Hanami group
+    points:
+    - {x: -12, y: -26}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 10, y: 17}
+    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
+    tint: {r: 1, g: 0.85, b: 0.9, a: 1}
+    lines:
+    - Want a rice ball? Ha ha.
+  - id: Ambient_Cat
+    displayName: Cat
+    points:
+    - {x: -31.5, y: -23.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours: []
+    sprite: {fileID: 21300000, guid: 149e970e7eecd944abd8e67c7a116831, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    lines:
+    - Nyaa.
+    - Purr...
+  - id: Ambient_Commuter
+    displayName: Commuter
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 2.4
+    hours:
+    - {x: 6, y: 10}
+    - {x: 16, y: 21}
+    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
+    tint: {r: 0.75, g: 0.8, b: 0.9, a: 1}
+    lines:
+    - The 8:12 train is always late.
+  - id: Ambient_Salaryman
+    displayName: Office worker
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 2.2
+    hours:
+    - {x: 7, y: 20}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    lines:
+    - One more meeting today...
+  - id: Ambient_StationGirl
+    displayName: Student
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 2
+    hours:
+    - {x: 7, y: 9}
+    - {x: 15, y: 19}
+    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
+    tint: {r: 0.9, g: 0.85, b: 1, a: 1}
+    lines:
+    - I left my umbrella on the train again.
+  - id: Ambient_Traveller
+    displayName: Traveller
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 1.8
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
+    tint: {r: 1, g: 0.9, b: 0.75, a: 1}
+    lines:
+    - Which bus goes to the castle?
+  - id: Ambient_Grandpa2
+    displayName: Old man
+    points:
+    - {x: 5, y: -9}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -10
+      y: -14
+      width: 30
+      height: 10
+    speed: 1.6
+    hours:
+    - {x: 8, y: 16}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 0.85, g: 0.95, b: 0.85, a: 1}
+    lines:
+    - The station was wooden when I was young.
+  - id: Ambient_ShopperA
+    displayName: Shopper
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 1.8
+    hours:
+    - {x: 10, y: 18}
+    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
+    tint: {r: 1, g: 0.8, b: 0.8, a: 1}
+    lines:
+    - The bakery smells so good.
+  - id: Ambient_ShopperB
+    displayName: Shopper
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 1.9
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 0591f55436c67e343ae13641b13426dd, type: 3}
+    tint: {r: 0.8, g: 0.9, b: 1, a: 1}
+    lines:
+    - Tomatoes are on sale at the greengrocer.
+  - id: Ambient_Teen
+    displayName: Teenager
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 2.3
+    hours:
+    - {x: 15, y: 20}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 1, g: 1, b: 0.8, a: 1}
+    lines:
+    - Let's get crepes!
+  - id: Ambient_Granny
+    displayName: Old woman
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 1.5
+    hours:
+    - {x: 9, y: 15}
+    sprite: {fileID: 21300000, guid: 07475a1fe31fb804797ffba50224cb83, type: 3}
+    tint: {r: 1, g: 0.9, b: 0.9, a: 1}
+    lines:
+    - I come here every morning.
+  - id: Ambient_Delivery
+    displayName: Delivery man
+    points:
+    - {x: -7, y: 3}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -40
+      y: 0
+      width: 66
+      height: 6
+    speed: 2.4
+    hours:
+    - {x: 8, y: 18}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.8, g: 1, b: 0.8, a: 1}
+    lines:
+    - Excuse me, coming through!
+  - id: Ambient_MinamiMom
+    displayName: Mother
+    points:
+    - {x: 0, y: -19}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -25
+      y: -22
+      width: 50
+      height: 6
+    speed: 1.9
+    hours:
+    - {x: 9, y: 18}
+    sprite: {fileID: 21300000, guid: 0591f55436c67e343ae13641b13426dd, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.8, a: 1}
+    lines:
+    - Did I turn off the iron?
+  - id: Ambient_MinamiKid
+    displayName: Kid
+    points:
+    - {x: 0, y: -19}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -25
+      y: -22
+      width: 50
+      height: 6
+    speed: 2.4
+    hours:
+    - {x: 14, y: 18}
+    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
+    tint: {r: 0.8, g: 0.9, b: 1, a: 1}
+    lines:
+    - I got a hundred on my test!
+  - id: Ambient_MinamiDad
+    displayName: Father
+    points:
+    - {x: 0, y: -19}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -25
+      y: -22
+      width: 50
+      height: 6
+    speed: 2
+    hours:
+    - {x: 17, y: 20}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.95, g: 0.85, b: 0.8, a: 1}
+    lines:
+    - Home at last.
+  - id: Ambient_KitaWorker
+    displayName: Clerk
+    points:
+    - {x: -15, y: 14}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 8
+      width: 60
+      height: 12
+    speed: 2.1
+    hours:
+    - {x: 8, y: 18}
+    sprite: {fileID: 21300000, guid: 33b9978053b1915468a196d09d2b15e5, type: 3}
+    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    lines:
+    - City Hall closes at five.
+  - id: Ambient_Reader
+    displayName: Book lover
+    points:
+    - {x: -15, y: 14}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 8
+      width: 60
+      height: 12
+    speed: 1.7
+    hours:
+    - {x: 9, y: 18}
+    sprite: {fileID: 21300000, guid: aa5913553f8aea149ba8861e9c872c44, type: 3}
+    tint: {r: 0.85, g: 1, b: 0.95, a: 1}
+    lines:
+    - The library got new books today.
+  - id: Ambient_PlazaKid
+    displayName: Kid
+    points:
+    - {x: -15, y: 14}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 8
+      width: 60
+      height: 12
+    speed: 2.5
+    hours:
+    - {x: 14, y: 18}
+    sprite: {fileID: 21300000, guid: a545a0c5ec243b74781066fa99000f64, type: 3}
+    tint: {r: 1, g: 0.85, b: 0.85, a: 1}
+    lines:
+    - Let's play by the fountain!
+  - id: Ambient_Sightseer
+    displayName: Tourist
+    points:
+    - {x: 0, y: 26}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 22
+      width: 90
+      height: 8
+    speed: 1.6
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 31360024a51e3e44a9fbf8fe5798f059, type: 3}
+    tint: {r: 0.9, g: 1, b: 0.9, a: 1}
+    lines:
+    - These old houses are beautiful.
+  - id: Ambient_Monk
+    displayName: Monk
+    points:
+    - {x: 0, y: 26}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -45
+      y: 22
+      width: 90
+      height: 8
+    speed: 1.4
+    hours:
+    - {x: 6, y: 18}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 0.7, g: 0.7, b: 0.7, a: 1}
+    lines:
+    - Good day to you.
+  - id: Ambient_Walker
+    displayName: Walker
+    points:
+    - {x: 0, y: -31}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -56
+      y: -35
+      width: 112
+      height: 8
+    speed: 1.8
+    hours:
+    - {x: 6, y: 10}
+    - {x: 15, y: 19}
+    sprite: {fileID: 21300000, guid: 5db751878f772534aa9fa7cfcecaa128, type: 3}
+    tint: {r: 0.85, g: 0.9, b: 1, a: 1}
+    lines:
+    - The river is calm today.
+  - id: Ambient_Fisher
+    displayName: Angler
+    points:
+    - {x: 0, y: -31}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -56
+      y: -35
+      width: 112
+      height: 8
+    speed: 1.5
+    hours:
+    - {x: 5, y: 11}
+    sprite: {fileID: 21300000, guid: b0b805095880555468544c282d05e35c, type: 3}
+    tint: {r: 0.8, g: 0.95, b: 1, a: 1}
+    lines:
+    - No bites yet...
+  - id: Ambient_BBPitcher
+    displayName: Baseball club
+    points:
+    - {x: 42.5, y: 5.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.95, g: 0.95, b: 0.95, a: 1}
+    lines:
+    - Watch my fastball!
+  - id: Ambient_BBBatter
+    displayName: Baseball club
+    points:
+    - {x: 43.5, y: 2.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.9, g: 0.9, b: 1, a: 1}
+    lines:
+    - Next one's going over the fence!
+  - id: Ambient_BBCatcher
+    displayName: Baseball club
+    points:
+    - {x: 41.5, y: 2.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    lines:
+    - Nice pitch!
+  - id: Ambient_BBFirst
+    displayName: Baseball club
+    points:
+    - {x: 45.5, y: 4.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.95, g: 0.95, b: 0.9, a: 1}
+    lines:
+    - Throw it here!
+  - id: Ambient_BBSecond
+    displayName: Baseball club
+    points:
+    - {x: 42.5, y: 7.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.9, g: 0.95, b: 0.95, a: 1}
+    lines:
+    - Two more laps after this...
+  - id: Ambient_BBThird
+    displayName: Baseball club
+    points:
+    - {x: 39.5, y: 4.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.95, a: 1}
+    lines:
+    - Koshien is our dream!
+  - id: Ambient_BBLeft
+    displayName: Baseball club
+    points:
+    - {x: 33.5, y: 6.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.95, g: 1, b: 0.95, a: 1}
+    lines:
+    - Fly ball! I've got it!
+  - id: Ambient_BBRight
+    displayName: Baseball club
+    points:
+    - {x: 51.5, y: 6.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.9, g: 0.9, b: 0.95, a: 1}
+    lines:
+    - It's hot out here...
+  - id: Ambient_BBCoach
+    displayName: Coach
+    points:
+    - {x: 30.5, y: 2.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 06ac5f5ec0ec4554681f8c6a3675b124, type: 3}
+    tint: {r: 0.8, g: 0.8, b: 0.9, a: 1}
+    lines:
+    - Keep your eye on the ball!
+  - id: Ambient_TrackA
+    displayName: Track club
+    points:
+    - {x: 0, y: 10.5}
+    - {x: 52, y: 10.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 3
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 1, g: 0.75, b: 0.75, a: 1}
+    lines:
+    - Fight! Fight!
+  - id: Ambient_TrackB
+    displayName: Track club
+    points:
+    - {x: 52, y: 10}
+    - {x: 0, y: 10}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 2.8
+    hours:
+    - {x: 7, y: 8}
+    - {x: 15, y: 18}
+    sprite: {fileID: 21300000, guid: 8570e93f507d9c449aa3994257924af0, type: 3}
+    tint: {r: 0.75, g: 0.85, b: 1, a: 1}
+    lines:
+    - One more lap!

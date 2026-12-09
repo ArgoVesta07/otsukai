@@ -44,6 +44,27 @@ public static class IncidentManager
         return false;
     }
 
+    /// <summary>Longest wait in line at this errand target id among the active incidents (0 = no queue).</summary>
+    public static float QueueSeconds(string targetId)
+    {
+        float seconds = 0f;
+        foreach (IncidentData data in active.Values)
+        {
+            if (data != null) seconds = Math.Max(seconds, data.QueueSecondsAt(targetId));
+        }
+        return seconds;
+    }
+
+    /// <summary>True while an active incident has emptied this shop's shelves of this item.</summary>
+    public static bool IsSoldOut(string shopId, string itemId)
+    {
+        foreach (IncidentData data in active.Values)
+        {
+            if (data != null && data.IsSoldOut(shopId, itemId)) return true;
+        }
+        return false;
+    }
+
     /// <summary>True while an active incident closes a place this errand goes to.</summary>
     public static bool Blocks(ErrandData errand)
     {

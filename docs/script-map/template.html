@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Otsukai script map</title>
+<style>
+  :root { --bg:#f6f4ef; --card:#fff; --ink:#2b2b2b; --muted:#6b6b6b; --line:#e2ddd3; --uses:#2f7bd8; --usedby:#e0802b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#1d1f22; --card:#272a2e; --ink:#e8e6e1; --muted:#a3a19c; --line:#3a3d42; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:20px 24px 8px; }
+  h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; color:var(--muted); max-width:900px; }
+  .flows { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:10px; padding:12px 24px; }
+  .flow { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .flow b { display:block; margin-bottom:4px; }
+  .flow .steps { color:var(--muted); font-size:13px; }
+  .flow .steps span.s { color:var(--ink); font-weight:600; cursor:pointer; }
+  .flow .steps span.s:hover { text-decoration:underline; }
+  main { display:grid; grid-template-columns:1fr 340px; gap:16px; padding:8px 24px 24px; align-items:start; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } aside { position:static !important; } }
+  .groups { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; }
+  .group { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px 12px; border-top:4px solid var(--c); }
+  .group h2 { margin:0 0 8px; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { border:1px solid var(--line); background:transparent; color:var(--ink); border-radius:999px; padding:3px 10px;
+          font:inherit; font-size:13px; cursor:pointer; transition:opacity .15s, background .15s; }
+  .chip:hover { border-color:var(--c); }
+  .chip:focus-visible { outline:2px solid var(--uses); outline-offset:1px; }
+  .chip.sel { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .chip.uses { background:var(--uses); color:#fff; border-color:var(--uses); }
+  .chip.usedby { background:var(--usedby); color:#fff; border-color:var(--usedby); }
+  .chip.both { background:linear-gradient(90deg, var(--uses) 50%, var(--usedby) 50%); color:#fff; border-color:transparent; }
+  body.picked .chip:not(.sel):not(.uses):not(.usedby):not(.both) { opacity:.3; }
+  aside { position:sticky; top:12px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  aside h3 { margin:0 0 2px; font-size:18px; }
+  aside .path { color:var(--muted); font-size:12px; font-family:ui-monospace, Consolas, monospace; word-break:break-all; }
+  aside .desc { margin:8px 0 12px; }
+  aside h4 { margin:10px 0 4px; font-size:13px; }
+  aside h4 .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  aside ul { margin:0; padding-left:18px; }
+  aside li { cursor:pointer; }
+  aside li:hover { text-decoration:underline; }
+  aside .empty { color:var(--muted); }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; color:var(--muted); font-size:12px; margin-top:10px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:5px; vertical-align:-1px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Otsukai script map</h1>
+  <p>Every script in <code>Assets/Scripts</code>, grouped by what it does. Click a script: <b style="color:var(--uses)">blue</b> =
+  scripts it uses, <b style="color:var(--usedby)">orange</b> = scripts that use it. Rebuild after code changes with
+  <code>python3 docs/script-map/make_map.py</code>.</p>
+</header>
+
+<section class="flows">
+  <div class="flow"><b>1 · Building the town</b><div class="steps">town_map.py → CSV in Design/town-v2 →
+    <span class="s">TownLayoutImporter</span>, <span class="s">TownGroundPainter</span>, <span class="s">InteriorBuilder</span>… (Otsukai menu) → MainScene</div></div>
+  <div class="flow"><b>2 · Everything connects by text ids</b><div class="steps"><span class="s">ErrandData</span> step Target Id ↔
+    <span class="s">ErrandSpot</span> / <span class="s">NPC</span> Target Id ↔ <span class="s">NavTarget</span> (HUD arrow, doors) ↔
+    <span class="s">NpcRegistry</span>. "Giver" = whoever gave the errand.</div></div>
+  <div class="flow"><b>3 · A day in Classic / Challenge</b><div class="steps"><span class="s">WorldClock</span> changes phase →
+    <span class="s">ClassicManager</span> / <span class="s">ChallengeManager</span> pick errands (<span class="s">ErrandAssigner</span>) →
+    <span class="s">NPC</span> offers → <span class="s">QuestManager</span> runs it → <span class="s">GameHud</span> shows it</div></div>
+  <div class="flow"><b>4 · Pressing E</b><div class="steps">Doors, NPCs, shelves and spots all read E; <span class="s">InteractionState</span>
+    lets only one of them act per press. <span class="s">InteractionPrompt</span> shows "[E] …".</div></div>
+</section>
+
+<main>
+  <div class="groups" id="groups"></div>
+  <aside id="detail" aria-live="polite">
+    <h3>Pick a script</h3>
+    <p class="desc">Click any name on the left (or in the boxes above) to see what it does and how it connects.</p>
+    <div class="legend"><span><i style="background:var(--uses)"></i>uses</span><span><i style="background:var(--usedby)"></i>used by</span>
+      <span><i style="background:linear-gradient(90deg,var(--uses) 50%,var(--usedby) 50%)"></i>both</span></div>
+  </aside>
+</main>
+
+<script>
+const DATA = /*DATA*/null;
+const chips = {};
+const groupsEl = document.getElementById("groups");
+const detail = document.getElementById("detail");
+const colorOf = {};
+
+for (const g of DATA.groups) {
+  const box = document.createElement("section");
+  box.className = "group";
+  box.style.setProperty("--c", g.color);
+  box.innerHTML = `<h2>${g.name} <span style="color:var(--muted);font-weight:400">· ${g.scripts.length}</span></h2>`;
+  const wrap = document.createElement("div");
+  wrap.className = "chips";
+  for (const n of g.scripts) {
+    colorOf[n] = g.color;
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = n;
+    b.title = DATA.scripts[n].desc;
+    b.style.setProperty("--c", g.color);
+    b.onclick = () => pick(n);
+    chips[n] = b;
+    wrap.appendChild(b);
+  }
+  box.appendChild(wrap);
+  groupsEl.appendChild(box);
+}
+
+document.querySelectorAll(".flow .s").forEach(s => { if (DATA.scripts[s.textContent]) s.onclick = () => pick(s.textContent); });
+
+let current = null;
+function pick(n) {
+  if (current === n) { current = null; reset(); return; }
+  current = n;
+  const s = DATA.scripts[n];
+  document.body.classList.add("picked");
+  for (const [k, c] of Object.entries(chips)) {
+    const u = s.uses.includes(k), b = s.usedBy.includes(k);
+    c.className = "chip" + (k === n ? " sel" : u && b ? " both" : u ? " uses" : b ? " usedby" : "");
+  }
+  const list = (arr) => arr.length ? `<ul>${arr.map(x => `<li data-n="${x}">${x}</li>`).join("")}</ul>` : `<p class="empty">none</p>`;
+  detail.innerHTML = `<h3>${n}</h3><div class="path">${s.path}</div><p class="desc">${escapeHtml(s.desc)}</p>
+    <h4><span class="dot" style="background:var(--uses)"></span>Uses (${s.uses.length})</h4>${list(s.uses)}
+    <h4><span class="dot" style="background:var(--usedby)"></span>Used by (${s.usedBy.length})</h4>${list(s.usedBy)}
+    <p class="empty" style="margin-top:12px;font-size:12px">Click the name again to clear.</p>`;
+  detail.querySelectorAll("li").forEach(li => li.onclick = () => pick(li.dataset.n));
+  chips[n].scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+function reset() {
+  document.body.classList.remove("picked");
+  for (const c of Object.values(chips)) c.className = "chip";
+  detail.innerHTML = `<h3>Pick a script</h3><p class="desc">Click any name on the left (or in the boxes above) to see what it does and how it connects.</p>`;
+}
+function escapeHtml(t) { return t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && current) { current = null; reset(); } });
+</script>
+</body>
+</html>

@@ -7,26 +7,46 @@ using UnityEngine.Tilemaps;
 
 // Otsukai > Town > Paint Ground And Roads: paints the "Ground" and "Road" tilemaps of the open scene from
 // Design/town-v2/Town_Map_v2_ground.csv (written by town_map.py). Both tilemaps are cleared first; Undo works.
-// Pick the tiles in the window. Defaults are the placeholder tiles of the "Town" palette.
+// Pick the tiles in the window. Defaults: placeholder grass / road of the "Town" palette, and the blockout tiles of
+// Design/sprites/terrain.js (Assets/Art/Terrain) for water and the railway (Tile assets made in Assets/Art/Terrain/Tiles).
+// The railway is gravel with the track on its middle row; streets painted over it leave the crossings as road.
 public class TownGroundPainter : EditorWindow
 {
     const string CsvPath = "Design/town-v2/Town_Map_v2_ground.csv";
     const string TileFolder = "Assets/Art/Tilesets/TIles/";
+    const string TerrainFolder = "Assets/Art/Terrain/";
 
     TileBase groundTile;   // "ground" row: whole map, on the Ground tilemap
     TileBase roadTile;     // road, plaza, arcade, path, lot, bridge
     TileBase waterTile;    // river
-    TileBase railTile;     // railway
-    // park, field and hill stay grass: they clear the Road tilemap
+    TileBase railTile;     // railway (gravel)
+    TileBase trackTile;    // railway middle row
+    // park, field and hill stay grass: they clear the Road tilemap. Any other kind with an
+    // Assets/Art/Terrain/Terrain_<Kind>.png (yard, paved, garden, farm, paddy, bamboo, hedge, grave) uses that tile.
+    readonly System.Collections.Generic.Dictionary<string, TileBase> kindTiles = new System.Collections.Generic.Dictionary<string, TileBase>();
 
     [MenuItem("Otsukai/Town/Paint Ground And Roads")]
-    static void Open()
+    static void Open() => GetWindow<TownGroundPainter>("Paint Town").LoadDefaults();
+
+    // Paints with the default tiles, no window, no dialog (Otsukai > Town > Rebuild Town)
+    internal static void PaintDefaults()
     {
-        TownGroundPainter w = GetWindow<TownGroundPainter>("Paint Town");
+        TownGroundPainter w = CreateInstance<TownGroundPainter>();
+        w.LoadDefaults();
+        w.Paint(false);
+        DestroyImmediate(w);
+    }
+
+    void LoadDefaults()
+    {
+        TownGroundPainter w = this;
         w.groundTile = AssetDatabase.LoadAssetAtPath<TileBase>(TileFolder + "Tile_Grass_1x1_0.asset");
         w.roadTile = AssetDatabase.LoadAssetAtPath<TileBase>(TileFolder + "Tile_Road_1x1_0.asset");
         w.waterTile = AssetDatabase.LoadAssetAtPath<TileBase>(TileFolder + "Tile_Floor_1x1_0.asset");
         w.railTile = w.waterTile;
+        w.waterTile = TerrainTile("Water") ?? w.waterTile;
+        w.railTile = TerrainTile("Gravel") ?? w.railTile;
+        w.trackTile = TerrainTile("Track");
     }
 
     void OnGUI()
@@ -36,11 +56,12 @@ public class TownGroundPainter : EditorWindow
         roadTile = (TileBase)EditorGUILayout.ObjectField("Road / path / plaza", roadTile, typeof(TileBase), false);
         waterTile = (TileBase)EditorGUILayout.ObjectField("River", waterTile, typeof(TileBase), false);
         railTile = (TileBase)EditorGUILayout.ObjectField("Railway", railTile, typeof(TileBase), false);
+        trackTile = (TileBase)EditorGUILayout.ObjectField("Railway track (middle row)", trackTile, typeof(TileBase), false);
 
-        if (GUILayout.Button("Paint")) Paint();
+        if (GUILayout.Button("Paint")) Paint(true);
     }
 
-    void Paint()
+    void Paint(bool ask)
     {
         Tilemap ground = FindTilemap("Ground");
         Tilemap road = FindTilemap("Road");
@@ -52,7 +73,7 @@ public class TownGroundPainter : EditorWindow
             return;
         }
 
-        if (!EditorUtility.DisplayDialog("Paint town", "This clears the Ground and Road tilemaps and paints them again. " +
+        if (ask && !EditorUtility.DisplayDialog("Paint town", "This clears the Ground and Road tilemaps and paints them again. " +
                                          "You can undo it with Ctrl+Z.", "Paint", "Cancel"))
             return;
 
@@ -72,6 +93,8 @@ public class TownGroundPainter : EditorWindow
 
             if (kind == "ground") Fill(ground, area, groundTile);
             else Fill(road, area, TileFor(kind));
+            if (kind == "rail" && trackTile != null)
+                Fill(road, new BoundsInt(area.x, area.y + area.size.y / 2, 0, area.size.x, 1, 1), trackTile);
             painted++;
         }
 
@@ -86,10 +109,28 @@ public class TownGroundPainter : EditorWindow
             case "river": return waterTile;
             case "rail": return railTile;
             case "park":
-            case "field":
-            case "hill": return null;   // grass from the Ground tilemap shows through
-            default: return roadTile;
+            case "hill":
+            case "forest": return null;   // forest: grass until the visual session; Place Railway makes it solid   // grass from the Ground tilemap shows through
+            default:
+                if (!kindTiles.TryGetValue(kind, out TileBase t))
+                    kindTiles[kind] = t = TerrainTile(char.ToUpperInvariant(kind[0]) + kind.Substring(1));
+                return t != null ? t : roadTile;
         }
+    }
+
+    // A Tile asset for Assets/Art/Terrain/Terrain_<name>.png, made once in Assets/Art/Terrain/Tiles; null if the PNG is missing
+    static TileBase TerrainTile(string name)
+    {
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(TerrainFolder + "Terrain_" + name + ".png");
+        if (sprite == null) return null;
+        string path = TerrainFolder + "Tiles/Tile_" + name + ".asset";
+        Tile tile = AssetDatabase.LoadAssetAtPath<Tile>(path);
+        if (tile != null) return tile;
+        if (!AssetDatabase.IsValidFolder(TerrainFolder + "Tiles")) AssetDatabase.CreateFolder("Assets/Art/Terrain", "Tiles");
+        tile = CreateInstance<Tile>();
+        tile.sprite = sprite;
+        AssetDatabase.CreateAsset(tile, path);
+        return tile;
     }
 
     static void Fill(Tilemap map, BoundsInt area, TileBase tile)

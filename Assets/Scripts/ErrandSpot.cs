@@ -23,7 +23,12 @@ public class ErrandSpot : MonoBehaviour
 
     public float secondsPerInspectLine = 2.5f;
 
+    [Header("Queue (incident with Queue Target Ids)")]
+    [Tooltip("Shown while the player waits in line here. {0} = seconds left.")]
+    [GameText] public string queueText = "Waiting in line... {0}";
+
     bool playerNear;
+    float queueLeft = -1f;   // < 0 = not waiting in line
     string shownText;      // what this spot is showing in the shared prompt (null = nothing)
     bool shownAsLabel;
 
@@ -40,6 +45,7 @@ public class ErrandSpot : MonoBehaviour
         if (other.GetComponent<PlayerMovement>() != null)
         {
             playerNear = false;
+            queueLeft = -1f;   // left the line: start again next time
             SetPrompt(null, false);
         }
     }
@@ -47,6 +53,7 @@ public class ErrandSpot : MonoBehaviour
     void OnDisable()
     {
         playerNear = false;
+        queueLeft = -1f;
         SetPrompt(null, false);
     }
 
@@ -56,6 +63,16 @@ public class ErrandSpot : MonoBehaviour
 
         bool busy = InteractionState.IsInteracting;
         bool needed = CanUse();
+
+        if (queueLeft >= 0f)
+        {
+            if (!needed) { queueLeft = -1f; return; }
+            queueLeft -= Time.deltaTime;
+            if (queueLeft > 0f) { SetPrompt(Loc.F(queueText, Mathf.CeilToInt(queueLeft)), false); return; }
+            queueLeft = -1f;
+            CompleteStep();
+            return;
+        }
 
         if (busy) SetPrompt(null, false);
         else if (needed) SetPrompt(promptText, false);
@@ -68,20 +85,27 @@ public class ErrandSpot : MonoBehaviour
 
         if (needed)
         {
-            QuestManager quest = QuestManager.Instance;
-            if (quest == null)
-            {
-                Debug.LogWarning("QuestManager was not found!");
-                return;
-            }
-
-            if (!quest.TryCompleteStep(targetId))
-                Debug.Log(targetId + ": nothing to do here right now.");
+            float wait = IncidentManager.QueueSeconds(targetId);
+            if (wait > 0f) queueLeft = wait;   // busy counter: stand here until the line moves
+            else CompleteStep();
         }
         else if (HasInspectLines)
         {
             SpeechBubble.Show(transform, inspectLines, secondsPerInspectLine);
         }
+    }
+
+    void CompleteStep()
+    {
+        QuestManager quest = QuestManager.Instance;
+        if (quest == null)
+        {
+            Debug.LogWarning("QuestManager was not found!");
+            return;
+        }
+
+        if (!quest.TryCompleteStep(targetId))
+            Debug.Log(targetId + ": nothing to do here right now.");
     }
 
     bool CanUse()

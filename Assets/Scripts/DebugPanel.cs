@@ -103,6 +103,8 @@ public class DebugPanel : MonoBehaviour
         GUILayout.EndHorizontal();
 
         if (GUILayout.Button("Sleep now (needs night)")) clock.TrySleep();
+        TrainSchedule trains = FindAnyObjectByType<TrainSchedule>();
+        if (trains != null && GUILayout.Button("Train now (" + TrainSchedule.State + ")")) trains.DebugTrainNow();
     }
 
     void DrawTime()

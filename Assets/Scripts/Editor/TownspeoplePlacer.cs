@@ -149,6 +149,8 @@ public static class TownspeoplePlacer
             }
             else Debug.LogWarning("Townspeople: '" + person.id + "' has no SpriteRenderer for the tint.", go);
         }
+
+        AmbientPeoplePlacer.SetMover(go, person.wander, true, false, person.area, person.speed, UndoName);
     }
 
     static TownspeopleData LoadData()
