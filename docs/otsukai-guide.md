@@ -29,9 +29,9 @@ Repo: https://github.com/ArgoVesta07/otsukai — Oput commits with GitHub Deskto
 - **32 px per tile** (decided 2026-12-08, was 16: keeps the detail of Gemini references, see `Design/art/`).
   Sprite import: PPU 32, Filter **Point**, Compression **None**. 1 tile is still 1 Unity unit, so code, colliders,
   the town layout and tilemaps keep their sizes; only sprites and the camera reference change.
-  **Migration pending** (after Oput's Unity test of the systems): `BuildingSpriteImporter` PPU 32, blockout and temp
-  sprites regenerated at 32 px, Pixel Perfect Camera Assets PPU 32 + Reference 768×432. Until then the game still
-  runs the 16 px art.
+  **Migrated 2026-12-09** (branch `claude/gemini-pixelize-preview-ebx7pd`, waiting for Oput's Unity check):
+  `BuildingSpriteImporter` PPU 32, blockout and temp sprites saved at 32 px (still drawn on the 16 px grid, 2×2 per
+  pixel), Pixel Perfect Camera Assets PPU 32 + Reference 768×432. Ground/road tiles in `Assets/Art/Placeholders` stay 16 px.
 - **Pixel Perfect Camera** (URP): Assets PPU 32, Reference 768×432 (same view as 384×216 at 16), Upscale Render Texture on.
 - Palette: 34 colours, `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these.
 - Renderer2D: Transparency Sort Mode = **Custom Axis (0, 1, 0)** (Y-sort).
