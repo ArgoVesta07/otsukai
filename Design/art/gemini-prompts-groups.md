@@ -966,3 +966,19 @@ visible above it, left and right sides are NOT visible. NO isometric, NO diagona
 vanishing to the sides. Long counters and shelves are wide horizontal rectangles. Use ONLY colours from the attached
 palette. Reply "OK".
 ```
+
+### G59 Items redo (chat "Items", after G55–G57) → `Design/art/in/g59_items_redo.png`, size `32x32`
+
+Glasses lost their thin frame at 32 px, the yen notes looked like dollars, the printed sheet vanished into the
+background, the umbrella was too thin. Attach the G57 sheet.
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every item: a single small object for an inventory icon, 3/4 top-down view, light from the top left, bold simple shape readable at 16x16, no hands, solid chunky shapes with thick parts, no thin wires.
+1. a pair of folded reading glasses with a THICK chunky black frame, small round lenses, arms folded behind the lenses, compact solid shape (ratio 1:1)
+2. a small stack of Japanese yen banknotes, beige and light blue, plain, no portrait, no symbols (ratio 1:1)
+3. a printed A4 sheet with a few thick dark grey lines, slightly curled corner, with a thin dark outline so it stands out from a light background (ratio 1:1)
+4. a closed folded umbrella, thick, dark green with a light strap, curved wooden handle (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g59_items_redo.png` → Claude: `node Design/art/split.js Design/art/in/g59_items_redo.png 32x32`
