@@ -1385,6 +1385,66 @@ MonoBehaviour:
     m_Key: Temple
     m_Metadata:
       m_Items: []
+  - m_Id: 17252152295780352
+    m_Key: '{0}: sold out'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152337723392
+    m_Key: Buy eggs at the supermarket or the konbini.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152337723393
+    m_Key: The supermarket is out of eggs! The konbini still has some.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152337723394
+    m_Key: The supermarket is out of milk! The konbini still has some.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252152337723395
+    m_Key: The supermarket is out of bread! The konbini still has some.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252175960043520
+    m_Key: You dropped the money somewhere on the way...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252175960043521
+    m_Key: Found the money!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378496
+    m_Key: Bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378497
+    m_Key: Grandpa's lunch box, wrapped in a cloth.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378498
+    m_Key: Bring Grandpa his bento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378499
+    m_Key: Grandpa is a volunteer guide at the castle today. It's at the top of the stairs on the castle hill.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252192502378500
+    m_Key: Grandpa forgot his bento! He's guiding visitors at the castle today. Could you take it to him?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252210940538880
+    m_Key: Waiting in line... {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252210940538881
+    m_Key: The shops are busy. Expect lines at the counters.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17252210940538882
+    m_Key: The lines at the counters are gone.
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
