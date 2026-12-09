@@ -1,0 +1,53 @@
+using UnityEditor;
+using UnityEngine;
+
+// Otsukai > Town > Rebuild Town: runs the town tools in the right order after town_map.py changed the layout,
+// then Otsukai > Check Town. Each tool is safe to re-run; the whole rebuild is one Undo step.
+public static class TownRebuilder
+{
+    // Menu tools without a dialog, in order. Paint Ground and Build Interiors are called directly (no dialog).
+    static readonly string[] Before = { "Otsukai/Town/Import Layout CSV" };
+    static readonly string[] After =
+    {
+        "Otsukai/Town/Fit Map Bounds",
+        "Otsukai/Town/Place Building Sprites",
+        "Otsukai/Town/Place Road Works",
+        "Otsukai/Town/Place Loose Dog",
+    };
+    static readonly string[] Last =
+    {
+        "Otsukai/Town/Place Townspeople",
+        "Otsukai/Town/Place Railway",
+        "Otsukai/Tools/Apply Temp Sprites",
+    };
+
+    [MenuItem("Otsukai/Town/Rebuild Town")]
+    static void Rebuild()
+    {
+        if (!EditorUtility.DisplayDialog("Rebuild town",
+                "Runs Import Layout CSV, Paint Ground And Roads, Fit Map Bounds, Place Building Sprites, Place Road Works, " +
+                "Place Loose Dog, Build Interiors, Place Townspeople, Place Railway and Apply Temp Sprites, then Check Town. " +
+                "Ctrl+Z undoes all of it.", "Rebuild", "Cancel"))
+            return;
+
+        Undo.IncrementCurrentGroup();
+        int group = Undo.GetCurrentGroup();
+
+        Run(Before);
+        TownGroundPainter.PaintDefaults();
+        Run(After);
+        InteriorBuilder.Build(false);
+        Run(Last);
+
+        Undo.CollapseUndoOperations(group);
+        Undo.SetCurrentGroupName("Rebuild town");
+        Debug.Log("Rebuild town: done. Save the scene (Ctrl+S).");
+        TownChecker.Run();
+    }
+
+    static void Run(string[] menus)
+    {
+        foreach (string m in menus)
+            if (!EditorApplication.ExecuteMenuItem(m)) Debug.LogWarning("Rebuild town: menu '" + m + "' not found.");
+    }
+}

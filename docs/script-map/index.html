@@ -156,7 +156,9 @@ const DATA = {
     "CameraFoll",
     "StairZone",
     "TownBuilding",
-    "InteriorPlan"
+    "InteriorPlan",
+    "TrainSchedule",
+    "LevelCrossing"
    ]
   },
   {
@@ -203,14 +205,18 @@ const DATA = {
     "IncidentPoolTool",
     "InteriorBuilder",
     "LooseDogPlacer",
+    "MapBoundsFitter",
+    "RailwayPlacer",
     "RainOverlayPlacer",
     "RoadWorksPlacer",
     "RoomRestyler",
     "RootVisualConverter",
     "SceneRoomMover",
     "TempSprites",
+    "TownChecker",
     "TownGroundPainter",
     "TownLayoutImporter",
+    "TownRebuilder",
     "TownSpritePlacer",
     "TownspeoplePlacer",
     "UmbrellaStandPlacer"
@@ -412,6 +418,7 @@ const DATA = {
    "usedBy": [
     "InteriorBuilder",
     "RoomRestyler",
+    "TownChecker",
     "TownLayoutImporter"
    ]
   },
@@ -448,7 +455,22 @@ const DATA = {
     "GameHud",
     "NPC",
     "QuestManager",
-    "TimeManager"
+    "TimeManager",
+    "TrainSchedule"
+   ]
+  },
+  "TrainSchedule": {
+   "desc": "One per scene (Otsukai > Town > Place Level Crossings makes it). Every Train Every Minutes of game time",
+   "path": "Assets/Scripts/TrainSchedule.cs",
+   "uses": [
+    "LevelCrossing",
+    "WorldClock"
+   ],
+   "usedBy": [
+    "DebugPanel",
+    "LevelCrossing",
+    "RailwayPlacer",
+    "TownChecker"
    ]
   },
   "ErrandData": {
@@ -467,7 +489,8 @@ const DATA = {
     "IncidentManager",
     "NPC",
     "QuestManager",
-    "ShoppingMemo"
+    "ShoppingMemo",
+    "TownChecker"
    ]
   },
   "IncidentTarget": {
@@ -523,6 +546,7 @@ const DATA = {
     "GameHud",
     "IncidentEffects",
     "InteractionPrompt",
+    "LevelCrossing",
     "LooseDog",
     "ModeSelectPoint",
     "NPC",
@@ -534,7 +558,9 @@ const DATA = {
     "ShopItem",
     "SpeechBubble",
     "StairZone",
-    "TempSprites"
+    "TempSprites",
+    "TownChecker",
+    "TownLayoutImporter"
    ]
   },
   "PauseMenu": {
@@ -573,6 +599,8 @@ const DATA = {
     "FamilyPlacer",
     "Follower",
     "TempSprites",
+    "TownChecker",
+    "TownLayoutImporter",
     "TownspeoplePlacer"
    ]
   },
@@ -607,6 +635,7 @@ const DATA = {
     "ShopItem",
     "ShoppingMemo",
     "TimeManager",
+    "TownChecker",
     "WorldClock"
    ]
   },
@@ -624,10 +653,12 @@ const DATA = {
     "InventoryManager",
     "ItemData",
     "QuestManager",
+    "RailwayPlacer",
     "SaveSystem",
     "StoryData",
     "TimeManager",
     "Toast",
+    "TrainSchedule",
     "WorldClock"
    ],
    "usedBy": []
@@ -648,6 +679,7 @@ const DATA = {
     "NPC",
     "QuestManager",
     "TownGroundPainter",
+    "TownLayoutImporter",
     "TownspeoplePlacer"
    ]
   },
@@ -839,6 +871,7 @@ const DATA = {
     "SaveSystem",
     "SceneRoomMover",
     "SceneTransition",
+    "TownChecker",
     "TownLayoutImporter",
     "TownspeoplePlacer"
    ]
@@ -881,7 +914,8 @@ const DATA = {
     "QuestManager"
    ],
    "usedBy": [
-    "NPC"
+    "NPC",
+    "TownChecker"
    ]
   },
   "SaveData": {
@@ -929,7 +963,8 @@ const DATA = {
     "NavTarget",
     "SaveSystem",
     "SceneRoomMover",
-    "SceneTransition"
+    "SceneTransition",
+    "TownChecker"
    ]
   },
   "TimeManager": {
@@ -988,6 +1023,7 @@ const DATA = {
     "TimeManager"
    ],
    "usedBy": [
+    "TownLayoutImporter",
     "TownSpritePlacer"
    ]
   },
@@ -1044,7 +1080,8 @@ const DATA = {
    ],
    "usedBy": [
     "LooseDogPlacer",
-    "TempSprites"
+    "TempSprites",
+    "TownChecker"
    ]
   },
   "SaveSystem": {
@@ -1110,6 +1147,19 @@ const DATA = {
     "ShopItem"
    ]
   },
+  "LevelCrossing": {
+   "desc": "A level crossing (\u8e0f\u5207) where a street runs over the railway. Made by Otsukai > Town > Place Level Crossings.",
+   "path": "Assets/Scripts/LevelCrossing.cs",
+   "uses": [
+    "PlayerMovement",
+    "TrainSchedule"
+   ],
+   "usedBy": [
+    "RailwayPlacer",
+    "TownChecker",
+    "TrainSchedule"
+   ]
+  },
   "ErrandAssigner": {
    "desc": "Hands errands to NPCs for classic and challenge mode, following each errand's Allowed Givers.",
    "path": "Assets/Scripts/ErrandAssigner.cs",
@@ -1150,8 +1200,10 @@ const DATA = {
    "path": "Assets/Scripts/CameraFoll.cs",
    "uses": [],
    "usedBy": [
+    "MapBoundsFitter",
     "RoomArea",
-    "SceneRoomMover"
+    "SceneRoomMover",
+    "TownChecker"
    ]
   },
   "LanguageSetting": {
@@ -1201,7 +1253,11 @@ const DATA = {
    "uses": [
     "Door",
     "ErrandSpot",
+    "ModeSelectPoint",
+    "NPC",
     "NavTarget",
+    "NpcRegistry",
+    "PlayerMovement",
     "TownBuilding"
    ],
    "usedBy": []
@@ -1239,7 +1295,39 @@ const DATA = {
    ],
    "usedBy": [
     "RoomRestyler",
+    "TownRebuilder",
     "TownSpritePlacer"
+   ]
+  },
+  "MapBoundsFitter": {
+   "desc": "Otsukai > Town > Fit Map Bounds: sizes the town edge from the \"ground\" row of Design/town-v2/Town_Map_v2_ground.csv",
+   "path": "Assets/Scripts/Editor/MapBoundsFitter.cs",
+   "uses": [
+    "CameraFoll",
+    "RailwayPlacer"
+   ],
+   "usedBy": []
+  },
+  "TownChecker": {
+   "desc": "Otsukai > Check Town: looks at the open scene (no Play needed) and lists what looks wrong in the Console, one",
+   "path": "Assets/Scripts/Editor/TownChecker.cs",
+   "uses": [
+    "CameraFoll",
+    "ErrandData",
+    "ErrandSpot",
+    "Follower",
+    "LevelCrossing",
+    "LooseDog",
+    "NPC",
+    "NavTarget",
+    "PlayerMovement",
+    "QuestManager",
+    "RailwayPlacer",
+    "RoomArea",
+    "TrainSchedule"
+   ],
+   "usedBy": [
+    "TownRebuilder"
    ]
   },
   "TownspeoplePlacer": {
@@ -1301,13 +1389,28 @@ const DATA = {
    ],
    "usedBy": []
   },
+  "RailwayPlacer": {
+   "desc": "Otsukai > Town > Place Railway: builds the \"Railway\" object of the open scene from the town layout CSVs",
+   "path": "Assets/Scripts/Editor/RailwayPlacer.cs",
+   "uses": [
+    "LevelCrossing",
+    "TrainSchedule"
+   ],
+   "usedBy": [
+    "DebugPanel",
+    "MapBoundsFitter",
+    "TownChecker"
+   ]
+  },
   "TownGroundPainter": {
    "desc": "Otsukai > Town > Paint Ground And Roads: paints the \"Ground\" and \"Road\" tilemaps of the open scene from",
    "path": "Assets/Scripts/Editor/TownGroundPainter.cs",
    "uses": [
     "NpcRegistry"
    ],
-   "usedBy": []
+   "usedBy": [
+    "TownRebuilder"
+   ]
   },
   "SceneRoomMover": {
    "desc": "Otsukai > Town > Move House And Supermarket Into Town: copies what is inside the House and Supermarket scenes",
@@ -1351,6 +1454,16 @@ const DATA = {
     "FamilyPlacer",
     "TownspeoplePlacer"
    ]
+  },
+  "TownRebuilder": {
+   "desc": "Otsukai > Town > Rebuild Town: runs the town tools in the right order after town_map.py changed the layout,",
+   "path": "Assets/Scripts/Editor/TownRebuilder.cs",
+   "uses": [
+    "InteriorBuilder",
+    "TownChecker",
+    "TownGroundPainter"
+   ],
+   "usedBy": []
   },
   "RoadWorksPlacer": {
    "desc": "Otsukai > Town > Place Road Works: builds the RoadWorks incident from Design/town-v2/Town_Map_v2_roadworks.csv",

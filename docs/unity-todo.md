@@ -12,6 +12,8 @@ Go top to bottom; stop and report at the first red error. The previous to-do (A�
 4. Otsukai > Localization > Import CSV → `Design/localization/TownV3_v1_ja.csv` (Hanami Spot, Castle, Temple).
 
 ## C. Rebuild the town in `MainScene` (15 min). Run in this order, check the Console after each.
+**One click:** Otsukai > Town > **Rebuild Town** does steps 5–13 and then **Otsukai > Check Town** (problems are
+warnings in the Console; click one to select the object). Check Town alone can be run any time.
 5. **Otsukai > Town > Import Layout CSV**: buildings, doors, spots move to the new places; also the House and
    Supermarket prefabs, both mode boards, and the player + family standing in front of the house.
 6. **Paint Ground And Roads** (window → Paint): new ground, railway, canal.

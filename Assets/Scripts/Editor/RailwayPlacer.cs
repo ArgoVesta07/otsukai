@@ -25,12 +25,12 @@ public static class RailwayPlacer
     const string UndoName = "Place railway";
     const float BarrierThickness = 0.3f;
 
-    static readonly HashSet<string> BlockedKinds = new HashSet<string> { "rail", "river", "forest" };
+    internal static readonly HashSet<string> BlockedKinds = new HashSet<string> { "rail", "river", "forest" };
     static readonly Color TrainColor = new Color(0.25f, 0.45f, 0.35f);
     static readonly Color BarrierColor = new Color(0.95f, 0.8f, 0.2f);
     static readonly Color LightColor = new Color(0.9f, 0.15f, 0.15f);
 
-    struct Rect { public string id; public int x, y, w, h; }
+    internal struct Rect { public string id; public int x, y, w, h; }
 
     [MenuItem("Otsukai/Town/Place Railway")]
     static void Place()
@@ -227,7 +227,7 @@ public static class RailwayPlacer
     }
 
     // Rows of Kind/Id,X,Y,W,H; the first column goes to kinds (and to Rect.id)
-    static List<Rect> ReadRects(string path, out List<string> kinds)
+    internal static List<Rect> ReadRects(string path, out List<string> kinds)
     {
         List<Rect> list = new List<Rect>();
         kinds = new List<string>();

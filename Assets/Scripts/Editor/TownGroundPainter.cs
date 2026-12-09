@@ -24,9 +24,20 @@ public class TownGroundPainter : EditorWindow
     // park, field and hill stay grass: they clear the Road tilemap
 
     [MenuItem("Otsukai/Town/Paint Ground And Roads")]
-    static void Open()
+    static void Open() => GetWindow<TownGroundPainter>("Paint Town").LoadDefaults();
+
+    // Paints with the default tiles, no window, no dialog (Otsukai > Town > Rebuild Town)
+    internal static void PaintDefaults()
     {
-        TownGroundPainter w = GetWindow<TownGroundPainter>("Paint Town");
+        TownGroundPainter w = CreateInstance<TownGroundPainter>();
+        w.LoadDefaults();
+        w.Paint(false);
+        DestroyImmediate(w);
+    }
+
+    void LoadDefaults()
+    {
+        TownGroundPainter w = this;
         w.groundTile = AssetDatabase.LoadAssetAtPath<TileBase>(TileFolder + "Tile_Grass_1x1_0.asset");
         w.roadTile = AssetDatabase.LoadAssetAtPath<TileBase>(TileFolder + "Tile_Road_1x1_0.asset");
         w.waterTile = AssetDatabase.LoadAssetAtPath<TileBase>(TileFolder + "Tile_Floor_1x1_0.asset");
@@ -45,10 +56,10 @@ public class TownGroundPainter : EditorWindow
         railTile = (TileBase)EditorGUILayout.ObjectField("Railway", railTile, typeof(TileBase), false);
         trackTile = (TileBase)EditorGUILayout.ObjectField("Railway track (middle row)", trackTile, typeof(TileBase), false);
 
-        if (GUILayout.Button("Paint")) Paint();
+        if (GUILayout.Button("Paint")) Paint(true);
     }
 
-    void Paint()
+    void Paint(bool ask)
     {
         Tilemap ground = FindTilemap("Ground");
         Tilemap road = FindTilemap("Road");
@@ -60,7 +71,7 @@ public class TownGroundPainter : EditorWindow
             return;
         }
 
-        if (!EditorUtility.DisplayDialog("Paint town", "This clears the Ground and Road tilemaps and paints them again. " +
+        if (ask && !EditorUtility.DisplayDialog("Paint town", "This clears the Ground and Road tilemaps and paints them again. " +
                                          "You can undo it with Ctrl+Z.", "Paint", "Cancel"))
             return;
 

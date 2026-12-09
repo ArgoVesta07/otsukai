@@ -26,7 +26,7 @@ GROUPS = [
         "IncidentManager", "IncidentData", "IncidentTarget", "IncidentEffects", "LooseDog"]),
     ("Town, rooms and moving", "#4a8fc9", [
         "PlayerMovement", "InteractionState", "InteractionPrompt", "NavTarget", "Door", "SceneTransition", "RoomArea",
-        "CameraFoll", "StairZone", "TownBuilding", "InteriorPlan"]),
+        "CameraFoll", "StairZone", "TownBuilding", "InteriorPlan", "TrainSchedule", "LevelCrossing"]),
     ("Screen", "#c97b4a", [
         "GameHud", "Toast", "PauseMenu", "MainMenu", "DebugPanel"]),
     ("Save and flags", "#7a8a99", [

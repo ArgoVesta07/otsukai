@@ -94,7 +94,9 @@ public static class InteriorBuilder
     static bool TileFloor(InteriorPlan.Template t) => t == InteriorPlan.Template.Office || t == InteriorPlan.Template.Library;
 
     [MenuItem("Otsukai/Town/Build Interiors")]
-    static void Build()
+    static void Build() => Build(true);
+
+    internal static void Build(bool ask)
     {
         InteriorPlan plan = AssetDatabase.LoadAssetAtPath<InteriorPlan>(PlanPath);
         if (plan == null || plan.rooms == null) { Debug.LogWarning("Interiors: " + PlanPath + " not found."); return; }
@@ -110,7 +112,7 @@ public static class InteriorBuilder
             Debug.LogWarning("Interiors: open MainScene first (needs 'Grid' and '" + TownRoot + "').");
             return;
         }
-        if (!EditorUtility.DisplayDialog("Build interiors", "Rebuilds every room in " + PlanPath +
+        if (ask && !EditorUtility.DisplayDialog("Build interiors", "Rebuilds every room in " + PlanPath +
                                          " and turns the matching town doors into doors to those rooms. Ctrl+Z undoes it.", "Build", "Cancel"))
             return;
 
