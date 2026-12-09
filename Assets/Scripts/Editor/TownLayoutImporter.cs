@@ -55,6 +55,7 @@ public static class TownLayoutImporter
 
         int count = 0;
         Dictionary<string, Vector3> rootByNumber = new Dictionary<string, Vector3>();
+        Dictionary<string, Vector3> doorByNumber = new Dictionary<string, Vector3>();
         for (int i = 1; i < lines.Length; i++)
         {
             if (string.IsNullOrWhiteSpace(lines[i])) continue;
@@ -74,6 +75,7 @@ public static class TownLayoutImporter
             string label = col.TryGetValue("Label", out int li) && li < v.Length ? v[li].Trim() : "";
 
             rootByNumber[no] = rootPos;
+            doorByNumber[no] = doorPos;
             GameObject building = Numbered(root.transform, no, objName);
             Undo.RecordObject(building.transform, "Import town layout");
             building.transform.position = rootPos;
@@ -95,7 +97,7 @@ public static class TownLayoutImporter
             count++;
         }
 
-        MoveLinkedObjects(rootByNumber);
+        MoveLinkedObjects(rootByNumber, doorByNumber);
         EditorSceneManager.MarkSceneDirty(root.scene);
         Selection.activeGameObject = root;
         Debug.Log("Town layout: " + count + " objects placed from " + path + ".");
@@ -110,7 +112,7 @@ public static class TownLayoutImporter
     };
     static readonly string[] ModeBoards = { "27", "27b" };
 
-    static void MoveLinkedObjects(Dictionary<string, Vector3> rootByNumber)
+    static void MoveLinkedObjects(Dictionary<string, Vector3> rootByNumber, Dictionary<string, Vector3> doorByNumber)
     {
         foreach (KeyValuePair<string, string> p in PrefabFor)
         {
@@ -124,6 +126,9 @@ public static class TownLayoutImporter
                 Vector3 delta = pos - t.position;
                 if (p.Key == "2" && delta != Vector3.zero) MoveHomeGroup(t.position, delta);
                 Move(t, pos);
+                // the prefab's door sits on its wall line: put it on the layout door, half a tile in front of the wall
+                if (doorByNumber.TryGetValue(p.Key, out Vector3 doorPos))
+                    foreach (Door d in t.GetComponentsInChildren<Door>(true)) Move(d.transform, doorPos);
             }
             if (!found) Debug.LogWarning("Town layout: no instance of " + p.Value + " in the scene, building " + p.Key + " not moved.");
         }
