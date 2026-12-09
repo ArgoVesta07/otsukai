@@ -49,7 +49,11 @@ warnings in the Console; click one to select the object). Check Town alone can b
 22. Commit + push in GitHub Desktop (scene + whatever Unity changed), tell Claude.
 
 ## Not done yet (next steps)
-- Sakura trees and picnic sheets: `Design/town-v2/Town_Map_v2_trees.csv` is ready, the placing tool and sprites come next.
-- Castle errand (lunch for grandpa), temple spot errands.
+- Castle errand **CastleBento** (new, 2026-12-09): Pull, then
+  1. Otsukai > Localization > Import CSV → `Design/localization/CastleBento_v1_ja.csv`.
+  2. Otsukai > **Fill Errand And Item Libraries** (Console: "2 added" in total: CastleBento + Bento).
+  3. Ctrl+S. Test: DebugPanel / Classic morning, Mom gives "Bring Grandpa his bento", walk up the castle stairs,
+     the Castle spot takes the bento.
+- Temple spot errands.
 - Challenge deadlines (`challengeDeadlineMinutes`) still use the old distances; retune after this test.
 - Bell sound, TrainDelay incident (Challenge).

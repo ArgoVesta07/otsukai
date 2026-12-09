@@ -102,6 +102,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Family | family small talk + sprites from `Assets/Data/Family.asset`, makes missing members (Dad) |
 | Town > Place Loose Dog | `Incident_LooseDog`: dog + spawn points from `Town_Map_v2_dogspawns.csv` |
 | Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
+| Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
 | Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain |
 | Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
@@ -130,7 +131,7 @@ Inventory (`InventoryManager/UI/Row`, `ItemData`), `Door` + `SceneTransition` (s
 |---|---|---|
 | 1 | Core systems (above) | **Done** |
 | 1.5 | Tidy map, sizes, prefabs | **Done** (2026-11-25) |
-| 2 | Content: more errands, requests, incidents, NPCs | **In progress** (17 otsukai + 7 requests done) |
+| 2 | Content: more errands, requests, incidents, NPCs | **In progress** (21 otsukai + 15 requests done) |
 | 3 | Story mode flow | Later |
 | 4 | Final visuals (art, layered art, time-of-day lighting) | Later |
 | 5 | Polish: UI animation, sound | Later |

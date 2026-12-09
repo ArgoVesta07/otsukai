@@ -23,7 +23,7 @@ What the game holds right now: NPCs, errands, incidents. Source: `MainScene`, `A
 Family NPCs (small talk by time of day in `Assets/Data/Family.asset`) give every otsukai except CityHallVisit (Allowed Givers = Dad). An otsukai whose givers are all away is
 skipped, so the phase still gets another one. Requests follow `ErrandData.allowedGivers`.
 
-## Otsukai — main errands from family (20)
+## Otsukai — main errands from family (21)
 
 Hours = when it can be handed out. CD = days before it can come again.
 
@@ -31,6 +31,7 @@ Hours = when it can be handed out. CD = days before it can come again.
 |---|---|---|---|---|
 | TakeOutTrash | trash to the collection point | until 10:00 | 1 | |
 | SiblingToSchool | walk sister to school | until 9:00 | 0 | escort (Sibling) |
+| CastleBento | take Grandpa's bento to the castle (up the stairs) | 8:00–13:00 | 2 | item Bento given at start |
 | SiblingToDagashiya | take sister to the dagashiya | 11–18 | 1 | escort (Sibling) |
 | WalkThePet | park → bridge → riverside park | until 18 | 0 | escort (Pet) |
 | OtsukaiBuyEggs | buy eggs → bring home | any | 0 | also at night |

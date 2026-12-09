@@ -204,6 +204,7 @@ const DATA = {
     "GameTextCollector",
     "IncidentPoolTool",
     "InteriorBuilder",
+    "LibraryFiller",
     "LooseDogPlacer",
     "MapBoundsFitter",
     "RailwayPlacer",
@@ -271,6 +272,7 @@ const DATA = {
     "DebugPanel",
     "InventoryManager",
     "InventoryRow",
+    "LibraryFiller",
     "ShopItem",
     "ShoppingMemo"
    ]
@@ -488,6 +490,7 @@ const DATA = {
     "GameHud",
     "IncidentData",
     "IncidentManager",
+    "LibraryFiller",
     "NPC",
     "QuestManager",
     "ShoppingMemo",
@@ -629,6 +632,7 @@ const DATA = {
     "GameHud",
     "IncidentEffects",
     "InventoryUI",
+    "LibraryFiller",
     "NPC",
     "NpcRegistry",
     "SavePoint",
@@ -853,6 +857,7 @@ const DATA = {
    "usedBy": [
     "DebugPanel",
     "InventoryUI",
+    "LibraryFiller",
     "QuestManager"
    ]
   },
@@ -1437,6 +1442,17 @@ const DATA = {
    "uses": [
     "Door",
     "ShopItem"
+   ],
+   "usedBy": []
+  },
+  "LibraryFiller": {
+   "desc": "Otsukai > Fill Errand And Item Libraries: QuestManager > Errand Library gets every ErrandData asset and",
+   "path": "Assets/Scripts/Editor/LibraryFiller.cs",
+   "uses": [
+    "ErrandData",
+    "InventoryManager",
+    "ItemData",
+    "QuestManager"
    ],
    "usedBy": []
   },
