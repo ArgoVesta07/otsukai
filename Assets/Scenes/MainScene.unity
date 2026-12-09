@@ -221082,7 +221082,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClassicManager
   startHour: 8
-  gameMinutesPerSecond: 2
+  gameMinutesPerSecond: 1
   strikesAllowed: 3
   bonusPerMinuteLeft: 1
   requestQuotaDay1: 2
