@@ -1761,6 +1761,26 @@ MonoBehaviour:
     m_Key: One more lap!
     m_Metadata:
       m_Items: []
+  - m_Id: 17400982043586560
+    m_Key: 'Done: {0}  Next: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17400982098112512
+    m_Key: Errand complete!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370112
+    m_Key: '{2} Strike {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370113
+    m_Key: 'Too late: {0}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370114
+    m_Key: '{0} min left: take {1} more errand(s)!'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

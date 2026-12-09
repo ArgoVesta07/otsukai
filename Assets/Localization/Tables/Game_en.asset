@@ -1764,6 +1764,26 @@ MonoBehaviour:
     m_Localized: One more lap!
     m_Metadata:
       m_Items: []
+  - m_Id: 17400982043586560
+    m_Localized: 'Done: {0}  Next: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17400982098112512
+    m_Localized: Errand complete!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370112
+    m_Localized: '{2} Strike {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370113
+    m_Localized: 'Too late: {0}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370114
+    m_Localized: '{0} min left: take {1} more errand(s)!'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
