@@ -250,7 +250,8 @@ public class NPC : MonoBehaviour
     void UpdateOfferMarker()
     {
         bool request = (ClassicManager.IsActive && ClassicManager.Instance.HasOffer(targetId)) ||
-                       (ChallengeManager.IsActive && ChallengeManager.Instance.HasOffer(targetId));
+                       (ChallengeManager.IsActive && ChallengeManager.Instance.HasOffer(targetId)) ||
+                       (QuestManager.Instance != null && QuestManager.Instance.IsCurrentTarget(targetId));   // waiting for the player (delivery)
         bool otsukai = (ClassicManager.IsActive && ClassicManager.Instance.HasOtsukai(targetId)) ||
                        (ChallengeManager.IsActive && ChallengeManager.Instance.HasOtsukai(targetId));
 
