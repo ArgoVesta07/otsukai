@@ -54,6 +54,10 @@ const MAP = [
   // interior pieces that exist in the game today
   ["g28_interior_player_house_1", 1, [I("Bed")]], ["g28_interior_player_house_1", 2, [I("Desk")]],
   ["g29_interior_player_house_2", 6, [I("Bookshelf")]],
+  // generic shop furniture used by every room today (per-room sprites need InteriorPlan support first)
+  ["g31_interior_supermarket_1", 5, [I("Counter")]], ["g35_interior_daiso", 1, [I("Shelf")]],
+  ["g52_interior_common", 6, [I("Bench")]], ["g48_interior_laundry", 2, [I("Washer")]],
+  ["g47_interior_cafe", 3, [I("CafeTable")]],   // #1 on this sheet is the leftover panel grid
 ];
 // Finished sprites copied as they are (already fixed by hand or by a script)
 const COPY = [["out/player_house_v3_fixed_160x160.png", B("2")]];
@@ -80,13 +84,19 @@ for (const [sheet, n, dests] of MAP) {
     fs.copyFileSync(src, copy);
     const args = [path.join(__dirname, "split.js"), copy];
     if (GAP[sheet]) args.push("--gap", String(GAP[sheet]));
-    // split writes pieces next to Design/art/in; move them into tmp so the repo stays clean
+    // split writes pieces into Design/art/in under the names of the committed review pieces:
+    // take copies into tmp, then put back what was there before
+    const inDir = path.join(__dirname, "in"), mine = (f) => f.startsWith(sheet + "_") && /_\d+\.png$/.test(f);
+    const before = new Map(fs.readdirSync(inDir).filter(mine).map((f) => [f, fs.readFileSync(path.join(inDir, f))]));
     const out = execFileSync("node", args, { encoding: "utf8" });
     pieces[sheet] = [...out.matchAll(/-> (.+\.png)/g)].map((m) => {
       const from = path.resolve(process.cwd(), m[1]), to = path.join(tmp, path.basename(from));
-      fs.renameSync(from, to);
+      fs.copyFileSync(from, to);
       return to;
     });
+    for (const f of fs.readdirSync(inDir).filter(mine)) {
+      if (before.has(f)) fs.writeFileSync(path.join(inDir, f), before.get(f)); else fs.unlinkSync(path.join(inDir, f));
+    }
   }
   const piece = pieces[sheet][n - 1];
   if (!piece) { console.log(`MISSING object ${n} in ${sheet} (only ${pieces[sheet].length} found)`); problems++; continue; }
