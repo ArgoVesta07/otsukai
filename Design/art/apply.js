@@ -44,6 +44,16 @@ const MAP = [
   ["g16_people_1", 4, [T("NPC_GrandMother")]], ["g16_people_1", 5, [T("NPC_Sibling")]], ["g16_people_1", 6, [T("NPC_Neighbor")]],
   ["g17_people_2", 1, [T("NPC_Suzuki")]], ["g17_people_2", 2, [T("NPC_Tanaka")]], ["g17_people_2", 3, [T("NPC_Kimura")]],
   ["g17_people_2", 4, [T("NPC_Yamada")]], ["g17_people_2", 5, [T("NPC_Ken")]],
+  // ambient people (AmbientPeople.asset points at these)
+  ["g18_people_3", 1, [T("Ambient_Housewife")]], ["g18_people_3", 2, [T("Ambient_Student")]], ["g18_people_3", 3, [T("Ambient_Jogger")]],
+  ["g18_people_3", 4, [T("Ambient_Tourist")]], ["g18_people_3", 5, [T("Ambient_OldMan")]], ["g18_people_3", 6, [T("Ambient_Farmer")]],
+  ["g19_people_4", 1, [T("Ambient_Shopkeeper")]], ["g19_people_4", 2, [T("Ambient_TaxiDriver")]], ["g19_people_4", 3, [T("Ambient_BaseballPlayer")]],
+  ["g19_people_4", 4, [T("Ambient_Athlete")]], ["g19_people_4", 5, [T("Ambient_Coach")]], ["g19_people_4", 6, [T("Ambient_Angler")]],
+  ["g20_people_5", 1, [T("Ambient_BookLover")]], ["g20_people_5", 2, [T("Ambient_Clerk")]], ["g20_people_5", 3, [T("Ambient_Commuter")]],
+  ["g20_people_5", 5, [T("Ambient_Delivery")]], ["g20_people_5", 6, [T("Ambient_Father")]], ["g21_people_6", 1, [T("Ambient_GrandmaCart")]],
+  ["g21_people_6", 2, [T("Ambient_Parasol")]], ["g21_people_6", 3, [T("Ambient_Monk")]], ["g21_people_6", 4, [T("Ambient_Teen")]],
+  ["g21_people_6", 5, [T("Ambient_Traveller")]], ["g21_people_6", 6, [T("Ambient_DogWalker")]], ["g22_people_7", 1, [T("Ambient_EcoShopper")]],
+  ["g22_people_7", 2, [T("Ambient_Kid")]], ["g22_people_7", 3, [T("Ambient_Hanami")]],
   ["g23_animals", 1, [T("Dog")]], ["g23_animals", 2, [T("NPC_Pet")]], ["g23_animals", 3, [T("Cat")]],
   // props and trees (bike rack and crossing signal wait for the redo)
   ["g24_props_1", 1, [T("Bench")]], ["g24_props_1", 2, [T("VendingMachine")]], ["g24_props_1", 4, [T("Taxi")]],
