@@ -1,0 +1,900 @@
+# Gemini group prompts (one picture = one group)
+
+Same objects as `gemini-prompts-ready.md`, but 2–6 per picture: fewer prompts and a more consistent look inside a
+group. Rules: top of `gemini-object-list.md`.
+
+How:
+1. New Gemini chat per chat name below: paste the **chat setup** from `gemini-prompts.md` (palette attached), wait for "OK".
+2. Paste one block. If one object comes out wrong, regenerate the sheet or ask for that one alone (single prompt in
+   `gemini-prompts-ready.md`). Once a sheet is approved, attach it to the next block ("match the style").
+3. Save the picture under the name given, tell Claude. Claude runs `split.js` (cuts the sheet in reading order:
+   rows top to bottom, left to right, then pixelize on each) and sends `Design/art/out/<name>_group_preview.png`.
+4. If Gemini puts the objects in another order or count, tell Claude: sizes are matched by position.
+
+Big buildings (wider than 10 tiles) come 2 per sheet, other buildings 4, everything else up to 6.
+
+## Home and houses
+
+### G01 Home extras (chat "Home")
+
+Contents: 1 19 Trash point `96x64` · 2 27 Mode board `64x64` · 3 Umbrella stand `32x48` · 4 Mailbox `32x48`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every object: 3/4 top-down view, light from the top left, flat cel shading.
+1. a Japanese neighbourhood garbage station: low green mesh cage with a lid, a few tied plastic bags inside (ratio 3:2)
+2. a small wooden community notice board on two posts with a little roof, blank paper sheets pinned on it (ratio 1:1)
+3. a slim metal umbrella stand with two folded umbrellas (blue and clear) (ratio 2:3)
+4. a classic round red Japanese post box on a short base (ratio 2:3)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g01_home_extras.png` → Claude: `node Design/art/split.js Design/art/in/g01_home_extras.png 96x64,64x64,32x48,32x48`
+
+### G02 Neighbour houses (chat "Houses")
+
+Contents: 1 House cream / red-brown `160x160` · 2 House white / dark grey `160x160` · 3 House pale green / blue `160x160` · 4 House light grey / green `160x160` · 5 Narrow house beige `128x160` · 6 Narrow house blue-grey `128x160`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a two-storey Japanese suburban house, cream walls, red-brown tiled roof, front door, small balcony (ratio 1:1)
+2. a two-storey Japanese suburban house, white walls, dark grey tiled roof, front door, small balcony (ratio 1:1)
+3. a two-storey Japanese suburban house, pale green walls, blue tiled roof, front door, small balcony (ratio 1:1)
+4. a two-storey Japanese suburban house, light grey walls, green tiled roof, front door, small balcony (ratio 1:1)
+5. a narrow two-storey Japanese house, beige walls, gabled tiled roof, front door, bicycle beside it (ratio 4:5)
+6. a narrow two-storey Japanese house, blue-grey walls, gabled tiled roof, front door, potted plants (ratio 4:5)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g02_neighbour_houses.png` → Claude: `node Design/art/split.js Design/art/in/g02_neighbour_houses.png 160x160,160x160,160x160,160x160,128x160,128x160`
+
+### G03 Apartment (chat "Houses")
+
+Contents: 1 2v Apartment `192x192`
+
+```
+Next: one object, centred, whole.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a small three-storey Japanese apartment building (apaato), cream walls, outdoor staircase on the side, balconies with railings, flat roof (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g03_apartment.png` → Claude: `node Design/art/split.js Design/art/in/g03_apartment.png 192x192`
+
+## Shotengai
+
+### G04 Shotengai 1 (chat "Shotengai")
+
+Contents: 1 13 Flower shop `128x160` · 2 20 Bakery `128x160` · 3 21 Butcher `128x160` · 4 22 Greengrocer (yaoya) `128x160` · 5 24 Cake shop `128x160` · 6 25 Coffee shop `128x160`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every shop: a narrow two-storey shop in a Japanese shopping arcade (shotengai), the same shop body and roofline height for all, front view in 3/4 top-down, light from the top left, door at the bottom centre, upper floor with one window.
+1. flower shop, ground floor: buckets of colourful flowers on steps, green awning (ratio 4:5)
+2. bakery, ground floor: bread on wooden trays behind a glass window, warm orange awning (ratio 4:5)
+3. butcher, ground floor: glass meat counter, red-and-white awning (ratio 4:5)
+4. greengrocer (yaoya), ground floor: vegetables and fruit in wooden crates on a slanted stand, blank price boards (ratio 4:5)
+5. cake shop, ground floor: glass showcase with cakes, pink awning (ratio 4:5)
+6. coffee shop, ground floor: wooden front, big window, a small chalkboard stand (blank), brown awning (ratio 4:5)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g04_shotengai_1.png` → Claude: `node Design/art/split.js Design/art/in/g04_shotengai_1.png 128x160`
+
+### G05 Shotengai 2 (chat "Shotengai")
+
+Contents: 1 31 Bookstore `128x160` · 2 32 Ramen shop `128x160` · 3 33 Barber `128x160` · 4 34 Tea shop `128x160`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every shop: a narrow two-storey shop in a Japanese shopping arcade (shotengai), the same shop body and roofline height for all, front view in 3/4 top-down, light from the top left, door at the bottom centre, upper floor with one window.
+1. bookstore, ground floor: book carts outside, green awning (ratio 4:5)
+2. ramen shop, ground floor: red noren curtain (blank), a red paper lantern (ratio 4:5)
+3. barber, ground floor: spinning barber pole beside the door, blue awning (ratio 4:5)
+4. tea shop, ground floor: wooden front, tea tins on shelves, light green noren (blank) (ratio 4:5)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g05_shotengai_2.png` → Claude: `node Design/art/split.js Design/art/in/g05_shotengai_2.png 128x160`
+
+### G06 Shotengai big (chat "Shotengai")
+
+Contents: 1 30 Izakaya `160x160` · 2 14 Restaurant `192x160`
+
+```
+Next: a SHEET of 2 separate objects in a 2x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every shop: a narrow two-storey shop in a Japanese shopping arcade (shotengai), the same shop body and roofline height for all, front view in 3/4 top-down, light from the top left, door at the bottom centre, upper floor with one window.
+1. izakaya, ground floor: dark wood front, blue noren (blank), two red paper lanterns, sliding door (ratio 1:1)
+2. restaurant, ground floor: family restaurant, wide window, plastic food sample showcase, cream walls (ratio 6:5)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g06_shotengai_big.png` → Claude: `node Design/art/split.js Design/art/in/g06_shotengai_big.png 160x160,192x160`
+
+## Shops
+
+### G07 Shops 1 (chat "Shops")
+
+Contents: 1 10 Pharmacy `128x128` · 2 15 Laundromat `128x160` · 3 35 Bike shop `128x160` · 4 26 Dagashiya `160x160`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a small pharmacy, white front, green cross sign (no text) (ratio 1:1)
+2. a small coin laundry, glass front showing a row of washing machines (ratio 4:5)
+3. a bicycle shop, bikes lined up outside, yellow blank sign (ratio 4:5)
+4. an old wooden sweets shop, open front, jars and small snacks on low shelves, faded awning, a capsule toy machine (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g07_shops_1.png` → Claude: `node Design/art/split.js Design/art/in/g07_shops_1.png 128x128,128x160,128x160,160x160`
+
+### G08 Shops 2 (chat "Shops")
+
+Contents: 1 3 Konbini `224x160` · 2 5 Daiso (100-yen shop) `256x160` · 3 16 Drugstore `256x160` · 4 1 Supermarket `256x192`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a Japanese convenience store, glass front, colour stripes along the top (blue, green), blank sign (ratio 7:5)
+2. a big one-storey discount shop, pink sign band (blank), glass doors (ratio 8:5)
+3. a drugstore, yellow sign band (blank), goods on carts by the door (ratio 8:5)
+4. a one-storey Japanese supermarket, wide glass front with automatic doors, flat roof with a big blank sign board, shopping carts (ratio 4:3)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g08_shops_2.png` → Claude: `node Design/art/split.js Design/art/in/g08_shops_2.png 224x160,256x160,256x160,256x192`
+
+### G09 Shops large 1 (chat "Shops")
+
+Contents: 1 18 Home center `384x192`
+
+```
+Next: one object, centred, whole.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a large DIY store warehouse, orange sign band (blank), plants and bags of soil outside (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g09_shops_large_1.png` → Claude: `node Design/art/split.js Design/art/in/g09_shops_large_1.png 384x192`
+
+## Civic
+
+### G10 Civic 1 (chat "Civic")
+
+Contents: 1 17 Koban `128x128` · 2 8 Post office `224x160` · 3 11 Library `256x192` · 4 4 Station `320x192`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a tiny Japanese police box, white walls, red lamp over the door (ratio 1:1)
+2. a Japanese post office, white walls, red trim stripe, an ATM corner by the door (ratio 7:5)
+3. a modern library, brick walls, big windows, wide steps to the door (ratio 4:3)
+4. a small rural Japanese train station building, white walls, grey tiled roof, wide entrance with a canopy, a clock (ratio 5:3)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g10_civic_1.png` → Claude: `node Design/art/split.js Design/art/in/g10_civic_1.png 128x128,224x160,256x192,320x192`
+
+### G11 Civic 2 (chat "Civic")
+
+Contents: 1 6 Hospital `320x192`
+
+```
+Next: one object, centred, whole.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a small three-storey hospital, white walls, many windows, glass entrance with a canopy (ratio 5:3)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g11_civic_2.png` → Claude: `node Design/art/split.js Design/art/in/g11_civic_2.png 320x192`
+
+### G12 Civic large 1 (chat "Civic")
+
+Contents: 1 23 City hall `384x224` · 2 12a Elementary school `448x192`
+
+```
+Next: a SHEET of 2 separate objects in a 2x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a four-storey city office, grey concrete, rows of windows, flag poles (ratio 12:7)
+2. a two-storey Japanese elementary school, cream walls, long rows of windows, a clock in the middle (ratio 7:3)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g12_civic_large_1.png` → Claude: `node Design/art/split.js Design/art/in/g12_civic_large_1.png 384x224,448x192`
+
+### G13 Civic large 2 (chat "Civic")
+
+Contents: 1 12b Junior high / 12c High school `352x224`
+
+```
+Next: one object, centred, whole.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a three-storey Japanese school building, white walls, long rows of windows, a clock, school gate pillars (ratio 11:7)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g13_civic_large_2.png` → Claude: `node Design/art/split.js Design/art/in/g13_civic_large_2.png 352x224`
+
+## Old town
+
+### G14 Old town 1 (chat "Old town")
+
+Contents: 1 36 Shrine `160x160` · 2 2p–2u, 2z Samurai house `192x160` · 3 37 Tea house `192x160` · 4 28 Castle `256x192`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a small Inari shrine: red torii gate in front, a small wooden shrine, two fox statues (ratio 1:1)
+2. an Edo-period samurai residence wall and gate: white plaster wall, lower part with black-and-white diamond namako tiles, dark tiled roof, wooden gate (ratio 6:5)
+3. a traditional Japanese tea house, wooden walls, red bench outside with a red parasol, dark tiled roof (ratio 6:5)
+4. a small mountain-top Japanese castle keep (like Bitchu-Matsuyama): stone base wall, two white storeys, dark curved roofs (ratio 4:3)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g14_old_town_1.png` → Claude: `node Design/art/split.js Design/art/in/g14_old_town_1.png 160x160,192x160,192x160,256x192`
+
+### G15 Old town large 1 (chat "Old town")
+
+Contents: 1 29 Raikyu-ji temple `384x192`
+
+```
+Next: one object, centred, whole.
+Every building: seen from the front in 3/4 top-down view, light from the top left, entrance door at the bottom centre and TALL (about one third of the building height), low simple roof, blank signs.
+1. a Zen temple main hall, wooden pillars, big sweeping dark tiled roof, wide steps (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g15_old_town_large_1.png` → Claude: `node Design/art/split.js Design/art/in/g15_old_town_large_1.png 384x192`
+
+## Characters (all 1×2 → `32x64`)
+
+### G16 People 1 (chat "People")
+
+Contents: 1 Player `32x64` · 2 Mom `32x64` · 3 Dad `32x64` · 4 GrandMother `32x64` · 5 Sibling `32x64` · 6 Neighbor `32x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the height), two dot eyes, all drawn at the SAME scale and the same height.
+1. a 10-year-old boy, yellow cap, red T-shirt, blue shorts, small backpack (ratio 1:2)
+2. a mother in her late 30s, short brown hair, pink apron over a white blouse (ratio 1:2)
+3. a father in his 40s, glasses, white shirt, grey trousers (ratio 1:2)
+4. a grandmother, grey hair bun, purple cardigan, long skirt (ratio 1:2)
+5. a 6-year-old girl, pigtails, yellow randoseru school bag (ratio 1:2)
+6. a friendly middle-aged woman, green cardigan, shopping bag (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g16_people_1.png` → Claude: `node Design/art/split.js Design/art/in/g16_people_1.png 32x64`
+
+### G17 People 2 (chat "People")
+
+Contents: 1 Suzuki `32x64` · 2 Tanaka `32x64` · 3 Kimura `32x64` · 4 Yamada `32x64` · 5 Ken `32x64` · 6 office worker `32x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the height), two dot eyes, all drawn at the SAME scale and the same height.
+1. a housewife in her 40s, curly hair, beige coat, shopping basket (ratio 1:2)
+2. an office worker, navy suit, tie, briefcase (ratio 1:2)
+3. a retired grandfather, white hair, green vest, walking cane (ratio 1:2)
+4. a librarian, long black hair, glasses, cardigan, holding books (ratio 1:2)
+5. a high-school boy, navy gakuran uniform, messy black hair (ratio 1:2)
+6. a office worker (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g17_people_2.png` → Claude: `node Design/art/split.js Design/art/in/g17_people_2.png 32x64`
+
+### G18 People 3 (chat "People")
+
+Contents: 1 housewife `32x64` · 2 student (boy, girl) `32x64` · 3 jogger `32x64` · 4 tourist with camera `32x64` · 5 old man `32x64` · 6 farmer `32x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the height), two dot eyes, all drawn at the SAME scale and the same height.
+1. a housewife (ratio 1:2)
+2. a student (boy, girl) (ratio 1:2)
+3. a jogger (ratio 1:2)
+4. a tourist with camera (ratio 1:2)
+5. a old man (ratio 1:2)
+6. a farmer (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g18_people_3.png` → Claude: `node Design/art/split.js Design/art/in/g18_people_3.png 32x64`
+
+### G19 People 4 (chat "People")
+
+Contents: 1 shopkeeper with broom `32x64` · 2 taxi driver `32x64` · 3 a high-school baseball playe `32x64` · 4 a track athlete in a tracksu `32x64` · 5 a coach with a whistle `32x64` · 6 angler with a fishing rod `32x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the height), two dot eyes, all drawn at the SAME scale and the same height.
+1. a shopkeeper with broom (ratio 1:2)
+2. a taxi driver (ratio 1:2)
+3. a high-school baseball player in white uniform and cap (ratio 1:2)
+4. a track athlete in a tracksuit (ratio 1:2)
+5. a coach with a whistle (ratio 1:2)
+6. angler with a fishing rod (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g19_people_4.png` → Claude: `node Design/art/split.js Design/art/in/g19_people_4.png 32x64`
+
+### G20 People 5 (chat "People")
+
+Contents: 1 book lover with a paper bag  `32x64` · 2 shop clerk in an apron `32x64` · 3 commuter with a bag `32x64` · 4 young couple (two pictures) `32x64` · 5 delivery man with a cardboar `32x64` · 6 father with a toddler `32x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the height), two dot eyes, all drawn at the SAME scale and the same height.
+1. book lover with a paper bag of books (ratio 1:2)
+2. shop clerk in an apron (ratio 1:2)
+3. commuter with a bag (ratio 1:2)
+4. young couple (two pictures) (ratio 1:2)
+5. delivery man with a cardboard box (ratio 1:2)
+6. father with a toddler (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g20_people_5.png` → Claude: `node Design/art/split.js Design/art/in/g20_people_5.png 32x64`
+
+### G21 People 6 (chat "People")
+
+Contents: 1 grandma with a shopping cart `32x64` · 2 old woman with a parasol `32x64` · 3 monk in dark robes `32x64` · 4 teenager with headphones `32x64` · 5 traveller with a suitcase `32x64` · 6 walker with a small dog `32x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the height), two dot eyes, all drawn at the SAME scale and the same height.
+1. grandma with a shopping cart (ratio 1:2)
+2. old woman with a parasol (ratio 1:2)
+3. monk in dark robes (ratio 1:2)
+4. teenager with headphones (ratio 1:2)
+5. traveller with a suitcase (ratio 1:2)
+6. walker with a small dog (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g21_people_6.png` → Claude: `node Design/art/split.js Design/art/in/g21_people_6.png 32x64`
+
+### G22 People 7 (chat "People")
+
+Contents: 1 shopper with an eco bag `32x64` · 2 kid with a ball `32x64` · 3 hanami group person sitting  `32x64`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every character: full body, standing, front view, arms down, chibi proportions (head about one third of the height), two dot eyes, all drawn at the SAME scale and the same height.
+1. shopper with an eco bag (ratio 1:2)
+2. kid with a ball (ratio 1:2)
+3. hanami group person sitting on a sheet (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g22_people_7.png` → Claude: `node Design/art/split.js Design/art/in/g22_people_7.png 32x64`
+
+### G23 Animals (chat "People")
+
+Contents: 1 Dog `32x32` · 2 Pet `32x32` · 3 Cat `32x32`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every object: 3/4 top-down view, light from the top left, flat cel shading. All animals at the same scale.
+1. a shiba inu standing, side view facing left (ratio 1:1)
+2. a small white family dog with a red collar, side view facing left (ratio 1:1)
+3. a calico cat sitting, front view (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g23_animals.png` → Claude: `node Design/art/split.js Design/art/in/g23_animals.png 32x32`
+
+## Props and trees
+
+### G24 Props 1 (chat "Props")
+
+Contents: 1 Bench `64x32` · 2 Vending machine `32x64` · 3 Bike rack `64x32` · 4 Taxi `64x32` · 5 Fountain `96x64` · 6 Stone lantern `32x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every object: 3/4 top-down view, light from the top left, flat cel shading.
+1. a wooden park bench with a metal frame (ratio 2:1)
+2. a Japanese drink vending machine, rows of colourful bottles, blank panel (ratio 1:2)
+3. a bicycle parking rack with two bicycles (ratio 2:1)
+4. a Japanese taxi (Crown Comfort style), yellow-orange, blank roof light (ratio 2:1)
+5. a round stone plaza fountain (ratio 3:2)
+6. a Japanese stone lantern (toro) (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g24_props_1.png` → Claude: `node Design/art/split.js Design/art/in/g24_props_1.png 64x32,32x64,64x32,64x32,96x64,32x64`
+
+### G25 Props 2 (chat "Props")
+
+Contents: 1 Ball net `32x64` · 2 Road barrier `64x32` · 3 Level crossing barrier + signal `32x64` · 4 Bus stop `32x64` · 5 Picnic sheet `64x64` · 6 Dropped money `32x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every object: 3/4 top-down view, light from the top left, flat cel shading.
+1. one section of a tall green ball-stop net on a grey pole (ratio 1:2)
+2. a yellow-and-black striped road works barrier (ratio 2:1)
+3. a Japanese railway crossing signal post with two red lamps and a yellow-black barrier arm (ratio 1:2)
+4. a round bus stop sign on a pole with a small bench (ratio 1:2)
+5. a blue-white checked picnic sheet with a bento box and cups (ratio 1:1)
+6. a brown paper envelope (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g25_props_2.png` → Claude: `node Design/art/split.js Design/art/in/g25_props_2.png 32x64,64x32,32x64,32x64,64x64,32x32`
+
+### G26 Train (chat "Props")
+
+Contents: 1 Train `384x64`
+
+```
+Next: one object, centred, whole.
+Every object: 3/4 top-down view, light from the top left, flat cel shading.
+1. a two-car local train, cream and green, side view seen from above at 3/4 (ratio 6:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g26_train.png` → Claude: `node Design/art/split.js Design/art/in/g26_train.png 384x64`
+
+### G27 Trees (chat "Trees")
+
+Contents: 1 Tree `64x96` · 2 Sakura `64x96` · 3 Forest tree `64x96`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every object: 3/4 top-down view, light from the top left, flat cel shading.
+1. a round deciduous street tree, whole tree with trunk, crown of a few big leaf clusters (ratio 2:3)
+2. a cherry tree in full bloom, pink crown, whole tree with trunk, crown of a few big leaf clusters (ratio 2:3)
+3. a dark green Japanese cedar / pine for a hillside forest, whole tree with trunk, crown of a few big leaf clusters (ratio 2:3)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g27_trees.png` → Claude: `node Design/art/split.js Design/art/in/g27_trees.png 64x96`
+
+## Interiors (chat "Interior")
+
+### G28 Interior Player house 1 (chat "Interior")
+
+Contents: 1 bed `32x64` · 2 study desk with chair `64x32` · 3 sofa `96x32` · 4 low table (chabudai) `64x32` · 5 TV on a stand `64x32` · 6 kitchen counter with sink `96x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. bed for a small Japanese player house (ratio 1:2)
+2. study desk with chair for a small Japanese player house (ratio 2:1)
+3. sofa for a small Japanese player house (ratio 3:1)
+4. low table (chabudai) for a small Japanese player house (ratio 2:1)
+5. TV on a stand for a small Japanese player house (ratio 2:1)
+6. kitchen counter with sink for a small Japanese player house (ratio 3:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g28_interior_player_house_1.png` → Claude: `node Design/art/split.js Design/art/in/g28_interior_player_house_1.png 32x64,64x32,96x32,64x32,64x32,96x32`
+
+### G29 Interior Player house 2 (chat "Interior")
+
+Contents: 1 gas stove `32x32` · 2 fridge `32x64` · 3 dining table with 4 chairs `96x64` · 4 shoe shelf (genkan) `64x32` · 5 wardrobe `64x64` · 6 bookshelf `64x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. gas stove for a small Japanese player house (ratio 1:1)
+2. fridge for a small Japanese player house (ratio 1:2)
+3. dining table with 4 chairs for a small Japanese player house (ratio 3:2)
+4. shoe shelf (genkan) for a small Japanese player house (ratio 2:1)
+5. wardrobe for a small Japanese player house (ratio 1:1)
+6. bookshelf for a small Japanese player house (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g29_interior_player_house_2.png` → Claude: `node Design/art/split.js Design/art/in/g29_interior_player_house_2.png 32x32,32x64,96x64,64x32,64x64,64x64`
+
+### G30 Interior Player house 3 (chat "Interior")
+
+Contents: 1 laundry basket `32x32` · 2 family altar shelf `32x32`
+
+```
+Next: a SHEET of 2 separate objects in a 2x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. laundry basket for a small Japanese player house (ratio 1:1)
+2. family altar shelf for a small Japanese player house (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g30_interior_player_house_3.png` → Claude: `node Design/art/split.js Design/art/in/g30_interior_player_house_3.png 32x32`
+
+### G31 Interior Supermarket 1 (chat "Interior")
+
+Contents: 1 long goods shelf `128x32` · 2 chilled case `96x32` · 3 vegetable display table `96x64` · 4 bread shelf `64x64` · 5 register counter `96x32` · 6 basket stack `32x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. long goods shelf (snacks, cans, bottles, rice bags) for a small Japanese supermarket (ratio 4:1)
+2. chilled case for a small Japanese supermarket (ratio 3:1)
+3. vegetable display table for a small Japanese supermarket (ratio 3:2)
+4. bread shelf for a small Japanese supermarket (ratio 1:1)
+5. register counter for a small Japanese supermarket (ratio 3:1)
+6. basket stack for a small Japanese supermarket (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g31_interior_supermarket_1.png` → Claude: `node Design/art/split.js Design/art/in/g31_interior_supermarket_1.png 128x32,96x32,96x64,64x64,96x32,32x32`
+
+### G32 Interior Supermarket 2 (chat "Interior")
+
+Contents: 1 shopping cart `32x32`
+
+```
+Next: one object, centred, whole.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. shopping cart for a small Japanese supermarket (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g32_interior_supermarket_2.png` → Claude: `node Design/art/split.js Design/art/in/g32_interior_supermarket_2.png 32x32`
+
+### G33 Interior Konbini 1 (chat "Interior")
+
+Contents: 1 drinks fridge wall `96x64` · 2 magazine rack `64x32` · 3 onigiri / bento shelf `64x32` · 4 register counter with hot-snack case `96x32` · 5 copy / print machine `32x64` · 6 ATM `32x64`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. drinks fridge wall for a small Japanese konbini (ratio 3:2)
+2. magazine rack for a small Japanese konbini (ratio 2:1)
+3. onigiri / bento shelf for a small Japanese konbini (ratio 2:1)
+4. register counter with hot-snack case for a small Japanese konbini (ratio 3:1)
+5. copy / print machine for a small Japanese konbini (ratio 1:2)
+6. ATM for a small Japanese konbini (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g33_interior_konbini_1.png` → Claude: `node Design/art/split.js Design/art/in/g33_interior_konbini_1.png 96x64,64x32,64x32,96x32,32x64,32x64`
+
+### G34 Interior Konbini 2 (chat "Interior")
+
+Contents: 1 coffee machine `32x32`
+
+```
+Next: one object, centred, whole.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. coffee machine for a small Japanese konbini (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g34_interior_konbini_2.png` → Claude: `node Design/art/split.js Design/art/in/g34_interior_konbini_2.png 32x32`
+
+### G35 Interior Daiso (chat "Interior")
+
+Contents: 1 small-goods shelf `96x64` · 2 bargain bin `64x32`
+
+```
+Next: a SHEET of 2 separate objects in a 2x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. small-goods shelf (kitchen, stationery) for a small Japanese daiso (ratio 3:2)
+2. bargain bin for a small Japanese daiso (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g35_interior_daiso.png` → Claude: `node Design/art/split.js Design/art/in/g35_interior_daiso.png 96x64,64x32`
+
+### G36 Interior Home center (chat "Interior")
+
+Contents: 1 tool shelf `96x64` · 2 pallet of soil / fertilizer bags `64x32` · 3 plant pots on a rack `64x32` · 4 paint cans shelf `64x64`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. tool shelf for a small Japanese home center (ratio 3:2)
+2. pallet of soil / fertilizer bags for a small Japanese home center (ratio 2:1)
+3. plant pots on a rack for a small Japanese home center (ratio 2:1)
+4. paint cans shelf for a small Japanese home center (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g36_interior_home_center.png` → Claude: `node Design/art/split.js Design/art/in/g36_interior_home_center.png 96x64,64x32,64x32,64x64`
+
+### G37 Interior Flower shop (chat "Interior")
+
+Contents: 1 stepped flower bucket stand `96x64` · 2 cooler with bouquets `64x64` · 3 wrapping counter `64x32`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. stepped flower bucket stand for a small Japanese flower shop (ratio 3:2)
+2. cooler with bouquets for a small Japanese flower shop (ratio 1:1)
+3. wrapping counter for a small Japanese flower shop (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g37_interior_flower_shop.png` → Claude: `node Design/art/split.js Design/art/in/g37_interior_flower_shop.png 96x64,64x64,64x32`
+
+### G38 Interior Cake shop (chat "Interior")
+
+Contents: 1 glass cake showcase `96x32` · 2 shelf with boxed sweets `64x64` · 3 café table `64x64`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. glass cake showcase for a small Japanese cake shop (ratio 3:1)
+2. shelf with boxed sweets for a small Japanese cake shop (ratio 1:1)
+3. café table for a small Japanese cake shop (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g38_interior_cake_shop.png` → Claude: `node Design/art/split.js Design/art/in/g38_interior_cake_shop.png 96x32,64x64,64x64`
+
+### G39 Interior Bakery (chat "Interior")
+
+Contents: 1 bread tray shelf `96x64` · 2 tray and tongs stand `32x32` · 3 bread basket table `64x32`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. bread tray shelf for a small Japanese bakery (ratio 3:2)
+2. tray and tongs stand for a small Japanese bakery (ratio 1:1)
+3. bread basket table for a small Japanese bakery (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g39_interior_bakery.png` → Claude: `node Design/art/split.js Design/art/in/g39_interior_bakery.png 96x64,32x32,64x32`
+
+### G40 Interior Butcher (chat "Interior")
+
+Contents: 1 meat showcase fridge `96x32` · 2 scale on the counter `32x32` · 3 hanging menu board (blank) `64x32`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. meat showcase fridge for a small Japanese butcher (ratio 3:1)
+2. scale on the counter for a small Japanese butcher (ratio 1:1)
+3. hanging menu board (blank) for a small Japanese butcher (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g40_interior_butcher.png` → Claude: `node Design/art/split.js Design/art/in/g40_interior_butcher.png 96x32,32x32,64x32`
+
+### G41 Interior Dagashiya (chat "Interior")
+
+Contents: 1 low sweets shelf with jars `96x32` · 2 capsule toy machines `64x32` · 3 old wooden register counter `64x32` · 4 ice-cream freezer `64x32`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. low sweets shelf with jars for a small Japanese dagashiya (ratio 3:1)
+2. capsule toy machines for a small Japanese dagashiya (ratio 2:1)
+3. old wooden register counter for a small Japanese dagashiya (ratio 2:1)
+4. ice-cream freezer for a small Japanese dagashiya (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g41_interior_dagashiya.png` → Claude: `node Design/art/split.js Design/art/in/g41_interior_dagashiya.png 96x32,64x32,64x32,64x32`
+
+### G42 Interior Post office (chat "Interior")
+
+Contents: 1 service counter with glass window `128x32` · 2 parcel scale `32x32` · 3 writing desk with forms `64x32` · 4 ATM `32x64`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. service counter with glass window for a small Japanese post office (ratio 4:1)
+2. parcel scale for a small Japanese post office (ratio 1:1)
+3. writing desk with forms for a small Japanese post office (ratio 2:1)
+4. ATM for a small Japanese post office (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g42_interior_post_office.png` → Claude: `node Design/art/split.js Design/art/in/g42_interior_post_office.png 128x32,32x32,64x32,32x64`
+
+### G43 Interior City hall (chat "Interior")
+
+Contents: 1 long service counter `128x32` · 2 number ticket machine `32x64` · 3 brochure rack `32x64`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. long service counter for a small Japanese city hall (ratio 4:1)
+2. number ticket machine for a small Japanese city hall (ratio 1:2)
+3. brochure rack for a small Japanese city hall (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g43_interior_city_hall.png` → Claude: `node Design/art/split.js Design/art/in/g43_interior_city_hall.png 128x32,32x64,32x64`
+
+### G44 Interior Hospital (chat "Interior")
+
+Contents: 1 reception counter `128x32` · 2 medicine window `64x32` · 3 wheelchair `32x32` · 4 vending machine `32x64`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. reception counter for a small Japanese hospital (ratio 4:1)
+2. medicine window for a small Japanese hospital (ratio 2:1)
+3. wheelchair for a small Japanese hospital (ratio 1:1)
+4. vending machine for a small Japanese hospital (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g44_interior_hospital.png` → Claude: `node Design/art/split.js Design/art/in/g44_interior_hospital.png 128x32,64x32,32x32,32x64`
+
+### G45 Interior Pharmacy (chat "Interior")
+
+Contents: 1 medicine shelf `64x64` · 2 counter `96x32` · 3 blood pressure machine `32x64`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. medicine shelf for a small Japanese pharmacy (ratio 1:1)
+2. counter for a small Japanese pharmacy (ratio 3:1)
+3. blood pressure machine for a small Japanese pharmacy (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g45_interior_pharmacy.png` → Claude: `node Design/art/split.js Design/art/in/g45_interior_pharmacy.png 64x64,96x32,32x64`
+
+### G46 Interior Library (chat "Interior")
+
+Contents: 1 tall bookshelf `64x64` · 2 reading table with 4 chairs `96x64` · 3 return counter `96x32` · 4 book return box `32x32` · 5 picture-book corner rug `64x64`
+
+```
+Next: a SHEET of 5 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. tall bookshelf for a small Japanese library (ratio 1:1)
+2. reading table with 4 chairs for a small Japanese library (ratio 3:2)
+3. return counter for a small Japanese library (ratio 3:1)
+4. book return box for a small Japanese library (ratio 1:1)
+5. picture-book corner rug for a small Japanese library (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g46_interior_library.png` → Claude: `node Design/art/split.js Design/art/in/g46_interior_library.png 64x64,96x64,96x32,32x32,64x64`
+
+### G47 Interior Cafe (chat "Interior")
+
+Contents: 1 counter with coffee machine `96x32` · 2 café table with 2 chairs `64x64` · 3 menu chalkboard (blank) `32x64` · 4 cake showcase `64x32`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. counter with coffee machine for a small Japanese cafe (ratio 3:1)
+2. café table with 2 chairs for a small Japanese cafe (ratio 1:1)
+3. menu chalkboard (blank) for a small Japanese cafe (ratio 1:2)
+4. cake showcase for a small Japanese cafe (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g47_interior_cafe.png` → Claude: `node Design/art/split.js Design/art/in/g47_interior_cafe.png 96x32,64x64,32x64,64x32`
+
+### G48 Interior Laundry (chat "Interior")
+
+Contents: 1 washing machine `32x32` · 2 stacked dryer `32x64` · 3 folding table `64x32` · 4 bench `64x32` · 5 coin changer `32x64`
+
+```
+Next: a SHEET of 5 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. washing machine for a small Japanese laundry (ratio 1:1)
+2. stacked dryer for a small Japanese laundry (ratio 1:2)
+3. folding table for a small Japanese laundry (ratio 2:1)
+4. bench for a small Japanese laundry (ratio 2:1)
+5. coin changer for a small Japanese laundry (ratio 1:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g48_interior_laundry.png` → Claude: `node Design/art/split.js Design/art/in/g48_interior_laundry.png 32x32,32x64,64x32,64x32,32x64`
+
+### G49 Interior Restaurant (chat "Interior")
+
+Contents: 1 booth table with benches `96x64` · 2 table for two `64x64` · 3 food sample showcase `96x32` · 4 kitchen pass window `96x32`
+
+```
+Next: a SHEET of 4 separate objects in a 2x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. booth table with benches for a small Japanese restaurant (ratio 3:2)
+2. table for two for a small Japanese restaurant (ratio 1:1)
+3. food sample showcase for a small Japanese restaurant (ratio 3:1)
+4. kitchen pass window for a small Japanese restaurant (ratio 3:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g49_interior_restaurant.png` → Claude: `node Design/art/split.js Design/art/in/g49_interior_restaurant.png 96x64,64x64,96x32,96x32`
+
+### G50 Interior Greengrocer (chat "Interior")
+
+Contents: 1 slanted crate stand `96x64` · 2 fruit crate pile `64x32` · 3 scale counter `64x32`
+
+```
+Next: a SHEET of 3 separate objects in a 3x1 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. slanted crate stand for a small Japanese greengrocer (ratio 3:2)
+2. fruit crate pile for a small Japanese greengrocer (ratio 2:1)
+3. scale counter for a small Japanese greengrocer (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g50_interior_greengrocer.png` → Claude: `node Design/art/split.js Design/art/in/g50_interior_greengrocer.png 96x64,64x32,64x32`
+
+### G51 Interior Drugstore (chat "Interior")
+
+Contents: 1 goods shelf `96x64`
+
+```
+Next: one object, centred, whole.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. goods shelf for a small Japanese drugstore (ratio 3:2)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g51_interior_drugstore.png` → Claude: `node Design/art/split.js Design/art/in/g51_interior_drugstore.png 96x64`
+
+### G52 Interior common (chat "Interior")
+
+Contents: 1 door mat `64x32` · 2 potted plant `32x32` · 3 round wall clock `32x32` · 4 wall window with curtains `64x32` · 5 small rubbish bin `32x32` · 6 waiting bench `64x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every piece: furniture seen in 3/4 top-down view (front face and a little of the top), light from the top left, standing on its own, all at the same scale.
+1. a door mat (ratio 2:1)
+2. a potted plant (ratio 1:1)
+3. a round wall clock (ratio 1:1)
+4. a wall window with curtains (ratio 2:1)
+5. a small rubbish bin (ratio 1:1)
+6. a waiting bench (ratio 2:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g52_interior_common.png` → Claude: `node Design/art/split.js Design/art/in/g52_interior_common.png 64x32,32x32,32x32,64x32,32x32,64x32`
+
+## Item icons (chat "Items", all 1×1 → `32x32`)
+
+### G53 Items 1 (chat "Items")
+
+Contents: 1 ball `32x32` · 2 bento box `32x32` · 3 bill envelope with a window `32x32` · 4 loaf of bread `32x32` · 5 cake box `32x32` · 6 cap `32x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every item: a single small object for an inventory icon, 3/4 top-down view, light from the top left, bold simple shape readable at 16x16, no hands.
+1. a ball (ratio 1:1)
+2. a bento box (ratio 1:1)
+3. a bill envelope with a window (ratio 1:1)
+4. a loaf of bread (ratio 1:1)
+5. a cake box (ratio 1:1)
+6. a cap (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g53_items_1.png` → Claude: `node Design/art/split.js Design/art/in/g53_items_1.png 32x32`
+
+### G54 Items 2 (chat "Items")
+
+Contents: 1 folded clean laundry `32x32` · 2 paper coffee cup `32x32` · 3 bag of dirty laundry `32x32` · 4 egg pack `32x32` · 5 fertilizer bag `32x32` · 6 flower bouquet `32x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every item: a single small object for an inventory icon, 3/4 top-down view, light from the top left, bold simple shape readable at 16x16, no hands.
+1. folded clean laundry (ratio 1:1)
+2. a paper coffee cup (ratio 1:1)
+3. a bag of dirty laundry (ratio 1:1)
+4. an egg pack (ratio 1:1)
+5. a fertilizer bag (ratio 1:1)
+6. a flower bouquet (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g54_items_2.png` → Claude: `node Design/art/split.js Design/art/in/g54_items_2.png 32x32`
+
+### G55 Items 3 (chat "Items")
+
+Contents: 1 glasses `32x32` · 2 letter `32x32` · 3 library book `32x32` · 4 wrapped meat pack `32x32` · 5 pharmacy paper bag `32x32` · 6 melon pan `32x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every item: a single small object for an inventory icon, 3/4 top-down view, light from the top left, bold simple shape readable at 16x16, no hands.
+1. glasses (ratio 1:1)
+2. a letter (ratio 1:1)
+3. a library book (ratio 1:1)
+4. a wrapped meat pack (ratio 1:1)
+5. a pharmacy paper bag (ratio 1:1)
+6. a melon pan (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g55_items_3.png` → Claude: `node Design/art/split.js Design/art/in/g55_items_3.png 32x32`
+
+### G56 Items 4 (chat "Items")
+
+Contents: 1 milk carton `32x32` · 2 yen notes `32x32` · 3 oranges in a net bag `32x32` · 4 parcel box with string `32x32` · 5 printed sheet `32x32` · 6 small shopping memo `32x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every item: a single small object for an inventory icon, 3/4 top-down view, light from the top left, bold simple shape readable at 16x16, no hands.
+1. a milk carton (ratio 1:1)
+2. yen notes (ratio 1:1)
+3. oranges in a net bag (ratio 1:1)
+4. a parcel box with string (ratio 1:1)
+5. a printed sheet (ratio 1:1)
+6. a small shopping memo (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g56_items_4.png` → Claude: `node Design/art/split.js Design/art/in/g56_items_4.png 32x32`
+
+### G57 Items 5 (chat "Items")
+
+Contents: 1 shuttlecock `32x32` · 2 kitchen sponge `32x32` · 3 train pass card `32x32` · 4 tied trash bag `32x32` · 5 USB stick `32x32` · 6 folded umbrella `32x32`
+
+```
+Next: a SHEET of 6 separate objects in a 3x2 grid, wide empty gaps between them (at least a quarter of an object), nothing touching or overlapping, each one whole and centred in its cell.
+Every item: a single small object for an inventory icon, 3/4 top-down view, light from the top left, bold simple shape readable at 16x16, no hands.
+1. a shuttlecock (ratio 1:1)
+2. a kitchen sponge (ratio 1:1)
+3. a train pass card (ratio 1:1)
+4. a tied trash bag (ratio 1:1)
+5. a USB stick (ratio 1:1)
+6. a folded umbrella (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g57_items_5.png` → Claude: `node Design/art/split.js Design/art/in/g57_items_5.png 32x32`
+
+### G58 Items 6 (chat "Items")
+
+Contents: 1 wallet `32x32`
+
+```
+Next: one object, centred, whole.
+Every item: a single small object for an inventory icon, 3/4 top-down view, light from the top left, bold simple shape readable at 16x16, no hands.
+1. a wallet (ratio 1:1)
+No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
+```
+Save as `Design/art/in/g58_items_6.png` → Claude: `node Design/art/split.js Design/art/in/g58_items_6.png 32x32`
+
+## UI
+
+UI mocks are whole screens, one per picture: section 12 of `gemini-prompts-ready.md` (11 prompts).
