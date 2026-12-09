@@ -55,6 +55,13 @@ Before each step the NPC checks the next half tile with a physics cast against s
 - `FamilyData` entries get `homeSpots` (points) and `wander` (on/off).
 - Chances and times (shop visit 30%, pause 10%, waits) are fields on the `WanderNetwork` component.
 
+## 6b. Built (2026-12-09)
+- Townspeople: `TownspeopleData.wander / area / speed` (all 5 on); family: `FamilyData.roam` (Mom, Grandmother, Dad).
+- Family roam picks random free points inside the room it starts in (straight-line circle cast), not fixed home
+  spots: no positions to maintain when rooms move. Sibling and Pet are not in `Family.asset` yet, so they stand still.
+- Errand hold: `AmbientPerson.HeldByErrand` = `QuestManager.IsCurrentTarget(npc id)` or `Follower.IsFollowing`.
+- Not built: walking back home after an escort (the NPC stays where the escort ended, as before).
+
 ## 7. Edge cases
 - Player standing in a door: the NPC waits there, then turns around after 3 s.
 - Rebuild Town while people are mid-walk: positions reset to their start points (no saved state).

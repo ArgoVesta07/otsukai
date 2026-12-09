@@ -80,6 +80,21 @@ public static class AmbientPeoplePlacer
         Debug.Log("Ambient people: " + placed + " placed under '" + rootName + "' from " + AssetPath + ".");
     }
 
+    /// <summary>Adds / updates the AmbientPerson on an NPC placed by another tool (townspeople, family), or removes
+    /// it when that NPC should not move by itself.</summary>
+    public static void SetMover(GameObject go, bool on, bool wander, bool roam, Rect area, float speed, string undoName)
+    {
+        AmbientPerson mover = go.GetComponent<AmbientPerson>();
+        if (!on) { if (mover != null) Undo.DestroyObjectImmediate(mover); return; }
+        if (mover == null) mover = Undo.AddComponent<AmbientPerson>(go);
+        Undo.RecordObject(mover, undoName);
+        mover.wander = wander;
+        mover.roam = roam;
+        mover.area = area;
+        mover.speed = speed;
+        mover.points = new[] { (Vector2)go.transform.position };
+    }
+
     static AmbientPeopleData CreateDefault()
     {
         AmbientPeopleData data = ScriptableObject.CreateInstance<AmbientPeopleData>();

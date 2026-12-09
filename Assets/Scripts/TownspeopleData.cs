@@ -34,6 +34,15 @@ public class Townsperson
     [Tooltip("Colour of the placeholder sprite (Visual) when no Sprite is set, so people can be told apart.")]
     public Color tint = Color.white;
 
+    [Tooltip("Walk around town on the wander network (AmbientPerson Wander), mostly inside Area. Stops while it is the target of an errand step.")]
+    public bool wander;
+
+    [Tooltip("Favourite area while wandering (world rect: x, y = bottom-left). Zero size = the whole town.")]
+    public Rect area;
+
+    [Tooltip("Walking speed while wandering, tiles per second (player: 5).")]
+    public float speed = 1.5f;
+
     [Tooltip("Small talk when there is nothing to do (speech bubble).")]
     [GameText] [TextArea(2, 4)] public string[] idleLines;
 }

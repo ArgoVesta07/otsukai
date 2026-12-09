@@ -58,7 +58,14 @@ warnings in the Console; click one to select the object). Check Town alone can b
   3. Test Runner: 4 new WanderGraph tests green.
   4. Play: people walk along streets and through the shotengai, sometimes vanish into a shop and come out again,
      stop in front of you, wait at a closed crossing (P → Train now). Evening: they walk to a door and disappear.
-  Part 2 (townspeople wander + stop when they are an errand target, family home spots) comes next.
+- **Wandering people, part 2** (new, 2026-12-09): the 5 townspeople wander in their favourite area, Mom / Grandmother /
+  Dad walk around inside the house; anyone stops while an errand step needs them (or walks along as a companion).
+  Pull, then:
+  1. Otsukai > Town > **Place Townspeople** and Otsukai > Town > **Place Family** (adds an AmbientPerson to them;
+     settings: Wander / Area / Speed in `Townspeople.asset`, Roam in `Family.asset`). Ctrl+S.
+  2. Play: Suzuki walks around the shotengai, Tanaka around the station...; take a request from one of them whose
+     step is "talk to X": X stops where it is until you arrive. At home Mom and the others move between spots in the
+     room and wait there. Take an escort errand (Dad / hospital): he follows you, no wandering.
 - **Ambient people** (new, 2026-12-09, `design/ambient-people-v1.md`): 15 walkers / standers + a cat, decor only.
   Pull (the cat sprite `Temp_Cat.png` is in), commit the new `.meta` files, then:
   1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv`.

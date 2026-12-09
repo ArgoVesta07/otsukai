@@ -4,7 +4,10 @@ using UnityEngine;
 // An ambient townsperson (design/ambient-people-v1.md, design/npc-wander-v1.md). Three ways to move:
 // - Wander on: random walk on the WanderNetwork, mostly inside its favourite Area, sometimes into a shop for a while;
 // - two or more Points: back and forth along them, resting at each end;
+// - Roam on: walks to random free spots inside its Area (or the room it is in) and waits there (family at home);
 // - one Point: stands still.
+// Errands win: while the NPC is the target of a running errand step, or walks along as a companion (Follower), it
+// does not move by itself.
 // Before each step it checks the half tile ahead for solid colliders (player, other people, crossing barriers,
 // road works): blocked = wait, and after a while turn around. Talking is the NPC component's speech bubble.
 // Showing / hiding by the clock is asked by AmbientSchedule on the parent (EnterTown / LeaveTown).
@@ -22,6 +25,10 @@ public class AmbientPerson : MonoBehaviour
     public bool wander;
     [Tooltip("Favourite area (world rect) while wandering; zero size = the whole town.")]
     public Rect area;
+    [Tooltip("Walk between random free spots inside Area (zero size = the room it starts in) and wait there.")]
+    public bool roam;
+    [Tooltip("Seconds of rest at each roam spot (random between x and y).")]
+    public Vector2 roamWait = new Vector2(5f, 15f);
     [Tooltip("How far ahead (tiles) it looks for something in the way, and how wide.")]
     public float lookAhead = 0.5f, lookRadius = 0.3f;
 
@@ -32,32 +39,62 @@ public class AmbientPerson : MonoBehaviour
 
     int target = 1, dir = 1;                 // route
     int cur = -1, prev = -1, next = -1;      // wander
+    Vector2 roamGoal; bool hasRoamGoal; RoomArea homeRoom;   // roam
+    NPC npc; Follower follower;
     List<int> exitPath;
     float waitLeft, shopLeft, blockedFor;
     bool hiddenInShop;
     System.Random rnd;
     readonly Collider2D[] hits = new Collider2D[8];
+    readonly RaycastHit2D[] castHits = new RaycastHit2D[8];
 
     WanderNetwork Net => WanderNetwork.Instance;
     bool Wandering => wander && Net != null && Net.Count > 0;
 
-    void Awake() { rnd = new System.Random(Random.Range(0, int.MaxValue)); }   // own seed per person
+    void Awake()
+    {
+        rnd = new System.Random(Random.Range(0, int.MaxValue));   // own seed per person
+        npc = GetComponent<NPC>();
+        follower = GetComponent<Follower>();
+    }
 
     void Start()
     {
         if (Wandering && cur < 0) StartAt(Net.Nearest(transform.position));
+        if (roam) { homeRoom = RoomArea.At(transform.position); waitLeft = Rand(roamWait); }
+    }
+
+    /// <summary>True while a running errand needs this NPC where it is (step target, or walking along).</summary>
+    public bool HeldByErrand
+    {
+        get
+        {
+            if (follower != null && follower.IsFollowing) return true;
+            QuestManager quest = QuestManager.Instance;
+            return quest != null && npc != null && quest.IsCurrentTarget(npc.targetId);
+        }
     }
 
     void Update()
     {
         float dt = Time.deltaTime;
+        if (HeldByErrand)
+        {
+            if (hiddenInShop) { shopLeft = 0f; SetVisible(true); }   // come out of the shop at once
+            return;
+        }
         if (shopLeft > 0f) { shopLeft -= dt; if (shopLeft <= 0f) SetVisible(true); return; }
         if (waitLeft > 0f) { waitLeft -= dt; return; }
         if (holdStill || InteractionState.IsInteracting) return;
 
         Vector2 pos = transform.position;
         Vector2 goal;
-        if (Wandering) { if (next < 0) return; goal = Net.points[next]; }
+        if (roam)
+        {
+            if (!hasRoamGoal && !PickRoamGoal(pos)) { waitLeft = Rand(roamWait); return; }
+            goal = roamGoal;
+        }
+        else if (Wandering) { if (next < 0) return; goal = Net.points[next]; }
         else if (points != null && points.Length >= 2) goal = points[target];
         else return;
 
@@ -65,11 +102,17 @@ public class AmbientPerson : MonoBehaviour
         {
             blockedFor += dt;
             float limit = Net != null ? Net.blockedTurnSeconds : 3f;
-            if (blockedFor >= limit) { blockedFor = 0f; TurnAround(); }
+            if (blockedFor >= limit) { blockedFor = 0f; if (roam) hasRoamGoal = false; else TurnAround(); }
             return;
         }
         blockedFor = 0f;
 
+        if (roam)
+        {
+            transform.position = Vector2.MoveTowards(pos, goal, speed * dt);
+            if (((Vector2)transform.position - goal).sqrMagnitude < 0.0001f) { hasRoamGoal = false; waitLeft = Rand(roamWait); }
+            return;
+        }
         if (!Wandering)
         {
             bool turned;
@@ -99,6 +142,7 @@ public class AmbientPerson : MonoBehaviour
     /// <summary>Called when its hours end: wanderers walk to the nearest door and disappear there.</summary>
     public void LeaveTown()
     {
+        if (HeldByErrand) return;   // the schedule asks again next check
         if (!Wandering || hiddenInShop || next < 0) { gameObject.SetActive(false); return; }
         Leaving = true;
         exitPath = Net.IsDoor(next) ? new List<int>()
@@ -157,6 +201,37 @@ public class AmbientPerson : MonoBehaviour
         if (points == null || points.Length < 2) return;
         dir = -dir;
         target = Mathf.Clamp(target + dir, 0, points.Length - 1);
+    }
+
+    // ---- roaming
+
+    // A random point inside the area / home room that can be reached in a straight line. False = none found.
+    // shortcut: brought outside its home room (escort), it stands still there; add a walk home if that looks odd.
+    bool PickRoamGoal(Vector2 pos)
+    {
+        Rect box;
+        if (area.width > 0f && area.height > 0f) box = area;
+        else if (homeRoom != null && homeRoom.Contains(pos)) box = new Rect(homeRoom.Center - homeRoom.size / 2f + Vector2.one, homeRoom.size - 2f * Vector2.one);
+        else return false;
+        if (!box.Contains(pos)) return false;
+
+        for (int tries = 0; tries < 8; tries++)
+        {
+            Vector2 p = new Vector2(box.x + (float)rnd.NextDouble() * box.width, box.y + (float)rnd.NextDouble() * box.height);
+            Vector2 d = p - pos;
+            if (d.magnitude < 1f || !ClearLine(pos, d)) continue;
+            roamGoal = p; hasRoamGoal = true;
+            return true;
+        }
+        return false;
+    }
+
+    bool ClearLine(Vector2 from, Vector2 delta)
+    {
+        int n = Physics2D.CircleCast(from, lookRadius, delta.normalized, ContactFilter2D.noFilter, castHits, delta.magnitude + lookRadius);
+        for (int i = 0; i < n; i++)
+            if (!castHits[i].collider.isTrigger && !castHits[i].collider.transform.IsChildOf(transform)) return false;
+        return true;
     }
 
     // ---- helpers

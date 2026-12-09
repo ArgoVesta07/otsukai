@@ -34,6 +34,9 @@ public class FamilyMember
     [Tooltip("Sprite for the Visual. Empty = Assets/Art/TempSprites/Temp_NPC_<Id>.png if it exists.")]
     public Sprite sprite;
 
+    [Tooltip("Walk between random free spots in the room it is in, resting a while at each (AmbientPerson Roam). Stops while an errand needs it.")]
+    public bool roam;
+
     [Tooltip("Small talk by time of day (classic and challenge, when there is nothing to do).")]
     public PhaseLines[] smallTalk;
 }
