@@ -89,7 +89,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 ### Editor tools (menu Otsukai)
 | Menu | What it does |
 |---|---|
-| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Dropped Money → Build Interiors → Townspeople → Railway → Trees → Wander Network → Ambient People → Apply Temp Sprites), one Undo step, then Check Town |
+| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Dropped Money → Build Interiors → Townspeople → Railway → Trees → Wander Network → Ambient People → Apply Temp Sprites → Apply Item Icons), one Undo step, then Check Town |
 | Town > Place Wander Network | `Wander Network`: street graph for wandering NPCs from `Town_Map_v2_wander.csv` (behaviour chances on the component) |
 | Town > Place Ambient People | `Ambient People`: decor walkers / standers + cat from `Assets/Data/AmbientPeople.asset` (made once with defaults), hidden outside their hours |
 | Town > Place Trees | `Town Trees`: sakura, picnic sheets and the castle hill forest from `Town_Map_v2_trees.csv` (Temp sprites, no colliders) |
@@ -107,6 +107,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
 | Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
 | Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain |
+| Tools > Apply Item Icons | `Assets/Art/Items/Item_<Item Id>.png` onto every ItemData icon; found items (request reward at a town spot, e.g. ball in the tree) as a `GroundItem` child shown only while needed |
 | Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
 | Town > Place Road Works | `Incident_RoadWorks` barriers from `Town_Map_v2_roadworks.csv` (one random spot per incident), fixes the Challenge incident pool |
