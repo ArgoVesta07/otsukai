@@ -34,6 +34,12 @@ public class IncidentData : ScriptableObject
     [Tooltip("Seconds the player waits in line at a queued counter.")]
     public float queueSeconds = 6f;
 
+    [Tooltip("Shop (building Target Id, e.g. \"Supermarket\") whose shelves run out of the items below while active.")]
+    public string soldOutShopId = "";
+
+    [Tooltip("Item ids sold out at that shop (e.g. \"Egg\"). Another shop with the item still sells it.")]
+    public string[] soldOutItemIds;
+
     [Header("Messages (pop-up, empty = none)")]
     [GameText] public string startMessage = "Something happened!";
     [GameText] public string endMessage = "";
@@ -60,6 +66,13 @@ public class IncidentData : ScriptableObject
     {
         return !string.IsNullOrEmpty(targetId) && queueTargetIds != null &&
                System.Array.IndexOf(queueTargetIds, targetId) >= 0 ? Mathf.Max(0f, queueSeconds) : 0f;
+    }
+
+    /// <summary>True if this incident empties the shelves of this item at this shop.</summary>
+    public bool IsSoldOut(string shopId, string itemId)
+    {
+        return !string.IsNullOrEmpty(shopId) && shopId == soldOutShopId && !string.IsNullOrEmpty(itemId) &&
+               soldOutItemIds != null && System.Array.IndexOf(soldOutItemIds, itemId) >= 0;
     }
 
     /// <summary>True if any step of the errand goes to a target this incident closes.</summary>

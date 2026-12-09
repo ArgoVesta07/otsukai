@@ -52,6 +52,18 @@ public class IncidentManagerTests
     }
 
     [Test]
+    public void IsSoldOut_ListedShopAndItem_OnlyThere()
+    {
+        road.soldOutShopId = "Supermarket";
+        road.soldOutItemIds = new[] { "Egg" };
+        IncidentManager.Begin(road, false);
+
+        Assert.IsTrue(IncidentManager.IsSoldOut("Supermarket", "Egg"));
+        Assert.IsFalse(IncidentManager.IsSoldOut("Konbini", "Egg"));
+        Assert.IsFalse(IncidentManager.IsSoldOut("Supermarket", "Milk"));
+    }
+
+    [Test]
     public void QueueSeconds_NothingActive_Zero()
     {
         Assert.AreEqual(0f, IncidentManager.QueueSeconds("Konbini"));

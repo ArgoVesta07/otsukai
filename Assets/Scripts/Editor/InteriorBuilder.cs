@@ -161,11 +161,16 @@ public static class InteriorBuilder
             AddBox(walls, new Vector2(w / 2f + 0.5f, -1f + (h + 4) / 2f), new Vector2(1, h + 4));
 
             List<Piece> pieces = Layout(r.template, w, h, out Vector2 spot);
+            int shelf = 0;
             foreach (Piece piece in pieces)
             {
                 if (!items.TryGetValue(piece.key, out Item item)) continue;
                 Furniture(room.transform, piece, item);
+                if (piece.key == "Shelf" && r.shelfItems != null && shelf < r.shelfItems.Length)
+                    ShelfItem(room.transform, piece, r.shelfItems[shelf++], r.buildingId);
             }
+            if (r.shelfItems != null && shelf < r.shelfItems.Length)
+                Debug.LogWarning("Interiors: " + r.buildingId + " has " + r.shelfItems.Length + " shelf items but only " + shelf + " shelves.");
 
             // Errand spot in front of the counter: the building's errand steps happen here
             GameObject spotGo = Child(room.transform, "Counter Spot", room.transform.position + (Vector3)spot);
@@ -236,6 +241,19 @@ public static class InteriorBuilder
             return true;
         }
         return false;
+    }
+
+    // Stand in front of the shelf and press E to take the item (shopping lists)
+    static void ShelfItem(Transform room, Piece piece, string itemId, string shopId)
+    {
+        if (string.IsNullOrEmpty(itemId)) return;
+        GameObject go = Child(room, "Shelf " + itemId, room.position + new Vector3(piece.x, piece.y - 0.5f, 0f));
+        BoxCollider2D trig = go.AddComponent<BoxCollider2D>();
+        trig.isTrigger = true;
+        trig.size = new Vector2(2f, 1f);
+        ShopItem shop = go.AddComponent<ShopItem>();
+        shop.itemId = itemId;
+        shop.shopId = shopId;
     }
 
     static void Furniture(Transform room, Piece piece, Item item)

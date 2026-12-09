@@ -55,6 +55,16 @@ public static class IncidentManager
         return seconds;
     }
 
+    /// <summary>True while an active incident has emptied this shop's shelves of this item.</summary>
+    public static bool IsSoldOut(string shopId, string itemId)
+    {
+        foreach (IncidentData data in active.Values)
+        {
+            if (data != null && data.IsSoldOut(shopId, itemId)) return true;
+        }
+        return false;
+    }
+
     /// <summary>True while an active incident closes a place this errand goes to.</summary>
     public static bool Blocks(ErrandData errand)
     {

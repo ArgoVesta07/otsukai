@@ -18,15 +18,17 @@ MonoBehaviour:
   steps:
   - note: get eggs
     shortText: Buy eggs
-    detailText: Buy eggs at the supermarket.
-    targetId: EggShelf
+    detailText: Buy eggs at the supermarket or the konbini.
+    targetId: 
     navTargetId: Supermarket
     requiredItem: 
     requiredAmount: 1
     consumeRequiredItem: 0
-    rewardItem: Egg
+    rewardItem: 
     rewardAmount: 1
-    shoppingList: []
+    shoppingList:
+    - itemId: Egg
+      amount: 1
     requiredItems: []
   - note: give eggs
     shortText: Bring eggs to {giver}

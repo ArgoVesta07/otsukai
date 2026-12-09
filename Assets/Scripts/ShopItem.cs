@@ -22,6 +22,13 @@ public class ShopItem : MonoBehaviour
     [Tooltip("Shown when no list needs the item (e.g. \"Eggs\"). Empty = nothing.")]
     [GameText] public string idleLabel = "";
 
+    [Tooltip("Shop this shelf belongs to (building Target Id, e.g. \"Konbini\"), for sold-out incidents. " +
+             "Empty = the room it stands in (from the room's exit door).")]
+    public string shopId = "";
+
+    [Tooltip("Shown instead of the [E] prompt while a sold-out incident empties this shelf. {0} = item name")]
+    [GameText] public string soldOutFormat = "{0}: sold out";
+
     bool playerNear;
     string shownText;
     bool shownAsLabel;
@@ -66,11 +73,14 @@ public class ShopItem : MonoBehaviour
         bool busy = InteractionState.IsInteracting;
         bool needed = Needed;
 
+        bool soldOut = needed && IncidentManager.IsSoldOut(ShopId, itemId);
+
         if (busy) SetPrompt(null, false);
+        else if (soldOut) SetPrompt(Loc.F(soldOutFormat, ItemName()), true);
         else if (needed) SetPrompt(Loc.F(promptFormat, ItemName()), false);
         else SetPrompt(idleLabel, true);
 
-        if (busy || !needed) return;
+        if (busy || !needed || soldOut) return;
 
         var k = Keyboard.current;
         if (k == null || !k.eKey.wasPressedThisFrame || !InteractionState.TryUseInteract()) return;
@@ -79,6 +89,21 @@ public class ShopItem : MonoBehaviour
         if (quest == null || quest.Inventory == null) return;
 
         quest.Inventory.AddItem(itemId, amountPerTake);
+    }
+
+    // "Supermarket/Out" on the room's exit door -> "Supermarket"
+    string ShopId
+    {
+        get
+        {
+            if (!string.IsNullOrEmpty(shopId)) return shopId;
+            RoomArea room = RoomArea.At(transform.position);
+            Door exit = room != null && room.Exit != null ? room.Exit.GetComponent<Door>() : null;
+            if (exit == null || string.IsNullOrEmpty(exit.spawnAtTarget)) return "";
+            int slash = exit.spawnAtTarget.IndexOf('/');
+            shopId = slash > 0 ? exit.spawnAtTarget.Substring(0, slash) : exit.spawnAtTarget;
+            return shopId;
+        }
     }
 
     string ItemName()

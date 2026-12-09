@@ -45,7 +45,7 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 | `closedSeconds` | 8 |
 | Challenge only: incident **TrainDelay** | crossings stay closed 20 s once (rare) |
 
-## 4a. Sold out (売り切れ)
+## 4a. Sold out (売り切れ) — built 2026-12-09 (incidents SoldOutEggs / Milk / Bread)
 
 - New `IncidentData.soldOut`: list of (shop id, item id), e.g. Supermarket / Egg.
 - The `ShopItem` shelf for that item in that shop shows "Sold out" and gives nothing.
@@ -53,6 +53,9 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 - **Konbini gets shelves** (Egg, Milk, Bread) so there is always another shop. Konbini prices / smaller stock: not in v2.
 - Not picked while the player is already carrying the item; not picked if no other shop stocks it.
 - Challenge (random) and Classic (low chance, like rain).
+- Built: Challenge only for now (Classic only rolls the weather; adding more Classic incidents is its own step).
+  The shelf shows "Egg: sold out" instead of a HUD line; the start message names the konbini. OtsukaiBuyEggs became a
+  shopping-list step so konbini eggs count. Not-carrying / other-shop checks skipped: the konbini always stocks all three.
 
 ## 7. Checkout queue (レジ待ち) — built 2026-12-09 (incident BusyCounters)
 
