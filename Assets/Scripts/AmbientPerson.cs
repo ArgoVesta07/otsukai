@@ -41,7 +41,7 @@ public class AmbientPerson : MonoBehaviour
     WanderNetwork Net => WanderNetwork.Instance;
     bool Wandering => wander && Net != null && Net.Count > 0;
 
-    void Awake() { rnd = new System.Random(GetInstanceID()); }
+    void Awake() { rnd = new System.Random(Random.Range(0, int.MaxValue)); }   // own seed per person
 
     void Start()
     {
