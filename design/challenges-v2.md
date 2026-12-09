@@ -87,13 +87,14 @@ Builds on `design/incidents-v1.md` (`IncidentData`, `IncidentManager`, `Incident
 - They stop at a closed level crossing like everyone else.
 - Challenge only.
 
-## 11. Dropped money (財布を落とした / お金を落とした)
+## 11. Dropped money (財布を落とした / お金を落とした) — built 2026-12-09 (incident DroppedMoney)
 
 - Only while the player carries **Money** (from the ATM step of an errand such as BuyFertilizer).
 - The Money item disappears and lands **somewhere on the path the player just walked** (20–40 tiles back,
   on walkable ground), as a search spot: no arrow, the HUD says "You dropped the money somewhere on the way…".
 - Picking it up gives the Money back. Not picked inside rooms, not more than once per errand.
 - Challenge + Classic (low chance).
+- Built: Challenge only for now (same reason as sold out). Picked up by walking over it (no E).
 
 ## Questions for Oput (all answered "OK" on 2026-12-08)
 

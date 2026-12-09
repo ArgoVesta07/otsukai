@@ -195,10 +195,18 @@ const DATA = {
    ]
   },
   {
+   "name": "Other",
+   "color": "#999999",
+   "scripts": [
+    "DroppedMoney"
+   ]
+  },
+  {
    "name": "Editor tools (Otsukai menu)",
    "color": "#8c8c5a",
    "scripts": [
     "BuildingSpriteImporter",
+    "DroppedMoneyPlacer",
     "FamilyPlacer",
     "FloorFitter",
     "GameTextCollector",
@@ -264,6 +272,23 @@ const DATA = {
     "NPC"
    ]
   },
+  "DroppedMoney": {
+   "desc": "Incident \"Dropped money\": while it is active and the player carries Money in town, the money falls out of the",
+   "path": "Assets/Scripts/DroppedMoney.cs",
+   "uses": [
+    "FollowTrail",
+    "IncidentManager",
+    "InventoryManager",
+    "Loc",
+    "PlayerMovement",
+    "QuestManager",
+    "RoomArea",
+    "Toast"
+   ],
+   "usedBy": [
+    "DroppedMoneyPlacer"
+   ]
+  },
   "ItemData": {
    "desc": "One item type (egg, coins, shopping list, ...), made as an asset:",
    "path": "Assets/Scripts/ItemData.cs",
@@ -286,7 +311,9 @@ const DATA = {
     "ClassicManager",
     "DialogBox",
     "Door",
+    "DroppedMoney",
     "ErrandOfferPanel",
+    "ErrandSpot",
     "GameHud",
     "GameTextCollector",
     "IncidentManager",
@@ -396,14 +423,18 @@ const DATA = {
    "desc": "A shelf or counter where the player takes an item for a shopping list (eggs, milk, bread, ...).",
    "path": "Assets/Scripts/ShopItem.cs",
    "uses": [
+    "Door",
+    "IncidentManager",
     "InteractionPrompt",
     "InteractionState",
     "ItemData",
     "Loc",
     "PlayerMovement",
-    "QuestManager"
+    "QuestManager",
+    "RoomArea"
    ],
    "usedBy": [
+    "InteriorBuilder",
     "RoomRestyler",
     "UmbrellaStandPlacer"
    ]
@@ -412,8 +443,10 @@ const DATA = {
    "desc": "A place the player can interact with to complete an errand step (shelf, mailbox, counter, ...).",
    "path": "Assets/Scripts/ErrandSpot.cs",
    "uses": [
+    "IncidentManager",
     "InteractionPrompt",
     "InteractionState",
+    "Loc",
     "PlayerMovement",
     "QuestManager",
     "SpeechBubble"
@@ -545,6 +578,7 @@ const DATA = {
     "Bed",
     "ChallengeManager",
     "Door",
+    "DroppedMoney",
     "ErrandSpot",
     "Follower",
     "GameHud",
@@ -627,6 +661,7 @@ const DATA = {
     "ChallengeManager",
     "ClassicManager",
     "DebugPanel",
+    "DroppedMoney",
     "ErrandSpot",
     "Follower",
     "GameHud",
@@ -743,11 +778,14 @@ const DATA = {
     "ClassicManager",
     "DebugPanel",
     "Door",
+    "DroppedMoney",
+    "ErrandSpot",
     "GameHud",
     "GameSession",
     "IncidentEffects",
     "IncidentTarget",
     "QuestManager",
+    "ShopItem",
     "StaticReset",
     "TimeManager"
    ]
@@ -856,6 +894,7 @@ const DATA = {
    ],
    "usedBy": [
     "DebugPanel",
+    "DroppedMoney",
     "InventoryUI",
     "LibraryFiller",
     "QuestManager"
@@ -901,6 +940,7 @@ const DATA = {
     "ClassicManager",
     "DebugPanel",
     "Door",
+    "DroppedMoney",
     "IncidentManager",
     "LooseDog",
     "ModeSelectUI",
@@ -964,12 +1004,14 @@ const DATA = {
    ],
    "usedBy": [
     "ChallengeManager",
+    "DroppedMoney",
     "GameHud",
     "InteriorBuilder",
     "NavTarget",
     "SaveSystem",
     "SceneRoomMover",
     "SceneTransition",
+    "ShopItem",
     "TownChecker"
    ]
   },
@@ -1063,6 +1105,7 @@ const DATA = {
    "path": "Assets/Scripts/FollowTrail.cs",
    "uses": [],
    "usedBy": [
+    "DroppedMoney",
     "Follower"
    ]
   },
@@ -1132,6 +1175,7 @@ const DATA = {
     "InteriorBuilder",
     "RoomArea",
     "SceneRoomMover",
+    "ShopItem",
     "TownLayoutImporter",
     "UmbrellaStandPlacer"
    ]
@@ -1297,7 +1341,8 @@ const DATA = {
     "ErrandSpot",
     "InteriorPlan",
     "NavTarget",
-    "RoomArea"
+    "RoomArea",
+    "ShopItem"
    ],
    "usedBy": [
     "RoomRestyler",
@@ -1371,6 +1416,14 @@ const DATA = {
     "NavTarget",
     "NpcRegistry",
     "TempSprites"
+   ],
+   "usedBy": []
+  },
+  "DroppedMoneyPlacer": {
+   "desc": "Otsukai > Town > Place Dropped Money: the \"Incident_DroppedMoney\" object (DroppedMoney + a hidden \"Money On Road\"",
+   "path": "Assets/Scripts/Editor/DroppedMoneyPlacer.cs",
+   "uses": [
+    "DroppedMoney"
    ],
    "usedBy": []
   },

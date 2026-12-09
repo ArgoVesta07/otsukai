@@ -4,6 +4,17 @@ using UnityEngine;
 public class FollowTrailTests
 {
     [Test]
+    public void Back_CountsFromNewest_FalseWhenTooShort()
+    {
+        var trail = new FollowTrail(1f, 10);
+        for (int x = 0; x < 5; x++) trail.Record(new Vector2(x, 0f));
+
+        Assert.IsTrue(trail.Back(3, out Vector2 p));
+        Assert.AreEqual(new Vector2(1f, 0f), p);
+        Assert.IsFalse(trail.Back(5, out _));
+    }
+
+    [Test]
     public void Record_CloserThanSpacing_Skipped()
     {
         var trail = new FollowTrail(1f, 10);

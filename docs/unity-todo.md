@@ -68,6 +68,11 @@ warnings in the Console; click one to select the object). Check Town alone can b
      then **Fill Incident Pool**. Ctrl+S.
   4. Test Runner: 47 green. Play in Challenge: DebugPanel → SoldOutEgg on, take the eggs otsukai (Mom): the
      supermarket egg shelf says "Egg: sold out", the konbini egg shelf gives eggs, the step finishes.
+- Dropped money, incident **DroppedMoney** (new, 2026-12-09), after Oput approves the envelope sprite:
+  Pull, commit the new `.meta` files, Import CSV → `Design/localization/DroppedMoney_v1_ja.csv`,
+  Otsukai > Town > **Place Dropped Money**, then **Fill Incident Pool**, Ctrl+S. Test Runner: 48 green.
+  Play in Challenge: DebugPanel → DroppedMoney on, take WithdrawCash (ATM gives Money), walk ~40 tiles:
+  "You dropped the money..." and the Money leaves the bag; walk back along the way, step on the envelope: money back.
 - Temple spot errands.
 - Challenge deadlines: retuned to the v3 distances (2026-12-09, `Design/town-v2/deadlines.py`); nothing to do in Unity.
 - Bell sound, TrainDelay incident (Challenge).

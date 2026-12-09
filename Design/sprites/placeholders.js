@@ -115,6 +115,16 @@ function umbrellaStand() {
   return finish(b);
 }
 
+// Dropped money (incident DroppedMoney): a brown paper envelope with a red yen mark, lying on the road. 1 x 1 tile
+function droppedMoney() {
+  const b = new P.Buf(T, T), paper = ramp(3, 35, 0.45, [0.45, 0.72], 10), red = [200, 45, 45];
+  b.rect(2, 8, 14, 15, paper[1]); b.rect(2, 8, 14, 9, paper[2]); b.rect(2, 14, 14, 15, paper[0]);   // envelope
+  for (let i = 0; i < 6; i++) { b.pset(2 + i, 9 + (i >> 1), paper[0]); b.pset(13 - i, 9 + (i >> 1), paper[0]); } // flap
+  b.rect(7, 11, 10, 14, red); b.pset(7, 11, paper[1]); b.pset(9, 11, paper[1]);                     // yen mark
+  b.wall = 0;
+  return finish(b, paper[1], paper[0]);
+}
+
 // Townsperson, front view. 1 x 2 tiles. Feet at the bottom.
 // hair, top and bottom are ramps; extras draws role details on top.
 function person({ hair, top, bottom, hairStyle = "short", extras }) {
@@ -243,13 +253,22 @@ const PEOPLE = {
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
   fs.mkdirSync(out, { recursive: true });
   for (const [key, make] of Object.entries(ALL)) P.save(make(), path.join(out, "Temp_" + key + ".png"));
   console.log("exported", Object.keys(ALL).length, "placeholders to", out);
+} else if (require.main === module && process.argv[2] === "money") {
+  const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
+  const road = P.load(ph + "Tile_Road_1x1.png"), scene = new P.Buf(6 * T, 3 * T);
+  const put = (src, x, y) => { for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) { const c = src.px[j * src.w + i]; if (c >>> 24) scene.pset(x + i, y + j, c); } };
+  for (let ty = 0; ty < 3; ty++) for (let tx = 0; tx < 6; tx++) put(road, tx * T, ty * T);
+  put(droppedMoney(), 2 * T, T); put(ALL.Player(), 4 * T, T - T);
+  P.save(P.sheet([{ buf: droppedMoney(), label: "DroppedMoney", scale: 8 }, { buf: scene, label: "mock: on the road, player for scale", scale: 4 }], { cols: 2, gap: 10 }),
+         path.join(__dirname, "preview_money.png"));
+  console.log("money preview written");
 } else if (require.main === module && process.argv[2] === "hanami") {
   // Mock: riverside path with cherry trees, picnic sheets on the grass, the castle hill forest behind
   const ph = path.join(__dirname, "../../Assets/Art/Placeholders/Placeholders/");
