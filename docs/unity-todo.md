@@ -43,13 +43,19 @@ people, ambient people) is merged on `main`.
 - **Townspeople stop** while an errand step needs them; **family** walks between spots inside the house.
 - **Suzuki** "Find Suzuki's shopping list": **no** arrow on that step.
 
-## E. Road works near the player (new, 2026-12-10)
-1. Pull, commit the new `Temp_RoadWorker.png.meta` and `IncidentTargetTests.cs.meta`.
+## E. Obstacles on your way (new, 2026-12-10)
+1. Pull, commit the new `.meta` files (`Temp_RoadWorker.png`, `Temp_Pipe.png`, `PipeCarrier.cs`,
+   `PipeCarrierPlacer.cs`, `IncidentTargetTests.cs`; `PipeCarrier.asset.meta` is in the repo).
 2. Import CSV → `Design/localization/RoadWorks_v2_ja.csv`.
-3. Otsukai > Town > **Place Road Works** (Console: "11 spots"). Ctrl+S, commit + push.
-4. Test Runner: 3 new IncidentTarget tests green.
-5. Play Challenge, take an errand, walk toward it, P → RoadWorks on: the closure appears ahead of you on the way
-   (not next to you, not across town), with a road worker on each side; E on a worker: "Sorry, the road is closed...".
+3. Otsukai > Town > **Place Road Works** (Console: "20 spots") and Otsukai > Town > **Place Pipe Carrier**
+   (both also in Rebuild Town). Ctrl+S, commit + push.
+4. Test Runner: 6 new tests (IncidentTarget + Route) green.
+5. **Free mode** works now: P → Misc → "Incidents (debug, no timer)" → Start / End (in Challenge as before).
+6. **RoadWorks**: take an errand (P → Errands → Start), walk toward it, P → RoadWorks Start: the closure appears
+   8–20 tiles ahead **on your route** (where the arrow leads you), road worker on each side, E: "Sorry, the road...".
+7. **PipeCarrier**: P → PipeCarrier Start, walk: every 10 s two workers carry a long pipe across the street 5–9 tiles
+   ahead of you (on the route to the errand, else the way you are walking). The pipe blocks / pushes you while it
+   crosses. Settings on `Incident_PipeCarrier` (speed, length, every seconds, ahead tiles).
 
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).

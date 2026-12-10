@@ -344,10 +344,19 @@ const roadWorker = () => person({
                  b.rect(13, 16, 15, 23, [230, 60, 50]); b.rect(13, 16, 15, 17, [255, 170, 150]); },   // light baton
 });
 
+// Long pipe carried by two road workers (PipeCarrier incident): grey steel pipe, lit on top, dark end openings. 3 x 1 tiles
+function pipe() {
+  const b = new P.Buf(3 * T, T), steel = ramp(3, 210, 0.08, [0.35, 0.72]);
+  b.rect(1, 6, 3 * T - 1, 11, steel[1]); b.rect(1, 6, 3 * T - 1, 7, steel[2]); b.rect(1, 10, 3 * T - 1, 11, steel[0]);
+  b.rect(0, 6, 2, 11, [40, 40, 45]); b.rect(3 * T - 2, 6, 3 * T, 11, [40, 40, 45]);   // openings
+  b.wall = 0;
+  return finish(b);
+}
+
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker,
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe,
   Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {

@@ -257,6 +257,25 @@ def bfs_blocked(src, blocked):
             if n not in dist and n not in blocked and walkable(n): dist[n]=dist[c]+1; q.append(n)
     return dist
 doors = {door(b) for b in B}
+# v3 (2026-12-10): plus a closure every 5 tiles on every road where both sides are not walkable (walls, water, hedge),
+# so there is almost always one on the player's way (IncidentTarget picks the one ahead on the route to the errand).
+def road_works_ok(rect):
+    blocked = tiles(rect)
+    if any(kind_at.get(t) not in ("road","path","arcade") or t in doors for t in blocked): return False
+    reach = bfs_blocked(door(home), blocked)
+    return all(d in reach for d in doors)
+rail_rect = next(r for k,r,_ in ground if k == "rail")
+hand = [(x+w_/2, y+h_/2) for _,x,y,w_,h_ in ROAD_WORKS]
+for k,(x0,y0,w_,h_),_ in ground:
+    if k != "road": continue
+    along_x = w_ > h_
+    for i in range(3, (w_ if along_x else h_) - 3, 5):
+        rect = (x0+i, y0, 1, h_) if along_x else (x0, y0+i, w_, 1)
+        ends = [(x0+i, y0-1), (x0+i, y0+h_)] if along_x else [(x0-1, y0+i), (x0+w_, y0+i)]
+        cx, cy = rect[0]+rect[2]/2, rect[1]+rect[3]/2
+        near_rail = any(rail_rect[1]-1 <= t[1] <= rail_rect[1]+rail_rect[3] for t in tiles(rect))   # not on a level crossing
+        if near_rail or any(walkable(t) for t in ends) or any(abs(cx-hx)+abs(cy-hy) < 4 for hx,hy in hand): continue
+        if road_works_ok(rect): ROAD_WORKS.append(("Auto_%d_%d" % rect[:2],) + rect)
 for rid,x0,y0,w_,h_ in ROAD_WORKS:
     blocked = tiles((x0,y0,w_,h_))
     for t in blocked:
