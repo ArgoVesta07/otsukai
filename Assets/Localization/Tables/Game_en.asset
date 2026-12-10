@@ -1800,6 +1800,14 @@ MonoBehaviour:
     m_Localized: The pipe workers are done.
     m_Metadata:
       m_Items: []
+  - m_Id: 17623012747735040
+    m_Localized: Oh no! My oranges!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17623012756123648
+    m_Localized: Orange {0}/{1}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
