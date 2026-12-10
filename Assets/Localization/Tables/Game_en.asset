@@ -1960,6 +1960,18 @@ MonoBehaviour:
     m_Localized: Supermarket
     m_Metadata:
       m_Items: []
+  - m_Id: 17741538816913408
+    m_Localized: Time sale at the supermarket! Hurry before it sells out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17741538825302016
+    m_Localized: The supermarket sale is over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17741538825302017
+    m_Localized: '{0} sold out at the sale!'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
