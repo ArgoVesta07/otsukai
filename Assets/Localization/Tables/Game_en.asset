@@ -1892,6 +1892,26 @@ MonoBehaviour:
     m_Localized: Crows are after shopping bags!
     m_Metadata:
       m_Items: []
+  - m_Id: 17651688134635520
+    m_Localized: Fight! Fight! Oh!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218432
+    m_Localized: Sorry!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218433
+    m_Localized: Wow, so pretty! Let's take a picture!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218434
+    m_Localized: A baseball team is running through town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218435
+    m_Localized: A tour group is sightseeing in town.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

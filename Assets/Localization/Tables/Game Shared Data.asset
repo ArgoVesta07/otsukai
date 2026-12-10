@@ -1889,6 +1889,26 @@ MonoBehaviour:
     m_Key: Crows are after shopping bags!
     m_Metadata:
       m_Items: []
+  - m_Id: 17651688134635520
+    m_Key: Fight! Fight! Oh!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218432
+    m_Key: Sorry!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218433
+    m_Key: Wow, so pretty! Let's take a picture!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218434
+    m_Key: A baseball team is running through town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218435
+    m_Key: A tour group is sightseeing in town.
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
