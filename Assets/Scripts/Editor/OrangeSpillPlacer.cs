@@ -53,7 +53,7 @@ public static class OrangeSpillPlacer
         orange.AddComponent<SpriteRenderer>().sprite = orangeSprite;
         Rigidbody2D rb = orange.AddComponent<Rigidbody2D>();
         rb.gravityScale = 0f;
-        rb.linearDamping = 2.5f;   // rolls a few tiles, then stops
+        rb.linearDamping = 2.5f;   // OrangeSpill sets damping, spin and bounce when an orange is spawned
         rb.freezeRotation = true;
         orange.AddComponent<CircleCollider2D>().radius = 0.18f;
         CircleCollider2D pickup = orange.AddComponent<CircleCollider2D>();
