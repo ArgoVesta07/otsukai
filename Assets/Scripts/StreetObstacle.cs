@@ -4,8 +4,9 @@ using UnityEngine;
 // where the player walks), again every few seconds while its incident runs. One component, three kinds:
 // - Along:  moves along the street toward the player and past (bicycle: fast, knocks back; school group, mikoshi:
 //           slow and solid; lost tourist: Chase Player, holds the player with a question).
-// - Parked: stands on the street for Stay Seconds (truck backing up), solid.
+// - Parked: backs up toward the player for Reverse Tiles, stands for Stay Seconds, then drives off (truck), solid.
 // - Zone:   stands on the street for Stay Seconds; the player is slowed inside the body's trigger (uchimizu).
+// Everything appears and goes away outside the camera view, so nothing pops in or out on screen.
 // Made by Otsukai > Town > Place Street Obstacles.
 public class StreetObstacle : MonoBehaviour
 {
@@ -19,7 +20,7 @@ public class StreetObstacle : MonoBehaviour
     public Rigidbody2D body;
     [Tooltip("Sprites drawn facing right: flipped when it moves left.")]
     public SpriteRenderer[] faceRenderers;
-    [Tooltip("Turn the body 90 degrees on a north-south street (the truck lies across the street).")]
+    [Tooltip("Along / Zone: turn the body 90 degrees on a north-south street. Parked always lines up with the street.")]
     public bool turnOnVerticalStreet;
 
     [Header("When")]
@@ -37,6 +38,11 @@ public class StreetObstacle : MonoBehaviour
 
     [Header("Parked / Zone")]
     public float staySeconds = 10f;
+    [Tooltip("Parked: tiles it backs up before it stops (the cab points away from the player).")]
+    public float reverseTiles = 5f;
+    public float reverseSpeed = 1.2f;
+    [Tooltip("Parked: speed when it drives off after Stay Seconds.")]
+    public float driveOffSpeed = 3f;
     [Tooltip("Zone: player speed factor while inside the body's trigger.")]
     [Range(0f, 1f)] public float slowFactor = 0.5f;
 
@@ -53,7 +59,7 @@ public class StreetObstacle : MonoBehaviour
 
     float wait, stayLeft, holdEndsAt, nextTouchAt, travelled;
     Vector2 dir, lastPlayerPos, moveDir;
-    bool isOut, touched;
+    bool isOut, touched, bubblePending;
     PlayerMovement held;
     readonly RaycastHit2D[] hits = new RaycastHit2D[8];
 
@@ -78,10 +84,16 @@ public class StreetObstacle : MonoBehaviour
             return;
         }
 
-        if (kind != Kind.Along)
+        if (bubblePending && WanderNetwork.OnScreen(body.position, 0f))
+        {
+            bubblePending = false;
+            SpeechBubble.Show(body.transform, appearLines);
+        }
+
+        if (kind == Kind.Zone)
         {
             stayLeft -= Time.deltaTime;
-            if (stayLeft <= 0f) { Hide(); return; }
+            if (stayLeft <= 0f && !WanderNetwork.OnScreen(body.position, 2f)) { Hide(); return; }
         }
 
         if (kind == Kind.Zone)
@@ -100,7 +112,9 @@ public class StreetObstacle : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (!isOut || kind != Kind.Along || Time.time < holdEndsAt) return;
+        if (!isOut || Time.time < holdEndsAt) return;
+        if (kind == Kind.Parked) { MoveTruck(); return; }
+        if (kind != Kind.Along) return;
         PlayerMovement player = PlayerMovement.Current;
         if (chasePlayer && !touched && player != null)
         {
@@ -110,12 +124,30 @@ public class StreetObstacle : MonoBehaviour
         float step = speed * Time.fixedDeltaTime;
         body.MovePosition(body.position + dir * step);
         travelled += step;
-        if (travelled >= travelTiles) Hide();
+        // gone once it has travelled far enough and is out of view (or far too long)
+        if (travelled >= travelTiles && (!WanderNetwork.OnScreen(body.position, 2f) || travelled >= travelTiles + 40f)) Hide();
+    }
+
+    // Parked: reverse in, wait, drive off the way the cab points and vanish out of view
+    void MoveTruck()
+    {
+        float dt = Time.fixedDeltaTime;
+        if (travelled < reverseTiles)
+        {
+            body.MovePosition(body.position + dir * reverseSpeed * dt);
+            travelled += reverseSpeed * dt;
+        }
+        else if (stayLeft > 0f) stayLeft -= dt;
+        else
+        {
+            body.MovePosition(body.position - dir * driveOffSpeed * dt);
+            if (!WanderNetwork.OnScreen(body.position, 3f)) Hide();
+        }
     }
 
     bool TryAppear(Vector2 playerPos)
     {
-        if (!WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk)) return false;
+        if (!WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk, true)) return false;
         if (Vector2.Distance(at, playerPos) < 3f) return false;
 
         bool vertical = Mathf.Abs(walk.y) > Mathf.Abs(walk.x);
@@ -123,7 +155,9 @@ public class StreetObstacle : MonoBehaviour
         // Along: come toward the player along the street
         dir = Vector2.Dot(street, playerPos - at) >= 0f ? street : -street;
 
-        body.transform.rotation = Quaternion.Euler(0f, 0f, turnOnVerticalStreet && vertical ? 90f : 0f);
+        float angle = kind == Kind.Parked ? Vector2.SignedAngle(Vector2.up, -dir)   // cab ahead, backing up
+                                          : turnOnVerticalStreet && vertical ? 90f : 0f;
+        body.transform.rotation = Quaternion.Euler(0f, 0f, angle);
         body.position = at;
         body.transform.position = at;
         body.gameObject.SetActive(true);
@@ -133,7 +167,7 @@ public class StreetObstacle : MonoBehaviour
         touched = false;
         travelled = 0f;
         stayLeft = staySeconds;
-        if (appearLines != null && appearLines.Length > 0) SpeechBubble.Show(body.transform, appearLines);
+        bubblePending = appearLines != null && appearLines.Length > 0;   // said once it comes into view
         return true;
     }
 

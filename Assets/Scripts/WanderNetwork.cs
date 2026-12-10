@@ -80,18 +80,50 @@ public class WanderNetwork : MonoBehaviour
     /// <summary>A street point the given distance ahead of the player: along the route to the tracked errand, else
     /// in the direction the player walks (moveDir, zero = none). Snapped to the nearest network point (street centre).
     /// False when the player is inside a room or there is no direction.</summary>
-    public static bool PointAheadOfPlayer(float ahead, Vector2 moveDir, out Vector2 at, out Vector2 walk)
+    /// <summary>offScreen: moves further ahead (up to 12 more tiles) until the point is outside the camera, false if
+    /// it never is. Never a point within crossingClearance tiles of a level crossing.</summary>
+    public static bool PointAheadOfPlayer(float ahead, Vector2 moveDir, out Vector2 at, out Vector2 walk, bool offScreen = false)
     {
         at = walk = Vector2.zero;
         PlayerMovement player = PlayerMovement.Current;
         if (player == null || RoomArea.At(player.transform.position) != null) return false;
         Vector2 p = player.transform.position;
         List<Vector2> route = RouteAheadOfPlayer();
-        if (route != null) at = WanderGraph.PointAlong(route, ahead, out walk);
-        else if (moveDir != Vector2.zero) { walk = moveDir; at = p + moveDir * ahead; }
-        else return false;
-        if (Instance != null && Instance.Count > 0) at = Instance.points[Instance.Nearest(at)];
-        return true;
+        if (route == null && moveDir == Vector2.zero) return false;
+        LevelCrossing[] crossings = FindObjectsByType<LevelCrossing>(FindObjectsSortMode.None);
+        for (float a = ahead; a <= ahead + 12f; a += 2f)
+        {
+            if (route != null) at = WanderGraph.PointAlong(route, a, out walk);
+            else { walk = moveDir; at = p + moveDir * a; }
+            if (Instance != null && Instance.Count > 0)
+            {
+                int i = Instance.Nearest(at, n => !NearCrossing(Instance.points[n], crossings));
+                if (i < 0) return false;
+                at = Instance.points[i];
+            }
+            else if (NearCrossing(at, crossings)) continue;
+            if (!offScreen || !OnScreen(at, 3f)) return true;
+        }
+        return false;
+    }
+
+    const float crossingClearance = 5f;
+
+    static bool NearCrossing(Vector2 p, LevelCrossing[] crossings)
+    {
+        foreach (LevelCrossing c in crossings)
+            if (c != null && Vector2.Distance(p, c.transform.position) < crossingClearance) return true;
+        return false;
+    }
+
+    /// <summary>True if p is inside the main camera's view grown by margin tiles on every side.</summary>
+    public static bool OnScreen(Vector2 p, float margin)
+    {
+        Camera cam = Camera.main;
+        if (cam == null) return false;
+        float h = cam.orthographicSize + margin, w = cam.orthographicSize * cam.aspect + margin;
+        Vector2 c = cam.transform.position;
+        return Mathf.Abs(p.x - c.x) <= w && Mathf.Abs(p.y - c.y) <= h;
     }
 }
 

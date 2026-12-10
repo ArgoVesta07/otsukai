@@ -50,7 +50,7 @@ public class OrangeSpill : MonoBehaviour
     [GameText] public string[] thanksLines = { "Thank you so much!" };
     [GameText] public string giveText = "[E] Give the oranges";
 
-    enum State { Waiting, Walking, Spilled, Done }
+    enum State { Waiting, Walking, Spilled, Leaving, Done }
     State state;
     readonly List<Pickup> rolling = new List<Pickup>();
     bool promptShown;
@@ -58,7 +58,7 @@ public class OrangeSpill : MonoBehaviour
     Vector2 lastPlayerPos, moveDir, walkDir;
     PhysicsMaterial2D bounce;
 
-    void OnDisable() => ResetAll();
+    void OnDisable() => ResetAll(true);
 
     void Update()
     {
@@ -68,12 +68,13 @@ public class OrangeSpill : MonoBehaviour
         if ((p - lastPlayerPos).sqrMagnitude > 0.0001f) moveDir = (p - lastPlayerPos).normalized;
         lastPlayerPos = p;
 
-        if (!IncidentManager.IsActive(incidentId)) { if (state != State.Waiting) ResetAll(); return; }
+        if (state == State.Leaving) { WalkAway(p); return; }
+        if (!IncidentManager.IsActive(incidentId)) { if (state != State.Waiting) ResetAll(false); return; }
 
         switch (state)
         {
             case State.Waiting:
-                if (WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk) && Vector2.Distance(at, p) > dropDistance + 2f)
+                if (WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk, true) && Vector2.Distance(at, p) > dropDistance + 2f)
                 {
                     walkDir = walk;
                     shopper.position = at;
@@ -158,15 +159,27 @@ public class OrangeSpill : MonoBehaviour
         carried = 0;
         bool all = returned >= total;
         SpeechBubble.Show(shopper, thanksLines, 2.5f, all ? (System.Action)Leave : null);
-        if (all) state = State.Done;
+        if (all) state = State.Done;   // Leave (after the thanks) walks her away
     }
 
     void Leave()
     {
-        if (shopper != null) shopper.gameObject.SetActive(false);
+        if (shopper != null && shopper.gameObject.activeSelf) state = State.Leaving;
     }
 
-    void ResetAll()
+    // Walks away from the player and is hidden only once out of view; then waits for the next start of the incident
+    void WalkAway(Vector2 playerPos)
+    {
+        Vector2 away = (Vector2)shopper.position - playerPos;
+        if (away.sqrMagnitude < 0.01f) away = -walkDir;
+        shopper.position = (Vector2)shopper.position + away.normalized * walkSpeed * Time.deltaTime;
+        if (WanderNetwork.OnScreen(shopper.position, 1f)) return;
+        shopper.gameObject.SetActive(false);
+        state = IncidentManager.IsActive(incidentId) ? State.Done : State.Waiting;
+    }
+
+    // hard: hide the shopper at once (component disabled); else she walks away out of view
+    void ResetAll(bool hard)
     {
         StopAllCoroutines();
         SetGivePrompt(false);
@@ -174,6 +187,7 @@ public class OrangeSpill : MonoBehaviour
         rolling.Clear();
         total = carried = returned = 0;
         state = State.Waiting;
-        Leave();
+        if (hard) { if (shopper != null) shopper.gameObject.SetActive(false); }
+        else Leave();
     }
 }

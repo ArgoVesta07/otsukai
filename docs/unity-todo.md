@@ -72,13 +72,16 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    - **OrangeSpill**: shopper comes, oranges roll away one by one; **E** picks one up ("みかん 1/5" at once),
      **E** at the shopper hands them over (Challenge +20 each).
    - **Bicycle**: rides at you along the street, "Ring ring!"; touch = pushed back + short stop.
-   - **Truck**: parks across the street 10 s ("Beep, beep!"), solid.
+   - **Truck**: backs up toward you along the street, cab first away from you ("Beep, beep!" once it is in view),
+     stands 10 s, then drives off. Solid.
    - **SchoolGroup** / **Mikoshi**: slow solid group walking toward you; mikoshi fills the street.
    - **Uchimizu**: puddle + shopkeeper on the street 15 s; walking through the puddle is half speed.
    - **LostTourist**: walks straight at you; if it reaches you, you stand still 4 s ("Where is the castle?").
    - **Crow**: only with an item the current errand step needs in the bag: takes it ("A crow took your ..."),
      drops it a few tiles away; **E** on it gets it back.
-5. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
+5. More natural (2026-12-10, after the first test): everything appears and disappears **outside the camera**
+   (the orange shopper walks away after the thanks), and nothing appears within 5 tiles of a level crossing.
+6. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
    Every value is on the `Incident_<Id>` object (speed, every seconds, ahead tiles, push, hold...).
 
 ## Not done yet (next steps)
