@@ -1784,6 +1784,14 @@ MonoBehaviour:
     m_Localized: '{0} min left: take {1} more errand(s)!'
     m_Metadata:
       m_Items: []
+  - m_Id: 17617327020535808
+    m_Localized: Road works
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17617327058284544
+    m_Localized: Sorry, the road is closed. Please go around.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
