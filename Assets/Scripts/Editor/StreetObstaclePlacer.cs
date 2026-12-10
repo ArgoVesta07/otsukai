@@ -55,7 +55,7 @@ public static class StreetObstaclePlacer
                    colliderSize = Vector2.zero, chase = true,
                    speed = 3f, travel = 30f, every = 20f, ahead = 10f, hold = 4f, touch = 1f,
                    appear = new[] { "Excuse me!" }, touched = new[] { "Where is the castle?", "Thank you!" },
-                   replies = new[] { "It's up the hill, over there!" } },
+                   replies = new[] { "The castle? Go {0} from here, then take the stone stairs up the hill. You can't miss it!" } },
         new Spec { id = "BaseballTeam", kind = StreetObstacle.Kind.Along,
                    parts = new[] { new Part("BaseballKid", -0.6f, 0.5f), new Part("BaseballKid", 0.5f, 0.6f),
                                    new Part("BaseballKid", 0f, 0f), new Part("BaseballKid", -0.6f, -0.5f),
@@ -162,7 +162,8 @@ public static class StreetObstaclePlacer
             so.appearLines = s.appear ?? new string[0];
             so.touchLines = s.touched ?? new string[0];
         }
-        if (isNew || so.playerReplyLines == null || so.playerReplyLines.Length == 0) so.playerReplyLines = s.replies ?? new string[0];
+        bool oldReply = so.playerReplyLines != null && so.playerReplyLines.Length == 1 && so.playerReplyLines[0] == "It's up the hill, over there!";
+        if (isNew || oldReply || so.playerReplyLines == null || so.playerReplyLines.Length == 0) so.playerReplyLines = s.replies ?? new string[0];
         // crowd values are new: also filled on objects made before they existed (while still at zero)
         if (isNew || (so.scatterTiles == 0f && so.bobHeight == 0f && so.pauseEvery == 0f))
         {
