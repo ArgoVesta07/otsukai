@@ -155,6 +155,7 @@ public class QuestManager : MonoBehaviour
             ErrandStep step = errand.CurrentStep;
             if (step == null || !step.IsShopping || !string.IsNullOrEmpty(step.targetId)) continue;
             if (!HasItemsFor(errand)) continue;   // the items stay in the bag for the next step
+            if (HasUnpaidFor(errand)) continue;   // pay at the register first
 
             Debug.Log("Errand '" + errand.data.errandId + "' shopping done: " + step.shortText);
             errand.stepIndex++;
@@ -424,6 +425,14 @@ public class QuestManager : MonoBehaviour
     }
 
     // True if the player carries what the current step of this errand needs
+    bool HasUnpaidFor(ActiveErrand errand)
+    {
+        if (inventory == null) return false;
+        foreach (var pair in Claims(errand))
+            if (inventory.UnpaidCount(pair.Key) > 0) return true;
+        return false;
+    }
+
     public bool HasItemsFor(ActiveErrand errand)
     {
         if (errand == null || errand.CurrentStep == null) return true;

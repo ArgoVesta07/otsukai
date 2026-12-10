@@ -29,6 +29,21 @@ public class Door : MonoBehaviour
     [Tooltip("Shown instead of entering while an incident closes this place (doors to \"<id>/In\").")]
     [GameText] public string closedText = "Closed for now.";
 
+    [Tooltip("Shown when the player tries to leave a shop with unpaid items.")]
+    [GameText] public string payFirstText = "Please pay at the register first.";
+
+    // A room exit to "<id>/Out" stays shut while the bag holds unpaid items from shop <id>
+    bool Unpaid
+    {
+        get
+        {
+            QuestManager quest = QuestManager.Instance;
+            if (!stayInScene || spawnAtTarget == null || !spawnAtTarget.EndsWith("/Out") ||
+                quest == null || quest.Inventory == null) return false;
+            return quest.Inventory.UnpaidIn(spawnAtTarget.Substring(0, spawnAtTarget.Length - 4)) > 0;
+        }
+    }
+
     // A town door to "<id>/In" is closed while an incident closes <id> (e.g. ClosedKonbini)
     bool Closed => stayInScene && spawnAtTarget != null && spawnAtTarget.EndsWith("/In") &&
                    IncidentManager.IsClosed(spawnAtTarget.Substring(0, spawnAtTarget.Length - 3));
@@ -81,6 +96,12 @@ public class Door : MonoBehaviour
             if (Closed)
             {
                 Toast.Show(Loc.T(closedText));
+                return;
+            }
+
+            if (Unpaid)
+            {
+                Toast.Show(Loc.T(payFirstText));
                 return;
             }
 

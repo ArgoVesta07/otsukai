@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -27,6 +28,12 @@ public class ErrandSpot : MonoBehaviour
              "otherwise. Empty = none.")]
     public GameObject visualWhileNeeded;
 
+    [Header("Register (counter of a shop with shelves)")]
+    [Tooltip("Shown while the player carries unpaid items from this shop.")]
+    [GameText] public string payText = "[E] Pay";
+    [Tooltip("Said by the cashier after paying.")]
+    [GameText] public string[] payThanksLines = { "Thank you very much!" };
+
     [Header("Queue (incident with Queue Target Ids)")]
     [Tooltip("Shown while the player waits in line here. {0} = seconds left.")]
     [GameText] public string queueText = "Waiting in line... {0}";
@@ -35,6 +42,30 @@ public class ErrandSpot : MonoBehaviour
     float queueLeft = -1f;   // < 0 = not waiting in line
 
     bool HasInspectLines => inspectLines != null && inspectLines.Length > 0;
+
+    static readonly List<ErrandSpot> all = new List<ErrandSpot>();
+
+    void OnEnable() { all.Add(this); }
+
+    /// <summary>The counter of a shop: its errand spot inside a room (null = none, so shelves there are free).</summary>
+    public static ErrandSpot CounterOf(string shopId)
+    {
+        if (string.IsNullOrEmpty(shopId)) return null;
+        foreach (ErrandSpot spot in all)
+            if (spot.targetId == shopId && RoomArea.At(spot.transform.position) != null) return spot;
+        return null;
+    }
+
+    // Unpaid items from this shop in the bag, so this counter works as the register
+    bool HasUnpaid
+    {
+        get
+        {
+            QuestManager quest = QuestManager.Instance;
+            return quest != null && quest.Inventory != null && quest.Inventory.UnpaidIn(targetId) > 0 &&
+                   CounterOf(targetId) == this;
+        }
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -54,6 +85,7 @@ public class ErrandSpot : MonoBehaviour
 
     void OnDisable()
     {
+        all.Remove(this);
         playerNear = false;
         queueLeft = -1f;
         SetPrompt(null, false, 0);
@@ -70,7 +102,8 @@ public class ErrandSpot : MonoBehaviour
         if (!playerNear) return;
 
         bool busy = InteractionState.IsInteracting;
-        bool needed = CanUse();
+        bool pay = HasUnpaid;
+        bool needed = CanUse() || pay;
 
         if (queueLeft >= 0f)
         {
@@ -78,13 +111,13 @@ public class ErrandSpot : MonoBehaviour
             queueLeft -= Time.deltaTime;
             if (queueLeft > 0f) { SetPrompt(Loc.F(queueText, Mathf.CeilToInt(queueLeft)), false, 100); return; }
             queueLeft = -1f;
-            CompleteStep();
+            Act(pay);
             return;
         }
 
-        int promptPriority = IsCurrentErrandTarget ? 100 : 0;
+        int promptPriority = IsCurrentErrandTarget || pay ? 100 : 0;
         if (busy) SetPrompt(null, false, 0);
-        else if (needed) SetPrompt(promptText, false, promptPriority);
+        else if (needed) SetPrompt(pay ? payText : promptText, false, promptPriority);
         else SetPrompt(idleLabel, true, 0);
 
         var k = Keyboard.current;
@@ -96,12 +129,24 @@ public class ErrandSpot : MonoBehaviour
         {
             float wait = IncidentManager.QueueSeconds(targetId);
             if (wait > 0f) queueLeft = wait;   // busy counter: stand here until the line moves
-            else CompleteStep();
+            else Act(pay);
         }
         else if (HasInspectLines)
         {
             SpeechBubble.Show(transform, inspectLines, secondsPerInspectLine);
         }
+    }
+
+    // Pays for the shop's items first (register), then finishes the errand step waiting here, if any
+    void Act(bool pay)
+    {
+        if (pay)
+        {
+            QuestManager.Instance.Inventory.PayAll(targetId);
+            if (payThanksLines != null && payThanksLines.Length > 0)
+                SpeechBubble.Show(transform, payThanksLines, secondsPerInspectLine);
+        }
+        if (CanUse()) CompleteStep();
     }
 
     void CompleteStep()

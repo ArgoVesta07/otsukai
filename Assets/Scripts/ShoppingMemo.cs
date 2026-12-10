@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -30,6 +31,11 @@ public class ShoppingMemo : MonoBehaviour
     [SerializeField] string stepLineFormat = "{0} {1}";
     [SerializeField] string doneMark = "■";   // filled square
     [SerializeField] string todoMark = "□";   // empty square
+    [SerializeField] string unpaidMark = "▣";   // all in the bag, not paid yet
+    [Tooltip("Where an item still to buy is sold, after its line. {0} = shop names")]
+    [GameText] [SerializeField] string shopFormat = "@ {0}";
+    [GameText] [SerializeField] string unpaidText = "(not paid)";
+    [SerializeField] string shopSeparator = " / ";
 
     [Tooltip("Seconds between memo updates while it is open (the list rarely changes every frame).")]
     [SerializeField] float refreshEvery = 0.2f;
@@ -136,8 +142,12 @@ public class ShoppingMemo : MonoBehaviour
                     int needed = item.Amount;
                     // Only the items that belong to this errand (another errand may hold some of the same)
                     int have = done ? needed : Mathf.Min(needed, quest.HeldFor(errand, item.itemId));
-                    string mark = have >= needed ? doneMark : todoMark;
-                    Append(lines, string.Format(itemLineFormat, mark, ItemName(quest, item.itemId), have, needed));
+                    int unpaid = done || quest.Inventory == null ? 0 : Mathf.Min(have, quest.Inventory.UnpaidCount(item.itemId));
+                    string mark = have < needed ? todoMark : unpaid > 0 ? unpaidMark : doneMark;
+                    string line = string.Format(itemLineFormat, mark, ItemName(quest, item.itemId), have, needed);
+                    if (have < needed && ShopsOf(item.itemId) is string shops) line += "  " + Loc.F(shopFormat, shops);
+                    if (unpaid > 0) line += " " + Loc.T(unpaidText);
+                    Append(lines, line);
                 }
             }
             else if (showOtherSteps)
@@ -148,6 +158,32 @@ public class ShoppingMemo : MonoBehaviour
         }
 
         return lines.Length > 0 ? lines.ToString() : Loc.T(emptyText);
+    }
+
+    Dictionary<string, List<string>> shopNames;   // item id -> place names of the shops that sell it
+
+    // Shops whose shelves hold this item, by the place name on their town door (null = sold nowhere)
+    string ShopsOf(string itemId)
+    {
+        if (shopNames == null)
+        {
+            shopNames = new Dictionary<string, List<string>>();
+            Door[] doors = FindObjectsByType<Door>(FindObjectsInactive.Include);
+            foreach (ShopItem shelf in FindObjectsByType<ShopItem>(FindObjectsInactive.Include))
+            {
+                if (!shelf.payAtCounter || string.IsNullOrEmpty(shelf.itemId)) continue;
+                string shop = shelf.ShopId, place = shop;
+                foreach (Door door in doors)
+                    if (door.spawnAtTarget == shop + "/In" && !string.IsNullOrEmpty(door.placeName)) { place = door.placeName; break; }
+                if (string.IsNullOrEmpty(place)) continue;
+                if (!shopNames.TryGetValue(shelf.itemId, out var names)) shopNames[shelf.itemId] = names = new List<string>();
+                if (!names.Contains(place)) names.Add(place);
+            }
+        }
+        if (!shopNames.TryGetValue(itemId, out var list)) return null;
+        var shown = new List<string>();
+        foreach (string place in list) shown.Add(Loc.T(place));
+        return string.Join(shopSeparator, shown);
     }
 
     static void Append(StringBuilder lines, string line)

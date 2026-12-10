@@ -26,6 +26,10 @@ public class ShopItem : MonoBehaviour
              "Empty = the room it stands in (from the room's exit door).")]
     public string shopId = "";
 
+    [Tooltip("Ticked = the item stays unpaid until the player pays at this shop's counter (the shop's errand spot " +
+             "inside the room). Off, or no counter in the room = free (e.g. the umbrella stand at home).")]
+    public bool payAtCounter = true;
+
     [Tooltip("Shown instead of the [E] prompt while a sold-out incident empties this shelf. {0} = item name")]
     [GameText] public string soldOutFormat = "{0}: sold out";
 
@@ -87,11 +91,14 @@ public class ShopItem : MonoBehaviour
 
         if (quest == null || quest.Inventory == null) return;
 
-        quest.Inventory.AddItem(itemId, amountPerTake);
+        if (payAtCounter && ErrandSpot.CounterOf(ShopId) != null)
+            quest.Inventory.AddUnpaid(ShopId, itemId, amountPerTake);
+        else
+            quest.Inventory.AddItem(itemId, amountPerTake);
     }
 
     // "Supermarket/Out" on the room's exit door -> "Supermarket"
-    string ShopId
+    public string ShopId
     {
         get
         {

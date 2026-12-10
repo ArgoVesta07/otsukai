@@ -51,6 +51,7 @@ public static class UmbrellaStandPlacer
         item.amountPerTake = 1;
         item.onlyWhenNeeded = false;
         item.maxCarried = 1;
+        item.payAtCounter = false;   // it's ours, nothing to pay
 
         Transform visual = go.transform.Find("Visual");
         if (visual == null)

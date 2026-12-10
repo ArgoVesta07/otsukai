@@ -112,6 +112,17 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 2. Test: stand in front of / behind the mode board; watch the family for a minute (in and out of the house, also
    from inside); start PostLetter: the arrow goes to a postbox in town, not the one by the house.
 
+## H. Paying at the register (shopping)
+1. Pull, Console clean. Test Runner: 3 new InventoryPaymentTests green.
+2. Import CSV `Design/localization/Register_v1_ja.csv`.
+3. Otsukai > Town > **Place Umbrella Stand** once (the stand at home stays free).
+4. Ctrl+S, commit + push (new `.meta` files).
+5. Free mode: P > Errands > start a shopping otsukai (e.g. eggs). Tab: the memo shows where to buy ("（コンビニ）").
+6. Take the items: memo shows ▣ + （未払い）; the step does NOT finish yet.
+7. Try to leave the shop: toast "先にレジでお会計してください。".
+8. Counter: "[E] お会計" -> cashier "ありがとうございました！", the step finishes, the door opens.
+9. With BusyCounters running, paying waits in line first.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

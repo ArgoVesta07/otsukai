@@ -76,7 +76,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 - **Otsukai (おつかい / "Errand")** = main missions from **Family** NPCs (Mom, Grandmother…), around home. Marked with pink star, HUD prefix "★".
 - **Request (頼まれごと)** = side missions from **Townsperson** NPCs, marked with "!".
 - `ErrandData` (SO): `kind`, steps (`targetId`, `navTargetId`, `requiredItem(s)`, `shoppingList`), `allowAtNight`, `offerInClassic`, `classicWeight`, `allowInChallenge`, `challengeDeadlineMinutes`, `challengeScore`, offer lines. Target `"Giver"` = the NPC who gave it; `{giver}` in text = giver's name.
-- Shopping steps: `shoppingList` with empty `targetId` auto-completes when all items are in the bag. Items come from `ShopItem` shelves. `ShoppingMemo` (Tab) shows the list as a paper memo.
+- Shopping steps: `shoppingList` with empty `targetId` auto-completes when all items are in the bag **and paid**. Items come from `ShopItem` shelves and stay unpaid until the player pays at the shop's counter (its errand spot inside the room: "[E] Pay", queues with BusyCounters); the room exit door won't open with unpaid items. `ShoppingMemo` (Tab) shows the list as a paper memo, with the shop to buy each item and the unpaid state.
 - `QuestManager` tracks active errands; `NpcRegistry` (id, name, role, awayNavId); `NPC.TryErrandTalk` order: waiting step → classic otsukai → challenge → classic request panel → idle line.
 - `IncidentManager` / `IncidentData` (e.g. RoadWorks) = random obstacles (Challenge).
 - HUD (`GameHud`): task card + nav arrow priority: tracked errand → otsukai giver → challenge offer → bed.
