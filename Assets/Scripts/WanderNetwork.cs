@@ -51,6 +51,31 @@ public class WanderNetwork : MonoBehaviour
         }
         return best;
     }
+
+    /// <summary>Walking route from -> to along the streets: from, the network points on the way, to.</summary>
+    public List<Vector2> RouteTo(Vector2 from, Vector2 to)
+    {
+        var route = new List<Vector2> { from };
+        int start = Nearest(from), end = Nearest(to);
+        if (start >= 0 && end >= 0 && start != end)
+        {
+            List<int> path = WanderGraph.PathTo(start, i => i == end, i => Neighbours(i), Count);
+            if (path != null) { route.Add(points[start]); foreach (int i in path) route.Add(points[i]); }
+        }
+        route.Add(to);
+        return route;
+    }
+
+    /// <summary>The player's route to the tracked errand's arrow target, or null (no network, no player, no errand,
+    /// or the player is inside a room). Used to put obstacles where the player is going.</summary>
+    public static List<Vector2> RouteAheadOfPlayer()
+    {
+        PlayerMovement player = PlayerMovement.Current;
+        if (Instance == null || player == null || RoomArea.At(player.transform.position) != null) return null;
+        ActiveErrand tracked = QuestManager.Instance != null ? QuestManager.Instance.Tracked : null;
+        NavTarget nav = tracked != null ? NavTarget.Find(tracked.CurrentNavId) : null;
+        return nav != null ? Instance.RouteTo(player.transform.position, nav.transform.position) : null;
+    }
 }
 
 // Pure graph helpers, tested in WanderGraphTests.
@@ -95,5 +120,38 @@ public static class WanderGraph
                 if (from[n] == -2) { from[n] = c; queue.Enqueue(n); }
         }
         return null;
+    }
+
+    /// <summary>Distance along the route to the point of the route closest to p, or -1 when p is more than maxOff
+    /// away from the route.</summary>
+    public static float AlongDistance(IList<Vector2> route, Vector2 p, float maxOff)
+    {
+        float walked = 0f, best = -1f, bestOff = maxOff;
+        for (int i = 0; i + 1 < route.Count; i++)
+        {
+            Vector2 a = route[i], ab = route[i + 1] - a;
+            float len = ab.magnitude;
+            float t = len > 0f ? Mathf.Clamp(Vector2.Dot(p - a, ab) / len, 0f, len) : 0f;
+            float off = Vector2.Distance(p, a + (len > 0f ? ab / len * t : Vector2.zero));
+            if (off <= bestOff) { bestOff = off; best = walked + t; }
+            walked += len;
+        }
+        return best;
+    }
+
+    /// <summary>The point the given distance along the route (clamped to its end) and the walking direction there.</summary>
+    public static Vector2 PointAlong(IList<Vector2> route, float distance, out Vector2 direction)
+    {
+        direction = Vector2.right;
+        for (int i = 0; i + 1 < route.Count; i++)
+        {
+            Vector2 ab = route[i + 1] - route[i];
+            float len = ab.magnitude;
+            if (len <= 0f) continue;
+            direction = ab / len;
+            if (distance <= len) return route[i] + direction * distance;
+            distance -= len;
+        }
+        return route[route.Count - 1];
     }
 }

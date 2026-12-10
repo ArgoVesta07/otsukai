@@ -1,6 +1,6 @@
 # Incidents v1 — design (built, waiting for the Unity test)
 
-Status: 2026-12-08. **Update 2026-12-10:** RoadWorks has 11 spots and uses the one ahead of the player (8–20 tiles away, closest to the line to the tracked errand; `IncidentTarget.pickNearPlayer`), with two road workers per spot (line on E). Next: oranges rolling away near Suzuki, a worker carrying a long pipe across the street. **Update:** the old RoadClosed incident is removed; RoadWorks now picks one of 3 spots from
+Status: 2026-12-08. **Update 2026-12-10:** RoadWorks has 20 spots (hand + generated every 5 tiles where both street sides are blocked) and uses the first one 8–20 tiles along the walking route to the tracked errand (`IncidentTarget.pickNearPlayer`, route = wander network), with two road workers per spot (line on E). New incident **PipeCarrier**: two workers carry a solid pipe across the street 5–9 tiles ahead every 10 s (`PipeCarrier`). Debug panel can start incidents in free mode. Next: oranges rolling away near Suzuki (3 Classic / 5 Challenge). **Update:** the old RoadClosed incident is removed; RoadWorks now picks one of 3 spots from
 `town_map.py` (`ROAD_WORKS`, placed with Otsukai > Town > Place Road Works). All of Q1–Q5 decided (Q1 yes, Q2 until next phase, Q3 Konbini/Bakery/Cafe, Q4 c = road works,
 Q5 knockback + stun OK). **All built** (Rain, RoadWorks, ClosedKonbini/Bakery/Cafe, LooseDog), waiting for the Unity test.
 Built differently from the draft: closed doors read `Door.spawnAtTarget` ("<id>/In") instead of a door/sign setup, and

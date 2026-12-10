@@ -291,11 +291,11 @@ public class DebugPanel : MonoBehaviour
             }
         }
 
-        // Challenge mode: its incident pool
-        ChallengeManager challenge = ChallengeManager.IsActive ? ChallengeManager.Instance : null;
+        // The Challenge incident pool; also in free / classic mode to try an incident (it runs until End)
+        ChallengeManager challenge = ChallengeManager.Instance;
         if (challenge != null && challenge.IncidentPool != null)
         {
-            GUILayout.Label("Challenge incidents:");
+            GUILayout.Label(ChallengeManager.IsActive ? "Challenge incidents:" : "Incidents (debug, no timer):");
             foreach (IncidentData inc in challenge.IncidentPool)
             {
                 if (inc == null) continue;
@@ -303,7 +303,11 @@ public class DebugPanel : MonoBehaviour
                 GUILayout.BeginHorizontal();
                 GUILayout.Label(inc.incidentId);
                 if (GUILayout.Button(on ? "End" : "Start", GUILayout.Width(70)))
-                    challenge.DebugSetIncident(inc, !on);
+                {
+                    if (ChallengeManager.IsActive) challenge.DebugSetIncident(inc, !on);
+                    else if (on) IncidentManager.End(inc.incidentId);
+                    else IncidentManager.Begin(inc);
+                }
                 GUILayout.EndHorizontal();
             }
         }
