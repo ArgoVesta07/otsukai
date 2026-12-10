@@ -52,6 +52,8 @@ public static class FamilyPlacer
         int others = 0;
         foreach (NPC n in all)
         {
+            if (System.Array.IndexOf(data.animals ?? new string[0], n.targetId) >= 0 && n.GetComponent<FaceMovement>() == null)
+                Undo.AddComponent<FaceMovement>(n.gameObject);
             if (System.Array.IndexOf(data.alsoAtHome ?? new string[0], n.targetId) >= 0)
             {
                 AmbientPeoplePlacer.SetMover(n.gameObject, true, false, true, default, 1.5f, UndoName);
