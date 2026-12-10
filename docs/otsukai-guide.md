@@ -110,7 +110,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Tools > Apply Item Icons | `Assets/Art/Items/Item_<Item Id>.png` onto every ItemData icon; found items (request reward at a town spot, e.g. ball in the tree) as a `GroundItem` child shown only while needed |
 | Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
-| Town > Place Road Works | `Incident_RoadWorks` barriers from `Town_Map_v2_roadworks.csv` (one random spot per incident), fixes the Challenge incident pool |
+| Town > Place Road Works | `Incident_RoadWorks` barriers + two road workers per spot from `Town_Map_v2_roadworks.csv` (11 spots; the one ahead of the player on the way to the tracked errand is used), fixes the Challenge incident pool |
 | Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` (moved once with Move House And Supermarket Into Town) |
 | Tools > Convert To Root + Visual / Fit Floor To Walls | prop structure / interior floor helpers |
 

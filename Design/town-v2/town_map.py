@@ -164,7 +164,11 @@ REQUEST_SPOTS = [("Park Tree","ParkTree",-53.5,-13.5),("River Bench","RiverBench
 # for Otsukai > Town > Place Road Works.
 ROAD_WORKS = [("MinamiDoriSchool",-6,-21,1,3),  # Minami-dori behind the school field
               ("ShotengaiCrossing",-2,5,4,1),   # Chuo-dori between the restaurant and the butcher
-              ("KitaDoriKoban",-4,9,1,3)]       # Kita-dori by the koban
+              ("KitaDoriKoban",-4,9,1,3),       # Kita-dori by the koban
+              # v2 (2026-12-10): more spots, so one is always close to the player (IncidentTarget picks near the player)
+              ("NakaDoriWest",-30,-12,1,3), ("NakaDoriEast",14,-12,1,3), ("MinamiDoriEast",20,-21,1,3),
+              ("KitaDoriWest",-34,9,1,3), ("KitaDoriEast",18,9,1,3), ("Route180West",-10,-31,1,3),
+              ("WestStreetSouth",-42,-16,3,1), ("EastStreetSouth",26,-16,3,1)]
 # Loose dog (incident LooseDog): it appears at one of these (Unity x, y), then wanders and chases nearby.
 # Checked below: walkable ground. Written to Town_Map_v2_dogspawns.csv for Otsukai > Town > Place Loose Dog.
 DOG_SPAWNS = [("WestPark",-50.5,-13.5),        # west park, by Grandpa Kimura's bench

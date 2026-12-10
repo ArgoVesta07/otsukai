@@ -1,5 +1,5 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree, sakura and forest tree (2x3), picnic sheet (2x2), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
+// Road worker (1x2). Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree, sakura and forest tree (2x3), picnic sheet (2x2), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
 const fs = require("fs");
@@ -333,10 +333,21 @@ const PEOPLE = {
   }),
 };
 
+// Road worker (road works incident): yellow helmet, orange safety vest with a reflective stripe, navy work clothes,
+// red light baton in the right hand. 1 x 2 tiles
+const roadWorker = () => person({
+  hair: ramp(3, 20, 0.2, [0.1, 0.22]),
+  top: ramp(3, 220, 0.35, [0.2, 0.36]), bottom: ramp(3, 220, 0.35, [0.18, 0.32]),
+  extras: b => { const helm = ramp(3, 50, 0.85, [0.45, 0.7]); b.rect(3, 1, 13, 5, helm[1]); b.rect(3, 1, 8, 2, helm[2]); b.rect(2, 4, 14, 5, helm[0]);
+                 const vest = ramp(3, 25, 0.9, [0.45, 0.65]); b.rect(4, 13, 12, 21, vest[1]); b.rect(4, 13, 6, 21, vest[2]);
+                 b.rect(4, 17, 12, 18, [235, 235, 220]);                                        // reflective stripe
+                 b.rect(13, 16, 15, 23, [230, 60, 50]); b.rect(13, 16, 15, 17, [255, 170, 150]); },   // light baton
+});
+
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney,
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker,
   Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {

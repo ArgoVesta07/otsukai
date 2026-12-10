@@ -43,6 +43,14 @@ people, ambient people) is merged on `main`.
 - **Townspeople stop** while an errand step needs them; **family** walks between spots inside the house.
 - **Suzuki** "Find Suzuki's shopping list": **no** arrow on that step.
 
+## E. Road works near the player (new, 2026-12-10)
+1. Pull, commit the new `Temp_RoadWorker.png.meta` and `IncidentTargetTests.cs.meta`.
+2. Import CSV → `Design/localization/RoadWorks_v2_ja.csv`.
+3. Otsukai > Town > **Place Road Works** (Console: "11 spots"). Ctrl+S, commit + push.
+4. Test Runner: 3 new IncidentTarget tests green.
+5. Play Challenge, take an errand, walk toward it, P → RoadWorks on: the closure appears ahead of you on the way
+   (not next to you, not across town), with a road worker on each side; E on a worker: "Sorry, the road is closed...".
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

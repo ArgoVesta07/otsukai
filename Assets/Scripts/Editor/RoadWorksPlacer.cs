@@ -4,11 +4,13 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // Otsukai > Town > Place Road Works: builds the RoadWorks incident from Design/town-v2/Town_Map_v2_roadworks.csv
 // (written by town_map.py, which checks every spot is on a street and leaves a way around).
 // Makes or updates "Incident_RoadWorks" (IncidentTarget, Incident Id RoadWorks, Pick One At Random) with one child per
-// spot: a solid BoxCollider2D over the closed tiles and one barrier sprite per tile. Positions come from the CSV,
+// spot: a solid BoxCollider2D over the closed tiles, one barrier sprite per tile and a road worker on each side
+// (ErrandSpot with a line on E). The spot is picked ahead of the player (IncidentTarget Pick Near Player). Positions come from the CSV,
 // so move spots in town_map.py, not in the scene. Spots no longer in the CSV are removed. Also fills the Challenge
 // incident pool (IncidentPoolTool). The old
 // "Incident_RoadClosed" object is removed too. Running it again never duplicates anything; Undo works.
@@ -16,6 +18,9 @@ public static class RoadWorksPlacer
 {
     const string CsvPath = "Design/town-v2/Town_Map_v2_roadworks.csv";
     const string SpritePath = "Assets/Art/TempSprites/Temp_RoadBarrier.png";
+    const string WorkerSpritePath = "Assets/Art/TempSprites/Temp_RoadWorker.png";
+    const string WorkerLabel = "Road works";
+    const string WorkerLine = "Sorry, the road is closed. Please go around.";
     const string RootName = "Incident_RoadWorks";
     const string OldRootName = "Incident_RoadClosed";
     const string IncidentId = "RoadWorks";
@@ -35,6 +40,8 @@ public static class RoadWorksPlacer
         List<Spot> spots = Read();
         Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpritePath);
         if (sprite == null) Debug.LogWarning("Road works: " + SpritePath + " missing, barriers get no sprite.");
+        Sprite workerSprite = AssetDatabase.LoadAssetAtPath<Sprite>(WorkerSpritePath);
+        if (workerSprite == null) Debug.LogWarning("Road works: " + WorkerSpritePath + " missing, workers get no sprite.");
 
         GameObject old = GameObject.Find(OldRootName);
         if (old != null)
@@ -68,7 +75,7 @@ public static class RoadWorksPlacer
                 t = go.transform;
             }
             existing.Remove(s.id);
-            Build(t.gameObject, s, sprite);
+            Build(t.gameObject, s, sprite, workerSprite);
             shown.Add(t.gameObject);
         }
         foreach (Transform gone in existing.Values) Undo.DestroyObjectImmediate(gone.gameObject);
@@ -76,6 +83,7 @@ public static class RoadWorksPlacer
         Undo.RecordObject(target, UndoName);
         target.incidentId = IncidentId;
         target.pickOneAtRandom = true;
+        target.pickNearPlayer = true;
         target.showWhileActive = shown.ToArray();
 
         IncidentPoolTool.Fill();
@@ -84,7 +92,7 @@ public static class RoadWorksPlacer
     }
 
     // Root at the centre of the closed tiles, collider over all of them, one barrier sprite per tile.
-    static void Build(GameObject go, Spot s, Sprite sprite)
+    static void Build(GameObject go, Spot s, Sprite sprite, Sprite workerSprite)
     {
         Undo.RecordObject(go.transform, UndoName);
         go.transform.position = new Vector3(s.x + s.w / 2f, s.y + s.h / 2f, 0f);
@@ -108,8 +116,37 @@ public static class RoadWorksPlacer
             tile.AddComponent<SpriteRenderer>().sprite = sprite;
         }
 
+        // One worker on each open side: left/right of a barrier across a street, below/above one along it
+        bool across = s.h >= s.w;
+        Vector2 c = go.transform.position, side = across ? new Vector2(s.w / 2f + 0.6f, 0f) : new Vector2(0f, s.h / 2f + 0.6f);
+        AddWorker(go.transform, c - side, workerSprite);
+        AddWorker(go.transform, c + side, workerSprite);
+
         Undo.RecordObject(go, UndoName);
         go.SetActive(false);   // IncidentTarget shows it while the incident runs
+    }
+
+    static void AddWorker(Transform parent, Vector2 at, Sprite sprite)
+    {
+        GameObject worker = new GameObject("Worker");
+        Undo.RegisterCreatedObjectUndo(worker, UndoName);
+        Undo.SetTransformParent(worker.transform, parent, UndoName);
+        worker.transform.position = new Vector3(at.x, at.y - 0.5f, 0f);   // root = feet
+        worker.AddComponent<SortingGroup>();
+
+        GameObject visual = new GameObject("Visual");
+        visual.transform.SetParent(worker.transform, false);
+        visual.transform.localPosition = new Vector3(0f, sprite != null ? sprite.bounds.size.y / 2f : 1f, 0f);
+        visual.AddComponent<SpriteRenderer>().sprite = sprite;
+
+        BoxCollider2D talk = worker.AddComponent<BoxCollider2D>();
+        talk.isTrigger = true;
+        talk.offset = new Vector2(0f, 0.5f);
+        talk.size = new Vector2(1.5f, 1.5f);
+        ErrandSpot spot = worker.AddComponent<ErrandSpot>();
+        spot.targetId = "RoadWorker";   // no errand uses it: only the label and the line on E
+        spot.idleLabel = WorkerLabel;
+        spot.inspectLines = new[] { WorkerLine };
     }
 
     static List<Spot> Read()
