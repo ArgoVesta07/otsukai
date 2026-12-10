@@ -202,6 +202,7 @@ public static class InteriorBuilder
 
         EditorSceneManager.MarkSceneDirty(root.scene);
         Debug.Log("Interiors: " + built + " rooms built.");
+        AddMissingRegisters();
     }
 
     // Town side: the door object of the building becomes a Door into its room
@@ -246,6 +247,41 @@ public static class InteriorBuilder
     }
 
     // Stand in front of the shelf and press E to take the item (shopping lists)
+    // Rooms kept from the old scenes (the supermarket) have shelves but no counter spot, so nothing could be
+    // paid there: give every room with paid shelves a "Counter Spot" (the register) next to its "Counter".
+    static void AddMissingRegisters()
+    {
+        RoomArea[] rooms = UnityEngine.Object.FindObjectsByType<RoomArea>(FindObjectsInactive.Include);
+        foreach (RoomArea room in rooms)
+        {
+            string shop = room.PlaceId;
+            if (string.IsNullOrEmpty(shop)) continue;
+
+            bool shelves = false, counter = false;
+            foreach (ShopItem shelf in UnityEngine.Object.FindObjectsByType<ShopItem>(FindObjectsInactive.Include))
+                if (shelf.payAtCounter && shelf.onlyWhenNeeded && room.Contains(shelf.transform.position)) shelves = true;   // not the umbrella stand at home
+            foreach (ErrandSpot spot in UnityEngine.Object.FindObjectsByType<ErrandSpot>(FindObjectsInactive.Include))
+                if (spot.targetId == shop && room.Contains(spot.transform.position)) counter = true;
+            if (!shelves || counter) continue;
+
+            Transform desk = room.transform.Find("Counter");
+            Vector3 at = room.Center;
+            if (desk != null)
+                at = desk.position + new Vector3(0f, room.Center.y >= desk.position.y ? 1.1f : -1.1f, 0f);   // room side
+
+            GameObject go = new GameObject("Counter Spot");
+            Undo.RegisterCreatedObjectUndo(go, "Build interiors");
+            Undo.SetTransformParent(go.transform, room.transform, "Build interiors");
+            go.transform.position = at;
+            BoxCollider2D trig = go.AddComponent<BoxCollider2D>();
+            trig.isTrigger = true;
+            trig.size = new Vector2(2f, 1.2f);
+            go.AddComponent<ErrandSpot>().targetId = shop;
+            go.AddComponent<NavTarget>().targetId = shop;
+            Debug.Log("Interiors: added a register ('Counter Spot', " + shop + ") in " + room.name + ".", go);
+        }
+    }
+
     static void ShelfItem(Transform room, Piece piece, string itemId, string shopId)
     {
         if (string.IsNullOrEmpty(itemId)) return;

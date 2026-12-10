@@ -116,6 +116,7 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 1. Pull, Console clean. Test Runner: 3 new InventoryPaymentTests green.
 2. Import CSV `Design/localization/Register_v1_ja.csv`.
 3. Otsukai > Town > **Place Umbrella Stand** once (the stand at home stays free).
+   Then Otsukai > Town > **Build Interiors** (or Rebuild Town): Console "added a register ('Counter Spot', Supermarket) in Room Supermarket".
 4. Ctrl+S, commit + push (new `.meta` files).
 5. Free mode: P > Errands > start a shopping otsukai (e.g. eggs). Tab: the memo shows where to buy ("（コンビニ）").
 6. Take the items: memo shows ▣ + （未払い）; the step does NOT finish yet.
