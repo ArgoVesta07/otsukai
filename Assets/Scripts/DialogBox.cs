@@ -1,6 +1,7 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class DialogBox : MonoBehaviour
 {
@@ -13,6 +14,26 @@ public class DialogBox : MonoBehaviour
     string[] lines;
     int index;
     Action onFinished;
+    bool selfDriven;   // opened by OpenOwn: the box takes E itself (no NPC is talking)
+    int openedFrame;
+
+    /// <summary>Opens the box with nobody to drive it (errand lines): it locks the player, advances on E
+    /// and unlocks after the last line.</summary>
+    public static void OpenOwn(string speaker, string[] newLines, Action finished = null)
+    {
+        if (instance == null) { finished?.Invoke(); return; }
+        InteractionState.IsInteracting = true;
+        Open(speaker, newLines, () => { InteractionState.IsInteracting = false; finished?.Invoke(); });
+        instance.selfDriven = true;
+        instance.openedFrame = Time.frameCount;   // the E press that finished the step must not skip line 1
+    }
+
+    void Update()
+    {
+        if (!selfDriven || !panel.activeSelf || Time.frameCount == openedFrame) return;
+        var k = Keyboard.current;
+        if (k != null && k.eKey.wasPressedThisFrame && InteractionState.TryUseInteract(this, true)) Next();
+    }
 
     public static bool IsOpen => instance != null && instance.panel.activeSelf;
 
@@ -39,6 +60,7 @@ public class DialogBox : MonoBehaviour
             return;
         }
 
+        instance.selfDriven = false;   // an NPC drives it (OpenOwn sets this back)
         instance.nameText.text = Loc.T(speaker);
         instance.lines = Loc.T(newLines);   // dialogue comes straight from the Inspector
         instance.index = 0;
@@ -91,6 +113,7 @@ public class DialogBox : MonoBehaviour
 
     void Close()
     {
+        selfDriven = false;
         panel.SetActive(false);
         onFinished = null;
     }

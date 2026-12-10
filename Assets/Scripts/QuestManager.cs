@@ -208,7 +208,7 @@ public class QuestManager : MonoBehaviour
 
         if (!DialogBox.IsOpen)
         {
-            DialogBox.Open(string.IsNullOrEmpty(step.doneSpeaker) ? "" : errand.Fill(Loc.T(step.doneSpeaker)), lines);
+            DialogBox.OpenOwn(string.IsNullOrEmpty(step.doneSpeaker) ? "" : errand.Fill(Loc.T(step.doneSpeaker)), lines);
             return;
         }
         GameObject player = PlayerMovement.FindPlayer();   // a box is already open: say it in a bubble instead
