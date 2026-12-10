@@ -17,6 +17,8 @@ public class FamilyData : ScriptableObject
     public string homeId = "Home";
     [Tooltip("Other NPC ids that roam the home and go in and out like the family (no small talk or sprite change).")]
     public string[] alsoAtHome = { "Pet", "Sibling" };
+    [Tooltip("NPC ids drawn from the side (animals): they turn toward where they walk (FaceMovement).")]
+    public string[] animals = { "Pet" };
     [Tooltip("NPC ids that walk the streets near home (wander network inside Neighbour Area).")]
     public string[] neighbours = { "Neighbor" };
     [Tooltip("World rect the neighbours mostly walk in.")]

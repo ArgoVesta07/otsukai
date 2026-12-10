@@ -107,6 +107,8 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 1. Pull, then Otsukai > Town > **Rebuild Town** (Import Layout CSV removes the home postbox spot, Place Building
    Sprites fixes the sorting), then Otsukai > Town > **Place Family** (Console "... pets / neighbours moving").
    Ctrl+S, commit + push.
+   Animals (pet, loose dog, cat) now turn toward where they walk (`FaceMovement`): also run **Place Loose Dog** and
+   **Place Ambient People** (both in Rebuild Town) and commit `FaceMovement.cs.meta`.
 2. Test: stand in front of / behind the mode board; watch the family for a minute (in and out of the house, also
    from inside); start PostLetter: the arrow goes to a postbox in town, not the one by the house.
 

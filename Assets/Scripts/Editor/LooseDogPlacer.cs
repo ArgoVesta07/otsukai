@@ -45,6 +45,7 @@ public static class LooseDogPlacer
         col.isTrigger = true;
         col.radius = TouchRadius;
         if (dog == null) dog = Undo.AddComponent<LooseDog>(dogGo);
+        if (dogGo.GetComponent<FaceMovement>() == null) Undo.AddComponent<FaceMovement>(dogGo);   // sprite looks left
 
         Transform visual = dogGo.transform.Find("Visual");
         if (visual == null)

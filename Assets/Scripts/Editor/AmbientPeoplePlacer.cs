@@ -73,6 +73,8 @@ public static class AmbientPeoplePlacer
             Transform visual = go.transform.Find("Visual");
             SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : go.GetComponentInChildren<SpriteRenderer>(true);
             if (sr != null) sr.color = p.tint;
+            // side-view animals look one way: turn them toward where they walk
+            if (p.sprite != null && (p.sprite.name.Contains("Cat") || p.sprite.name.Contains("Dog"))) go.AddComponent<FaceMovement>();
             placed++;
         }
 
