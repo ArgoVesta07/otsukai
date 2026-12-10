@@ -88,7 +88,10 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    Pull, commit the new `.meta` files (`Temp_BaseballKid.png`, incidents `BaseballTeam`, `TourGroup` are in the repo),
    Import CSV `Design/localization/StreetObstacles_v2_ja.csv`, run **Place Street Obstacles** again (rebuilds the
    bodies, adds the two new objects, refills the pools: Console "6 light obstacles on the ClassicManager"), Ctrl+S, push.
-7. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
+7. Round 4: crowds (school group, baseball team, tour group) no longer wait or overlap: each member steps aside
+   around a truck / other group and comes back to its place after. The tour group has a **guide with a flag**
+   walking in front. Pull, run **Place Street Obstacles** again (adds the guide), commit `Temp_TourGuide.png.meta`.
+8. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
    Every value is on the `Incident_<Id>` object (speed, every seconds, ahead tiles, push, hold...).
 
 ## Not done yet (next steps)

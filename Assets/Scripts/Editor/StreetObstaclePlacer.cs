@@ -23,6 +23,7 @@ public static class StreetObstaclePlacer
         public bool solid, trigger, face, turn, chase;
         public float speed, travel, stay, every, ahead, knockback, hold, slow, touch, scatter, bob, pauseEvery, pauseSeconds;
         public string[] appear, touched;
+        public string leader;   // sprite key of the part that walks in front
     }
 
     static readonly Spec[] Specs =
@@ -64,7 +65,8 @@ public static class StreetObstaclePlacer
         new Spec { id = "TourGroup", kind = StreetObstacle.Kind.Along,
                    parts = new[] { new Part("Ambient_Tourist", -0.8f, 0.5f), new Part("Ambient_Tourist", 0.3f, 0.6f),
                                    new Part("Ambient_Tourist", -0.2f, -0.1f), new Part("Ambient_Tourist", 0.9f, 0f),
-                                   new Part("Ambient_Tourist", -0.6f, -0.6f), new Part("Ambient_Tourist", 0.5f, -0.6f) },
+                                   new Part("Ambient_Tourist", -0.6f, -0.6f), new Part("Ambient_Tourist", 0.5f, -0.6f),
+                                   new Part("TourGuide", 1.6f, 0f) }, leader = "TourGuide",
                    colliderSize = new Vector2(2.6f, 1.8f), colliderOffset = new Vector2(0f, 0.1f), solid = true, face = true,
                    speed = 0.8f, travel = 20f, every = 25f, ahead = 12f, scatter = 0.4f, bob = 0.04f,
                    pauseEvery = 5f, pauseSeconds = 3f, appear = new[] { "Wow, so pretty! Let's take a picture!" } },
@@ -119,6 +121,7 @@ public static class StreetObstaclePlacer
         rb.bodyType = RigidbodyType2D.Kinematic;   // moves through walls at the street sides, pushes the player
         body.AddComponent<SortingGroup>();
         var faces = new System.Collections.Generic.List<SpriteRenderer>();
+        SpriteRenderer leaderRenderer = null;
         foreach (Part part in s.parts)
         {
             Sprite sprite = Load(part.sprite);
@@ -130,6 +133,7 @@ public static class StreetObstaclePlacer
             sr.sprite = sprite;
             sr.sortingOrder = part.order;
             if (s.face) faces.Add(sr);
+            if (part.sprite == s.leader) leaderRenderer = sr;
         }
         if (s.colliderSize != Vector2.zero)
         {
@@ -147,6 +151,7 @@ public static class StreetObstaclePlacer
         so.faceRenderers = faces.ToArray();
         so.turnOnVerticalStreet = s.turn;
         so.chasePlayer = s.chase;
+        so.leader = leaderRenderer;
         if (isNew)   // tuning values only on the first run, so Inspector changes survive a re-run
         {
             so.speed = s.speed; so.travelTiles = s.travel; so.staySeconds = s.stay; so.everySeconds = s.every;
