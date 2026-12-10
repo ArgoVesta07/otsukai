@@ -709,7 +709,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11946052298174496
-    m_Localized: Go to the hospital with {giver}
+    m_Localized: Take {giver} to the hospital
     m_Metadata:
       m_Items: []
   - m_Id: 11946052298174497
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11946052298174512
-    m_Localized: Take your sister to the candy shop
+    m_Localized: Take your sister to the dagashiya
     m_Metadata:
       m_Items: []
   - m_Id: 11946052298174513
@@ -1970,6 +1970,262 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17741538825302017
     m_Localized: '{0} sold out at the sale!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359616815104
+    m_Localized: Thanks for coming with me. This will take a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009408
+    m_Localized: Go and do something else. I'll call you when I'm done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009409
+    m_Localized: Wait for {giver}'s call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009410
+    m_Localized: '{giver} is seeing the doctor. Do something else meanwhile.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009411
+    m_Localized: '{giver} (phone)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009412
+    m_Localized: I'm done at the hospital.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009413
+    m_Localized: Could you pick up my medicine at the pharmacy, then come and get me?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009414
+    m_Localized: Pharmacist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009415
+    m_Localized: Here is the medicine. Please take it after meals.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009416
+    m_Localized: Pick up {giver} at the hospital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009417
+    m_Localized: You got the medicine, thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009418
+    m_Localized: Let's go home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009419
+    m_Localized: Walk {giver} home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009420
+    m_Localized: We're home. Thank you for today!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009421
+    m_Localized: I have some papers to sort out here. It will take a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009422
+    m_Localized: I'll call you when I'm done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009423
+    m_Localized: '{giver} is at the counter at city hall. Do something else meanwhile.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009424
+    m_Localized: All done at city hall. Can you come and get me?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009425
+    m_Localized: Pick up {giver} at city hall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009426
+    m_Localized: Thanks for waiting. Let's go home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009427
+    m_Localized: We're home. Thanks for coming with me!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009428
+    m_Localized: Yay, the dagashiya!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009429
+    m_Localized: Wait for me, I'll choose some sweets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009430
+    m_Localized: Wait while your sister picks sweets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009431
+    m_Localized: Your sister is choosing sweets at the dagashiya.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009432
+    m_Localized: Your sister looks like she's done choosing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009433
+    m_Localized: Pick up your sister at the dagashiya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009434
+    m_Localized: Look, I got ramune candy! Let's go home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009435
+    m_Localized: Walk your sister home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009436
+    m_Localized: We're home! Thanks for taking me!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009437
+    m_Localized: Walk the dog back home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009438
+    m_Localized: The dog had a good walk and looks happy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009439
+    m_Localized: The dog sniffs around the park happily.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009440
+    m_Localized: The dog watches the river flow by.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009441
+    m_Localized: The dog rolls around in the grass.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009442
+    m_Localized: You withdrew the money.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009443
+    m_Localized: Here's your fertilizer. Thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009444
+    m_Localized: Florist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009445
+    m_Localized: The flowers are lovely today. Here you go!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009446
+    m_Localized: Fresh meat for you. Say hi to your family!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009447
+    m_Localized: Grandpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009448
+    m_Localized: Oh, my bento! Thank you, I was getting hungry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009449
+    m_Localized: Here's your sponge. Thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009450
+    m_Localized: You ran the washer and the dryer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009451
+    m_Localized: The clothes are clean and warm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009452
+    m_Localized: '{giver}''s son'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009453
+    m_Localized: My umbrella! Thanks, now I won't get wet on the way home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203712
+    m_Localized: Police officer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203713
+    m_Localized: Thank you for bringing it! We'll find the owner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203714
+    m_Localized: Baker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203715
+    m_Localized: Melon bread, fresh from the oven!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203716
+    m_Localized: Here's the cake. Carry it carefully, don't tilt it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203717
+    m_Localized: Barista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203718
+    m_Localized: One coffee to go. It's hot, so be careful!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203719
+    m_Localized: You posted the letter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203720
+    m_Localized: You took the letter from the desk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203721
+    m_Localized: The bill is paid. Here's your receipt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203722
+    m_Localized: You printed the file on the copy machine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203723
+    m_Localized: Librarian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203724
+    m_Localized: Thank you, the book is returned.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203725
+    m_Localized: Post office clerk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203726
+    m_Localized: We'll send the parcel. It should arrive in two days.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203727
+    m_Localized: You put the trash bag under the net.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203728
+    m_Localized: Thanks! See you after school!
     m_Metadata:
       m_Items: []
   references:
