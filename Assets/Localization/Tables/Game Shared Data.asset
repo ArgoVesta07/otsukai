@@ -1913,6 +1913,26 @@ MonoBehaviour:
     m_Key: It's up the hill, over there!
     m_Metadata:
       m_Items: []
+  - m_Id: 17657637444481024
+    m_Key: The castle? Go {0} from here, then take the stone stairs up the hill. You can't miss it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063936
+    m_Key: north
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063937
+    m_Key: south
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063938
+    m_Key: east
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063939
+    m_Key: west
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

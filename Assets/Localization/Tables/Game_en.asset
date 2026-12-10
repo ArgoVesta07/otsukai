@@ -1916,6 +1916,26 @@ MonoBehaviour:
     m_Localized: It's up the hill, over there!
     m_Metadata:
       m_Items: []
+  - m_Id: 17657637444481024
+    m_Localized: The castle? Go {0} from here, then take the stone stairs up the hill. You can't miss it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063936
+    m_Localized: north
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063937
+    m_Localized: south
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063938
+    m_Localized: east
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063939
+    m_Localized: west
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
