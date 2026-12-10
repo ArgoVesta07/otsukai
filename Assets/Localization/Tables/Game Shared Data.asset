@@ -1805,6 +1805,90 @@ MonoBehaviour:
     m_Key: Orange {0}/{1}
     m_Metadata:
       m_Items: []
+  - m_Id: 17626932018638848
+    m_Key: '[E] Pick up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833152
+    m_Key: '[E] Pick up the orange'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833153
+    m_Key: '[E] Give the oranges'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833154
+    m_Key: '[E] Pick it up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833155
+    m_Key: Ring ring!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833156
+    m_Key: Watch out!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833157
+    m_Key: Beep, beep! Backing up!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833158
+    m_Key: Wasshoi! Wasshoi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833159
+    m_Key: Sorry, I'm splashing water!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833160
+    m_Key: Excuse me!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833161
+    m_Key: Where is the castle?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833162
+    m_Key: Thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833163
+    m_Key: A crow took your {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833164
+    m_Key: Got the {0} back!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833165
+    m_Key: Bicycles are speeding around town!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833166
+    m_Key: Delivery trucks are blocking the streets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833167
+    m_Key: A school group is walking around town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833168
+    m_Key: A mikoshi parade is coming through!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833169
+    m_Key: Shopkeepers are splashing water on the street.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833170
+    m_Key: Lost tourists are asking for directions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833171
+    m_Key: Crows are after shopping bags!
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
