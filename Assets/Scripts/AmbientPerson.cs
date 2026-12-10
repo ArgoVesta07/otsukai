@@ -239,7 +239,7 @@ public class AmbientPerson : MonoBehaviour
         homeIn = NavTarget.FindExact(homeId + "/In");
         homeOut = NavTarget.FindExact(homeId + "/Out");
         if (homeOut == null)   // no outside spawn point: the town target of the home (its door)
-            foreach (NavTarget t in FindObjectsByType<NavTarget>(FindObjectsSortMode.None))
+            foreach (NavTarget t in FindObjectsByType<NavTarget>(FindObjectsInactive.Exclude))
                 if (t.targetId == homeId && RoomArea.At(t.transform.position) == null) { homeOut = t; break; }
         if (homeIn != null) homeRoom = RoomArea.At(homeIn.transform.position);
         homeLeft = Rand(Inside ? insideSeconds : outsideSeconds);

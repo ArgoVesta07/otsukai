@@ -90,7 +90,7 @@ public class WanderNetwork : MonoBehaviour
         Vector2 p = player.transform.position;
         List<Vector2> route = RouteAheadOfPlayer();
         if (route == null && moveDir == Vector2.zero) return false;
-        LevelCrossing[] crossings = FindObjectsByType<LevelCrossing>(FindObjectsSortMode.None);
+        LevelCrossing[] crossings = FindObjectsByType<LevelCrossing>(FindObjectsInactive.Exclude);
         for (float a = ahead; a <= ahead + 12f; a += 2f)
         {
             if (route != null) at = WanderGraph.PointAlong(route, a, out walk);
