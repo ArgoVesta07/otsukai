@@ -97,6 +97,19 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 8. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
    Every value is on the `Incident_<Id>` object (speed, every seconds, ahead tiles, push, hold...).
 
+## G. Around home (2026-12-10)
+- Player no longer drawn behind the mode board (and shop shelves, letter desk): standing props sort by their feet.
+- Family (Mom, Grandmother, Dad) + Pet + Sibling roam inside the house, go out to the front of the door for a while
+  and back in (`AmbientPerson` Home Id = Home, times on the component). Errands still stop them where they are.
+  Neighbor walks the streets near home (wander network).
+- The postbox next to home is decoration only: posting a letter now means the ekimae / yuubin / shotengai postbox
+  (PostLetter deadline 40 → 70 min).
+1. Pull, then Otsukai > Town > **Rebuild Town** (Import Layout CSV removes the home postbox spot, Place Building
+   Sprites fixes the sorting), then Otsukai > Town > **Place Family** (Console "... pets / neighbours moving").
+   Ctrl+S, commit + push.
+2. Test: stand in front of / behind the mode board; watch the family for a minute (in and out of the house, also
+   from inside); start PostLetter: the arrow goes to a postbox in town, not the one by the house.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

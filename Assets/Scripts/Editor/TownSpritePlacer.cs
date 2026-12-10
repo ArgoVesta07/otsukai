@@ -93,6 +93,19 @@ public static class TownSpritePlacer
             }
         }
 
+        // Standing props (root + Visual) sort with the player by their feet: order 0. A higher order (left by
+        // Convert To Root + Visual from the old sprite) drew boards and shelves over the player. Flat ones (< 0) stay.
+        int resorted = 0;
+        foreach (GameObject sceneRoot in root.scene.GetRootGameObjects())
+            foreach (SortingGroup g in sceneRoot.GetComponentsInChildren<SortingGroup>(true))
+            {
+                if (g.sortingOrder <= 0 || g.transform.Find(VisualName) == null) continue;
+                Undo.RecordObject(g, "Place building sprites");
+                g.sortingOrder = 0;
+                resorted++;
+            }
+        if (resorted > 0) Debug.Log("Town sprites: " + resorted + " props now sort with the player (order 0).");
+
         EditorSceneManager.MarkSceneDirty(root.scene);
         Debug.Log("Town sprites: " + placed + " placed" + (missing > 0 ? ", " + missing + " missing (see warnings)." : "."));
     }

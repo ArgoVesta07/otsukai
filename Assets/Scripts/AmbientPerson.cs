@@ -5,6 +5,7 @@ using UnityEngine;
 // - Wander on: random walk on the WanderNetwork, mostly inside its favourite Area, sometimes into a shop for a while;
 // - two or more Points: back and forth along them, resting at each end;
 // - Roam on: walks to random free spots inside its Area (or the room it is in) and waits there (family at home);
+//   with a Home Id it also goes out of that home for a while (roams in front of the door) and back in;
 // - one Point: stands still.
 // Errands win: while the NPC is the target of a running errand step, or walks along as a companion (Follower), it
 // does not move by itself.
@@ -29,6 +30,13 @@ public class AmbientPerson : MonoBehaviour
     public bool roam;
     [Tooltip("Seconds of rest at each roam spot (random between x and y).")]
     public Vector2 roamWait = new Vector2(5f, 15f);
+    [Header("Home (roam)")]
+    [Tooltip("Roam: goes in and out of this home through its door (NavTargets <id>/In and <id>/Out). Empty = stays in its room.")]
+    public string homeId = "";
+    [Tooltip("Seconds inside before going out, and outside before going back in (random between x and y).")]
+    public Vector2 insideSeconds = new Vector2(40f, 90f), outsideSeconds = new Vector2(20f, 45f);
+    [Tooltip("Outside it roams within this many tiles of the door.")]
+    public float outsideRange = 5f;
     [Tooltip("How far ahead (tiles) it looks for something in the way, and how wide.")]
     public float lookAhead = 0.5f, lookRadius = 0.3f;
 
@@ -40,6 +48,7 @@ public class AmbientPerson : MonoBehaviour
     int target = 1, dir = 1;                 // route
     int cur = -1, prev = -1, next = -1;      // wander
     Vector2 roamGoal; bool hasRoamGoal; RoomArea homeRoom;   // roam
+    float homeLeft; bool toDoor; NavTarget homeIn, homeOut;    // home in / out
     NPC npc; Follower follower;
     List<int> exitPath;
     float waitLeft, shopLeft, blockedFor;
@@ -62,6 +71,7 @@ public class AmbientPerson : MonoBehaviour
     {
         if (Wandering && cur < 0) StartAt(Net.Nearest(transform.position));
         if (roam) { homeRoom = RoomArea.At(transform.position); waitLeft = Rand(roamWait); }
+        if (roam && !string.IsNullOrEmpty(homeId)) FindHome();
     }
 
     /// <summary>True while a running errand needs this NPC where it is (step target, or walking along).</summary>
@@ -91,8 +101,13 @@ public class AmbientPerson : MonoBehaviour
         Vector2 goal;
         if (roam)
         {
-            if (!hasRoamGoal && !PickRoamGoal(pos)) { waitLeft = Rand(roamWait); return; }
-            goal = roamGoal;
+            if (Homed) HomeRoutine(pos, dt);
+            if (toDoor) goal = DoorSpot;
+            else
+            {
+                if (!hasRoamGoal && !PickRoamGoal(pos)) { waitLeft = Rand(roamWait); return; }
+                goal = roamGoal;
+            }
         }
         else if (Wandering) { if (next < 0) return; goal = Net.points[next]; }
         else if (points != null && points.Length >= 2) goal = points[target];
@@ -102,7 +117,13 @@ public class AmbientPerson : MonoBehaviour
         {
             blockedFor += dt;
             float limit = Net != null ? Net.blockedTurnSeconds : 3f;
-            if (blockedFor >= limit) { blockedFor = 0f; if (roam) hasRoamGoal = false; else TurnAround(); }
+            if (blockedFor >= limit)
+            {
+                blockedFor = 0f;
+                if (toDoor) GoThroughDoor();   // can't get to the door: just go through
+                else if (roam) hasRoamGoal = false;
+                else TurnAround();
+            }
             return;
         }
         blockedFor = 0f;
@@ -110,7 +131,11 @@ public class AmbientPerson : MonoBehaviour
         if (roam)
         {
             transform.position = Vector2.MoveTowards(pos, goal, speed * dt);
-            if (((Vector2)transform.position - goal).sqrMagnitude < 0.0001f) { hasRoamGoal = false; waitLeft = Rand(roamWait); }
+            if (((Vector2)transform.position - goal).sqrMagnitude < 0.0001f)
+            {
+                if (toDoor) GoThroughDoor();
+                else { hasRoamGoal = false; waitLeft = Rand(roamWait); }
+            }
             return;
         }
         if (!Wandering)
@@ -203,6 +228,50 @@ public class AmbientPerson : MonoBehaviour
         target = Mathf.Clamp(target + dir, 0, points.Length - 1);
     }
 
+    // ---- home in / out
+
+    bool Homed => homeIn != null && homeOut != null && homeRoom != null;
+    bool Inside => homeRoom != null && homeRoom.Contains(transform.position);
+    Vector2 DoorSpot => Inside ? (Vector2)homeIn.transform.position : (Vector2)homeOut.transform.position;
+
+    void FindHome()
+    {
+        homeIn = NavTarget.FindExact(homeId + "/In");
+        homeOut = NavTarget.FindExact(homeId + "/Out");
+        if (homeOut == null)   // no outside spawn point: the town target of the home (its door)
+            foreach (NavTarget t in FindObjectsByType<NavTarget>(FindObjectsSortMode.None))
+                if (t.targetId == homeId && RoomArea.At(t.transform.position) == null) { homeOut = t; break; }
+        if (homeIn != null) homeRoom = RoomArea.At(homeIn.transform.position);
+        homeLeft = Rand(Inside ? insideSeconds : outsideSeconds);
+        if (!Homed) Debug.LogWarning("AmbientPerson '" + name + "': home '" + homeId + "' has no In / Out targets or room; stays put.", this);
+    }
+
+    // Counts down the time in / out; then heads for the door. Far from home and out of view (after an escort): back in.
+    void HomeRoutine(Vector2 pos, float dt)
+    {
+        bool nearDoor = Vector2.Distance(pos, homeOut.transform.position) <= outsideRange + 1f;
+        if (!Inside && !nearDoor)
+        {
+            if (!WanderNetwork.OnScreen(pos, 2f)) { transform.position = homeIn.transform.position; homeLeft = Rand(insideSeconds); }
+            else toDoor = true;
+            return;
+        }
+        if (toDoor) return;
+        homeLeft -= dt;
+        if (homeLeft <= 0f) { toDoor = true; hasRoamGoal = false; }
+    }
+
+    // Steps out of (or into) the home: to the spawn point on the other side of the door
+    void GoThroughDoor()
+    {
+        bool wasInside = Inside;
+        transform.position = wasInside ? homeOut.transform.position : homeIn.transform.position;
+        toDoor = false;
+        hasRoamGoal = false;
+        homeLeft = Rand(wasInside ? outsideSeconds : insideSeconds);
+        waitLeft = Rand(roamWait) * 0.3f;
+    }
+
     // ---- roaming
 
     // A random point inside the area / home room that can be reached in a straight line. False = none found.
@@ -211,6 +280,11 @@ public class AmbientPerson : MonoBehaviour
     {
         Rect box;
         if (area.width > 0f && area.height > 0f) box = area;
+        else if (Homed && !Inside)
+        {
+            Vector2 door = homeOut.transform.position;
+            box = new Rect(door.x - outsideRange, door.y - outsideRange, 2f * outsideRange, 2f * outsideRange);
+        }
         else if (homeRoom != null && homeRoom.Contains(pos)) box = new Rect(homeRoom.Center - homeRoom.size / 2f + Vector2.one, homeRoom.size - 2f * Vector2.one);
         else return false;
         if (!box.Contains(pos)) return false;

@@ -85,11 +85,12 @@ public static class RootVisualConverter
         ComponentUtility.CopyComponent(sr);
         ComponentUtility.PasteComponentAsNew(visual);
 
-        // Sorting Group on the root keeps the old sorting layer and order
+        // Sorting Group on the root keeps the old sorting layer; standing props sort by their feet (order 0), only flat
+        // ones (negative order, e.g. picnic sheets) keep theirs
         SortingGroup group = go.GetComponent<SortingGroup>();
         if (group == null) group = Undo.AddComponent<SortingGroup>(go);
         group.sortingLayerID = sr.sortingLayerID;
-        group.sortingOrder = sr.sortingOrder;
+        group.sortingOrder = Mathf.Min(0, sr.sortingOrder);
 
         Undo.DestroyObjectImmediate(sr);
 

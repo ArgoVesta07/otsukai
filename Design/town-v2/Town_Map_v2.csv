@@ -69,7 +69,7 @@ T3,Bridge,0x0,No,-0.5,-34.5,-0.5,-34.5,38,Bridge,Yes,Bridge
 T4,Riverside Park,0x0,No,-12.5,-24.5,-12.5,-24.5,24,ParkRiverside,Yes,Hanami Spot
 T5,Postbox,0x0,No,-30.5,12.5,-30.5,12.5,53,Mailbox,Yes,Postbox
 T6,Postbox,0x0,No,-14.5,-8.5,-14.5,-8.5,38,Mailbox,Yes,Postbox
-T7,Postbox,0x0,No,-38.5,-27.5,-38.5,-27.5,3,Mailbox,Yes,Postbox
+T7,Postbox,0x0,No,-38.5,-27.5,-38.5,-27.5,3,,No,
 T8,Postbox,0x0,No,-14.5,5.5,-14.5,5.5,63,Mailbox,Yes,Postbox
 T9,Bus Stop,0x0,No,3.5,-9.5,3.5,-9.5,55,BusStop,Yes,Bus Stop
 T10,Bus Stop,0x0,No,40.5,-9.5,40.5,-9.5,92,,No,

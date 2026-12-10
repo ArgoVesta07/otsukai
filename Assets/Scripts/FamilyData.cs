@@ -11,6 +11,17 @@ public class FamilyData : ScriptableObject
     public GameObject npcPrefab;
 
     public FamilyMember[] members;
+
+    [Header("Moving around home")]
+    [Tooltip("Roaming members go in and out of this home (its <id>/In and <id>/Out spawn points).")]
+    public string homeId = "Home";
+    [Tooltip("Other NPC ids that roam the home and go in and out like the family (no small talk or sprite change).")]
+    public string[] alsoAtHome = { "Pet", "Sibling" };
+    [Tooltip("NPC ids that walk the streets near home (wander network inside Neighbour Area).")]
+    public string[] neighbours = { "Neighbor" };
+    [Tooltip("World rect the neighbours mostly walk in.")]
+    public Rect neighbourArea = new Rect(-46f, -33f, 30f, 12f);
+    public float neighbourSpeed = 1.6f;
 }
 
 [Serializable]

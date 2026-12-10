@@ -44,10 +44,35 @@ public static class FamilyPlacer
 
             TempSprites.Apply(npc.gameObject, m.sprite != null ? m.sprite : TempSprites.ForNpc(m.id));
             AmbientPeoplePlacer.SetMover(npc.gameObject, m.roam, false, true, default, 1.5f, UndoName);
+            SetHome(npc.gameObject, m.roam ? data.homeId : "");
             EditorSceneManager.MarkSceneDirty(npc.gameObject.scene);
         }
 
-        Debug.Log("Family: " + made + " made, " + updated + " updated.");
+        // pet, sibling: in and out of the home too; neighbours: the streets near home
+        int others = 0;
+        foreach (NPC n in all)
+        {
+            if (System.Array.IndexOf(data.alsoAtHome ?? new string[0], n.targetId) >= 0)
+            {
+                AmbientPeoplePlacer.SetMover(n.gameObject, true, false, true, default, 1.5f, UndoName);
+                SetHome(n.gameObject, data.homeId);
+            }
+            else if (System.Array.IndexOf(data.neighbours ?? new string[0], n.targetId) >= 0)
+                AmbientPeoplePlacer.SetMover(n.gameObject, true, true, false, data.neighbourArea, data.neighbourSpeed, UndoName);
+            else continue;
+            others++;
+            EditorSceneManager.MarkSceneDirty(n.gameObject.scene);
+        }
+
+        Debug.Log("Family: " + made + " made, " + updated + " updated, " + others + " pets / neighbours moving.");
+    }
+
+    static void SetHome(GameObject go, string homeId)
+    {
+        AmbientPerson mover = go.GetComponent<AmbientPerson>();
+        if (mover == null) return;
+        Undo.RecordObject(mover, UndoName);
+        mover.homeId = homeId;
     }
 
     static NPC Find(NPC[] all, string id)
