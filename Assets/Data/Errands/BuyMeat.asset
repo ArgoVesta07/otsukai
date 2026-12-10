@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: Meat
     rewardAmount: 1
+    doneSpeaker: Butcher
+    doneLines:
+    - Fresh meat for you. Say hi to your family!
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 

@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 0
     rewardItem: Printout
     rewardAmount: 1
+    doneSpeaker: 
+    doneLines:
+    - You printed the file on the copy machine.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 

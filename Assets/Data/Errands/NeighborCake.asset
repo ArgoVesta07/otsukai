@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: Cake
     rewardAmount: 1
+    doneSpeaker: Clerk
+    doneLines:
+    - Here's the cake. Carry it carefully, don't tilt it!
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 

@@ -135,6 +135,17 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 6. Challenge: each item taken during the sale gives +15. Classic: crowd only, nothing sells out.
 7. Areas are pink boxes on `Incident_SupaSale` (select it); move them in the Inspector if shoppers stand in walls.
 
+## J. Errands that make sense (escorts, lines at each place)
+1. Pull, Console clean. Import CSV `Design/localization/ErrandStory_v1_ja.csv`.
+2. Otsukai > Town > **Place Family** (Mom / Dad / Grandmother get a Follower), Ctrl+S, commit + push.
+3. P > Errands > **HospitalVisit**: the giver walks along to the hospital, says he'll call -> card "Wait for ...'s call",
+   no arrow, he stays at the hospital -> after ~40 s a phone call (dialog) -> pharmacy (pharmacist line) ->
+   back to the hospital, talk to him -> he walks home with you; the errand ends at the front door ("We're home").
+4. **CityHallVisit** the same with city hall (~35 s). **SiblingToDagashiya**: she picks sweets (~20 s), pick her up,
+   walk home. **WalkThePet**: a line at each stop, ends back home.
+5. Every place errand now says what happened (dialog box): ATM, shops, laundry, koban, post office, library, ...
+6. **BuyEggs / ClassicBuyEggs** are now shopping lists, so the eggs have to be paid at the register.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

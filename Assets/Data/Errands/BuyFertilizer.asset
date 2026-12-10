@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: Money
     rewardAmount: 1
+    doneSpeaker: 
+    doneLines:
+    - You withdrew the money.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 
@@ -38,6 +44,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: Fertilizer
     rewardAmount: 1
+    doneSpeaker: Clerk
+    doneLines:
+    - Here's your fertilizer. Thank you!
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 

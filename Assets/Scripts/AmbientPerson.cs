@@ -81,7 +81,7 @@ public class AmbientPerson : MonoBehaviour
         {
             if (follower != null && follower.IsFollowing) return true;
             QuestManager quest = QuestManager.Instance;
-            return quest != null && npc != null && quest.IsCurrentTarget(npc.targetId);
+            return quest != null && npc != null && (quest.IsCurrentTarget(npc.targetId) || quest.HasCompanion(npc.targetId));
         }
     }
 

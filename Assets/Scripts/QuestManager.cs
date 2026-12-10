@@ -22,6 +22,8 @@ public class ActiveErrand
     public string giverId;       // NPC that gave this errand (classic mode). Steps with Target Id "Giver" go there.
     public string giverName;     // that NPC's name, for "{giver}" in errand texts
     public int startedDay;       // WorldClock day it started (0 = no clock running)
+    public int clockStep = -1;   // step the step timer belongs to (wait / arrive steps)
+    public float stepTime;       // seconds spent on the current step
 
     public bool HasTimer => timeLimit > 0f;
     public bool IsOtsukai => data != null && data.kind == ErrandKind.Otsukai;
@@ -158,12 +160,59 @@ public class QuestManager : MonoBehaviour
             if (HasUnpaidFor(errand)) continue;   // pay at the register first
 
             Debug.Log("Errand '" + errand.data.errandId + "' shopping done: " + step.shortText);
-            errand.stepIndex++;
-            if (errand.stepIndex >= errand.data.steps.Length)
-                Complete(errand);
-            else
-                AnnounceStep(errand, step);
+            Advance(errand, step);
         }
+
+        // Wait steps finish after their time (a phone call), arrive steps when the player gets there
+        for (int i = active.Count - 1; i >= 0; i--)
+        {
+            ActiveErrand errand = active[i];
+            ErrandStep step = errand.CurrentStep;
+            if (step == null) continue;
+            if (errand.clockStep != errand.stepIndex) { errand.clockStep = errand.stepIndex; errand.stepTime = 0f; }
+            errand.stepTime += Time.deltaTime;
+
+            bool done = step.waitSeconds > 0f && errand.stepTime >= step.waitSeconds;
+            if (!done && step.arriveDistance > 0f && HasItemsFor(errand)) done = Arrived(errand, step.arriveDistance);
+            if (!done) continue;
+
+            Debug.Log("Errand '" + errand.data.errandId + "' step done by itself: " + step.shortText);
+            Advance(errand, step);
+        }
+    }
+
+    static bool Arrived(ActiveErrand errand, float distance)
+    {
+        GameObject player = PlayerMovement.FindPlayer();
+        NavTarget at = NavTarget.Find(errand.CurrentNavId);
+        return player != null && at != null &&
+               ((Vector2)(player.transform.position - at.transform.position)).sqrMagnitude <= distance * distance;
+    }
+
+    // Next step (or the end), with the step's Done Lines and the "Done / Next" pop-up
+    void Advance(ActiveErrand errand, ErrandStep done)
+    {
+        errand.stepIndex++;
+        ShowDone(errand, done);
+        if (errand.stepIndex >= errand.data.steps.Length)
+            Complete(errand);
+        else
+            AnnounceStep(errand, done);
+    }
+
+    void ShowDone(ActiveErrand errand, ErrandStep step)
+    {
+        if (step.doneLines == null || step.doneLines.Length == 0) return;
+        string[] lines = new string[step.doneLines.Length];
+        for (int i = 0; i < lines.Length; i++) lines[i] = errand.Fill(Loc.T(step.doneLines[i]));
+
+        if (!DialogBox.IsOpen)
+        {
+            DialogBox.Open(string.IsNullOrEmpty(step.doneSpeaker) ? "" : errand.Fill(Loc.T(step.doneSpeaker)), lines);
+            return;
+        }
+        GameObject player = PlayerMovement.FindPlayer();   // a box is already open: say it in a bubble instead
+        if (player != null) SpeechBubble.Show(player.transform, lines, 2.5f);
     }
 
     // ---------- Items ----------
@@ -385,13 +434,8 @@ public class QuestManager : MonoBehaviour
             if (!string.IsNullOrEmpty(step.rewardItem) && inventory != null)
                 inventory.AddItem(step.rewardItem, step.rewardAmount);
 
-            errand.stepIndex++;
             Debug.Log("Errand '" + errand.data.errandId + "' step done: " + step.shortText);
-
-            if (errand.stepIndex >= errand.data.steps.Length)
-                Complete(errand);
-            else
-                AnnounceStep(errand, step);
+            Advance(errand, step);
 
             return true;   // one step per interaction
         }
@@ -472,8 +516,18 @@ public class QuestManager : MonoBehaviour
 
         foreach (ActiveErrand errand in active)
         {
-            if (errand.CompanionId == followerId) return true;
+            if (errand.CompanionId == followerId && !(errand.CurrentStep != null && errand.CurrentStep.companionStays))
+                return true;
         }
+        return false;
+    }
+
+    /// <summary>True while a running errand has this companion, walking along or waiting for the player.</summary>
+    public bool HasCompanion(string followerId)
+    {
+        if (string.IsNullOrEmpty(followerId)) return false;
+        foreach (ActiveErrand errand in active)
+            if (errand.CompanionId == followerId) return true;
         return false;
     }
 

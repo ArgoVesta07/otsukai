@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: 
     rewardAmount: 1
+    doneSpeaker: Sister
+    doneLines:
+    - Thanks! See you after school!
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   startItems: []

@@ -21,11 +21,76 @@ MonoBehaviour:
     detailText: 
     targetId: Dagashiya
     navTargetId: 
+    hideArrow: 0
     requiredItem: 
     requiredAmount: 1
     consumeRequiredItem: 1
     rewardItem: 
     rewardAmount: 1
+    doneSpeaker: Sister
+    doneLines:
+    - Yay, the dagashiya!
+    - Wait for me, I'll choose some sweets.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
+    shoppingList: []
+    requiredItems: []
+  - note: 
+    shortText: Wait while your sister picks sweets
+    detailText: Your sister is choosing sweets at the dagashiya.
+    targetId: 
+    navTargetId: 
+    hideArrow: 1
+    requiredItem: 
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: 
+    rewardAmount: 1
+    doneSpeaker: 
+    doneLines:
+    - Your sister looks like she's done choosing.
+    companionStays: 1
+    waitSeconds: 20
+    arriveDistance: 0
+    shoppingList: []
+    requiredItems: []
+  - note: 
+    shortText: Pick up your sister at the dagashiya
+    detailText: 
+    targetId: Sibling
+    navTargetId: Dagashiya
+    hideArrow: 0
+    requiredItem: 
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: 
+    rewardAmount: 1
+    doneSpeaker: Sister
+    doneLines:
+    - Look, I got ramune candy! Let's go home.
+    companionStays: 1
+    waitSeconds: 0
+    arriveDistance: 0
+    shoppingList: []
+    requiredItems: []
+  - note: 
+    shortText: Walk your sister home
+    detailText: 
+    targetId: Home
+    navTargetId: 
+    hideArrow: 0
+    requiredItem: 
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: 
+    rewardAmount: 1
+    doneSpeaker: Sister
+    doneLines:
+    - We're home! Thanks for taking me!
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 2.5
     shoppingList: []
     requiredItems: []
   startItems: []
@@ -44,5 +109,5 @@ MonoBehaviour:
   allowInChallenge: 1
   weight: 1
   minDay: 1
-  challengeDeadlineMinutes: 60
+  challengeDeadlineMinutes: 160
   challengeScore: 80

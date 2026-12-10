@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: 
     rewardAmount: 1
+    doneSpeaker: Post office clerk
+    doneLines:
+    - We'll send the parcel. It should arrive in two days.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   startItems:

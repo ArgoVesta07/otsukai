@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: MelonPan
     rewardAmount: 1
+    doneSpeaker: Baker
+    doneLines:
+    - Melon bread, fresh from the oven!
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 

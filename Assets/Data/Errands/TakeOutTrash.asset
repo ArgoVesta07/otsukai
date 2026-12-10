@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: 
     rewardAmount: 1
+    doneSpeaker: 
+    doneLines:
+    - You put the trash bag under the net.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   startItems:

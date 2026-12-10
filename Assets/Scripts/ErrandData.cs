@@ -148,6 +148,23 @@ public class ErrandStep
     public string rewardItem;
     public int rewardAmount = 1;
 
+    [Header("What happens")]
+    [Tooltip("Who says the Done Lines (dialog box name), e.g. \"Receptionist\" or \"{giver} (phone)\". Empty = nobody.")]
+    [GameText] public string doneSpeaker;
+    [Tooltip("Said when this step is done, so the player sees what happened there. {giver} works.")]
+    [GameText] [TextArea(1, 3)] public string[] doneLines;
+
+    [Tooltip("The companion stays where it is during this step (e.g. Dad at the hospital while you get his medicine).")]
+    public bool companionStays;
+
+    [Tooltip("> 0: the step finishes by itself after this many seconds (leave Target Id empty, tick Hide Arrow); " +
+             "the Done Lines then work as a phone call.")]
+    public float waitSeconds;
+
+    [Tooltip("> 0: the step finishes when the player gets this close (tiles) to the step's arrow target, no E " +
+             "needed (e.g. walking Dad home).")]
+    public float arriveDistance;
+
     [Header("Shopping list")]
     [Tooltip("Items to collect for this step, in any order (from ShopItem shelves). With an empty Target Id the step " +
              "is done as soon as everything is in the bag. Shown on the shopping memo.")]
