@@ -74,8 +74,13 @@ public class StreetObstacle : MonoBehaviour
     [Header("Texts (speech bubble)")]
     [GameText] public string[] appearLines;
     [GameText] public string[] touchLines;
-    [Tooltip("The player answers in a bubble after each touch line with the same index (a short talk).")]
+    [Tooltip("The player answers in a bubble after each touch line with the same index (a short talk). " +
+             "{0} = the direction word from the player toward Walk Off Toward Id.")]
     [GameText] public string[] playerReplyLines;
+    [Tooltip("Direction words for {0}: north, south, east, west (in this order).")]
+    [GameText] public string[] directionWords = { "north", "south", "east", "west" };
+    [Tooltip("Chase Player: after the talk it walks along the streets toward this NavTarget id (lost tourist: Castle).")]
+    public string walkOffTowardId = "Castle";
     [Tooltip("Shortest time a line of the talk stays up; the hold is made long enough for the whole talk.")]
     public float talkSecondsPerLine = 1.6f;
 
@@ -137,7 +142,7 @@ public class StreetObstacle : MonoBehaviour
             else if (held != player) player.ClearSpeedFactor(this);
         }
 
-        if ((knockbackTiles > 0f || holdSeconds > 0f) && Time.time >= nextTouchAt &&
+        if ((knockbackTiles > 0f || holdSeconds > 0f) && Time.time >= nextTouchAt && !(chasePlayer && touched) &&
             Vector2.Distance(p, body.position) <= touchRadius)
             Touch(player);
     }
@@ -393,7 +398,11 @@ public class StreetObstacle : MonoBehaviour
         }
         else if (touchLines != null && touchLines.Length > 0)
             SpeechBubble.Show(body.transform, touchLines, holdSeconds > 0f ? holdSeconds / touchLines.Length : 2f);
-        if (chasePlayer) StartStreets(body.position, body.position - dir * 20f);   // after the question it walks off along the street
+        if (chasePlayer)   // after the talk it walks off along the streets, the way the player pointed
+        {
+            NavTarget goal = string.IsNullOrEmpty(walkOffTowardId) ? null : NavTarget.Find(walkOffTowardId);
+            StartStreets(body.position, goal != null ? (Vector2)goal.transform.position : body.position - dir * 20f);
+        }
     }
 
     // Obstacle line i, then the player's reply i (if any), then line i + 1 ...
@@ -403,9 +412,20 @@ public class StreetObstacle : MonoBehaviour
         SpeechBubble.Show(body.transform, new[] { touchLines[i] }, per, () =>
         {
             if (playerReplyLines != null && i < playerReplyLines.Length && playerTransform != null)
-                SpeechBubble.Show(playerTransform, new[] { playerReplyLines[i] }, per, () => Talk(i + 1, per, playerTransform));
+                SpeechBubble.Show(playerTransform, new[] { Loc.F(playerReplyLines[i], Loc.T(DirectionWord(playerTransform.position))) },
+                                  per, () => Talk(i + 1, per, playerTransform));
             else Talk(i + 1, per, playerTransform);
         });
+    }
+
+    // Main compass direction from p toward Walk Off Toward Id ("" when there is no such target)
+    string DirectionWord(Vector2 p)
+    {
+        NavTarget goal = string.IsNullOrEmpty(walkOffTowardId) ? null : NavTarget.Find(walkOffTowardId);
+        if (goal == null || directionWords == null || directionWords.Length < 4) return "";
+        Vector2 to = (Vector2)goal.transform.position - p;
+        if (Mathf.Abs(to.y) >= Mathf.Abs(to.x)) return to.y >= 0f ? directionWords[0] : directionWords[1];
+        return to.x >= 0f ? directionWords[2] : directionWords[3];
     }
 
     // Moves the player away from the obstacle, stopping short of any wall

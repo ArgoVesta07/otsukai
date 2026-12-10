@@ -4,4 +4,8 @@ Sorry!,Sorry!,すみません！
 "Wow, so pretty! Let's take a picture!","Wow, so pretty! Let's take a picture!",わあ、きれい！写真撮ろう！
 A baseball team is running through town.,A baseball team is running through town.,野球部が町をランニングしています。
 A tour group is sightseeing in town.,A tour group is sightseeing in town.,観光客の団体が町を見物しています。
-"It's up the hill, over there!","It's up the hill, over there!",あの坂の上ですよ！
+"The castle? Go {0} from here, then take the stone stairs up the hill. You can't miss it!","The castle? Go {0} from here, then take the stone stairs up the hill. You can't miss it!",お城ですか？ここから{0}へ行って、丘の石段を上ればすぐですよ！
+north,north,北
+south,south,南
+east,east,東
+west,west,西
