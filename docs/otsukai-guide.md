@@ -89,7 +89,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 ### Editor tools (menu Otsukai)
 | Menu | What it does |
 |---|---|
-| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Dropped Money → Pipe Carrier → Build Interiors → Townspeople → Railway → Trees → Wander Network → Ambient People → Apply Temp Sprites → Apply Item Icons), one Undo step, then Check Town |
+| Town > Rebuild Town | runs the town tools below in order (Import Layout → Paint → Fit Map Bounds → Building Sprites → Road Works → Loose Dog → Dropped Money → Pipe Carrier → Orange Spill → Build Interiors → Townspeople → Railway → Trees → Wander Network → Ambient People → Apply Temp Sprites → Apply Item Icons), one Undo step, then Check Town |
 | Town > Place Wander Network | `Wander Network`: street graph for wandering NPCs from `Town_Map_v2_wander.csv` (behaviour chances on the component) |
 | Town > Place Ambient People | `Ambient People`: decor walkers / standers + cat from `Assets/Data/AmbientPeople.asset` (made once with defaults), hidden outside their hours |
 | Town > Place Trees | `Town Trees`: sakura, picnic sheets and the castle hill forest from `Town_Map_v2_trees.csv` (Temp sprites, no colliders) |
@@ -105,9 +105,10 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Loose Dog | `Incident_LooseDog`: dog + spawn points from `Town_Map_v2_dogspawns.csv` |
 | Town > Place Dropped Money | `Incident_DroppedMoney` (DroppedMoney + hidden envelope sprite) for the DroppedMoney incident |
 | Town > Place Pipe Carrier | `Incident_PipeCarrier`: two road workers carry a solid pipe across the street ahead of the player while the PipeCarrier incident runs |
+| Town > Place Orange Spill | `Incident_OrangeSpill`: a shopper ahead of the player drops oranges that roll away (pick up, hand back; Challenge bonus) |
 | Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
 | Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
-| Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain |
+| Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain, Classic light obstacles = every incident with Light In Classic |
 | Tools > Apply Item Icons | `Assets/Art/Items/Item_<Item Id>.png` onto every ItemData icon; found items (request reward at a town spot, e.g. ball in the tree) as a `GroundItem` child shown only while needed |
 | Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |

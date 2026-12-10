@@ -353,10 +353,19 @@ function pipe() {
   return finish(b);
 }
 
+// One rolling orange (OrangeSpill incident): small round mandarin with a leaf, centred in the tile. 1 x 1 tile
+function orange() {
+  const b = new P.Buf(T, T), o = ramp(3, 30, 0.85, [0.42, 0.7]);
+  b.blob(8, 9, 4, o[0]); b.blob(7.5, 8.5, 3.2, o[1]); b.blob(6.5, 7.5, 1.4, o[2]);
+  b.rect(8, 4, 10, 5, [70, 140, 60]);
+  b.wall = 0;
+  return finish(b);
+}
+
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe,
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange,
   Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {

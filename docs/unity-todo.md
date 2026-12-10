@@ -57,6 +57,17 @@ people, ambient people) is merged on `main`.
    ahead of you (on the route to the errand, else the way you are walking). The pipe blocks / pushes you while it
    crosses. Settings on `Incident_PipeCarrier` (speed, length, every seconds, ahead tiles).
 
+## F. Spilled oranges (new, 2026-12-10; obstacle 4 of 10)
+1. Pull, commit the new `.meta` files (`OrangeSpill.cs`, `OrangePickup.cs`, `OrangeSpillPlacer.cs`, `Temp_Orange.png`;
+   `OrangeSpill.asset.meta` is in the repo).
+2. Import CSV → `Design/localization/OrangeSpill_v1_ja.csv`.
+3. Otsukai > Town > **Place Orange Spill** (also in Rebuild Town; it runs Fill Incident Pool: Console
+   "1 light obstacles on the ClassicManager"). Ctrl+S, commit + push.
+4. Free mode: P → Misc → OrangeSpill Start, walk along a street: a shopper comes toward you, close to you the oranges
+   (5) roll away; walk into them ("Orange 1/5"), walk back to her: "Thank you so much!", she leaves when all are back.
+   Challenge: +20 per orange. Classic: 3 oranges, may start by itself at a phase change (50 %), no penalty.
+5. The old request SuzukiOranges is no longer offered (asset kept for old saves).
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

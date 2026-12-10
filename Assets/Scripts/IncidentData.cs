@@ -54,6 +54,11 @@ public class IncidentData : ScriptableObject
     [Tooltip("Earliest day it may appear in challenge mode.")]
     public int minDay = 1;
 
+    [Header("Classic mode")]
+    [Tooltip("A light obstacle with no penalty (e.g. spilled oranges): Classic may start it at a day phase change. " +
+             "Filled into the ClassicManager by Otsukai > Town > Fill Incident Pool.")]
+    public bool lightInClassic;
+
     /// <summary>True if this incident closes the given errand target id.</summary>
     public bool Closes(string targetId)
     {

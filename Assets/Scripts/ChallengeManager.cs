@@ -113,6 +113,14 @@ public class ChallengeManager : MonoBehaviour
     public static bool IsActive => Instance != null && Instance.active;
     public int Day => Clock != null ? Clock.Day : 1;
     public int Score { get; private set; }
+
+    /// <summary>Extra points outside errands (e.g. returning spilled oranges), shown as "+N".</summary>
+    public void AddBonus(int points)
+    {
+        if (points <= 0) return;
+        Score += points;
+        Toast.Show(Loc.F(scoreFormat, points));
+    }
     public int Strikes { get; private set; }
     public int StrikesAllowed => strikesAllowed;
     public int PhaseTotal { get; private set; }   // request quota this phase

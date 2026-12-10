@@ -46,6 +46,12 @@ public class ClassicManager : MonoBehaviour
     [SerializeField] IncidentData weather;
     [SerializeField, Range(0f, 1f)] float weatherChancePerPhase = 0.25f;
 
+    [Header("Light obstacles (no penalty in classic)")]
+    [Tooltip("One of these may start at each day phase change (not at night) and runs until the next one.")]
+    [SerializeField] IncidentData[] lightObstacles;
+    [SerializeField, Range(0f, 1f)] float obstacleChancePerPhase = 0.5f;
+    string obstacleId;
+
     [Header("Text")]
     [Tooltip("Banner when classic mode starts. {0} = day phase.")]
     [GameText] [SerializeField] string startTitle = "Classic";
@@ -173,6 +179,7 @@ public class ClassicManager : MonoBehaviour
         offers.Clear();
         ClearOtsukaiOffer();
         if (weather != null) IncidentManager.End(weather.incidentId, false);
+        EndObstacle();
         Unhook();
     }
 
@@ -216,6 +223,24 @@ public class ClassicManager : MonoBehaviour
         RefreshOffers();
         if (otsukaiPhases.Contains(Clock.PhaseIndex)) GiveOtsukai();
         RollWeather();
+        RollObstacle();
+    }
+
+    void RollObstacle()
+    {
+        EndObstacle();
+        if (lightObstacles == null || lightObstacles.Length == 0 || Clock.IsNight) return;
+        if (UnityEngine.Random.value >= obstacleChancePerPhase) return;
+        IncidentData pick = lightObstacles[UnityEngine.Random.Range(0, lightObstacles.Length)];
+        if (pick == null) return;
+        obstacleId = pick.incidentId;
+        IncidentManager.Begin(pick);
+    }
+
+    void EndObstacle()
+    {
+        if (obstacleId != null) IncidentManager.End(obstacleId, false);
+        obstacleId = null;
     }
 
     // New weather for the phase (never starts at night). Only a toast and the overlay; no gameplay effect here.
@@ -233,6 +258,7 @@ public class ClassicManager : MonoBehaviour
     {
         if (!active) return;
         if (weather != null) IncidentManager.End(weather.incidentId, false);
+        EndObstacle();
         ExpireErrands();   // night errands that weren't finished before sleeping
         offers.Clear();
         ClearOtsukaiOffer();

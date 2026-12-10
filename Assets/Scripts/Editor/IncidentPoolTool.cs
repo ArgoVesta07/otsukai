@@ -58,5 +58,18 @@ public static class IncidentPoolTool
                 Debug.Log("Incident pool: ClassicManager > Weather = " + WeatherId + ".", classic);
             }
         }
+
+        // Classic light obstacles: every incident with Light In Classic ticked
+        if (classic != null)
+        {
+            List<IncidentData> light = all.FindAll(d => d.lightInClassic);
+            SerializedObject so = new SerializedObject(classic);
+            SerializedProperty list = so.FindProperty("lightObstacles");
+            list.arraySize = light.Count;
+            for (int i = 0; i < light.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = light[i];
+            so.ApplyModifiedProperties();
+            EditorSceneManager.MarkSceneDirty(classic.gameObject.scene);
+            Debug.Log("Incident pool: " + light.Count + " light obstacles on the ClassicManager.", classic);
+        }
     }
 }

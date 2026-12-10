@@ -76,6 +76,23 @@ public class WanderNetwork : MonoBehaviour
         NavTarget nav = tracked != null ? NavTarget.Find(tracked.CurrentNavId) : null;
         return nav != null ? Instance.RouteTo(player.transform.position, nav.transform.position) : null;
     }
+
+    /// <summary>A street point the given distance ahead of the player: along the route to the tracked errand, else
+    /// in the direction the player walks (moveDir, zero = none). Snapped to the nearest network point (street centre).
+    /// False when the player is inside a room or there is no direction.</summary>
+    public static bool PointAheadOfPlayer(float ahead, Vector2 moveDir, out Vector2 at, out Vector2 walk)
+    {
+        at = walk = Vector2.zero;
+        PlayerMovement player = PlayerMovement.Current;
+        if (player == null || RoomArea.At(player.transform.position) != null) return false;
+        Vector2 p = player.transform.position;
+        List<Vector2> route = RouteAheadOfPlayer();
+        if (route != null) at = WanderGraph.PointAlong(route, ahead, out walk);
+        else if (moveDir != Vector2.zero) { walk = moveDir; at = p + moveDir * ahead; }
+        else return false;
+        if (Instance != null && Instance.Count > 0) at = Instance.points[Instance.Nearest(at)];
+        return true;
+    }
 }
 
 // Pure graph helpers, tested in WanderGraphTests.

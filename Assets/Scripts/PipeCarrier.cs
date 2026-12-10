@@ -58,17 +58,8 @@ public class PipeCarrier : MonoBehaviour
 
     bool TryStart(Vector2 playerPos)
     {
-        if (RoomArea.At(playerPos) != null) return false;
-
-        var route = WanderNetwork.RouteAheadOfPlayer();
         float ahead = Random.Range(aheadTiles.x, aheadTiles.y);
-        Vector2 at, walk;
-        if (route != null) at = WanderGraph.PointAlong(route, ahead, out walk);
-        else if (moveDir != Vector2.zero) { walk = moveDir; at = playerPos + moveDir * ahead; }
-        else return false;
-
-        WanderNetwork net = WanderNetwork.Instance;
-        if (net != null && net.Count > 0) at = net.points[net.Nearest(at)];   // the centre of the street
+        if (!WanderNetwork.PointAheadOfPlayer(ahead, moveDir, out Vector2 at, out Vector2 walk)) return false;
         if (Vector2.Distance(at, playerPos) < 3f) return false;               // never right on top of the player
 
         // Cross the street: perpendicular to the walking direction, snapped to the grid

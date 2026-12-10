@@ -51,13 +51,13 @@ MonoBehaviour:
   latestHour: 18
   cooldownDays: 2
   allowAtNight: 0
-  offerInClassic: 1
+  offerInClassic: 0
   classicWeight: 1
   allowedGivers:
   - Suzuki
   offerLines:
   - "My bag tore and the oranges rolled down the street! I can't run with all this... Could you catch them?"
-  allowInChallenge: 1
+  allowInChallenge: 0
   weight: 1
   minDay: 1
   challengeDeadlineMinutes: 140
