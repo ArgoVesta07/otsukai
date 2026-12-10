@@ -273,8 +273,9 @@ public class NPC : MonoBehaviour
 
     void StartTalk()
     {
-        // Classic / challenge mode: finishing an errand step here, or taking an errand, comes first
-        if ((ClassicManager.IsActive || ChallengeManager.IsActive) && TryErrandTalk()) return;
+        // Finishing an errand step here (any mode, e.g. a debug-started errand in free mode), or taking an errand, comes first
+        bool stepWaitsHere = QuestManager.Instance != null && QuestManager.Instance.IsCurrentTarget(targetId);
+        if ((ClassicManager.IsActive || ChallengeManager.IsActive || stepWaitsHere) && TryErrandTalk()) return;
 
         DialogueEntry entry = FindEntry();
 
