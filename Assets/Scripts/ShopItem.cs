@@ -75,7 +75,7 @@ public class ShopItem : MonoBehaviour
         bool busy = InteractionState.IsInteracting;
         bool needed = Needed;
 
-        bool soldOut = needed && IncidentManager.IsSoldOut(ShopId, itemId);
+        bool soldOut = needed && (IncidentManager.IsSoldOut(ShopId, itemId) || SupaSale.SoldOut(ShopId, itemId));
         QuestManager quest = QuestManager.Instance;
         int promptPriority = needed && quest != null && quest.ShoppingNeed(itemId) > 0 ? 100 : 0;
 
@@ -91,6 +91,7 @@ public class ShopItem : MonoBehaviour
 
         if (quest == null || quest.Inventory == null) return;
 
+        SupaSale.Took(ShopId, itemId, amountPerTake);
         if (payAtCounter && ErrandSpot.CounterOf(ShopId) != null)
             quest.Inventory.AddUnpaid(ShopId, itemId, amountPerTake);
         else

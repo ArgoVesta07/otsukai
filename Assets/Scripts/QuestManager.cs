@@ -425,6 +425,9 @@ public class QuestManager : MonoBehaviour
     }
 
     // True if the player carries what the current step of this errand needs
+    /// <summary>True when everything this errand's step needs is in the bag but some of it is not paid yet.</summary>
+    public bool WaitsForPayment(ActiveErrand errand) => errand != null && HasItemsFor(errand) && HasUnpaidFor(errand);
+
     bool HasUnpaidFor(ActiveErrand errand)
     {
         if (inventory == null) return false;

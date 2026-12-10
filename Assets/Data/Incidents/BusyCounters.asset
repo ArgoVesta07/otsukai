@@ -21,6 +21,7 @@ MonoBehaviour:
   - Konbini
   - PostOffice
   - Pharmacy
+  - Supermarket
   queueSeconds: 6
   startMessage: The shops are busy. Expect lines at the counters.
   endMessage: The lines at the counters are gone.

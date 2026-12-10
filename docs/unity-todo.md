@@ -122,7 +122,18 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 6. Take the items: memo shows ▣ + （未払い）; the step does NOT finish yet.
 7. Try to leave the shop: toast "先にレジでお会計してください。".
 8. Counter: "[E] お会計" -> cashier "ありがとうございました！", the step finishes, the door opens.
-9. With BusyCounters running, paying waits in line first.
+9. With BusyCounters running, paying waits in line first. (Konbini, Supermarket, PostOffice, Pharmacy)
+10. Every shop room has a cashier (temp shopkeeper sprite) behind the counter who says the thanks. With all items picked, the arrow points at the register, not a shelf.
+
+## I. Supa sale (new incident)
+1. Pull, Console clean. Import CSV `Design/localization/SupaSale_v1_ja.csv`.
+2. Otsukai > Town > **Place Supa Sale** (also in Rebuild Town). Console: "7 shoppers outside, 5 inside".
+3. Ctrl+S, commit + push (new `.meta` files, `SupaSale.asset`).
+4. Free mode: P > Errands > a supermarket shopping errand, then P > Misc > Start **SupaSale**.
+   Toast "タイムセール", shoppers crowd the door and the aisles (solid, you squeeze past).
+5. Wait: shelves run out one by one ("… sold out"), a needed item gives "セールで…が売り切れた！".
+6. Challenge: each item taken during the sale gives +15. Classic: crowd only, nothing sells out.
+7. Areas are pink boxes on `Incident_SupaSale` (select it); move them in the Inspector if shoppers stand in walls.
 
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).

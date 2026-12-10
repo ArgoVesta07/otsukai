@@ -202,7 +202,7 @@ public static class InteriorBuilder
 
         EditorSceneManager.MarkSceneDirty(root.scene);
         Debug.Log("Interiors: " + built + " rooms built.");
-        AddMissingRegisters();
+        AddRegisters();
     }
 
     // Town side: the door object of the building becomes a Door into its room
@@ -247,39 +247,71 @@ public static class InteriorBuilder
     }
 
     // Stand in front of the shelf and press E to take the item (shopping lists)
+    const string CashierSprite = "Assets/Art/TempSprites/Temp_Ambient_Shopkeeper.png";
+
     // Rooms kept from the old scenes (the supermarket) have shelves but no counter spot, so nothing could be
     // paid there: give every room with paid shelves a "Counter Spot" (the register) next to its "Counter".
-    static void AddMissingRegisters()
+    // Every room with a counter spot also gets a "Cashier" behind the counter, who thanks the player.
+    static void AddRegisters()
     {
-        RoomArea[] rooms = UnityEngine.Object.FindObjectsByType<RoomArea>(FindObjectsInactive.Include);
-        foreach (RoomArea room in rooms)
+        Sprite look = AssetDatabase.LoadAssetAtPath<Sprite>(CashierSprite);
+        foreach (RoomArea room in UnityEngine.Object.FindObjectsByType<RoomArea>(FindObjectsInactive.Include))
         {
             string shop = room.PlaceId;
             if (string.IsNullOrEmpty(shop)) continue;
 
-            bool shelves = false, counter = false;
+            bool shelves = false;
             foreach (ShopItem shelf in UnityEngine.Object.FindObjectsByType<ShopItem>(FindObjectsInactive.Include))
                 if (shelf.payAtCounter && shelf.onlyWhenNeeded && room.Contains(shelf.transform.position)) shelves = true;   // not the umbrella stand at home
-            foreach (ErrandSpot spot in UnityEngine.Object.FindObjectsByType<ErrandSpot>(FindObjectsInactive.Include))
-                if (spot.targetId == shop && room.Contains(spot.transform.position)) counter = true;
-            if (!shelves || counter) continue;
+            ErrandSpot spot = null;
+            foreach (ErrandSpot s in UnityEngine.Object.FindObjectsByType<ErrandSpot>(FindObjectsInactive.Include))
+                if (s.targetId == shop && room.Contains(s.transform.position)) { spot = s; break; }
 
-            Transform desk = room.transform.Find("Counter");
-            Vector3 at = room.Center;
-            if (desk != null)
-                at = desk.position + new Vector3(0f, room.Center.y >= desk.position.y ? 1.1f : -1.1f, 0f);   // room side
+            Transform desk = null;
+            foreach (Transform t in room.GetComponentsInChildren<Transform>(true))
+                if (t.name == "Counter") { desk = t; break; }
 
-            GameObject go = new GameObject("Counter Spot");
-            Undo.RegisterCreatedObjectUndo(go, "Build interiors");
-            Undo.SetTransformParent(go.transform, room.transform, "Build interiors");
-            go.transform.position = at;
-            BoxCollider2D trig = go.AddComponent<BoxCollider2D>();
-            trig.isTrigger = true;
-            trig.size = new Vector2(2f, 1.2f);
-            go.AddComponent<ErrandSpot>().targetId = shop;
-            go.AddComponent<NavTarget>().targetId = shop;
-            Debug.Log("Interiors: added a register ('Counter Spot', " + shop + ") in " + room.name + ".", go);
+            if (spot == null && shelves)
+            {
+                Vector3 at = room.Center;
+                if (desk != null)
+                    at = desk.position + new Vector3(0f, room.Center.y >= desk.position.y ? 1.1f : -1.1f, 0f);   // room side
+
+                GameObject go = new GameObject("Counter Spot");
+                Undo.RegisterCreatedObjectUndo(go, "Build interiors");
+                Undo.SetTransformParent(go.transform, room.transform, "Build interiors");
+                go.transform.position = at;
+                BoxCollider2D trig = go.AddComponent<BoxCollider2D>();
+                trig.isTrigger = true;
+                trig.size = new Vector2(2f, 1.2f);
+                spot = go.AddComponent<ErrandSpot>();
+                spot.targetId = shop;
+                go.AddComponent<NavTarget>().targetId = shop;
+                Debug.Log("Interiors: added a register ('Counter Spot', " + shop + ") in " + room.name + ".", go);
+            }
+            if (spot == null || desk == null) continue;
+
+            // Cashier on the far side of the counter from the player's spot
+            float away = spot.transform.position.y <= desk.position.y ? 0.7f : -0.7f;
+            Transform cashier = room.transform.Find("Cashier");
+            if (cashier == null)
+            {
+                GameObject go = new GameObject("Cashier");
+                Undo.RegisterCreatedObjectUndo(go, "Build interiors");
+                Undo.SetTransformParent(go.transform, room.transform, "Build interiors");
+                go.AddComponent<SortingGroup>();
+                GameObject visual = new GameObject("Visual");
+                visual.transform.SetParent(go.transform, false);
+                visual.transform.localPosition = new Vector3(0f, 1f, 0f);
+                visual.AddComponent<SpriteRenderer>().sprite = look;
+                cashier = go.transform;
+            }
+            Undo.RecordObject(cashier, "Build interiors");
+            cashier.position = desk.position + new Vector3(0f, away, 0f);
+            Undo.RecordObject(spot, "Build interiors");
+            spot.cashier = cashier;
         }
+        if (look == null) Debug.LogWarning("Interiors: " + CashierSprite + " is missing, cashiers have no sprite.");
     }
 
     static void ShelfItem(Transform room, Piece piece, string itemId, string shopId)
