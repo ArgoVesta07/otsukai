@@ -1933,6 +1933,30 @@ MonoBehaviour:
     m_Key: west
     m_Metadata:
       m_Items: []
+  - m_Id: 17737371083829248
+    m_Key: '[E] Pay'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023552
+    m_Key: Thank you very much!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023553
+    m_Key: Please pay at the register first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023554
+    m_Key: '@ {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023555
+    m_Key: (not paid)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023556
+    m_Key: Supermarket
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

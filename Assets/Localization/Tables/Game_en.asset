@@ -1936,6 +1936,30 @@ MonoBehaviour:
     m_Localized: west
     m_Metadata:
       m_Items: []
+  - m_Id: 17737371083829248
+    m_Localized: '[E] Pay'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023552
+    m_Localized: Thank you very much!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023553
+    m_Localized: Please pay at the register first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023554
+    m_Localized: '@ {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023555
+    m_Localized: (not paid)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023556
+    m_Localized: Supermarket
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
