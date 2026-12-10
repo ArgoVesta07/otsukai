@@ -9,7 +9,8 @@ using UnityEngine;
 //           the way it came (truck), solid.
 // - Zone:   stands on the street for Stay Seconds; the player is slowed inside the body's trigger (uchimizu).
 // Everything appears and goes away outside the camera view, two obstacles never appear close together, and a moving
-// one waits behind another for a moment instead of walking through it.
+// one waits behind another for a moment instead of walking through it. Crowds don't wait: each member steps aside
+// around whatever is in the way and comes back to its place after (a Leader, e.g. the tour guide, walks in front).
 // Made by Otsukai > Town > Place Street Obstacles.
 public class StreetObstacle : MonoBehaviour
 {
@@ -47,6 +48,11 @@ public class StreetObstacle : MonoBehaviour
     public float scatterTiles = 0f;
     [Tooltip("Sprites bob up and down this many tiles while walking (0 = no bob).")]
     public float bobHeight = 0f;
+    [Tooltip("Optional: walks this far in front of the crowd, the way it goes (tour guide with a flag).")]
+    public SpriteRenderer leader;
+    public float leaderAhead = 1.6f;
+    [Tooltip("Tiles per second a member moves when stepping aside or back to its place.")]
+    public float dodgeSpeed = 3f;
 
     [Header("Parked / Zone")]
     public float staySeconds = 10f;
@@ -85,7 +91,7 @@ public class StreetObstacle : MonoBehaviour
 
     // crowd look
     SpriteRenderer[] visuals;
-    Vector3[] basePos, placedPos;
+    Vector3[] basePos, placedPos, curPos;
     float[] bobPhase;
 
     void OnDisable() => Hide();
@@ -114,7 +120,7 @@ public class StreetObstacle : MonoBehaviour
             bubblePending = false;
             SpeechBubble.Show(body.transform, appearLines);
         }
-        Bob();
+        UpdateCrowd();
 
         if (kind == Kind.Zone)
         {
@@ -251,6 +257,7 @@ public class StreetObstacle : MonoBehaviour
     // Another moving or parked obstacle right in front: wait, but not forever (two facing each other pass through)
     bool BlockedAhead()
     {
+        if (IsCrowd) return false;   // crowd members step aside instead (UpdateCrowd)
         bool blocked = false;
         Vector2 front = body.position + dir * 1.6f;
         foreach (StreetObstacle o in outNow)
@@ -306,32 +313,60 @@ public class StreetObstacle : MonoBehaviour
             visuals = body.GetComponentsInChildren<SpriteRenderer>(true);
             basePos = new Vector3[visuals.Length];
             placedPos = new Vector3[visuals.Length];
+            curPos = new Vector3[visuals.Length];
             bobPhase = new float[visuals.Length];
             for (int i = 0; i < visuals.Length; i++) basePos[i] = visuals[i].transform.localPosition;
         }
         for (int i = 0; i < visuals.Length; i++)
         {
             Vector3 pos = basePos[i];
-            if (scatterTiles > 0f)
-            {
+            if (scatterTiles > 0f && visuals[i] != leader)
                 pos += new Vector3(Random.Range(-scatterTiles, scatterTiles), Random.Range(-scatterTiles, scatterTiles) * 0.6f, 0f);
-                float feet = pos.y - (visuals[i].sprite != null ? visuals[i].sprite.bounds.size.y / 2f : 0f);
-                visuals[i].sortingOrder = Mathf.RoundToInt(-feet * 10f);
-            }
-            placedPos[i] = pos;
+            placedPos[i] = curPos[i] = pos;
             visuals[i].transform.localPosition = pos;
             bobPhase[i] = Random.value * Mathf.PI * 2f;
         }
     }
 
-    void Bob()
+    bool IsCrowd => scatterTiles > 0f || leader != null;
+
+    // Leader in front, members step aside around other obstacles and come back, bob, and draw by their feet
+    void UpdateCrowd()
     {
-        if (bobHeight <= 0f || visuals == null) return;
+        if (visuals == null || (!IsCrowd && bobHeight <= 0f)) return;
         for (int i = 0; i < visuals.Length; i++)
         {
-            float lift = moving ? Mathf.Abs(Mathf.Sin(Time.time * speed * 4f + bobPhase[i])) * bobHeight : 0f;
-            visuals[i].transform.localPosition = placedPos[i] + new Vector3(0f, lift, 0f);
+            Vector3 home = visuals[i] == leader ? (Vector3)(dir * leaderAhead) + new Vector3(0f, basePos[i].y, 0f) : placedPos[i];
+            Vector3 target = IsCrowd ? home + (Vector3)Dodge(body.transform.TransformPoint(home)) : home;
+            curPos[i] = Vector3.MoveTowards(curPos[i], target, dodgeSpeed * Time.deltaTime);
+            float lift = moving && bobHeight > 0f ? Mathf.Abs(Mathf.Sin(Time.time * speed * 4f + bobPhase[i])) * bobHeight : 0f;
+            visuals[i].transform.localPosition = curPos[i] + new Vector3(0f, lift, 0f);
+            if (IsCrowd)
+            {
+                float feet = curPos[i].y - (visuals[i].sprite != null ? visuals[i].sprite.bounds.size.y / 2f : 0f);
+                visuals[i].sortingOrder = Mathf.RoundToInt(-feet * 10f);
+            }
         }
+    }
+
+    // How far a member standing at world point p (its sprite centre) must step sideways to clear any other obstacle at
+    // its feet or just ahead of them: to the nearer side of the blocker's box, plus a little room
+    Vector2 Dodge(Vector2 p)
+    {
+        Vector2 feet = p + Vector2.down * 0.9f, ahead = feet + dir * 0.8f;
+        bool sideIsX = Mathf.Abs(dir.y) > Mathf.Abs(dir.x);
+        foreach (StreetObstacle o in outNow)
+        {
+            if (o == this || o.kind == Kind.Zone || o.body == null) continue;
+            foreach (Collider2D c in o.body.GetComponentsInChildren<Collider2D>())
+            {
+                if (!c.OverlapPoint(feet) && !c.OverlapPoint(ahead)) continue;
+                Bounds b = c.bounds;
+                if (sideIsX) return new Vector2((feet.x >= b.center.x ? b.max.x + 0.4f : b.min.x - 0.4f) - feet.x, 0f);
+                return new Vector2(0f, (feet.y >= b.center.y ? b.max.y + 0.4f : b.min.y - 0.4f) - feet.y);
+            }
+        }
+        return Vector2.zero;
     }
 
     void Touch(PlayerMovement player)
