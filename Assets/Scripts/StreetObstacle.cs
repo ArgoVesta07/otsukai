@@ -74,6 +74,10 @@ public class StreetObstacle : MonoBehaviour
     [Header("Texts (speech bubble)")]
     [GameText] public string[] appearLines;
     [GameText] public string[] touchLines;
+    [Tooltip("The player answers in a bubble after each touch line with the same index (a short talk).")]
+    [GameText] public string[] playerReplyLines;
+    [Tooltip("Shortest time a line of the talk stays up; the hold is made long enough for the whole talk.")]
+    public float talkSecondsPerLine = 1.6f;
 
     static readonly List<StreetObstacle> outNow = new List<StreetObstacle>();
     const float spawnSpacing = 6f, blockedGiveUpSeconds = 3f;
@@ -380,9 +384,28 @@ public class StreetObstacle : MonoBehaviour
             holdEndsAt = Time.time + holdSeconds;
             player.SetSpeedFactor(this, 0f);
         }
-        if (touchLines != null && touchLines.Length > 0)
+        int replies = playerReplyLines != null ? Mathf.Min(playerReplyLines.Length, touchLines?.Length ?? 0) : 0;
+        if (replies > 0)
+        {
+            float per = Mathf.Max(talkSecondsPerLine, holdSeconds / (touchLines.Length + replies));
+            if (holdSeconds > 0f) holdEndsAt = Time.time + per * (touchLines.Length + replies);   // stand still for the whole talk
+            Talk(0, per, player.transform);
+        }
+        else if (touchLines != null && touchLines.Length > 0)
             SpeechBubble.Show(body.transform, touchLines, holdSeconds > 0f ? holdSeconds / touchLines.Length : 2f);
         if (chasePlayer) StartStreets(body.position, body.position - dir * 20f);   // after the question it walks off along the street
+    }
+
+    // Obstacle line i, then the player's reply i (if any), then line i + 1 ...
+    void Talk(int i, float per, Transform playerTransform)
+    {
+        if (i >= touchLines.Length || body == null) return;
+        SpeechBubble.Show(body.transform, new[] { touchLines[i] }, per, () =>
+        {
+            if (playerReplyLines != null && i < playerReplyLines.Length && playerTransform != null)
+                SpeechBubble.Show(playerTransform, new[] { playerReplyLines[i] }, per, () => Talk(i + 1, per, playerTransform));
+            else Talk(i + 1, per, playerTransform);
+        });
     }
 
     // Moves the player away from the obstacle, stopping short of any wall

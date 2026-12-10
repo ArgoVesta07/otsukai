@@ -76,7 +76,9 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
      stands 10 s, then drives off. Solid.
    - **SchoolGroup** / **Mikoshi**: slow solid group walking toward you; mikoshi fills the street.
    - **Uchimizu**: puddle + shopkeeper on the street 15 s; walking through the puddle is half speed.
-   - **LostTourist**: walks straight at you; if it reaches you, you stand still 4 s ("Where is the castle?").
+   - **LostTourist**: walks straight at you; if it reaches you, a short talk while you stand still: tourist
+     "Where is the castle?" → you "It's up the hill, over there!" → tourist "Thank you!" (re-run Place Street
+     Obstacles and Import `StreetObstacles_v2_ja.csv` again for the reply).
    - **Crow**: only with an item the current errand step needs in the bag: takes it ("A crow took your ..."),
      drops it a few tiles away; **E** on it gets it back.
 5. More natural (2026-12-10, after the first test): everything appears and disappears **outside the camera**
