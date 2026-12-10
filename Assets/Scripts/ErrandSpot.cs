@@ -33,6 +33,8 @@ public class ErrandSpot : MonoBehaviour
     [GameText] public string payText = "[E] Pay";
     [Tooltip("Said by the cashier after paying.")]
     [GameText] public string[] payThanksLines = { "Thank you very much!" };
+    [Tooltip("Who says the thanks (the cashier behind the counter). Empty = this spot.")]
+    public Transform cashier;
 
     [Header("Queue (incident with Queue Target Ids)")]
     [Tooltip("Shown while the player waits in line here. {0} = seconds left.")]
@@ -144,7 +146,7 @@ public class ErrandSpot : MonoBehaviour
         {
             QuestManager.Instance.Inventory.PayAll(targetId);
             if (payThanksLines != null && payThanksLines.Length > 0)
-                SpeechBubble.Show(transform, payThanksLines, secondsPerInspectLine);
+                SpeechBubble.Show(cashier != null ? cashier : transform, payThanksLines, secondsPerInspectLine);
         }
         if (CanUse()) CompleteStep();
     }

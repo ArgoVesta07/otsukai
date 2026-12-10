@@ -122,7 +122,8 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 6. Take the items: memo shows ▣ + （未払い）; the step does NOT finish yet.
 7. Try to leave the shop: toast "先にレジでお会計してください。".
 8. Counter: "[E] お会計" -> cashier "ありがとうございました！", the step finishes, the door opens.
-9. With BusyCounters running, paying waits in line first.
+9. With BusyCounters running, paying waits in line first. (Konbini, Supermarket, PostOffice, Pharmacy)
+10. Every shop room has a cashier (temp shopkeeper sprite) behind the counter who says the thanks. With all items picked, the arrow points at the register, not a shelf.
 
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).

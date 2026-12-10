@@ -461,6 +461,15 @@ public class GameHud : MonoBehaviour
             if (here != null && RoomArea.At(here.transform.position) == room) target = here;
         }
 
+        // Everything picked but not paid: the register of this shop, not a shelf with the same id
+        if (tracked != null && player != null && QuestManager.Instance != null && QuestManager.Instance.WaitsForPayment(tracked))
+        {
+            RoomArea room = RoomArea.At(player.position);
+            ErrandSpot register = room != null ? ErrandSpot.CounterOf(room.PlaceId) : null;
+            NavTarget at = register != null ? register.GetComponent<NavTarget>() : null;
+            if (at != null) target = at;
+        }
+
         bool show = target != null && player != null;
         SetActive(navArrow.gameObject, show);
         if (!show) return;
