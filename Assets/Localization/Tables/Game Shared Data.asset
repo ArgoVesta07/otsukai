@@ -1789,6 +1789,14 @@ MonoBehaviour:
     m_Key: Sorry, the road is closed. Please go around.
     m_Metadata:
       m_Items: []
+  - m_Id: 17620108355792896
+    m_Key: Workers are carrying pipes around town. Watch out!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17620108359987200
+    m_Key: The pipe workers are done.
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
