@@ -51,6 +51,20 @@ public class Toast : MonoBehaviour
         instance.waiting.Enqueue(new KeyValuePair<string, float>(text, time));
     }
 
+    // Shows a message right away, replacing the one on screen (no queue): for counters like "Orange 2/5"
+    public static void ShowNow(string text, float seconds = 0f)
+    {
+        if (instance == null)
+        {
+            Debug.Log("[Toast] " + text);
+            return;
+        }
+
+        instance.label.text = text;
+        instance.timeLeft = seconds > 0f ? seconds : instance.showSeconds;
+        if (instance.group != null) instance.group.alpha = 1f;
+    }
+
     void Update()
     {
         // Unscaled time so it still works if the game is paused later

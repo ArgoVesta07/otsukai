@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // Incident "OrangeSpill": once per start, a shopper with a bag of oranges walks toward the player on the street
 // ahead (route to the tracked errand, else where the player walks). Close to the player the bag tears and the
-// oranges roll away (Classic: fewer, Challenge / free: more). Walking into an orange picks it up; walking back to the
-// shopper hands them over (thanks, Challenge bonus per orange). Ignoring them costs nothing but time.
+// oranges roll away (Classic: fewer, Challenge / free: more). E picks an orange up (one at a time), E at the shopper
+// hands the carried ones over (thanks, Challenge bonus per orange). Ignoring them costs nothing but time.
 // Made by Otsukai > Town > Place Orange Spill.
 public class OrangeSpill : MonoBehaviour
 {
@@ -14,8 +15,8 @@ public class OrangeSpill : MonoBehaviour
 
     [Tooltip("The shopper (hidden until the spill starts).")]
     public Transform shopper;
-    [Tooltip("Hidden template copied for every orange (Rigidbody2D, solid + trigger circle, OrangePickup).")]
-    public OrangePickup orangeTemplate;
+    [Tooltip("Hidden template copied for every orange (Rigidbody2D, solid circle, Pickup).")]
+    public Pickup orangeTemplate;
 
     [Header("Numbers")]
     public int orangesClassic = 3;
@@ -39,7 +40,7 @@ public class OrangeSpill : MonoBehaviour
     public float releaseInterval = 0.15f;
     [Tooltip("Spin (degrees per second) per unit of speed, so the leaf turns as it rolls.")]
     public float spinPerSpeed = 120f;
-    [Tooltip("Walk this close to the shopper to hand the oranges over.")]
+    [Tooltip("E hands the oranges over within this distance of the shopper.")]
     public float handOverDistance = 1.5f;
     public int challengeBonusPerOrange = 20;
 
@@ -47,10 +48,12 @@ public class OrangeSpill : MonoBehaviour
     [GameText] public string[] spillLines = { "Oh no! My oranges!" };
     [GameText] public string pickedFormat = "Orange {0}/{1}";
     [GameText] public string[] thanksLines = { "Thank you so much!" };
+    [GameText] public string giveText = "[E] Give the oranges";
 
     enum State { Waiting, Walking, Spilled, Done }
     State state;
-    readonly List<OrangePickup> rolling = new List<OrangePickup>();
+    readonly List<Pickup> rolling = new List<Pickup>();
+    bool promptShown;
     int total, carried, returned;
     Vector2 lastPlayerPos, moveDir, walkDir;
     PhysicsMaterial2D bounce;
@@ -83,7 +86,11 @@ public class OrangeSpill : MonoBehaviour
                 if (Vector2.Distance(shopper.position, p) <= dropDistance) Spill(p);
                 break;
             case State.Spilled:
-                if (carried > 0 && Vector2.Distance(shopper.position, p) <= handOverDistance) HandOver();
+                bool canGive = carried > 0 && !InteractionState.IsInteracting &&
+                               Vector2.Distance(shopper.position, p) <= handOverDistance;
+                SetGivePrompt(canGive);
+                Keyboard k = Keyboard.current;
+                if (canGive && k != null && k.eKey.wasPressedThisFrame && InteractionState.TryUseInteract(this)) HandOver();
                 break;
         }
     }
@@ -109,8 +116,8 @@ public class OrangeSpill : MonoBehaviour
         {
             Vector2 axis = Random.value < towardPlayerShare ? -street : street;
             Vector2 dir = Quaternion.Euler(0f, 0f, Random.Range(-spreadDegrees, spreadDegrees)) * axis;
-            OrangePickup o = Instantiate(orangeTemplate, (Vector2)shopper.position + dir * 0.4f, Quaternion.identity, transform);
-            o.spill = this;
+            Pickup o = Instantiate(orangeTemplate, (Vector2)shopper.position + dir * 0.4f, Quaternion.identity, transform);
+            o.picked = Collect;
             o.gameObject.SetActive(true);
             foreach (Collider2D c in o.GetComponents<Collider2D>()) c.sharedMaterial = bounce;
             Rigidbody2D rb = o.GetComponent<Rigidbody2D>();
@@ -128,16 +135,24 @@ public class OrangeSpill : MonoBehaviour
         }
     }
 
-    public void Collect(OrangePickup orange)
+    void Collect(Pickup orange)
     {
         if (!rolling.Remove(orange)) return;
         Destroy(orange.gameObject);
         carried++;
-        Toast.Show(Loc.F(pickedFormat, returned + carried, total));
+        Toast.ShowNow(Loc.F(pickedFormat, returned + carried, total));
+    }
+
+    void SetGivePrompt(bool show)
+    {
+        if (show) InteractionPrompt.Show(giveText, this, shopper, 100);
+        else if (promptShown) InteractionPrompt.Hide(this);
+        promptShown = show;
     }
 
     void HandOver()
     {
+        SetGivePrompt(false);
         returned += carried;
         if (ChallengeManager.IsActive) ChallengeManager.Instance.AddBonus(carried * challengeBonusPerOrange);
         carried = 0;
@@ -154,7 +169,8 @@ public class OrangeSpill : MonoBehaviour
     void ResetAll()
     {
         StopAllCoroutines();
-        foreach (OrangePickup o in rolling) if (o != null) Destroy(o.gameObject);
+        SetGivePrompt(false);
+        foreach (Pickup o in rolling) if (o != null) Destroy(o.gameObject);
         rolling.Clear();
         total = carried = returned = 0;
         state = State.Waiting;

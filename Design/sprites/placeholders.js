@@ -362,10 +362,67 @@ function orange() {
   return finish(b);
 }
 
+// Street obstacles (2026-12-10). Side view, facing right where it moves.
+// Mamachari with a rider: basket in front, rider in a grey jacket. 2 x 2 tiles
+function bicycle() {
+  const b = new P.Buf(2 * T, 2 * T), frame = [190, 60, 70], tyre = [40, 40, 45], metal = [170, 170, 175];
+  for (const cx of [7, 25]) { b.blob(cx, 26, 5, tyre); b.blob(cx, 26, 3.4, [0, 0, 0, 0]); b.pset(cx, 26, metal); }
+  b.rect(7, 25, 25, 26, frame); b.rect(13, 18, 15, 26, frame); b.rect(13, 18, 24, 19, frame);   // frame
+  b.rect(23, 15, 25, 25, metal); b.rect(22, 14, 28, 15, metal);                               // fork + bar
+  b.rect(25, 16, 31, 20, [150, 110, 60]);                                                      // basket
+  const jacket = ramp(3, 220, 0.1, [0.35, 0.6]);
+  b.rect(11, 6, 19, 16, jacket[1]); b.rect(11, 6, 13, 16, jacket[2]); b.rect(19, 9, 24, 11, jacket[1]);   // body, arm
+  b.rect(12, 16, 16, 22, [50, 55, 80]); b.rect(14, 20, 18, 24, [50, 55, 80]);                  // legs on the pedal
+  b.rect(12, 0, 19, 6, SKIN[1]); b.rect(11, 0, 19, 2, [40, 30, 30]); b.pset(17, 3, [30, 25, 30]);   // head
+  b.wall = 0;
+  return finish(b);
+}
+
+// Small delivery / garbage truck seen from above, cab at the top. 2 x 4 tiles
+function truck() {
+  const b = new P.Buf(2 * T, 4 * T), body = ramp(3, 200, 0.15, [0.6, 0.88]), cab = ramp(3, 140, 0.45, [0.35, 0.55]);
+  b.rect(2, 16, 30, 62, body[1]); b.rect(2, 16, 6, 62, body[2]); b.rect(26, 16, 30, 62, body[0]);   // cargo box
+  b.rect(4, 22, 28, 23, body[0]); b.rect(4, 40, 28, 41, body[0]);
+  b.rect(4, 2, 28, 16, cab[1]); b.rect(4, 2, 8, 16, cab[2]); b.rect(7, 4, 25, 9, [150, 200, 230]);  // cab + windscreen
+  b.rect(10, 56, 22, 58, [240, 170, 40]);                                                     // reversing light
+  b.wall = 0;
+  return finish(b);
+}
+
+// Mikoshi (portable shrine): gold roof, red body, carrying poles. 2 x 2 tiles
+function mikoshi() {
+  const b = new P.Buf(2 * T, 2 * T), gold = ramp(3, 45, 0.75, [0.45, 0.75]), red = ramp(3, 0, 0.6, [0.3, 0.5]);
+  b.rect(0, 20, 32, 22, [130, 90, 50]);                                         // poles
+  b.rect(9, 10, 23, 20, red[1]); b.rect(9, 10, 12, 20, red[2]); b.rect(20, 10, 23, 20, red[0]);
+  b.rect(5, 6, 27, 10, gold[1]); b.rect(5, 6, 16, 7, gold[2]); b.rect(8, 3, 24, 6, gold[1]);   // roof
+  b.rect(14, 0, 18, 3, gold[2]);                                                 // phoenix
+  b.rect(10, 22, 22, 26, gold[0]);                                               // base
+  b.wall = 0;
+  return finish(b);
+}
+
+// Puddle from uchimizu (water splashed on the street). 2 x 2 tiles
+function puddle() {
+  const b = new P.Buf(2 * T, 2 * T), w = ramp(3, 205, 0.45, [0.45, 0.78]);
+  b.blob(16, 17, 11, w[0]); b.blob(12, 14, 6, w[1]); b.blob(22, 20, 5, w[1]); b.blob(10, 12, 2, w[2]); b.blob(21, 18, 1.5, w[2]);
+  b.wall = 0;
+  return b;   // no outline: it lies flat on the ground
+}
+
+// Crow, side view, wings spread, facing right. 1 x 1 tile
+function crow() {
+  const b = new P.Buf(T, T), k = ramp(3, 240, 0.15, [0.08, 0.28]);
+  b.rect(4, 7, 12, 11, k[1]); b.rect(0, 4, 7, 8, k[0]); b.rect(9, 3, 14, 7, k[0]);   // body, wings
+  b.rect(11, 6, 15, 9, k[1]); b.pset(13, 7, [230, 230, 230]); b.rect(15, 8, 16, 9, [60, 60, 60]);   // head, eye, beak
+  b.rect(2, 10, 5, 12, k[1]);                                                     // tail
+  b.wall = 0;
+  return finish(b, k[2], k[0]);
+}
+
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange,
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange, Bicycle: bicycle, Truck: truck, Mikoshi: mikoshi, Puddle: puddle, Crow: crow,
   Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {

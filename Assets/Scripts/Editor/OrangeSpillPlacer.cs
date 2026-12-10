@@ -4,8 +4,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 // Otsukai > Town > Place Orange Spill: the "Incident_OrangeSpill" object for the OrangeSpill incident: OrangeSpill
-// + a hidden "Shopper" (temp housewife sprite) + a hidden "Orange Template" (dynamic body, solid + pickup circle,
-// OrangePickup, temp orange sprite). Both children are rebuilt on every run, the root and its settings are kept;
+// + a hidden "Shopper" (temp housewife sprite) + a hidden "Orange Template" (dynamic body, solid circle, Pickup,
+// temp orange sprite). Both children are rebuilt on every run, the root and its settings are kept;
 // Undo works. Also fills the incident pools (Challenge + Classic light obstacles).
 public static class OrangeSpillPlacer
 {
@@ -56,10 +56,8 @@ public static class OrangeSpillPlacer
         rb.linearDamping = 2.5f;   // OrangeSpill sets damping, spin and bounce when an orange is spawned
         rb.freezeRotation = true;
         orange.AddComponent<CircleCollider2D>().radius = 0.18f;
-        CircleCollider2D pickup = orange.AddComponent<CircleCollider2D>();
-        pickup.radius = 0.45f;
-        pickup.isTrigger = true;
-        OrangePickup template = orange.AddComponent<OrangePickup>();
+        Pickup template = orange.AddComponent<Pickup>();
+        template.promptText = "[E] Pick up the orange";
         orange.SetActive(false);
 
         Undo.RecordObject(spill, UndoName);

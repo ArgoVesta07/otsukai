@@ -57,16 +57,29 @@ people, ambient people) is merged on `main`.
    ahead of you (on the route to the errand, else the way you are walking). The pipe blocks / pushes you while it
    crosses. Settings on `Incident_PipeCarrier` (speed, length, every seconds, ahead tiles).
 
-## F. Spilled oranges (new, 2026-12-10; obstacle 4 of 10)
-1. Pull, commit the new `.meta` files (`OrangeSpill.cs`, `OrangePickup.cs`, `OrangeSpillPlacer.cs`, `Temp_Orange.png`;
-   `OrangeSpill.asset.meta` is in the repo).
-2. Import CSV → `Design/localization/OrangeSpill_v1_ja.csv`.
-3. Otsukai > Town > **Place Orange Spill** (also in Rebuild Town; it runs Fill Incident Pool: Console
-   "1 light obstacles on the ClassicManager"). Ctrl+S, commit + push.
-4. Free mode: P → Misc → OrangeSpill Start, walk along a street: a shopper comes toward you, close to you the oranges
-   (5) roll away; walk into them ("Orange 1/5"), walk back to her: "Thank you so much!", she leaves when all are back.
-   Challenge: +20 per orange. Classic: 3 oranges, may start by itself at a phase change (50 %), no penalty.
-5. The old request SuzukiOranges is no longer offered (asset kept for old saves).
+## F. Ten obstacles (new, 2026-12-10)
+Road works, pipe carrier, loose dog + 7 new: spilled oranges, bicycle, truck, school group, mikoshi, uchimizu,
+lost tourist, crow. All show up on the street ahead of you (on the route to the tracked errand, else the way you walk).
+1. Pull, commit the new `.meta` files (scripts `Pickup`, `OrangeSpill`, `StreetObstacle`, `CrowThief`,
+   `OrangeSpillPlacer`, `StreetObstaclePlacer`; sprites `Temp_Orange/Bicycle/Truck/Mikoshi/Puddle/Crow`; the incident
+   `.asset.meta` files are in the repo). `OrangePickup.cs` is deleted (replaced by `Pickup`).
+2. Import CSV → `Design/localization/OrangeSpill_v1_ja.csv` and `StreetObstacles_v1_ja.csv`.
+3. Otsukai > Town > **Place Orange Spill** (again: the orange template changed) and **Place Street Obstacles**
+   (both also in Rebuild Town; they run Fill Incident Pool: Console "4 light obstacles on the ClassicManager").
+   Ctrl+S, commit + push.
+4. Test each in free mode: P → Misc → "Incidents (debug, no timer)" → Start, then walk along a street
+   (take an errand first to test "on the route"):
+   - **OrangeSpill**: shopper comes, oranges roll away one by one; **E** picks one up ("みかん 1/5" at once),
+     **E** at the shopper hands them over (Challenge +20 each).
+   - **Bicycle**: rides at you along the street, "Ring ring!"; touch = pushed back + short stop.
+   - **Truck**: parks across the street 10 s ("Beep, beep!"), solid.
+   - **SchoolGroup** / **Mikoshi**: slow solid group walking toward you; mikoshi fills the street.
+   - **Uchimizu**: puddle + shopkeeper on the street 15 s; walking through the puddle is half speed.
+   - **LostTourist**: walks straight at you; if it reaches you, you stand still 4 s ("Where is the castle?").
+   - **Crow**: only with an item the current errand step needs in the bag: takes it ("A crow took your ..."),
+     drops it a few tiles away; **E** on it gets it back.
+5. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
+   Every value is on the `Incident_<Id>` object (speed, every seconds, ahead tiles, push, hold...).
 
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
