@@ -163,6 +163,7 @@ MonoBehaviour:
   promptText: '[E] Enter'
   placeName: 
   closedText: Closed for now.
+  payFirstText: Please pay at the register first.
 --- !u!114 &9050455828251768571
 MonoBehaviour:
   m_ObjectHideFlags: 0
