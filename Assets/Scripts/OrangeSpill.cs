@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -24,7 +25,20 @@ public class OrangeSpill : MonoBehaviour
     public float walkSpeed = 1.5f;
     [Tooltip("The bag tears when the shopper is this close to the player.")]
     public float dropDistance = 2.5f;
-    public Vector2 rollSpeed = new Vector2(3f, 5f);
+    [Tooltip("Start speed of each orange (random in the range). Distance rolled is about speed / Roll Damping tiles.")]
+    public Vector2 rollSpeed = new Vector2(5f, 9f);
+    [Tooltip("Rolling friction: lower = rolls farther.")]
+    public float rollDamping = 0.8f;
+    [Tooltip("0 = stops at walls, 1 = bounces back at full speed.")]
+    [Range(0f, 1f)] public float bounciness = 0.5f;
+    [Tooltip("Most oranges roll along the street away from the player; this share rolls the other way.")]
+    [Range(0f, 1f)] public float towardPlayerShare = 0.25f;
+    [Tooltip("Spread around the street direction (degrees, each side).")]
+    public float spreadDegrees = 30f;
+    [Tooltip("Seconds between two oranges falling out of the bag.")]
+    public float releaseInterval = 0.15f;
+    [Tooltip("Spin (degrees per second) per unit of speed, so the leaf turns as it rolls.")]
+    public float spinPerSpeed = 120f;
     [Tooltip("Walk this close to the shopper to hand the oranges over.")]
     public float handOverDistance = 1.5f;
     public int challengeBonusPerOrange = 20;
@@ -38,7 +52,8 @@ public class OrangeSpill : MonoBehaviour
     State state;
     readonly List<OrangePickup> rolling = new List<OrangePickup>();
     int total, carried, returned;
-    Vector2 lastPlayerPos, moveDir;
+    Vector2 lastPlayerPos, moveDir, walkDir;
+    PhysicsMaterial2D bounce;
 
     void OnDisable() => ResetAll();
 
@@ -55,8 +70,9 @@ public class OrangeSpill : MonoBehaviour
         switch (state)
         {
             case State.Waiting:
-                if (WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out _) && Vector2.Distance(at, p) > dropDistance + 2f)
+                if (WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk) && Vector2.Distance(at, p) > dropDistance + 2f)
                 {
+                    walkDir = walk;
                     shopper.position = at;
                     shopper.gameObject.SetActive(true);
                     state = State.Walking;
@@ -76,18 +92,40 @@ public class OrangeSpill : MonoBehaviour
     {
         state = State.Spilled;
         total = ChallengeManager.IsActive || !ClassicManager.IsActive ? orangesChallenge : orangesClassic;
-        Vector2 away = ((Vector2)shopper.position - playerPos).normalized;
-        for (int i = 0; i < total; i++)
+        SpeechBubble.Show(shopper, spillLines);
+        StartCoroutine(Release(playerPos));
+    }
+
+    // The oranges fall out one by one and roll along the street (the way the player came to it), mostly away from
+    // the player, bouncing off walls and slowing down
+    IEnumerator Release(Vector2 playerPos)
+    {
+        Vector2 street = Mathf.Abs(walkDir.x) >= Mathf.Abs(walkDir.y) ? Vector2.right : Vector2.up;
+        Vector2 away = (Vector2)shopper.position - playerPos;
+        if (Vector2.Dot(street, away) < 0f) street = -street;
+        if (bounce == null) bounce = new PhysicsMaterial2D("Orange") { bounciness = bounciness, friction = 0f };
+
+        for (int i = 0; i < total && state == State.Spilled; i++)
         {
-            OrangePickup o = Instantiate(orangeTemplate, shopper.position, Quaternion.identity, transform);
+            Vector2 axis = Random.value < towardPlayerShare ? -street : street;
+            Vector2 dir = Quaternion.Euler(0f, 0f, Random.Range(-spreadDegrees, spreadDegrees)) * axis;
+            OrangePickup o = Instantiate(orangeTemplate, (Vector2)shopper.position + dir * 0.4f, Quaternion.identity, transform);
             o.spill = this;
             o.gameObject.SetActive(true);
-            Vector2 dir = (Quaternion.Euler(0f, 0f, Random.Range(-100f, 100f)) * (Vector3)(away == Vector2.zero ? Vector2.up : away));
+            foreach (Collider2D c in o.GetComponents<Collider2D>()) c.sharedMaterial = bounce;
             Rigidbody2D rb = o.GetComponent<Rigidbody2D>();
-            if (rb != null) rb.linearVelocity = dir.normalized * Random.Range(rollSpeed.x, rollSpeed.y);
+            if (rb != null)
+            {
+                float speed = Random.Range(rollSpeed.x, rollSpeed.y);
+                rb.freezeRotation = false;
+                rb.linearDamping = rollDamping;
+                rb.angularDamping = rollDamping;
+                rb.linearVelocity = dir * speed;
+                rb.angularVelocity = -Mathf.Sign(dir.x == 0f ? dir.y : dir.x) * speed * spinPerSpeed;
+            }
             rolling.Add(o);
+            yield return new WaitForSeconds(releaseInterval);
         }
-        SpeechBubble.Show(shopper, spillLines);
     }
 
     public void Collect(OrangePickup orange)
@@ -115,6 +153,7 @@ public class OrangeSpill : MonoBehaviour
 
     void ResetAll()
     {
+        StopAllCoroutines();
         foreach (OrangePickup o in rolling) if (o != null) Destroy(o.gameObject);
         rolling.Clear();
         total = carried = returned = 0;
