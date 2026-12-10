@@ -81,7 +81,14 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
      drops it a few tiles away; **E** on it gets it back.
 5. More natural (2026-12-10, after the first test): everything appears and disappears **outside the camera**
    (the orange shopper walks away after the thanks), and nothing appears within 5 tiles of a level crossing.
-6. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
+6. Round 3 (2026-12-10): moving obstacles **follow the streets** (bicycle, truck, groups no longer leave the road),
+   the truck backs up along the street and drives off the way it came, two obstacles never appear within 6 tiles of
+   each other (a mover waits behind another up to 3 s), the school group is a loose crowd of 7 that bobs, and two new
+   light obstacles: **BaseballTeam** (running kids, small push) and **TourGroup** (slow crowd that stops for pictures).
+   Pull, commit the new `.meta` files (`Temp_BaseballKid.png`, incidents `BaseballTeam`, `TourGroup` are in the repo),
+   Import CSV `Design/localization/StreetObstacles_v2_ja.csv`, run **Place Street Obstacles** again (rebuilds the
+   bodies, adds the two new objects, refills the pools: Console "6 light obstacles on the ClassicManager"), Ctrl+S, push.
+7. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
    Every value is on the `Incident_<Id>` object (speed, every seconds, ahead tiles, push, hold...).
 
 ## Not done yet (next steps)

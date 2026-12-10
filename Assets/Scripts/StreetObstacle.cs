@@ -1,12 +1,15 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // An incident obstacle that shows up on the street ahead of the player (on the route to the tracked errand, else
 // where the player walks), again every few seconds while its incident runs. One component, three kinds:
-// - Along:  moves along the street toward the player and past (bicycle: fast, knocks back; school group, mikoshi:
-//           slow and solid; lost tourist: Chase Player, holds the player with a question).
-// - Parked: backs up toward the player for Reverse Tiles, stands for Stay Seconds, then drives off (truck), solid.
+// - Along:  follows the streets (wander network) toward the player and on past (bicycle: fast, knocks back; school
+//           group, baseball team, tour group, mikoshi; lost tourist: Chase Player, holds the player with a question).
+// - Parked: backs up along the street toward the player for Reverse Tiles, stands for Stay Seconds, then drives off
+//           the way it came (truck), solid.
 // - Zone:   stands on the street for Stay Seconds; the player is slowed inside the body's trigger (uchimizu).
-// Everything appears and goes away outside the camera view, so nothing pops in or out on screen.
+// Everything appears and goes away outside the camera view, two obstacles never appear close together, and a moving
+// one waits behind another for a moment instead of walking through it.
 // Made by Otsukai > Town > Place Street Obstacles.
 public class StreetObstacle : MonoBehaviour
 {
@@ -31,10 +34,19 @@ public class StreetObstacle : MonoBehaviour
 
     [Header("Along")]
     public float speed = 2f;
-    [Tooltip("Tiles it moves before it goes away.")]
+    [Tooltip("Tiles it moves before it goes away (once out of view).")]
     public float travelTiles = 22f;
     [Tooltip("Walks straight at the player instead of along the street, until it touches them (lost tourist).")]
     public bool chasePlayer;
+    [Tooltip("Stops every this many seconds (0 = never), e.g. a tour group taking pictures.")]
+    public float pauseEvery = 0f;
+    public float pauseSeconds = 3f;
+
+    [Header("Crowd")]
+    [Tooltip("Each sprite is moved up to this many tiles from its place every time it appears (0 = neat rows).")]
+    public float scatterTiles = 0f;
+    [Tooltip("Sprites bob up and down this many tiles while walking (0 = no bob).")]
+    public float bobHeight = 0f;
 
     [Header("Parked / Zone")]
     public float staySeconds = 10f;
@@ -57,11 +69,24 @@ public class StreetObstacle : MonoBehaviour
     [GameText] public string[] appearLines;
     [GameText] public string[] touchLines;
 
-    float wait, stayLeft, holdEndsAt, nextTouchAt, travelled;
+    static readonly List<StreetObstacle> outNow = new List<StreetObstacle>();
+    const float spawnSpacing = 6f, blockedGiveUpSeconds = 3f;
+
+    float wait, stayLeft, holdEndsAt, nextTouchAt, travelled, pauseLeft, pausedUntil, blockedFor;
     Vector2 dir, lastPlayerPos, moveDir;
-    bool isOut, touched, bubblePending;
+    bool isOut, touched, bubblePending, drivingOff, moving;
     PlayerMovement held;
     readonly RaycastHit2D[] hits = new RaycastHit2D[8];
+
+    // street following: heading from point "from" to point "node", then the queue, then on at random
+    readonly System.Random rnd = new System.Random();
+    readonly List<int> queue = new List<int>(), visited = new List<int>();
+    int from = -1, node = -1, prev = -1;
+
+    // crowd look
+    SpriteRenderer[] visuals;
+    Vector3[] basePos, placedPos;
+    float[] bobPhase;
 
     void OnDisable() => Hide();
 
@@ -89,15 +114,12 @@ public class StreetObstacle : MonoBehaviour
             bubblePending = false;
             SpeechBubble.Show(body.transform, appearLines);
         }
+        Bob();
 
         if (kind == Kind.Zone)
         {
             stayLeft -= Time.deltaTime;
             if (stayLeft <= 0f && !WanderNetwork.OnScreen(body.position, 2f)) { Hide(); return; }
-        }
-
-        if (kind == Kind.Zone)
-        {
             bool inside = false;
             foreach (Collider2D c in body.GetComponentsInChildren<Collider2D>())
                 if (c.isTrigger && c.OverlapPoint(p)) inside = true;
@@ -112,63 +134,204 @@ public class StreetObstacle : MonoBehaviour
 
     void FixedUpdate()
     {
+        moving = false;
         if (!isOut || Time.time < holdEndsAt) return;
         if (kind == Kind.Parked) { MoveTruck(); return; }
         if (kind != Kind.Along) return;
+
+        if (pauseEvery > 0f)
+        {
+            if (Time.time < pausedUntil) return;
+            pauseLeft -= Time.fixedDeltaTime;
+            if (pauseLeft <= 0f) { pauseLeft = pauseEvery; pausedUntil = Time.time + pauseSeconds; return; }
+        }
+
+        float step = speed * Time.fixedDeltaTime;
         PlayerMovement player = PlayerMovement.Current;
         if (chasePlayer && !touched && player != null)
         {
             Vector2 to = (Vector2)player.transform.position - body.position;
             if (to.sqrMagnitude > 0.01f) { dir = to.normalized; Face(); }
+            body.MovePosition(body.position + dir * step);
         }
-        float step = speed * Time.fixedDeltaTime;
-        body.MovePosition(body.position + dir * step);
+        else if (!FollowStreets(step)) return;
+        moving = true;
         travelled += step;
         // gone once it has travelled far enough and is out of view (or far too long)
         if (travelled >= travelTiles && (!WanderNetwork.OnScreen(body.position, 2f) || travelled >= travelTiles + 40f)) Hide();
     }
 
-    // Parked: reverse in, wait, drive off the way the cab points and vanish out of view
+    // Parked: reverse in along the street, wait, drive off the way it came and vanish out of view
     void MoveTruck()
     {
         float dt = Time.fixedDeltaTime;
-        if (travelled < reverseTiles)
+        if (!drivingOff && travelled < reverseTiles)
         {
-            body.MovePosition(body.position + dir * reverseSpeed * dt);
-            travelled += reverseSpeed * dt;
+            if (FollowStreets(reverseSpeed * dt)) travelled += reverseSpeed * dt;
+            TurnTo(-dir);   // backing up: the cab points away from where it goes
         }
-        else if (stayLeft > 0f) stayLeft -= dt;
+        else if (!drivingOff && stayLeft > 0f) stayLeft -= dt;
         else
         {
-            body.MovePosition(body.position - dir * driveOffSpeed * dt);
+            if (!drivingOff) { drivingOff = true; GoBack(); }
+            FollowStreets(driveOffSpeed * dt);
+            TurnTo(dir);
             if (!WanderNetwork.OnScreen(body.position, 3f)) Hide();
         }
+    }
+
+    void TurnTo(Vector2 facing)
+    {
+        if (facing.sqrMagnitude < 0.0001f) return;
+        float target = Vector2.SignedAngle(Vector2.up, facing);
+        body.MoveRotation(Mathf.MoveTowardsAngle(body.rotation, target, 360f * Time.fixedDeltaTime));
+    }
+
+    // One step along the street graph; false when it waited behind another obstacle
+    bool FollowStreets(float step)
+    {
+        WanderNetwork net = WanderNetwork.Instance;
+        if (net == null || node < 0)
+        {
+            body.MovePosition(body.position + dir * step);
+            return true;
+        }
+        Vector2 target = net.points[node];
+        Vector2 to = target - body.position;
+        if (to.sqrMagnitude > 0.0001f) dir = to.normalized;
+        if (BlockedAhead()) return false;
+        Face();
+        if (kind == Kind.Along && turnOnVerticalStreet)
+            body.MoveRotation(Mathf.Abs(dir.y) > Mathf.Abs(dir.x) ? 90f : 0f);
+        Vector2 next = Vector2.MoveTowards(body.position, target, step);
+        body.MovePosition(next);
+        if ((next - target).sqrMagnitude < 0.0001f) Arrive(net);
+        return true;
+    }
+
+    void Arrive(WanderNetwork net)
+    {
+        prev = from;
+        from = node;
+        visited.Add(from);
+        if (queue.Count > 0) { node = queue[0]; queue.RemoveAt(0); }
+        else node = WanderGraph.PickNext(net.Neighbours(from), prev, null, 0f, rnd);
+    }
+
+    // Starts the walk at the network point nearest "at", toward the point nearest "toward", then on at random
+    void StartStreets(Vector2 at, Vector2 toward)
+    {
+        queue.Clear();
+        visited.Clear();
+        node = from = prev = -1;
+        WanderNetwork net = WanderNetwork.Instance;
+        if (net == null || net.Count == 0) return;
+        from = net.Nearest(at);
+        visited.Add(from);
+        int goal = net.Nearest(toward);
+        List<int> path = WanderGraph.PathTo(from, n => n == goal, i => net.Neighbours(i), net.Count);
+        if (path != null) queue.AddRange(path);
+        if (queue.Count > 0) { node = queue[0]; queue.RemoveAt(0); }
+        else node = WanderGraph.PickNext(net.Neighbours(from), -1, null, 0f, rnd);
+    }
+
+    // Truck: drive back over the points it came along, then on at random
+    void GoBack()
+    {
+        if (node < 0 || visited.Count == 0) return;
+        queue.Clear();
+        for (int i = visited.Count - 1; i >= 0; i--) queue.Add(visited[i]);
+        prev = -1;
+        from = node;
+        node = queue[0];
+        queue.RemoveAt(0);
+        visited.Clear();
+    }
+
+    // Another moving or parked obstacle right in front: wait, but not forever (two facing each other pass through)
+    bool BlockedAhead()
+    {
+        bool blocked = false;
+        Vector2 front = body.position + dir * 1.6f;
+        foreach (StreetObstacle o in outNow)
+        {
+            if (o == this || o.kind == Kind.Zone || o.body == null) continue;
+            foreach (Collider2D c in o.body.GetComponentsInChildren<Collider2D>())
+                if (c.OverlapPoint(front)) blocked = true;
+        }
+        blockedFor = blocked ? blockedFor + Time.fixedDeltaTime : 0f;
+        return blocked && blockedFor < blockedGiveUpSeconds;
     }
 
     bool TryAppear(Vector2 playerPos)
     {
         if (!WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk, true)) return false;
         if (Vector2.Distance(at, playerPos) < 3f) return false;
+        foreach (StreetObstacle o in outNow)
+            if (o != this && o.body != null && Vector2.Distance(o.body.position, at) < spawnSpacing) return false;
 
         bool vertical = Mathf.Abs(walk.y) > Mathf.Abs(walk.x);
         Vector2 street = vertical ? Vector2.up : Vector2.right;
-        // Along: come toward the player along the street
         dir = Vector2.Dot(street, playerPos - at) >= 0f ? street : -street;
+        StartStreets(at, playerPos);
+        WanderNetwork net = WanderNetwork.Instance;
+        if (node >= 0 && (net.points[node] - at).sqrMagnitude > 0.0001f) dir = (net.points[node] - at).normalized;
 
         float angle = kind == Kind.Parked ? Vector2.SignedAngle(Vector2.up, -dir)   // cab ahead, backing up
                                           : turnOnVerticalStreet && vertical ? 90f : 0f;
         body.transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        body.rotation = angle;
         body.position = at;
         body.transform.position = at;
         body.gameObject.SetActive(true);
         Face();
+        Scatter();
 
         isOut = true;
-        touched = false;
-        travelled = 0f;
+        if (!outNow.Contains(this)) outNow.Add(this);
+        touched = drivingOff = false;
+        travelled = blockedFor = 0f;
+        pauseLeft = pauseEvery;
+        pausedUntil = 0f;
         stayLeft = staySeconds;
         bubblePending = appearLines != null && appearLines.Length > 0;   // said once it comes into view
         return true;
+    }
+
+    // Crowd: every sprite gets a new random place near its spot; drawing order follows the feet (lower = in front)
+    void Scatter()
+    {
+        if (visuals == null)
+        {
+            visuals = body.GetComponentsInChildren<SpriteRenderer>(true);
+            basePos = new Vector3[visuals.Length];
+            placedPos = new Vector3[visuals.Length];
+            bobPhase = new float[visuals.Length];
+            for (int i = 0; i < visuals.Length; i++) basePos[i] = visuals[i].transform.localPosition;
+        }
+        for (int i = 0; i < visuals.Length; i++)
+        {
+            Vector3 pos = basePos[i];
+            if (scatterTiles > 0f)
+            {
+                pos += new Vector3(Random.Range(-scatterTiles, scatterTiles), Random.Range(-scatterTiles, scatterTiles) * 0.6f, 0f);
+                float feet = pos.y - (visuals[i].sprite != null ? visuals[i].sprite.bounds.size.y / 2f : 0f);
+                visuals[i].sortingOrder = Mathf.RoundToInt(-feet * 10f);
+            }
+            placedPos[i] = pos;
+            visuals[i].transform.localPosition = pos;
+            bobPhase[i] = Random.value * Mathf.PI * 2f;
+        }
+    }
+
+    void Bob()
+    {
+        if (bobHeight <= 0f || visuals == null) return;
+        for (int i = 0; i < visuals.Length; i++)
+        {
+            float lift = moving ? Mathf.Abs(Mathf.Sin(Time.time * speed * 4f + bobPhase[i])) * bobHeight : 0f;
+            visuals[i].transform.localPosition = placedPos[i] + new Vector3(0f, lift, 0f);
+        }
     }
 
     void Touch(PlayerMovement player)
@@ -184,7 +347,7 @@ public class StreetObstacle : MonoBehaviour
         }
         if (touchLines != null && touchLines.Length > 0)
             SpeechBubble.Show(body.transform, touchLines, holdSeconds > 0f ? holdSeconds / touchLines.Length : 2f);
-        if (chasePlayer) dir = -dir;   // after the question it walks back the way it came
+        if (chasePlayer) StartStreets(body.position, body.position - dir * 20f);   // after the question it walks off along the street
     }
 
     // Moves the player away from the obstacle, stopping short of any wall
@@ -213,6 +376,7 @@ public class StreetObstacle : MonoBehaviour
     void Hide()
     {
         isOut = false;
+        outNow.Remove(this);
         if (body != null) body.gameObject.SetActive(false);
         PlayerMovement player = PlayerMovement.Current;
         if (player != null) player.ClearSpeedFactor(this);

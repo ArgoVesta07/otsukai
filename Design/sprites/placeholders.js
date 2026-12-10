@@ -344,6 +344,16 @@ const roadWorker = () => person({
                  b.rect(13, 16, 15, 23, [230, 60, 50]); b.rect(13, 16, 15, 17, [255, 170, 150]); },   // light baton
 });
 
+// Baseball team kid out running (BaseballTeam obstacle): white uniform with a navy belt, navy cap with a brim,
+// brown glove on the left hand. 1 x 2 tiles
+const baseballKid = () => kid({
+  hair: ramp(3, 20, 0.2, [0.1, 0.22]),
+  top: ramp(3, 220, 0.05, [0.78, 0.95]), bottom: ramp(3, 220, 0.05, [0.75, 0.92]),
+  extras: b => { const cap = ramp(3, 225, 0.5, [0.18, 0.35]); b.rect(3, 6, 13, 10, cap[1]); b.rect(3, 6, 8, 7, cap[2]); b.rect(2, 9, 10, 11, cap[0]);
+                 b.rect(4, 22, 12, 23, ramp(3, 225, 0.5, [0.18, 0.35])[1]);                       // belt
+                 b.rect(1, 21, 4, 25, [150, 95, 55]); b.rect(1, 21, 4, 22, [185, 130, 80]); },      // glove
+});
+
 // Long pipe carried by two road workers (PipeCarrier incident): grey steel pipe, lit on top, dark end openings. 3 x 1 tiles
 function pipe() {
   const b = new P.Buf(3 * T, T), steel = ramp(3, 210, 0.08, [0.35, 0.72]);
@@ -422,7 +432,7 @@ function crow() {
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange, Bicycle: bicycle, Truck: truck, Mikoshi: mikoshi, Puddle: puddle, Crow: crow,
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange, Bicycle: bicycle, BaseballKid: baseballKid, Truck: truck, Mikoshi: mikoshi, Puddle: puddle, Crow: crow,
   Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {

@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 // Otsukai > Town > Place Street Obstacles: one "Incident_<Id>" object per street obstacle incident (StreetObstacle:
-// Bicycle, Truck, SchoolGroup, Mikoshi, Uchimizu, LostTourist; CrowThief: Crow). The hidden "Body" / "Crow" /
+// Bicycle, Truck, SchoolGroup, Mikoshi, Uchimizu, LostTourist, BaseballTeam, TourGroup; CrowThief: Crow). The hidden "Body" / "Crow" /
 // "Drop Template" children are rebuilt on every run from the specs below (temp sprites); the root components keep
 // what was tuned in the Inspector except the references. Undo works. Also fills the incident pools.
 public static class StreetObstaclePlacer
@@ -21,7 +21,7 @@ public static class StreetObstaclePlacer
         public Part[] parts;
         public Vector2 colliderSize, colliderOffset;
         public bool solid, trigger, face, turn, chase;
-        public float speed, travel, stay, every, ahead, knockback, hold, slow, touch;
+        public float speed, travel, stay, every, ahead, knockback, hold, slow, touch, scatter, bob, pauseEvery, pauseSeconds;
         public string[] appear, touched;
     }
 
@@ -35,16 +35,17 @@ public static class StreetObstaclePlacer
                    colliderSize = new Vector2(1.8f, 3.8f), colliderOffset = Vector2.zero, solid = true, turn = true,
                    stay = 10f, every = 20f, ahead = 10f, appear = new[] { "Beep, beep! Backing up!" } },
         new Spec { id = "SchoolGroup", kind = StreetObstacle.Kind.Along,
-                   parts = new[] { new Part("Ambient_Kid", -0.5f, 0.5f), new Part("NPC_Sibling", 0.5f, 0.5f),
-                                   new Part("NPC_Sibling", -0.5f, -0.4f, 1), new Part("Ambient_Kid", 0.5f, -0.4f, 1) },
-                   colliderSize = new Vector2(2f, 1.6f), colliderOffset = new Vector2(0f, 0.1f), solid = true,
-                   speed = 1.2f, travel = 20f, every = 18f, ahead = 10f },
+                   parts = new[] { new Part("Ambient_Kid", -0.7f, 0.6f), new Part("NPC_Sibling", 0f, 0.7f), new Part("Ambient_Kid", 0.7f, 0.5f),
+                                   new Part("NPC_Sibling", -0.4f, 0f), new Part("Ambient_Kid", 0.4f, 0.1f),
+                                   new Part("Ambient_Kid", -0.7f, -0.5f), new Part("NPC_Sibling", 0.6f, -0.5f) },
+                   colliderSize = new Vector2(2.2f, 1.8f), colliderOffset = new Vector2(0f, 0.1f), solid = true,
+                   speed = 1.2f, travel = 20f, every = 18f, ahead = 10f, scatter = 0.35f, bob = 0.06f },
         new Spec { id = "Mikoshi", kind = StreetObstacle.Kind.Along,
                    parts = new[] { new Part("Ambient_Athlete", -1f, 0.6f), new Part("Ambient_Athlete", 1f, 0.6f),
                                    new Part("Mikoshi", 0f, 0.4f, 1),
                                    new Part("Ambient_Athlete", -1f, -0.5f, 2), new Part("Ambient_Athlete", 1f, -0.5f, 2) },
                    colliderSize = new Vector2(3f, 2.4f), colliderOffset = new Vector2(0f, 0.2f), solid = true,
-                   speed = 1f, travel = 24f, every = 25f, ahead = 12f, appear = new[] { "Wasshoi! Wasshoi!" } },
+                   speed = 1f, travel = 24f, every = 25f, ahead = 12f, bob = 0.08f, appear = new[] { "Wasshoi! Wasshoi!" } },
         new Spec { id = "Uchimizu", kind = StreetObstacle.Kind.Zone,
                    parts = new[] { new Part("Puddle", 0f, -1f, -50), new Part("Ambient_Shopkeeper", 1.4f, -0.5f) },
                    colliderSize = new Vector2(2f, 2f), colliderOffset = Vector2.zero, trigger = true,
@@ -53,6 +54,20 @@ public static class StreetObstaclePlacer
                    colliderSize = Vector2.zero, chase = true,
                    speed = 3f, travel = 30f, every = 20f, ahead = 10f, hold = 4f, touch = 1f,
                    appear = new[] { "Excuse me!" }, touched = new[] { "Where is the castle?", "Thank you!" } },
+        new Spec { id = "BaseballTeam", kind = StreetObstacle.Kind.Along,
+                   parts = new[] { new Part("BaseballKid", -0.6f, 0.5f), new Part("BaseballKid", 0.5f, 0.6f),
+                                   new Part("BaseballKid", 0f, 0f), new Part("BaseballKid", -0.6f, -0.5f),
+                                   new Part("BaseballKid", 0.6f, -0.4f), new Part("BaseballKid", 1.2f, 0.1f) },
+                   colliderSize = new Vector2(2.4f, 1.6f), colliderOffset = new Vector2(0f, 0.1f), trigger = true, face = true,
+                   speed = 3.2f, travel = 26f, every = 20f, ahead = 12f, knockback = 1f, hold = 0.3f, touch = 1.2f,
+                   scatter = 0.3f, bob = 0.12f, appear = new[] { "Fight! Fight! Oh!" }, touched = new[] { "Sorry!" } },
+        new Spec { id = "TourGroup", kind = StreetObstacle.Kind.Along,
+                   parts = new[] { new Part("Ambient_Tourist", -0.8f, 0.5f), new Part("Ambient_Tourist", 0.3f, 0.6f),
+                                   new Part("Ambient_Tourist", -0.2f, -0.1f), new Part("Ambient_Tourist", 0.9f, 0f),
+                                   new Part("Ambient_Tourist", -0.6f, -0.6f), new Part("Ambient_Tourist", 0.5f, -0.6f) },
+                   colliderSize = new Vector2(2.6f, 1.8f), colliderOffset = new Vector2(0f, 0.1f), solid = true, face = true,
+                   speed = 0.8f, travel = 20f, every = 25f, ahead = 12f, scatter = 0.4f, bob = 0.04f,
+                   pauseEvery = 5f, pauseSeconds = 3f, appear = new[] { "Wow, so pretty! Let's take a picture!" } },
     };
 
     [MenuItem("Otsukai/Town/Place Street Obstacles")]
@@ -140,6 +155,12 @@ public static class StreetObstaclePlacer
             if (s.touch > 0f) so.touchRadius = s.touch;
             so.appearLines = s.appear ?? new string[0];
             so.touchLines = s.touched ?? new string[0];
+        }
+        // crowd values are new: also filled on objects made before they existed (while still at zero)
+        if (isNew || (so.scatterTiles == 0f && so.bobHeight == 0f && so.pauseEvery == 0f))
+        {
+            so.scatterTiles = s.scatter; so.bobHeight = s.bob; so.pauseEvery = s.pauseEvery;
+            if (s.pauseSeconds > 0f) so.pauseSeconds = s.pauseSeconds;
         }
         EditorSceneManager.MarkSceneDirty(root.scene);
     }
