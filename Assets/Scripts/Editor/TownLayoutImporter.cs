@@ -91,6 +91,7 @@ public static class TownLayoutImporter
                 tb.enterable = v[col["Enterable"]].Trim() == "Yes";
             }
 
+            RemoveOtherDoors(building.transform, targetId);
             if (!string.IsNullOrEmpty(targetId))
                 PlaceDoor(building.transform, doorPos, targetId, spot, label);
 
@@ -169,6 +170,17 @@ public static class TownLayoutImporter
         Undo.RecordObject(t, "Import town layout");
         Debug.Log("Town layout: moved '" + t.name + "' to (" + pos.x + ", " + pos.y + ").", t);
         t.position = pos;
+    }
+
+    // A changed or removed Target Id: the old "Door <id>" child (NavTarget, errand spot) goes; room doors stay
+    static void RemoveOtherDoors(Transform building, string keepId)
+    {
+        for (int i = building.childCount - 1; i >= 0; i--)
+        {
+            Transform c = building.GetChild(i);
+            if (c.name.StartsWith("Door ") && c.name != "Door " + keepId && c.GetComponent<Door>() == null)
+                Undo.DestroyObjectImmediate(c.gameObject);
+        }
     }
 
     static void PlaceDoor(Transform building, Vector3 pos, string targetId, bool spot, string label)

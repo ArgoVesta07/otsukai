@@ -101,7 +101,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Building Sprites | blockout sprites + wall colliders on `Town Layout`, House/Supermarket prefab sprites, signpost mode boards |
 | Town > Build Interiors | rooms from `Assets/Data/InteriorPlan.asset` (rebuilds `Interiors` + `InteriorTiles`, turns town doors into room doors) |
 | Town > Place Townspeople | townspeople NPCs from `Assets/Data/Townspeople.asset` |
-| Town > Place Family | family small talk + sprites from `Assets/Data/Family.asset`, makes missing members (Dad) |
+| Town > Place Family | family small talk + sprites from `Assets/Data/Family.asset`, makes missing members (Dad); family, Pet and Sibling roam the home and go in and out of it (`AmbientPerson.homeId`), Neighbor walks the streets near home |
 | Town > Place Loose Dog | `Incident_LooseDog`: dog + spawn points from `Town_Map_v2_dogspawns.csv` |
 | Town > Place Dropped Money | `Incident_DroppedMoney` (DroppedMoney + hidden envelope sprite) for the DroppedMoney incident |
 | Town > Place Pipe Carrier | `Incident_PipeCarrier`: two road workers carry a solid pipe across the street ahead of the player while the PipeCarrier incident runs |
@@ -168,7 +168,7 @@ Layout concept (north → south):
 - **Minami-dori**: houses, **laundry**, **supa** (+ parking), **Juntendo** (+ parking, east).
 - **Riverside (south)**: **player house**, **gomi station** right next to it, **SD** + **dagashiya** across, river path + parks (pet walk), bridge.
 - Rule: the more often an errand happens, the closer to home (trash 5, SD 16, laundry 22, konbini 31 … hospital 92 tiles).
-- Mailboxes: ekimae, yuubin, shotengai, near home. Extra spots: ATM, ParkWest, Bridge, ParkRiverside.
+- Mailboxes: ekimae, yuubin, shotengai (errand spots); the one next to home is decoration only (2026-12-10). Extra spots: ATM, ParkWest, Bridge, ParkRiverside.
 
 | No | Building | Tiles | Enter | Root (Unity x, y) | Target Id | Walk from home |
 |---|---|---|---|---|---|---|

@@ -353,7 +353,8 @@ with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
         w.writerow([b[0],b[1],f"{b[2]}x{b[3]}","Yes" if b[6] else "No", b[4]+b[2]/2, b[5], d[0]+0.5, d[1]+0.5,
                     dist[b[0]], tid, spot, LABELS.get(tid, "") if spot == "Yes" else ""])
     # spots and mailboxes: size 0x0, root = the spot itself
-    extra = SPOTS + [("Postbox","Mailbox",x,y) for n,x,y in props if n=="Postbox"]
+    # the postbox next to home is decoration only: posting a letter 3 tiles from the door is no errand (2026-12-10)
+    extra = SPOTS + [("Postbox","" if (x,y)==(-38.5,-27.5) else "Mailbox",x,y) for n,x,y in props if n=="Postbox"]
     # Bus stops: decoration only (no Target Id, no errand spot), listed last so the T numbers above stay the same
     # The bus stop in front of the station is also an errand spot (a library book left there)
     extra += [("Bus Stop","BusStop" if (x,y)==(3.5,-9.5) else "",x,y) for n,x,y in props if n=="Bus Stop"]
