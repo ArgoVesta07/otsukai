@@ -45,6 +45,8 @@ public static class FamilyPlacer
             TempSprites.Apply(npc.gameObject, m.sprite != null ? m.sprite : TempSprites.ForNpc(m.id));
             AmbientPeoplePlacer.SetMover(npc.gameObject, m.roam, false, true, default, 1.5f, UndoName);
             SetHome(npc.gameObject, m.roam ? data.homeId : "");
+            // Escort errands (hospital, city hall) use Companion Id "Giver": the family member walks along
+            if (npc.GetComponent<Follower>() == null) Undo.AddComponent<Follower>(npc.gameObject);
             EditorSceneManager.MarkSceneDirty(npc.gameObject.scene);
         }
 
