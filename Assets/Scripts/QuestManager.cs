@@ -207,11 +207,6 @@ public class QuestManager : MonoBehaviour
         for (int i = 0; i < lines.Length; i++) lines[i] = errand.Fill(Loc.T(step.doneLines[i]));
         string speaker = string.IsNullOrEmpty(step.doneSpeaker) ? "" : errand.Fill(Loc.T(step.doneSpeaker));
 
-        if (step.waitSeconds > 0f && speaker != "")   // a step that ends by itself = somebody calls
-        {
-            PhoneCall.Show(speaker, lines);
-            return;
-        }
         if (!DialogBox.IsOpen)
         {
             DialogBox.OpenOwn(speaker, lines);
