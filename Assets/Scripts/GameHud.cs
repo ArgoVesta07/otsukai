@@ -75,6 +75,24 @@ public class GameHud : MonoBehaviour
     [SerializeField] RectTransform navArrow;
     [SerializeField] string fallbackTargetId = "Exit";   // used when the real target isn't in this scene
 
+    [Header("Distance and step (optional)")]
+    [SerializeField] TMP_Text distanceText;
+    [Tooltip("{0} = meters to where the arrow points (1 tile = 1 m)")]
+    [GameText] [SerializeField] string distanceFormat = "{0} m";
+    [SerializeField] TMP_Text stepText;
+    [Tooltip("{0} = step number, {1} = steps in the errand. Hidden for one-step errands.")]
+    [GameText] [SerializeField] string stepFormat = "Step {0}/{1}";
+
+    [Header("Edge arrow (optional): sits on the screen edge while the goal is off screen")]
+    [SerializeField] RectTransform edgeArrow;
+    [SerializeField] RectTransform edgeArrowPointer;   // turns toward the goal; its sprite points up
+    [SerializeField] TMP_Text edgeDistanceText;
+    [SerializeField] float edgeMargin = 70f;           // pixels kept free from the screen edge
+
+    // Where the arrow points this frame (MinimapHud draws its pin there)
+    public static bool HasGoal { get; private set; }
+    public static Vector3 Goal { get; private set; }
+
     [Header("Incident")]
     [SerializeField] GameObject incidentCard;
 
@@ -335,6 +353,12 @@ public class GameHud : MonoBehaviour
         }
 
         int stepIndex = tracked != null ? tracked.stepIndex : -1;
+        if (stepText != null)
+        {
+            int steps = tracked != null && tracked.data.steps != null ? tracked.data.steps.Length : 0;
+            SetActive(stepText.gameObject, steps > 1);
+            if (steps > 1) stepText.text = Loc.F(stepFormat, stepIndex + 1, steps);
+        }
         if (tracked != shownErrand || stepIndex != shownStepIndex)
         {
             if (tracked != null && pulseSeconds > 0f) pulseLeft = pulseSeconds;   // new errand or next step
@@ -425,6 +449,7 @@ public class GameHud : MonoBehaviour
             (string.IsNullOrEmpty(tracked.CurrentNavId) || string.IsNullOrEmpty(tracked.CurrentStep.detailText)))
         {
             SetActive(navArrow.gameObject, false);
+            HideGoal();
             return;
         }
 
@@ -472,7 +497,7 @@ public class GameHud : MonoBehaviour
 
         bool show = target != null && player != null;
         SetActive(navArrow.gameObject, show);
-        if (!show) return;
+        if (!show) { HideGoal(); return; }
 
         // Inside a room with the target somewhere else: point at the room's way out first
         Vector3 goal = target.transform.position;
@@ -484,6 +509,56 @@ public class GameHud : MonoBehaviour
         Vector2 dir = goal - player.position;
         float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg - 90f;
         navArrow.localRotation = Quaternion.Euler(0f, 0f, angle);
+
+        HasGoal = true;
+        Goal = goal;
+        string distance = Loc.F(distanceFormat, Mathf.RoundToInt(dir.magnitude));
+        if (distanceText != null)
+        {
+            SetActive(distanceText.gameObject, true);
+            if (distanceText.text != distance) distanceText.text = distance;
+        }
+        UpdateEdgeArrow(goal, distance);
+    }
+
+    void HideGoal()
+    {
+        HasGoal = false;
+        if (distanceText != null) SetActive(distanceText.gameObject, false);
+        if (edgeArrow != null) SetActive(edgeArrow.gameObject, false);
+    }
+
+    void UpdateEdgeArrow(Vector3 goal, string distance)
+    {
+        if (edgeArrow == null) return;
+        Camera cam = Camera.main;
+        Vector2 pos = Vector2.zero;
+        float angle = 0f;
+        bool show = cam != null &&
+                    !EdgePoint(new Vector2(Screen.width, Screen.height), cam.WorldToScreenPoint(goal), edgeMargin, out pos, out angle);
+        SetActive(edgeArrow.gameObject, show);
+        if (!show) return;
+
+        edgeArrow.position = pos;   // the HUD canvas is Screen Space Overlay, so position is in screen pixels
+        if (edgeArrowPointer != null) edgeArrowPointer.localRotation = Quaternion.Euler(0f, 0f, angle);
+        if (edgeDistanceText != null && edgeDistanceText.text != distance) edgeDistanceText.text = distance;
+    }
+
+    // True when the point is on screen inside the margin. Otherwise edge is where the line from the screen
+    // centre to the point leaves the margin box, and angle turns an up-pointing sprite toward the point.
+    public static bool EdgePoint(Vector2 screen, Vector2 point, float margin, out Vector2 edge, out float angle)
+    {
+        Vector2 centre = screen * 0.5f;
+        Vector2 d = point - centre;
+        Vector2 half = new Vector2(Mathf.Max(1f, centre.x - margin), Mathf.Max(1f, centre.y - margin));
+        angle = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg - 90f;
+        edge = point;
+        if (Mathf.Abs(d.x) <= half.x && Mathf.Abs(d.y) <= half.y) return true;
+
+        float t = Mathf.Min(d.x != 0f ? half.x / Mathf.Abs(d.x) : float.MaxValue,
+                            d.y != 0f ? half.y / Mathf.Abs(d.y) : float.MaxValue);
+        edge = centre + d * t;
+        return false;
     }
 
     void SetActive(GameObject go, bool value)
@@ -500,4 +575,4 @@ public class GameHud : MonoBehaviour
         if (layoutRoot != null)
             LayoutRebuilder.MarkLayoutForRebuild(layoutRoot);
     }
-}
+}
