@@ -192,6 +192,9 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 4. Continue: the pop-up says "Classic continued: Day 1 · Afternoon (N done)".
 5. New game: asks first; Yes deletes the save and starts at Day 1 ("New classic game: Day 1").
 6. Without a save the Classic button starts right away, as before.
+7. Main menu: open the **MainMenu** scene, Otsukai > UI > **Add Classic Continue To Main Menu**, Ctrl+S.
+   With a classic save the menu shows "Continue (Classic Day 1 · Afternoon)" above Start and a classic line
+   under the best score; Continue goes into town and classic goes on. No save: both hidden. Move them if they overlap.
 
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
