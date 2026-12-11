@@ -117,7 +117,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
 | Town > Place Road Works | `Incident_RoadWorks` barriers + two road workers per spot from `Town_Map_v2_roadworks.csv` (20 spots; the one 8–20 tiles ahead on the walking route to the tracked errand is used), fixes the Challenge incident pool |
-| Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` (moved once with Move House And Supermarket Into Town) |
+| Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` |
 | Tools > Convert To Root + Visual / Fit Floor To Walls | prop structure / interior floor helpers |
 
 Sprites: `node Design/sprites/buildings.js` (preview) / `export` → `Assets/Art/Buildings`, `Assets/Art/Interior` (+ json with sizes and wall heights). Pixel art follows the **codixel** skill (`.claude/skills/codixel`): preview first, game files after approval.

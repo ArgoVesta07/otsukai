@@ -31,6 +31,23 @@ public class NavTarget : MonoBehaviour
     // Returns the active target with this id for where the player is, or null. The same id can be in town (a shop
     // door) and inside a room (its counter): inside that room the arrow goes to the counter, anywhere else in town
     // to the door. Order: a target in the player's room, then one in town, then any; the closest of those.
+    /// <summary>The id whose target (Find) is closest to from; with none of them found, any id (the arrow then falls
+    /// back to the exit); null for no ids. Used for the "who has a request" arrow in classic and challenge.</summary>
+    public static string NearestOf(System.Collections.Generic.IEnumerable<string> ids, Vector3 from)
+    {
+        string best = null, any = null;
+        float bestDistance = float.MaxValue;
+        foreach (string id in ids)
+        {
+            if (any == null) any = id;
+            NavTarget target = Find(id);
+            if (target == null) continue;
+            float d = (target.transform.position - from).sqrMagnitude;
+            if (d < bestDistance) { bestDistance = d; best = id; }
+        }
+        return best ?? any;
+    }
+
     public static NavTarget Find(string id)
     {
         if (string.IsNullOrEmpty(id)) return null;

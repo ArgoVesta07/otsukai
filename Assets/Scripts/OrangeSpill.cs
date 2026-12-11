@@ -52,6 +52,7 @@ public class OrangeSpill : MonoBehaviour
 
     enum State { Waiting, Walking, Spilled, Leaving, Done }
     State state;
+    float nextTry;   // Waiting: next look for a spot ahead of the player
     readonly List<Pickup> rolling = new List<Pickup>();
     bool promptShown;
     int total, carried, returned;
@@ -74,6 +75,8 @@ public class OrangeSpill : MonoBehaviour
         switch (state)
         {
             case State.Waiting:
+                if (Time.time < nextTry) break;
+                nextTry = Time.time + WanderNetwork.RetrySeconds;
                 if (WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk, true) && Vector2.Distance(at, p) > dropDistance + 2f)
                 {
                     walkDir = walk;

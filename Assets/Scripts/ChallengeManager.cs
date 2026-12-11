@@ -573,29 +573,7 @@ public class ChallengeManager : MonoBehaviour
     // NavTarget id of the closest NPC with an errand (in this scene), or null
     public string NearestOfferNavId(Vector3 from)
     {
-        string best = null;
-        float bestDistance = float.MaxValue;
-
-        foreach (string id in offers.Keys)
-        {
-            NavTarget target = NavTarget.Find(id);
-            if (target == null) continue;
-
-            float d = (target.transform.position - from).sqrMagnitude;
-            if (d < bestDistance)
-            {
-                bestDistance = d;
-                best = id;
-            }
-        }
-
-        // None in this scene (e.g. inside a house): any id, so the arrow falls back to the exit
-        if (best == null)
-        {
-            foreach (string id in offers.Keys) return id;
-        }
-
-        return best;
+        return NavTarget.NearestOf(offers.Keys, from);
     }
 
     // Errands challenge mode may hand out right now

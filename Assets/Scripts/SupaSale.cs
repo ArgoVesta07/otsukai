@@ -112,6 +112,7 @@ public class SupaSale : MonoBehaviour
     {
         QuestManager quest = QuestManager.Instance;
         if (string.IsNullOrEmpty(callerId) || quest == null || listSize <= 0) return;
+        if (quest.GetState("SaleCall") == ErrandState.Active) return;   // the last sale's list is still on its way home
         foreach (ActiveErrand e in quest.Active)
             if (e.CurrentNavId == shopId) return;   // already shopping there
 

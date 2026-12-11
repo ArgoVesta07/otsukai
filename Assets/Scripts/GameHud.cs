@@ -541,7 +541,7 @@ public class GameHud : MonoBehaviour
 
         if (player == null)
         {
-            var p = FindAnyObjectByType<PlayerMovement>();
+            GameObject p = PlayerMovement.FindPlayer();
             if (p != null) player = p.transform;
         }
 

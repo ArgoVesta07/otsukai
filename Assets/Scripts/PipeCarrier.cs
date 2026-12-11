@@ -45,7 +45,7 @@ public class PipeCarrier : MonoBehaviour
         if (!IncidentManager.IsActive(incidentId)) { if (crossing) Hide(); return; }
         if (crossing) return;
         wait -= Time.deltaTime;
-        if (wait <= 0f && TryStart(p)) wait = everySeconds;
+        if (wait <= 0f) wait = TryStart(p) ? everySeconds : WanderNetwork.RetrySeconds;
     }
 
     void FixedUpdate()

@@ -90,7 +90,7 @@ public class WanderNetwork : MonoBehaviour
         Vector2 p = player.transform.position;
         List<Vector2> route = RouteAheadOfPlayer();
         if (route == null && moveDir == Vector2.zero) return false;
-        LevelCrossing[] crossings = FindObjectsByType<LevelCrossing>(FindObjectsInactive.Exclude);
+        if (crossings == null) crossings = FindObjectsByType<LevelCrossing>(FindObjectsInactive.Exclude);
         for (float a = ahead; a <= ahead + 12f; a += 2f)
         {
             if (route != null) at = WanderGraph.PointAlong(route, a, out walk);
@@ -108,6 +108,14 @@ public class WanderNetwork : MonoBehaviour
     }
 
     const float crossingClearance = 5f;
+
+    /// <summary>Seconds an obstacle waits before looking for a spot again when none was found.</summary>
+    public const float RetrySeconds = 0.5f;
+
+    static LevelCrossing[] crossings;   // the crossings never move or change, so found once per scene
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetCrossings() => crossings = null;
+    void OnDestroy() => crossings = null;   // next scene finds its own
 
     static bool NearCrossing(Vector2 p, LevelCrossing[] crossings)
     {

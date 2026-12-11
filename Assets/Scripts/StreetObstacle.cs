@@ -120,7 +120,7 @@ public class StreetObstacle : MonoBehaviour
         if (!isOut)
         {
             wait -= Time.deltaTime;
-            if (wait <= 0f && TryAppear(p)) wait = everySeconds;
+            if (wait <= 0f) wait = TryAppear(p) ? everySeconds : WanderNetwork.RetrySeconds;   // no spot: try again soon, not every frame
             return;
         }
 

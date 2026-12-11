@@ -449,26 +449,7 @@ public class ClassicManager : MonoBehaviour
     /// <summary>Returns the nearest available request giver's navigation id, or null when no offers remain.</summary>
     public string NearestOfferNavId(Vector3 from)
     {
-        string best = null;
-        float bestDistance = float.MaxValue;
-
-        foreach (string id in offers.Keys)
-        {
-            NavTarget target = NavTarget.Find(id);
-            if (target == null) continue;
-
-            float distance = (target.transform.position - from).sqrMagnitude;
-            if (distance < bestDistance)
-            {
-                bestDistance = distance;
-                best = id;
-            }
-        }
-
-        if (best != null) return best;
-
-        foreach (string id in offers.Keys) return id;
-        return null;
+        return NavTarget.NearestOf(offers.Keys, from);
     }
 
     // The player talked to an NPC with an offer: start the errand, with that NPC as the giver
@@ -575,7 +556,7 @@ public class ClassicManager : MonoBehaviour
 
         try
         {
-            File.WriteAllText(SavePath, JsonUtility.ToJson(save, true));
+            SaveSystem.WriteSafely(SavePath, JsonUtility.ToJson(save, true));
         }
         catch (Exception e)
         {
