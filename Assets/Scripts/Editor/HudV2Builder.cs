@@ -248,7 +248,7 @@ public static class HudV2Builder
             var mem = new SerializedObject(memo);
             mem.FindProperty("preferOtsukai").boolValue = false;   // follows the tracked errand, so [Q] switches it too
             mem.FindProperty("showOtherSteps").boolValue = true;   // errands without shopping show their steps
-            mem.FindProperty("startOpen").boolValue = true;        // always on the left; Tab hides it
+            mem.FindProperty("startOpen").boolValue = false;       // hidden until Tab
             mem.ApplyModifiedProperties();
         }
         RectTransform incident = Find(c, "IncidentCard");
