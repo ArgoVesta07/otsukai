@@ -5,3 +5,6 @@
 "Request","Request","頼まれごと"
 " · from {0}"," · from {0}","・{0}から"
 "Before {0} ends: {1}","Before {0} ends: {1}","{0}のうちに　あと {1}"
+"{0} m to go","{0} m to go","目的地まで {0} m"
+"To do","To do","やること"
+"Day {0}","Day {0}","{0}日目"

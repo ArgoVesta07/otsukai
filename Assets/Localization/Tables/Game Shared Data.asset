@@ -2349,6 +2349,30 @@ MonoBehaviour:
     m_Key: Step {0}/{1}
     m_Metadata:
       m_Items: []
+  - m_Id: 17976858762244096
+    m_Key: "\u2605 Errand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858770632704
+    m_Key: Request
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858770632705
+    m_Key: " \xB7 from {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858770632706
+    m_Key: 'Before {0} ends: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858770632707
+    m_Key: '{0} m to go'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17978593421520896
+    m_Key: To do
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

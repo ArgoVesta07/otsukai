@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,9 @@ public class MinimapHud : MonoBehaviour
     [SerializeField] GameObject frame;     // the round frame with the map in it; hidden inside rooms
     [SerializeField] RawImage view;
     [SerializeField] RectTransform pin;
+    [SerializeField] TMP_Text label;    // optional line under the map
+    [Tooltip("{0} = meters to the goal")]
+    [GameText] [SerializeField] string labelFormat = "{0} m to go";
     [Tooltip("Meters (tiles) from the player to the rim of the map.")]
     [SerializeField] float radiusMeters = 12f;
     [SerializeField] int textureSize = 256;
@@ -54,7 +58,13 @@ public class MinimapHud : MonoBehaviour
         if (pin == null || view == null) return;
         bool hasGoal = GameHud.HasGoal;
         if (pin.gameObject.activeSelf != hasGoal) pin.gameObject.SetActive(hasGoal);
+        if (label != null && label.transform.parent.gameObject.activeSelf != hasGoal) label.transform.parent.gameObject.SetActive(hasGoal);
         if (!hasGoal) return;
+        if (label != null)
+        {
+            string text = Loc.F(labelFormat, Mathf.RoundToInt(((Vector2)(GameHud.Goal - p)).magnitude));
+            if (label.text != text) label.text = text;
+        }
 
         float rimPixels = view.rectTransform.rect.width * 0.5f;
         pin.anchoredPosition = PinOffset(GameHud.Goal - p, radiusMeters, rimPixels, pin.rect.width * 0.5f);

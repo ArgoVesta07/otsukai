@@ -21,6 +21,18 @@ public class GameHud : MonoBehaviour
     [SerializeField] Color timerWarningColor = new Color(1f, 0.55f, 0.45f);
     [SerializeField] float warningSeconds = 30f;
     [SerializeField] TMP_Text periodText;   // optional "Day 1 · Morning" label
+    [SerializeField] TMP_Text phaseChipText;   // optional time-of-day chip in the clock card
+    [SerializeField] Image phaseChip;
+    [Tooltip("Chip colour per time of day, in TimeOfDay phase order (morning, afternoon, evening, night).")]
+    [SerializeField] TMP_Text dayText;          // optional "Day 1" next to the clock
+    [GameText] [SerializeField] string dayFormat = "Day {0}";
+    [Tooltip("Marker on the day bar: its anchors move from the left (6:00) to the right (24:00).")]
+    [SerializeField] RectTransform dayMarker;
+    [SerializeField] Color[] phaseChipColors =
+    {
+        new Color(0.96f, 0.85f, 0.55f), new Color(0.61f, 0.83f, 0.94f),
+        new Color(0.95f, 0.65f, 0.42f), new Color(0.66f, 0.64f, 0.88f)
+    };
 
     [Header("Errand")]
     [SerializeField] GameObject errandRow;
@@ -36,6 +48,7 @@ public class GameHud : MonoBehaviour
     [SerializeField] Transform otherErrandsParent;     // rows are created under this
     [SerializeField] TMP_Text otherErrandRowPrefab;    // one line of text per errand
     [SerializeField] GameObject otherErrandsBox;       // optional box around the list, hidden while it is empty
+    [SerializeField] bool colorOtherRowsByKind;         // otsukai rows in the otsukai colour, requests in theirs
     [SerializeField] GameObject switchHint;            // optional "[Q] Switch", shown when 2+ errands run
     [SerializeField] Key switchKey = Key.Q;
     [Tooltip("Key that expands the errand card. None = only by clicking the card (Tab opens the shopping memo).")]
@@ -85,6 +98,7 @@ public class GameHud : MonoBehaviour
     [GameText] [SerializeField] string stepFormat = "Step {0}/{1}";
     [SerializeField] TMP_Text kindText;                 // "★ Errand · from Mom"
     [SerializeField] Image kindChip;                    // optional chip behind kindText, coloured by kind
+    [SerializeField] Outline errandOutline;             // optional card border, coloured by kind
     [SerializeField] Color otsukaiChipColor = new Color(0.94f, 0.76f, 0.29f);
     [SerializeField] Color requestChipColor = new Color(0.61f, 0.75f, 0.93f);
     [GameText] [SerializeField] string otsukaiKindText = "\u2605 Errand";
@@ -100,7 +114,7 @@ public class GameHud : MonoBehaviour
     [SerializeField] RectTransform edgeArrowPointer;   // turns toward the goal; its sprite points up
     [SerializeField] TMP_Text edgeDistanceText;
     [SerializeField] float edgeMargin = 70f;           // pixels kept free from the screen edge
-    [SerializeField] float edgeBottomMargin = 260f;    // more at the bottom, so it stays above the minimap
+    [SerializeField] float edgeBottomMargin = 320f;    // more at the bottom, so it stays above the minimap
 
     // Where the arrow points this frame (MinimapHud draws its pin there)
     public static bool HasGoal { get; private set; }
@@ -257,10 +271,22 @@ public class GameHud : MonoBehaviour
 
     void UpdateTimer(ActiveErrand tracked, bool showFailed)
     {
+        if (phaseChip != null) SetActive(phaseChip.gameObject, WorldClock.IsActive);
+
         // Free, classic and challenge mode: the card shows the shared clock
         if (WorldClock.IsActive)
         {
             WorldClock clock = WorldClock.Instance;
+            if (phaseChipText != null) phaseChipText.text = clock.PhaseName;
+            if (phaseChip != null && phaseChipColors.Length > 0)
+                phaseChip.color = phaseChipColors[Mathf.Clamp(clock.PhaseIndex, 0, phaseChipColors.Length - 1)];
+            if (dayText != null) dayText.text = Loc.F(dayFormat, clock.Day);
+            if (dayMarker != null)
+            {
+                float t = Mathf.Clamp01((clock.Clock - 360f) / (1440f - 360f));
+                dayMarker.anchorMin = new Vector2(t, dayMarker.anchorMin.y);
+                dayMarker.anchorMax = new Vector2(t, dayMarker.anchorMax.y);
+            }
             SetActive(timerCard, true);
             timerText.text = clock.ClockText;
             timerText.color = timerNormalColor;
@@ -382,6 +408,7 @@ public class GameHud : MonoBehaviour
                 if (!string.IsNullOrEmpty(tracked.giverName)) kind += Loc.F(giverFormat, tracked.giverName);
                 kindText.text = kind;
                 if (kindChip != null) kindChip.color = otsukai ? otsukaiChipColor : requestChipColor;
+                if (errandOutline != null) errandOutline.effectColor = otsukai ? otsukaiChipColor : requestChipColor;
             }
         }
         if (phaseLeftText != null)
@@ -466,7 +493,11 @@ public class GameHud : MonoBehaviour
                 text += string.Format("  {0:00}:{1:00}", s / 60, s % 60);
             }
 
+            NavTarget at = e.CurrentStep != null && !e.CurrentStep.hideArrow ? NavTarget.Find(e.CurrentNavId) : null;   // search steps stay hidden
+            if (at != null && player != null)
+                text += "  " + Loc.F(distanceFormat, Mathf.RoundToInt(((Vector2)(at.transform.position - player.position)).magnitude));
             if (otherRows[row].text != text) otherRows[row].text = text;
+            if (colorOtherRowsByKind) otherRows[row].color = e.IsOtsukai ? otsukaiChipColor : requestChipColor;
             row++;
         }
     }
