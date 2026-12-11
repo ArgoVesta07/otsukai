@@ -344,6 +344,12 @@ public class NPC : MonoBehaviour
             return true;
         }
 
+        if (challenge != null && challenge.HasLockedOffer(targetId))   // ★ errand first: say so
+        {
+            Say(challenge.LockedOfferLines, DialogueStyle.Bubble, null);
+            return true;
+        }
+
         ClassicManager classic = ClassicManager.IsActive ? ClassicManager.Instance : null;
         if (classic == null) return TrySmallTalk();
 

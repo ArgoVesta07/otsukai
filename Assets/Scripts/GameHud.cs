@@ -217,6 +217,7 @@ public class GameHud : MonoBehaviour
     {
         QuestManager quest = QuestManager.Instance;
         ActiveErrand tracked = quest != null ? quest.Tracked : null;
+        if (tracked != null && !tracked.IsOtsukai && OtsukaiWaitingText() != null) tracked = null;   // ★ waiting comes first
         // The failed card shows for a few seconds after an errand fails
         ErrandData lastFailed = quest != null ? quest.LastFailed : null;
         if (lastFailed != seenFailed)
@@ -378,7 +379,8 @@ public class GameHud : MonoBehaviour
         {
             // A family member is waiting with an otsukai
             shortText = otsukaiPrefix + OtsukaiWaitingText();
-            detailText = shortText;
+            string hint = ChallengeManager.IsActive ? ChallengeManager.Instance.OtsukaiFirstHint : null;
+            detailText = hint != null ? shortText + "\n" + hint : shortText;
             otsukai = true;
         }
         else if (ChallengeManager.IsActive && ChallengeManager.Instance.RequestsNeeded > 0 && ChallengeManager.Instance.OffersLeft > 0)
@@ -675,4 +677,4 @@ public class GameHud : MonoBehaviour
         if (layoutRoot != null)
             LayoutRebuilder.MarkLayoutForRebuild(layoutRoot);
     }
-}
+}
