@@ -154,6 +154,12 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 4. Errand step or paying there: they greet first ("いらっしゃいませ！", "ご予約はされていますか？"), then the step / payment
    happens (and its own lines). Names and lines: `Assets/Data/InteriorPlan.asset` > room > Staff (supa: Default Staff).
 
+## L. Sister stays at school, arrow for town requests
+1. Otsukai > Town > **Place Family**. The Console should say "NavTarget on 'Sister' was 'Neighbor', now 'Sibling'".
+2. Ctrl+S, commit + push.
+3. Classic: Walk your sister to school. After drop-off she is gone (in school) and is back home at 15:00
+   (or the next day). The "Help people around town" arrow no longer points at her.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

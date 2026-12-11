@@ -29,6 +29,10 @@ public class ErrandData : ScriptableObject
              "or a Follower id such as \"Sibling\" or \"Pet\". Empty = nobody.")]
     public string companionId;
 
+    [Tooltip("When the errand is done, the companion stays at the last place (out of sight, e.g. in school) until " +
+             "this clock hour, then is back at home. 0 = walks off as usual.")]
+    public float companionAwayUntilHour = 0f;
+
     [Header("Flags")]
     [Tooltip("Flags set to 1 when the errand is completed.")]
     public string[] flagsOnComplete;

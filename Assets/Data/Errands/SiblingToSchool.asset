@@ -36,6 +36,7 @@ MonoBehaviour:
     requiredItems: []
   startItems: []
   companionId: Sibling
+  companionAwayUntilHour: 15
   flagsOnComplete: []
   flagsOnFail: []
   takeBackRewardsOnFail: 1
