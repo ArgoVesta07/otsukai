@@ -2513,6 +2513,7 @@ MonoBehaviour:
   classicBody: "Your family asks you for errands (\u2605, gold) a few times a day. Town requests (blue) are optional. An errand only lasts until the time of day changes. The minimap and the distance show the way. [Q] switches the errand you follow, [Tab] opens the memo."
   challengeTitle: Challenge mode
   challengeBody: "Every time of day: one errand (\u2605) and town requests up to the quota. Each one you can't finish is a miss; {0} misses and the game is over. Every finished one adds to your score. Requests start as soon as you talk."
+  challengeOrderBody: "\u2605 comes first: town requests (!) open after you take the \u2605 errand from your family. Street troubles (spilled oranges and so on) can be helped any time."
 --- !u!224 &33908905
 RectTransform:
   m_ObjectHideFlags: 0
@@ -137347,6 +137348,13 @@ MonoBehaviour:
   leaveStoryText: Unsaved story progress will be lost. Continue?
   leaveChallengeText: Your challenge run will end. Continue?
   freeModeText: Free mode
+  storyTitle: Story
+  newStoryText: New story
+  classicTitle: Classic
+  newClassicText: New game
+  classicDoneFormat: '{0} errands done'
+  classicButtonFormat: Classic ({0})
+  resetClassicFormat: Your classic progress ({0}) will be deleted. Start a new game?
   gameSceneName: MainScene
 --- !u!114 &838116588
 MonoBehaviour:
@@ -137397,7 +137405,7 @@ MonoBehaviour:
   unpaidText: (not paid)
   shopSeparator: ' / '
   refreshEvery: 0.2
-  startOpen: 1
+  startOpen: 0
 --- !u!1 &838928866
 GameObject:
   m_ObjectHideFlags: 0
@@ -242503,6 +242511,9 @@ MonoBehaviour:
   scoreFormat: +{0}
   deadlineFormat: by {0}
   findErrandsFormat: Find who needs help ({0} left)
+  otsukaiFirstHint: "Town requests (!) open after you take this \u2605 errand."
+  lockedOfferLines:
+  - Isn't your family looking for you? Go and see them first!
   missedErrandsFormat: '{0} errand(s) missed!'
   phaseEndWarningMinutes: 30
   phaseEndWarningFormat: '{0} min left: take {1} more errand(s)!'
@@ -275127,6 +275138,9 @@ MonoBehaviour:
   obstacleChancePerPhase: 0.5
   startTitle: Classic Mode
   nextDayTitle: Next day
+  dayPhaseFormat: "Day {0} \xB7 {1}"
+  continuedFormat: 'Classic continued: {0} ({1} done)'
+  newGameText: 'New classic game: Day 1'
   errandsExpiredFormat: '{0} errand(s) expired'
   newErrandFormat: 'New errand: {0}'
   tooManyErrandsText: You have enough errands for now.
