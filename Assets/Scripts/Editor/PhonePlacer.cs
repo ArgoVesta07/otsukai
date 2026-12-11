@@ -4,17 +4,16 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Otsukai > UI > Place Phone: the player's phone (PhoneCall), design A of the HUD prototype canvas. Left side of
-// "HudCanvas", under the memo: dark phone with a round avatar (first letter of the caller), the caller's name,
-// "On the phone 0:12" and the lines as chat bubbles (the newest light, the two before it dimmed), "[E] Next 1/3"
-// under them. Hidden until a call comes. Running it again deletes the phone and builds it fresh. Undo works.
+// Otsukai > UI > Place Phone: the player's phone (PhoneCall) as a slim chat panel that slides in from the left
+// edge, in the memo's place (the memo hides during calls): round avatar (first letter of the caller), name,
+// "On the phone 0:12", the lines as chat bubbles (the newest light, the two before it dimmed) and "[E] Next 1/3".
+// Same dark look as HUD v2. Hidden until a call comes. Running it again deletes the phone and builds it fresh.
 public static class PhonePlacer
 {
     const string CanvasName = "HudCanvas";
     const string UndoName = "Place phone";
     const string CirclePath = "Assets/Art/UI/HudCircle.png";   // made by Build HUD v2
     static readonly Color Body = new Color(0.106f, 0.118f, 0.165f);
-    static readonly Color Screen = new Color(0.137f, 0.157f, 0.22f);
     static readonly Color Light = new Color(0.96f, 0.95f, 0.925f);
     static readonly Color Green = new Color(0.56f, 0.82f, 0.54f);
     static readonly Color Gold = new Color(0.94f, 0.76f, 0.29f);
@@ -41,47 +40,51 @@ public static class PhonePlacer
         root.SetAsLastSibling();   // above the rest of the HUD
         PhoneCall phone = root.gameObject.AddComponent<PhoneCall>();
 
-        RectTransform handset = Make("Handset", root);
+        RectTransform handset = Make("Handset", root);   // the panel; PhoneCall slides it
         handset.anchorMin = handset.anchorMax = handset.pivot = new Vector2(0f, 1f);
-        handset.anchoredPosition = new Vector2(24f, -200f);   // left, under the memo's place (the memo hides during calls)
-        handset.sizeDelta = new Vector2(290f, 460f);
-        Panel(handset, round, Body);
-        Column(handset, 12, 12, 10f, TextAnchor.UpperCenter);
+        handset.anchoredPosition = new Vector2(20f, -20f);
+        handset.sizeDelta = new Vector2(340f, 0f);
+        Panel(handset, round, new Color(Body.r, Body.g, Body.b, 0.94f));
+        Column(handset, 14, 12, 8f, TextAnchor.UpperLeft);
+        handset.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        RectTransform screen = Make("Screen", handset);
-        Panel(screen, round, Screen);
-        Column(screen, 14, 14, 8f, TextAnchor.UpperCenter);
-        screen.GetComponent<VerticalLayoutGroup>().childForceExpandWidth = false;   // the avatar stays round; bubbles stretch by themselves
-        screen.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
-
-        RectTransform avatar = Make("Avatar", screen);
+        RectTransform header = Make("Header", handset);
+        var hr = header.gameObject.AddComponent<HorizontalLayoutGroup>();
+        hr.spacing = 10f;
+        hr.childAlignment = TextAnchor.MiddleLeft;
+        hr.childControlWidth = hr.childControlHeight = true;
+        hr.childForceExpandWidth = hr.childForceExpandHeight = false;
+        RectTransform avatar = Make("Avatar", header);
         Panel(avatar, circle, Avatar).type = Image.Type.Simple;
         var al = avatar.gameObject.AddComponent<LayoutElement>();
-        al.preferredWidth = al.preferredHeight = 64f;
-        TMP_Text avatarText = Text("Text", avatar, font, 30f, Body);
+        al.preferredWidth = al.preferredHeight = 48f;
+        TMP_Text avatarText = Text("Text", avatar, font, 24f, Body);
         Stretch((RectTransform)avatarText.transform);
-
-        TMP_Text caller = Text("Caller", screen, font, 22f, Light);
-        TMP_Text status = Text("Status", screen, font, 14f, Green);
+        RectTransform who = Make("Who", header);
+        Column(who, 0, 0, 2f, TextAnchor.MiddleLeft);
+        who.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+        TMP_Text caller = Text("Caller", who, font, 20f, Light);
+        caller.alignment = TextAlignmentOptions.Left;
+        TMP_Text status = Text("Status", who, font, 13f, Green);
+        status.alignment = TextAlignmentOptions.Left;
 
         var bubbles = new TMP_Text[3];
         for (int i = 0; i < bubbles.Length; i++)
         {
-            RectTransform box = Make("Bubble" + i, screen);
+            RectTransform box = Make("Bubble" + i, handset);
             Panel(box, round, Light);
-            box.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
             var h = box.gameObject.AddComponent<HorizontalLayoutGroup>();
             h.padding = new RectOffset(10, 10, 8, 8);
             h.childControlWidth = h.childControlHeight = true;
             h.childForceExpandWidth = true;
             h.childForceExpandHeight = false;
-            bubbles[i] = Text("Text", box, font, 15f, Body);
+            bubbles[i] = Text("Text", box, font, 16f, Body);
             bubbles[i].alignment = TextAlignmentOptions.TopLeft;
             bubbles[i].lineSpacing = 10f;
             box.gameObject.SetActive(false);
         }
 
-        TMP_Text hint = Text("Hint", handset, font, 14f, Gold);
+        TMP_Text hint = Text("Hint", handset, font, 13f, Gold);
         hint.alignment = TextAlignmentOptions.Right;
 
         var so = new SerializedObject(phone);
@@ -93,11 +96,12 @@ public static class PhonePlacer
         SerializedProperty list = so.FindProperty("bubbles");
         list.arraySize = bubbles.Length;
         for (int i = 0; i < bubbles.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = bubbles[i];
-        so.FindProperty("hiddenDrop").floatValue = 900f;   // slides up from below the screen
+        so.FindProperty("hiddenDrop").floatValue = 420f;   // slides in from the left edge
+        so.FindProperty("hideDirection").vector2Value = Vector2.left;
         so.ApplyModifiedPropertiesWithoutUndo();
 
         EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
-        Debug.Log("Phone: placed on the left of " + CanvasName + " (design A).", root);
+        Debug.Log("Phone: chat panel on the left of " + CanvasName + ".", root);
     }
 
     static RectTransform Make(string name, Transform parent)

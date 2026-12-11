@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// The player's phone on the HUD (built by Otsukai > UI > Place Phone). Show() rings it, slides it up and shows the
+// The player's phone on the HUD (built by Otsukai > UI > Place Phone). Show() rings it, slides it in and shows the
 // caller's lines as chat bubbles: E for the next line. The player can keep walking (Lock Player stops them); during
 // the call E belongs to the phone, so NPCs and doors don't react. The memo hides while the phone is up.
 // Calls that come while one is running wait their turn. Used for errand steps that end by a call and the supa sale.
@@ -34,8 +34,9 @@ public class PhoneCall : MonoBehaviour
     [SerializeField] bool lockPlayer;
     [SerializeField] float ringSeconds = 0.9f;
     [SerializeField] float slideSeconds = 0.25f;
-    [Tooltip("How far below its place the phone hides (pixels).")]
+    [Tooltip("How far from its place the phone hides (pixels), and which way.")]
     [SerializeField] float hiddenDrop = 480f;
+    [SerializeField] Vector2 hideDirection = Vector2.down;
 
     class Call { public string caller; public string[] lines; public Action done; }
     readonly Queue<Call> waiting = new Queue<Call>();
@@ -61,7 +62,7 @@ public class PhoneCall : MonoBehaviour
         instance = this;
         if (handset == null) return;
         shownPos = handset.anchoredPosition;
-        handset.anchoredPosition = shownPos + Vector2.down * hiddenDrop;
+        handset.anchoredPosition = shownPos + hideDirection * hiddenDrop;
         handset.gameObject.SetActive(false);
     }
 
@@ -74,7 +75,7 @@ public class PhoneCall : MonoBehaviour
 
         float target = call != null ? 1f : 0f;
         slide = Mathf.MoveTowards(slide, target, Time.unscaledDeltaTime / Mathf.Max(0.01f, slideSeconds));
-        handset.anchoredPosition = shownPos + Vector2.down * hiddenDrop * (1f - Mathf.SmoothStep(0f, 1f, slide));
+        handset.anchoredPosition = shownPos + hideDirection * hiddenDrop * (1f - Mathf.SmoothStep(0f, 1f, slide));
         if (call == null && slide <= 0f && handset.gameObject.activeSelf) handset.gameObject.SetActive(false);
         if (call == null) return;
 

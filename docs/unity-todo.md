@@ -160,12 +160,16 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 3. Classic: Walk your sister to school. After drop-off she is gone (in school) and is back home at 15:00
    (or the next day). The "Help people around town" arrow no longer points at her.
 
-## M. Sale call, obstacles by the clock
-1. Pull, wait for the compile. Test Runner: the 2 new CanStartAt tests are green.
-2. Import CSV `Design/localization/PhoneSale_v1_ja.csv`.
-3. Free mode: P > Misc > Start **SupaSale**: Mom calls (dialog box for now) and asks for 2 sale items.
+## M. Phone, sale call, obstacles by the clock
+1. Pull, wait for the compile. Test Runner: the 2 new CanStartAt tests and the 4 PhoneCallTests are green.
+2. Import CSV `Design/localization/PhoneSale_v1_ja.csv` and `Design/localization/Phone_v2_ja.csv`.
+3. Otsukai > **UI > Place Phone**: a chat panel that slides in from the left (the memo hides during calls). Ctrl+S.
+4. Free mode: P > Misc > Start **SupaSale**: the phone rings, Mom asks for 2 sale items as chat bubbles,
+   "通話中 0:05" counts up, E goes through the lines. You can keep walking; E only talks to the phone meanwhile.
+   (PhoneCall > Lock Player stops the player during calls instead.)
+   Start **HospitalVisit**: Dad's "come pick me up" comes on the phone too.
    Buy and pay at the supa before the sale ends, bring them home. Let it end first: the errand fails (no strike).
-4. Obstacles only start in their hours: school kids 6–9 / 14–16, baseball 15–18, tourists 10–16/17,
+5. Obstacles only start in their hours: school kids 6–9 / 14–16, baseball 15–18, tourists 10–16/17,
    trucks and crows 6–11, road works and pipes 8–17, uchimizu 6–10 / 16–19, supa sale 15–19,
    **mikoshi festival 18–22** (the night). The loose dog only during **WalkThePet** (Challenge picks it first then).
    Hours are on each incident asset (When > Hours). The Debug panel still starts anything any time.
