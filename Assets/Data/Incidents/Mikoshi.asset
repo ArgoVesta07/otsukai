@@ -27,3 +27,6 @@ MonoBehaviour:
   weight: 1
   minDay: 1
   lightInClassic: 1
+  hours:
+  - {x: 18, y: 22}
+  onlyDuringErrandId: 

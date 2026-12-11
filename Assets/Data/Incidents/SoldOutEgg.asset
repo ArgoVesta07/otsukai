@@ -27,3 +27,5 @@ MonoBehaviour:
   allowInChallenge: 1
   weight: 0.5
   minDay: 2
+  hours: []
+  onlyDuringErrandId: 

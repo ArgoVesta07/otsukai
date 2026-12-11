@@ -229,10 +229,12 @@ public class ClassicManager : MonoBehaviour
     void RollObstacle()
     {
         EndObstacle();
-        if (lightObstacles == null || lightObstacles.Length == 0 || Clock.IsNight) return;
+        if (lightObstacles == null || lightObstacles.Length == 0) return;
         if (UnityEngine.Random.value >= obstacleChancePerPhase) return;
-        IncidentData pick = lightObstacles[UnityEngine.Random.Range(0, lightObstacles.Length)];
-        if (pick == null) return;
+        List<IncidentData> fit = new List<IncidentData>();   // only those whose hours fit (festival at night)
+        foreach (IncidentData inc in lightObstacles) if (inc != null && inc.CanStartNow()) fit.Add(inc);
+        if (fit.Count == 0) return;
+        IncidentData pick = fit[UnityEngine.Random.Range(0, fit.Count)];
         obstacleId = pick.incidentId;
         IncidentManager.Begin(pick);
     }
