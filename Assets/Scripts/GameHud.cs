@@ -76,6 +76,17 @@ public class GameHud : MonoBehaviour
     [Tooltip("{0} = day, {1} = score, {2} = strikes, {3} = strikes allowed, {4} = time of day, " +
              "{5} = requests done this phase, {6} = request quota this phase")]
     [GameText] [SerializeField] string challengeLabelFormat = "Day {0}   Score {1}   Strikes {2}/{3}";
+    [SerializeField] GameObject challengeRow;           // optional row of the three values below, shown only in challenge
+    [SerializeField] TMP_Text scoreText;
+    [SerializeField] TMP_Text strikesText;
+    [SerializeField] TMP_Text quotaText;
+    [GameText] [SerializeField] string scoreFormat = "Score {0}";
+    [Tooltip("{0} = misses, {1} = misses allowed")]
+    [GameText] [SerializeField] string strikesFormat = "Miss {0}/{1}";
+    [Tooltip("{0} = requests done this time of day, {1} = quota")]
+    [GameText] [SerializeField] string quotaFormat = "Requests {0}/{1}";
+    [Tooltip("Card text when everything of this time of day is done. {0} = next time of day, {1} = time left (h:mm)")]
+    [GameText] [SerializeField] string challengeFreeTimeFormat = "All done! Free time until {0} ({1} left)";
     [Tooltip("The clock turns to the warning color when this many in-game minutes are left in the day.")]
     [SerializeField] float challengeWarningMinutes = 60f;
 
@@ -114,6 +125,7 @@ public class GameHud : MonoBehaviour
     [SerializeField] RectTransform edgeArrowPointer;   // turns toward the goal; its sprite points up
     [SerializeField] TMP_Text edgeDistanceText;
     [SerializeField] float edgeMargin = 70f;           // pixels kept free from the screen edge
+    [SerializeField] float edgeTopMargin = 240f;       // more at the top, so it stays under the HUD boxes
     [SerializeField] float edgeBottomMargin = 320f;    // more at the bottom, so it stays above the minimap
 
     // Where the arrow points this frame (MinimapHud draws its pin there)
@@ -292,9 +304,17 @@ public class GameHud : MonoBehaviour
             timerText.color = timerNormalColor;
 
             string label;
+            if (challengeRow != null) SetActive(challengeRow, ChallengeManager.IsActive);
             if (ChallengeManager.IsActive)
             {
                 ChallengeManager challenge = ChallengeManager.Instance;
+                if (scoreText != null) scoreText.text = Loc.F(scoreFormat, challenge.Score);
+                if (strikesText != null)
+                {
+                    strikesText.text = Loc.F(strikesFormat, challenge.Strikes, challenge.StrikesAllowed);
+                    strikesText.color = challenge.Strikes >= challenge.StrikesAllowed - 1 ? timerWarningColor : timerNormalColor;
+                }
+                if (quotaText != null) quotaText.text = Loc.F(quotaFormat, challenge.PhaseDone, challenge.PhaseTotal);
                 if (!clock.IsNight && challenge.MinutesLeftInDay <= challengeWarningMinutes)
                     timerText.color = timerWarningColor;
 
@@ -377,6 +397,17 @@ public class GameHud : MonoBehaviour
         {
             shortText = Loc.T(failedShortText);
             detailText = Loc.T(failedDetailText);
+        }
+        else if (ChallengeManager.IsActive && WorldClock.IsActive && !WorldClock.Instance.IsNight &&
+                 ChallengeManager.Instance.RequestsNeeded == 0)
+        {
+            // Challenge: everything of this time of day is done, the player may walk around until the next one
+            WorldClock clock = WorldClock.Instance;
+            TimeOfDayData.Phase next = clock.TimeOfDay != null ? clock.TimeOfDay.Get(clock.PhaseIndex + 1) : null;
+            int left = Mathf.CeilToInt(clock.MinutesUntilNextPhase);
+            shortText = Loc.F(challengeFreeTimeFormat, next != null ? Loc.T(next.name) : "",
+                              string.Format("{0}:{1:00}", left / 60, left % 60));
+            detailText = shortText;
         }
         else if (ClassicManager.IsActive && WorldClock.IsActive && !WorldClock.Instance.IsNight)
         {
@@ -603,7 +634,7 @@ public class GameHud : MonoBehaviour
         Vector2 pos = Vector2.zero;
         float angle = 0f;
         bool show = cam != null &&
-                    !EdgePoint(new Vector2(Screen.width, Screen.height), cam.WorldToScreenPoint(goal), edgeMargin, edgeBottomMargin, out pos, out angle);
+                    !EdgePoint(new Vector2(Screen.width, Screen.height), cam.WorldToScreenPoint(goal), edgeMargin, edgeTopMargin, edgeBottomMargin, out pos, out angle);
         SetActive(edgeArrow.gameObject, show);
         if (!show) return;
 
@@ -614,12 +645,12 @@ public class GameHud : MonoBehaviour
 
     // True when the point is on screen inside the margins. Otherwise edge is where the line from the screen
     // centre to the point leaves the margin box, and angle turns an up-pointing sprite toward the point.
-    public static bool EdgePoint(Vector2 screen, Vector2 point, float margin, float bottomMargin, out Vector2 edge, out float angle)
+    public static bool EdgePoint(Vector2 screen, Vector2 point, float margin, float topMargin, float bottomMargin, out Vector2 edge, out float angle)
     {
         Vector2 centre = screen * 0.5f;
         Vector2 d = point - centre;
         Vector2 min = new Vector2(margin, Mathf.Min(bottomMargin, centre.y - 1f));
-        Vector2 max = new Vector2(Mathf.Max(screen.x - margin, centre.x + 1f), Mathf.Max(screen.y - margin, centre.y + 1f));
+        Vector2 max = new Vector2(Mathf.Max(screen.x - margin, centre.x + 1f), Mathf.Max(screen.y - topMargin, centre.y + 1f));
         angle = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg - 90f;
         edge = point;
         if (point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y) return true;

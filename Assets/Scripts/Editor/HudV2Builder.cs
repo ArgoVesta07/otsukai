@@ -1,17 +1,24 @@
 using TMPro;
+using System.IO;
 using UnityEditor;
+using UnityEditor.Events;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
 // Otsukai > UI > Build HUD v2: the HUD from prototype B (dark see-through panels, light text). In "HudCanvas":
-// - "TimePill" (top centre): time-of-day chip, clock, "Day 1" and the day bar with a marker. The old TimerCard is
-//   switched off; PeriodText moves under the pill and keeps only the challenge line (day, score).
-// - "ErrandStack" (top left): "To do" list. The tracked errand opens as a card with a border in its kind's colour
-//   (otsukai gold, request blue): chip with the giver, distance, step 1/3, text, time left in the phase.
-//   The other errands follow one line each with their distance, and the [Q] hint sits in the header.
-// - "Minimap" (bottom right) with the distance under it; hidden inside rooms.
-// The bag button and the inventory move to the bottom left, the toast under the time pill, the memo gets the dark look.
+// - "TimePill" (top centre): time-of-day chip, clock, "Day 1", the day bar with a marker and, in challenge, a row with
+//   score, misses and the request quota. The old TimerCard is switched off; the incident "!" sits right of the pill.
+// - "ErrandStack" (top right): "To do". The tracked errand as a card with a border in its kind's colour (otsukai
+//   gold, request blue): chip with the giver, distance, step 1/3, text, time left in the phase; then the other
+//   errands one line each with their distance; [Q] and [H] in the header. A click opens "HelpPanel" (explains the
+//   mode, also by itself the first time in a mode).
+// - "ShoppingMemo" (top left): open from the start and following the tracked errand ([Q] switches it too).
+// - "EdgeArrow": on the screen edge with the distance while the goal is off screen (between the top boxes and the minimap).
+// - "Minimap" (bottom right, round, smooth circle "Assets/Art/UI/HudCircle.png") with the distance under it;
+//   hidden inside rooms.
+// The bag button and inventory move to the bottom left, the toast under the pill, and the dialog box gets the same
+// dark look, centred at the bottom between them.
 // GameHud is pointed at the new objects; old objects are only switched off. Made once: Rebuild HUD v2 deletes the
 // new pieces (the errand list goes back first) and builds again.
 public static class HudV2Builder
@@ -24,7 +31,7 @@ public static class HudV2Builder
     static readonly Color Late = new Color(0.94f, 0.73f, 0.66f);
     static readonly Color Gold = new Color(0.94f, 0.76f, 0.29f);
     static readonly Color Dark = new Color(0.106f, 0.118f, 0.165f);
-    static readonly Color Card = new Color(1f, 1f, 1f, 0.08f);
+    static readonly Color Card = new Color(0.17f, 0.19f, 0.25f, 1f);   // opaque: Outline copies the fill, so a clear fill would turn the whole card into the border colour
     static readonly Color[] DaySegments =
     {
         new Color(0.96f, 0.85f, 0.55f), new Color(0.61f, 0.83f, 0.94f),
@@ -43,7 +50,9 @@ public static class HudV2Builder
             RectTransform t = Find(canvas.transform, n);
             if (t != null && listArea != null) Undo.SetTransformParent(t, listArea, UndoName);
         }
-        foreach (string n in new[] { "ErrandStack", "ErrandPanel", "EdgeArrow", "Minimap", "PhaseChip", "TimePill" })
+        RectTransform memo = Find(canvas.transform, "ShoppingMemo");
+        if (memo != null) Undo.SetTransformParent(memo, canvas.transform, UndoName);
+        foreach (string n in new[] { "ErrandStack", "ErrandPanel", "EdgeArrow", "Minimap", "PhaseChip", "TimePill", "HelpPanel", "LeftColumn" })
         {
             RectTransform t = Find(canvas.transform, n);
             while (t != null)
@@ -76,7 +85,12 @@ public static class HudV2Builder
         var oldArrow = so.FindProperty("navArrow").objectReferenceValue as RectTransform;
         Image oldArrowImage = oldArrow != null ? oldArrow.GetComponent<Image>() : null;
         Sprite arrowSprite = oldArrowImage != null ? oldArrowImage.sprite : null;
-        Sprite circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
+        if (arrowSprite == null)   // after Rebuild the new arrow is gone: take the sprite from the old card's arrow
+        {
+            RectTransform old = Find(canvas.transform, "NavArrowImage");
+            if (old != null && old.GetComponent<Image>() != null) arrowSprite = old.GetComponent<Image>().sprite;
+        }
+        Sprite circle = CircleSprite();
         TMP_FontAsset font = oldShort != null ? oldShort.font : TMP_Settings.defaultFontAsset;
         float size = oldShort != null ? oldShort.fontSize : 20f;
         Transform c = canvas.transform;
@@ -111,6 +125,16 @@ public static class HudV2Builder
         marker.anchorMax = new Vector2(0f, 1f);
         marker.sizeDelta = new Vector2(4f, 8f);
         marker.GetComponent<Image>().color = Color.white;
+        RectTransform challenge = Row("ChallengeRow", pill, 18f, TextAnchor.MiddleCenter);
+        TMP_Text score = Text("Score", challenge, font, size * 0.8f, Light);
+        TMP_Text strikes = Text("Strikes", challenge, font, size * 0.8f, Light);
+        TMP_Text quota = Text("Quota", challenge, font, size * 0.8f, Light);
+        foreach (TMP_Text t in new[] { score, strikes, quota }) t.textWrappingMode = TextWrappingModes.NoWrap;
+        so.FindProperty("challengeRow").objectReferenceValue = challenge.gameObject;
+        so.FindProperty("scoreText").objectReferenceValue = score;
+        so.FindProperty("strikesText").objectReferenceValue = strikes;
+        so.FindProperty("quotaText").objectReferenceValue = quota;
+        so.FindProperty("challengeLabelFormat").stringValue = "";   // the row above replaces the old top-centre line
 
         so.FindProperty("timerCard").objectReferenceValue = pill.gameObject;
         so.FindProperty("timerText").objectReferenceValue = clock;
@@ -125,10 +149,10 @@ public static class HudV2Builder
         Hide(Find(c, "TimerCard"));
         Place(Find(c, "PeriodText"), new Vector2(0.5f, 1f), new Vector2(0f, -112f));   // challenge line under the pill
 
-        // ---- To-do list (top left)
+        // ---- Current errand (top right)
         RectTransform stack = Make("ErrandStack", c, typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
-        stack.anchorMin = stack.anchorMax = stack.pivot = new Vector2(0f, 1f);
-        stack.anchoredPosition = new Vector2(20f, -20f);
+        stack.anchorMin = stack.anchorMax = stack.pivot = Vector2.one;   // top right, above the minimap: all the way-finding on one side
+        stack.anchoredPosition = new Vector2(-20f, -20f);
         stack.sizeDelta = new Vector2(380f, 0f);
         stack.GetComponent<Image>().color = Panel;
         Column(stack.GetComponent<VerticalLayoutGroup>(), 14, 12, 10f);
@@ -186,17 +210,89 @@ public static class HudV2Builder
         so.FindProperty("otherErrandsBox").objectReferenceValue = others.gameObject;
         so.FindProperty("colorOtherRowsByKind").boolValue = true;
         so.FindProperty("otsukaiTextColor").colorValue = Gold;
-        so.FindProperty("edgeArrow").objectReferenceValue = null;   // B has no edge arrow: the minimap shows the way
-        so.FindProperty("edgeArrowPointer").objectReferenceValue = null;
-        so.FindProperty("edgeDistanceText").objectReferenceValue = null;
+        // Edge arrow (from prototype A): on the screen edge with the distance while the goal is off screen
+        RectTransform edge = Make("EdgeArrow", c, typeof(Image));
+        edge.anchorMin = edge.anchorMax = Vector2.zero;   // placed in screen pixels by GameHud
+        edge.sizeDelta = new Vector2(64f, 64f);
+        edge.GetComponent<Image>().sprite = circle;
+        edge.GetComponent<Image>().color = Panel;
+        edge.GetComponent<Image>().raycastTarget = false;
+        RectTransform pointer = Make("Pointer", edge, typeof(Image));
+        pointer.sizeDelta = new Vector2(36f, 36f);
+        Image pi = pointer.GetComponent<Image>();
+        pi.sprite = arrowSprite;
+        pi.color = Gold;
+        pi.preserveAspect = true;
+        pi.raycastTarget = false;
+        TMP_Text edgeDistance = Pill("Distance", edge, font, size * 0.8f);
+        edge.gameObject.SetActive(false);
+        so.FindProperty("edgeArrow").objectReferenceValue = edge;
+        so.FindProperty("edgeArrowPointer").objectReferenceValue = pointer;
+        so.FindProperty("edgeDistanceText").objectReferenceValue = edgeDistance;
+        so.FindProperty("edgeTopMargin").floatValue = 240f;
+        so.FindProperty("edgeBottomMargin").floatValue = 320f;
         Hide(Find(c, "ErrandRow"));
         Hide(Find(c, "ListArea"));
 
         // ---- Things that sat where the list is now
         Place(Find(c, "BagButton"), Vector2.zero, new Vector2(20f, 20f));
         Place(Find(c, "InventoryPanel"), Vector2.zero, new Vector2(20f, 76f));
-        Place(Find(c, "ToastPanel"), new Vector2(0.5f, 1f), new Vector2(0f, -150f));
+        Place(Find(c, "ToastPanel"), new Vector2(0.5f, 1f), new Vector2(0f, -170f));
         RestyleMemo(c);
+        RestyleDialog(font, size);
+        Place(Find(c, "ShoppingMemo"), new Vector2(0f, 1f), new Vector2(20f, -20f));
+        ShoppingMemo memo = Object.FindAnyObjectByType<ShoppingMemo>(FindObjectsInactive.Include);
+        if (memo != null)
+        {
+            var mem = new SerializedObject(memo);
+            mem.FindProperty("preferOtsukai").boolValue = false;   // follows the tracked errand, so [Q] switches it too
+            mem.FindProperty("showOtherSteps").boolValue = true;   // errands without shopping show their steps
+            mem.FindProperty("startOpen").boolValue = true;        // always on the left; Tab hides it
+            mem.ApplyModifiedProperties();
+        }
+        RectTransform incident = Find(c, "IncidentCard");
+        if (incident != null)
+        {
+            Undo.SetTransformParent(incident, c, UndoName);
+            Place(incident, new Vector2(0.5f, 1f), new Vector2(200f, -20f));   // right of the time pill
+        }
+
+        // ---- Help window: first time in each mode, [H], or a click on the to-do list
+        RectTransform helpRoot = Make("HelpPanel", c);
+        Stretch(helpRoot, 0f);
+        RectTransform window = Make("Window", helpRoot, typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+        window.anchorMin = window.anchorMax = window.pivot = new Vector2(0.5f, 0.5f);
+        window.sizeDelta = new Vector2(640f, 0f);
+        window.GetComponent<Image>().color = new Color(Panel.r, Panel.g, Panel.b, 0.96f);
+        Column(window.GetComponent<VerticalLayoutGroup>(), 28, 22, 14f);
+        window.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        TMP_Text helpTitle = Text("Title", window, font, size * 1.3f, Gold);
+        TMP_Text helpBody = Text("Body", window, font, size, Light);
+        helpBody.lineSpacing = 20f;
+        RectTransform close = Make("CloseButton", window, typeof(Image), typeof(Button), typeof(HorizontalLayoutGroup));
+        close.GetComponent<Image>().color = Card;
+        var ch = close.GetComponent<HorizontalLayoutGroup>();
+        ch.padding = new RectOffset(16, 16, 8, 8);
+        ch.childAlignment = TextAnchor.MiddleCenter;
+        ch.childControlWidth = ch.childControlHeight = true;
+        TMP_Text closeText = Text("Text", close, font, size * 0.85f, Light);
+        closeText.text = "[H] Close";
+        closeText.alignment = TextAlignmentOptions.Center;
+        Undo.AddComponent<LocalizeText>(closeText.gameObject);
+        HelpPanel help = Undo.AddComponent<HelpPanel>(helpRoot.gameObject);
+        var hso = new SerializedObject(help);
+        hso.FindProperty("window").objectReferenceValue = window.gameObject;
+        hso.FindProperty("titleText").objectReferenceValue = helpTitle;
+        hso.FindProperty("bodyText").objectReferenceValue = helpBody;
+        hso.ApplyModifiedProperties();
+        UnityEventTools.AddPersistentListener(close.GetComponent<Button>().onClick, help.Hide);
+        foreach (RectTransform clickable in new[] { stack })
+            UnityEventTools.AddPersistentListener(Undo.AddComponent<Button>(clickable.gameObject).onClick, help.Toggle);
+        TMP_Text helpHint = Text("HelpHint", header, font, size * 0.7f, Muted);
+        helpHint.text = "[H] Help";
+        helpHint.textWrappingMode = TextWrappingModes.NoWrap;
+        Undo.AddComponent<LocalizeText>(helpHint.gameObject);
+        window.gameObject.SetActive(false);
 
         // ---- Minimap (bottom right)
         RectTransform root = Make("Minimap", c);
@@ -239,6 +335,38 @@ public static class HudV2Builder
         so.ApplyModifiedProperties();
         EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
         Debug.Log("HUD v2 (B): TimePill, ErrandStack and Minimap in '" + CanvasName + "'. Old TimerCard, ErrandRow and ListArea switched off.", canvas);
+    }
+
+    const string CirclePath = "Assets/Art/UI/HudCircle.png";
+
+    // A smooth 256 px circle (soft 1 px edge) for the minimap ring and the edge arrow; Unity's built-in knob is too
+    // small and shows steps when scaled up. Made once.
+    static Sprite CircleSprite()
+    {
+        if (!File.Exists(CirclePath))
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(CirclePath));
+            const int n = 256;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false);
+            float r = n * 0.5f;
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(r, r));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(r - d)));
+                }
+            File.WriteAllBytes(CirclePath, tex.EncodeToPNG());
+            Object.DestroyImmediate(tex);
+            AssetDatabase.ImportAsset(CirclePath);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(CirclePath);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.mipmapEnabled = false;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.SaveAndReimport();
+        }
+        return AssetDatabase.LoadAssetAtPath<Sprite>(CirclePath);
     }
 
     static Canvas FindCanvas()
@@ -370,11 +498,86 @@ public static class HudV2Builder
         var f = memo.GetComponent<ContentSizeFitter>();
         if (f == null) f = Undo.AddComponent<ContentSizeFitter>(memo.gameObject);
         f.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        f.enabled = true;
         foreach (TMP_Text t in memo.GetComponentsInChildren<TMP_Text>(true))
         {
             Undo.RecordObject(t, UndoName);
             t.color = Light;
             t.textWrappingMode = TextWrappingModes.Normal;
+        }
+    }
+
+    // Dialog box: dark panel centred at the bottom (clear of the bag button and the minimap), name as a gold chip on
+    // its top edge, light text that fills the panel, a blinking "▼ E" hint
+    static void RestyleDialog(TMP_FontAsset font, float size)
+    {
+        DialogBox box = Object.FindAnyObjectByType<DialogBox>(FindObjectsInactive.Include);
+        if (box == null) return;
+        var dso = new SerializedObject(box);
+        var panelGo = dso.FindProperty("panel").objectReferenceValue as GameObject;
+        var nameText = dso.FindProperty("nameText").objectReferenceValue as TMP_Text;
+        var bodyText = dso.FindProperty("bodyText").objectReferenceValue as TMP_Text;
+        if (panelGo == null || nameText == null || bodyText == null) return;
+
+        var panel = (RectTransform)panelGo.transform;
+        Undo.RecordObject(panel, UndoName);
+        panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0f);
+        panel.anchoredPosition = new Vector2(0f, 24f);
+        panel.sizeDelta = new Vector2(920f, 190f);
+        Image bg = panel.GetComponent<Image>();
+        if (bg != null) { Undo.RecordObject(bg, UndoName); bg.color = new Color(Panel.r, Panel.g, Panel.b, 0.94f); }
+        Outline line = panel.GetComponent<Outline>();
+        if (line != null) { Undo.RecordObject(line, UndoName); line.enabled = false; }
+
+        var tag = (RectTransform)nameText.transform.parent;
+        Undo.RecordObject(tag, UndoName);
+        tag.anchorMin = tag.anchorMax = new Vector2(0f, 1f);
+        tag.pivot = new Vector2(0f, 0.5f);
+        tag.anchoredPosition = new Vector2(24f, 0f);
+        tag.sizeDelta = new Vector2(220f, 44f);
+        Image tagBg = tag.GetComponent<Image>();
+        if (tagBg != null) { Undo.RecordObject(tagBg, UndoName); tagBg.color = Gold; }
+        // The chip grows with the name, so long names never get cut or wrapped
+        var tagRow = tag.GetComponent<HorizontalLayoutGroup>();
+        if (tagRow == null) tagRow = Undo.AddComponent<HorizontalLayoutGroup>(tag.gameObject);
+        tagRow.padding = new RectOffset(14, 14, 4, 4);
+        tagRow.childAlignment = TextAnchor.MiddleCenter;
+        tagRow.childControlWidth = tagRow.childControlHeight = true;
+        tagRow.childForceExpandWidth = tagRow.childForceExpandHeight = false;
+        var tagFit = tag.GetComponent<ContentSizeFitter>();
+        if (tagFit == null) tagFit = Undo.AddComponent<ContentSizeFitter>(tag.gameObject);
+        tagFit.horizontalFit = tagFit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        Undo.RecordObject(nameText, UndoName);
+        nameText.color = Dark;
+        nameText.textWrappingMode = TextWrappingModes.NoWrap;
+        nameText.enableAutoSizing = false;
+
+        var body = (RectTransform)bodyText.transform;
+        Undo.RecordObject(body, UndoName);
+        body.anchorMin = Vector2.zero;
+        body.anchorMax = Vector2.one;
+        body.offsetMin = new Vector2(28f, 40f);
+        body.offsetMax = new Vector2(-28f, -34f);
+        Undo.RecordObject(bodyText, UndoName);
+        bodyText.color = Light;
+
+        RectTransform hint = Find(panel, "NextHint");
+        if (hint != null)
+        {
+            Undo.RecordObject(hint, UndoName);
+            hint.anchorMin = hint.anchorMax = hint.pivot = new Vector2(1f, 0f);
+            hint.anchoredPosition = new Vector2(-20f, 10f);
+            hint.sizeDelta = new Vector2(220f, 32f);
+            TMP_Text t = hint.GetComponent<TMP_Text>();
+            if (t != null)
+            {
+                Undo.RecordObject(t, UndoName);
+                t.color = Gold;
+                t.fontSize = size * 0.75f;
+                t.alignment = TextAlignmentOptions.BottomRight;
+                dso.FindProperty("nextHint").objectReferenceValue = t;
+                dso.ApplyModifiedProperties();
+            }
         }
     }
 

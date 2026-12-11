@@ -16,7 +16,7 @@ public class MinimapHud : MonoBehaviour
     [GameText] [SerializeField] string labelFormat = "{0} m to go";
     [Tooltip("Meters (tiles) from the player to the rim of the map.")]
     [SerializeField] float radiusMeters = 12f;
-    [SerializeField] int textureSize = 256;
+    [SerializeField] int textureSize = 512;
     [SerializeField] Color background = new Color(0.53f, 0.73f, 0.43f);
     [Tooltip("Layers the map camera draws (keep the town and the people, leave out UI).")]
     [SerializeField] LayerMask layers = ~(1 << 5);
@@ -26,7 +26,8 @@ public class MinimapHud : MonoBehaviour
 
     void Awake()
     {
-        texture = new RenderTexture(textureSize, textureSize, 16) { filterMode = FilterMode.Point };
+        // Drawn larger than shown and smoothed when shrunk (mipmaps), so the pixel art doesn't flicker on the map
+        texture = new RenderTexture(textureSize, textureSize, 16) { useMipMap = true, autoGenerateMips = true, filterMode = FilterMode.Trilinear };
         cam = new GameObject("MinimapCamera").AddComponent<Camera>();
         cam.transform.SetParent(transform, false);   // goes with the HUD (DontDestroyOnLoad)
         cam.orthographic = true;

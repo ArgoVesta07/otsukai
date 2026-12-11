@@ -39,6 +39,8 @@ public class ShoppingMemo : MonoBehaviour
 
     [Tooltip("Seconds between memo updates while it is open (the list rarely changes every frame).")]
     [SerializeField] float refreshEvery = 0.2f;
+    [Tooltip("Open from the start (the HUD keeps it on the left); Tab still hides and shows it.")]
+    [SerializeField] bool startOpen;
 
     string shown;
     float nextRefresh;
@@ -55,7 +57,7 @@ public class ShoppingMemo : MonoBehaviour
 
         instance = this;
         DontDestroyOnLoad(gameObject);
-        if (panel != null) panel.SetActive(false);
+        if (panel != null) panel.SetActive(startOpen);
     }
 
     void Update()

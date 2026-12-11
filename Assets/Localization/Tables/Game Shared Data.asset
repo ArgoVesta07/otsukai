@@ -2373,6 +2373,58 @@ MonoBehaviour:
     m_Key: To do
     m_Metadata:
       m_Items: []
+  - m_Id: 17983331420565504
+    m_Key: Score {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954112
+    m_Key: Miss {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954113
+    m_Key: Requests {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954114
+    m_Key: '[H] Help'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954115
+    m_Key: '[H] Close'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954116
+    m_Key: Walk around town as you like. Go to a mode board to start Classic or Challenge. At night, go home and sleep.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954117
+    m_Key: Classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954118
+    m_Key: "Your family asks you for errands (\u2605, gold) a few times a day. Town requests (blue) are optional. An errand only lasts until the time of day changes. The minimap and the distance show the way. [Q] switches the errand you follow, [Tab] opens the memo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954119
+    m_Key: Challenge mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954120
+    m_Key: "Every time of day: one errand (\u2605) and town requests up to the quota. Each one you can't finish is a miss; {0} misses and the game is over. Every finished one adds to your score. Requests start as soon as you talk."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954121
+    m_Key: Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954122
+    m_Key: Other errands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17988564318121984
+    m_Key: All done! Free time until {0} ({1} left)
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

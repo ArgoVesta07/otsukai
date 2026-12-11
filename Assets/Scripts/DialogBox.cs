@@ -10,6 +10,7 @@ public class DialogBox : MonoBehaviour
     [SerializeField] GameObject panel;
     [SerializeField] TMP_Text nameText;
     [SerializeField] TMP_Text bodyText;   // Overflow must be set to Page in the Inspector
+    [SerializeField] TMP_Text nextHint;   // optional "▼ E", blinks while the box is open
 
     string[] lines;
     int index;
@@ -30,6 +31,8 @@ public class DialogBox : MonoBehaviour
 
     void Update()
     {
+        if (nextHint != null && panel.activeSelf)
+            nextHint.alpha = 0.35f + 0.65f * Mathf.PingPong(Time.unscaledTime * 1.5f, 1f);
         if (!selfDriven || !panel.activeSelf || Time.frameCount == openedFrame) return;
         var k = Keyboard.current;
         if (k != null && k.eKey.wasPressedThisFrame && InteractionState.TryUseInteract(this, true)) Next();
@@ -117,4 +120,4 @@ public class DialogBox : MonoBehaviour
         panel.SetActive(false);
         onFinished = null;
     }
-}
+}
