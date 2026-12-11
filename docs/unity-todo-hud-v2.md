@@ -16,6 +16,7 @@ From the HUD prototype canvas, design B. Branch `claude/hud-v2` (on top of `clau
    - Goal off screen: a round arrow with the distance on the screen edge (between the top boxes and the minimap).
    - Bottom right: round minimap (smooth ring, smoothed map picture), gold pin and "目的地まで 33 m"; hidden inside shops and rooms.
    - Memo dark and sized to its lines; bag button and inventory bottom left; toasts under the time pill.
+   - Bottom centre: key guide "[WASD] 移動 [E] 話す・調べる [Q] 切り替え [Tab] メモ [H] ヘルプ [Esc] メニュー"; it fades out while the dialog box is open.
    - Talk to someone: the dialog box is dark, centred at the bottom between the bag button and the minimap, name in a gold chip, the "[E]" hint blinks.
    - Challenge: "スコア / ミス / 頼まれごと 0/2" row inside the time pill; the incident "!" right of the pill.
    - First time in a mode a help window explains it; [H] or a click on the to-do list opens it again.

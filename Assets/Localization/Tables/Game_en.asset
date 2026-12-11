@@ -2464,6 +2464,26 @@ MonoBehaviour:
     m_Localized: '[E] Next {0}/{1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 18053800031121408
+    m_Localized: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704320
+    m_Localized: Talk / Check
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704321
+    m_Localized: Switch errand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704322
+    m_Localized: Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704323
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

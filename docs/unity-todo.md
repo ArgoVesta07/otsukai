@@ -163,7 +163,10 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 ## M. Phone, sale call, obstacles by the clock
 1. Pull, wait for the compile. Test Runner: the 2 new CanStartAt tests and the 4 PhoneCallTests are green.
 2. Import CSV `Design/localization/PhoneSale_v1_ja.csv` and `Design/localization/Phone_v2_ja.csv`.
-3. Otsukai > **UI > Place Phone**: a chat panel that slides in from the left (the memo hides during calls). Ctrl+S.
+3. Otsukai > **UI > Place Phone**: a chat panel on the left, middle (the memo hides during calls). Ctrl+S.
+   PhoneCall > Animation: pick how it comes in (Slide From Left / Slide Up / Pop / Fade), rings (Buzz / Pulse /
+   Bounce / None), shows a line (Pop / Fade / Typewriter / None) and leaves (Slide To Left / Slide Down / Shrink / Fade);
+   changes work while playing.
 4. Free mode: P > Misc > Start **SupaSale**: the phone rings, Mom asks for 2 sale items as chat bubbles,
    "通話中 0:05" counts up, E goes through the lines. You can keep walking; E only talks to the phone meanwhile.
    (PhoneCall > Lock Player stops the player during calls instead.)

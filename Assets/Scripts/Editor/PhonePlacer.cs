@@ -4,8 +4,8 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Otsukai > UI > Place Phone: the player's phone (PhoneCall) as a slim chat panel that slides in from the left
-// edge, in the memo's place (the memo hides during calls): round avatar (first letter of the caller), name,
+// Otsukai > UI > Place Phone: the player's phone (PhoneCall) as a slim chat panel on the left side, middle (the
+// memo can hide during calls; how it comes in, rings, shows lines and leaves is set on PhoneCall > Animation): round avatar (first letter of the caller), name,
 // "On the phone 0:12", the lines as chat bubbles (the newest light, the two before it dimmed) and "[E] Next 1/3".
 // Same dark look as HUD v2. Hidden until a call comes. Running it again deletes the phone and builds it fresh.
 public static class PhonePlacer
@@ -41,8 +41,8 @@ public static class PhonePlacer
         PhoneCall phone = root.gameObject.AddComponent<PhoneCall>();
 
         RectTransform handset = Make("Handset", root);   // the panel; PhoneCall slides it
-        handset.anchorMin = handset.anchorMax = handset.pivot = new Vector2(0f, 1f);
-        handset.anchoredPosition = new Vector2(20f, -20f);
+        handset.anchorMin = handset.anchorMax = handset.pivot = new Vector2(0f, 0.5f);   // left side, middle
+        handset.anchoredPosition = new Vector2(20f, -30f);
         handset.sizeDelta = new Vector2(340f, 0f);
         Panel(handset, round, new Color(Body.r, Body.g, Body.b, 0.94f));
         Column(handset, 14, 12, 8f, TextAnchor.UpperLeft);
@@ -96,8 +96,7 @@ public static class PhonePlacer
         SerializedProperty list = so.FindProperty("bubbles");
         list.arraySize = bubbles.Length;
         for (int i = 0; i < bubbles.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = bubbles[i];
-        so.FindProperty("hiddenDrop").floatValue = 420f;   // slides in from the left edge
-        so.FindProperty("hideDirection").vector2Value = Vector2.left;
+        so.FindProperty("hiddenDrop").floatValue = 420f;   // the slide styles start this far off their place
         so.ApplyModifiedPropertiesWithoutUndo();
 
         EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);

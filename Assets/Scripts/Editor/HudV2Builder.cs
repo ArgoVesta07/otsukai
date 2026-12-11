@@ -52,7 +52,7 @@ public static class HudV2Builder
         }
         RectTransform memo = Find(canvas.transform, "ShoppingMemo");
         if (memo != null) Undo.SetTransformParent(memo, canvas.transform, UndoName);
-        foreach (string n in new[] { "ErrandStack", "ErrandPanel", "EdgeArrow", "Minimap", "PhaseChip", "TimePill", "HelpPanel", "LeftColumn" })
+        foreach (string n in new[] { "ErrandStack", "ErrandPanel", "EdgeArrow", "Minimap", "PhaseChip", "TimePill", "HelpPanel", "LeftColumn", "KeyGuide" })
         {
             RectTransform t = Find(canvas.transform, n);
             while (t != null)
@@ -240,6 +240,7 @@ public static class HudV2Builder
         Place(Find(c, "ToastPanel"), new Vector2(0.5f, 1f), new Vector2(0f, -170f));
         RestyleMemo(c);
         RestyleDialog(font, size);
+        BuildKeyGuide(c, font, size);
         Place(Find(c, "ShoppingMemo"), new Vector2(0f, 1f), new Vector2(20f, -20f));
         ShoppingMemo memo = Object.FindAnyObjectByType<ShoppingMemo>(FindObjectsInactive.Include);
         if (memo != null)
@@ -505,6 +506,52 @@ public static class HudV2Builder
             t.color = Light;
             t.textWrappingMode = TextWrappingModes.Normal;
         }
+    }
+
+    // Bottom centre: what the keys do. Labels are localized (LocalizeText); key names stay as they are.
+    static readonly string[,] Keys =
+    {
+        { "WASD", "Move" }, { "E", "Talk / Check" }, { "Q", "Switch errand" },
+        { "Tab", "Memo" }, { "H", "Help" }, { "Esc", "Menu" }
+    };
+
+    static void BuildKeyGuide(Transform canvas, TMP_FontAsset font, float size)
+    {
+        RectTransform bar = Make("KeyGuide", canvas, typeof(Image), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter), typeof(CanvasGroup));
+        bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(0.5f, 0f);
+        bar.anchoredPosition = new Vector2(0f, 20f);
+        bar.GetComponent<Image>().color = Panel;
+        bar.GetComponent<Image>().raycastTarget = false;
+        var h = bar.GetComponent<HorizontalLayoutGroup>();
+        h.padding = new RectOffset(14, 14, 6, 6);
+        h.spacing = 16f;
+        h.childAlignment = TextAnchor.MiddleCenter;
+        h.childControlWidth = h.childControlHeight = true;
+        h.childForceExpandWidth = h.childForceExpandHeight = false;
+        var f = bar.GetComponent<ContentSizeFitter>();
+        f.horizontalFit = f.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+        bar.GetComponent<CanvasGroup>().blocksRaycasts = false;
+
+        for (int i = 0; i < Keys.GetLength(0); i++)
+        {
+            RectTransform item = Row("Key" + Keys[i, 0], bar, 6f, TextAnchor.MiddleLeft);
+            RectTransform chip = Make("Key", item, typeof(Image), typeof(HorizontalLayoutGroup));
+            chip.GetComponent<Image>().color = Card;
+            var ch = chip.GetComponent<HorizontalLayoutGroup>();
+            ch.padding = new RectOffset(6, 6, 1, 1);
+            ch.childControlWidth = ch.childControlHeight = true;
+            TMP_Text key = Text("Text", chip, font, size * 0.7f, Gold);
+            key.text = Keys[i, 0];
+            key.textWrappingMode = TextWrappingModes.NoWrap;
+            TMP_Text label = Text("Label", item, font, size * 0.7f, Light);
+            label.text = Keys[i, 1];
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            Undo.AddComponent<LocalizeText>(label.gameObject);
+        }
+        var guide = Undo.AddComponent<KeyGuide>(bar.gameObject);
+        var gso = new SerializedObject(guide);
+        gso.FindProperty("group").objectReferenceValue = bar.GetComponent<CanvasGroup>();
+        gso.ApplyModifiedProperties();
     }
 
     // Dialog box: dark panel centred at the bottom (clear of the bag button and the minimap), name as a gold chip on

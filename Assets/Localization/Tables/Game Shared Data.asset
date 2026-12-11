@@ -2461,6 +2461,26 @@ MonoBehaviour:
     m_Key: '[E] Next {0}/{1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 18053800031121408
+    m_Key: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704320
+    m_Key: Talk / Check
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704321
+    m_Key: Switch errand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704322
+    m_Key: Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704323
+    m_Key: Menu
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
