@@ -2225,6 +2225,122 @@ MonoBehaviour:
     m_Key: Thanks! See you after school!
     m_Metadata:
       m_Items: []
+  - m_Id: 17964483938054144
+    m_Key: Welcome!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637056
+    m_Key: Welcome! Take your time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637057
+    m_Key: Everything here is 100 yen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637058
+    m_Key: Welcome! What are you looking for?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637059
+    m_Key: Garden things are in the back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637060
+    m_Key: Welcome! Looking for flowers?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637061
+    m_Key: The tulips just came in today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637062
+    m_Key: The strawberry shortcake is our most popular.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637063
+    m_Key: Welcome! The bread is fresh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637064
+    m_Key: The melon bread comes out of the oven at noon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637065
+    m_Key: Hey, welcome!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637066
+    m_Key: The croquettes are good today too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637067
+    m_Key: Oh, welcome, welcome.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637068
+    m_Key: The ten-yen sweets are over there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637069
+    m_Key: Welcome. How can I help you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637070
+    m_Key: We sell stamps here too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637071
+    m_Key: City hall clerk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637072
+    m_Key: Hello. Please take a number.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637073
+    m_Key: The residents' counter is open until five.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637074
+    m_Key: Receptionist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637075
+    m_Key: Hello. Do you have an appointment?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637076
+    m_Key: Please keep your voice down in the hospital.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637077
+    m_Key: Hello. Do you have a prescription?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637078
+    m_Key: Ask me anything about medicine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637079
+    m_Key: Hello. Please speak quietly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637080
+    m_Key: You can borrow up to five books.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637081
+    m_Key: Welcome! What would you like?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637082
+    m_Key: Our beans are roasted here in town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637083
+    m_Key: '[E] Talk'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
