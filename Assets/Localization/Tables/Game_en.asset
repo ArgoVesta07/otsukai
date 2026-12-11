@@ -2484,6 +2484,18 @@ MonoBehaviour:
     m_Localized: Menu
     m_Metadata:
       m_Items: []
+  - m_Id: 18056649318297600
+    m_Localized: "Town requests (!) open after you take this \u2605 errand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18056649330880512
+    m_Localized: Isn't your family looking for you? Go and see them first!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18056649330880513
+    m_Localized: "\u2605 comes first: town requests (!) open after you take the \u2605 errand from your family. Street troubles (spilled oranges and so on) can be helped any time."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
