@@ -702,8 +702,10 @@ public class ChallengeManager : MonoBehaviour
         {
             if (inc == null || !inc.allowInChallenge || inc.minDay > Day || inc.weight <= 0f) continue;
             if (IncidentManager.IsActive(inc.incidentId)) continue;
+            if (!inc.CanStartNow()) continue;         // its hours (baseball after school), or its errand (dog walk)
             if (BlocksRunningErrand(inc)) continue;   // never close a shop the player is heading to
             if (PlayerInside(inc)) continue;          // or the one they are standing in
+            if (!string.IsNullOrEmpty(inc.onlyDuringErrandId)) { StartIncident(inc); return; }   // the dog on a dog walk comes first
             options.Add(inc);
             total += inc.weight;
         }
@@ -718,6 +720,11 @@ public class ChallengeManager : MonoBehaviour
             if (roll <= 0f) { pick = inc; break; }
         }
 
+        StartIncident(pick);
+    }
+
+    void StartIncident(IncidentData pick)
+    {
         IncidentManager.Begin(pick);
         // Duration is in real seconds, like in story mode. 0 = until the day ends.
         incidentTimeLeft[pick.incidentId] = pick.duration > 0f ? pick.duration : float.MaxValue;

@@ -40,6 +40,13 @@ public class IncidentData : ScriptableObject
     [Tooltip("Item ids sold out at that shop (e.g. \"Egg\"). Another shop with the item still sells it.")]
     public string[] soldOutItemIds;
 
+    [Header("When")]
+    [Tooltip("Clock hours it may start, e.g. (15, 18) for after school; (18, 22) = night festival. Empty = any time.")]
+    public Vector2[] hours;
+
+    [Tooltip("Only while this errand runs, e.g. \"WalkThePet\" for the loose dog. Empty = with or without errands.")]
+    public string onlyDuringErrandId = "";
+
     [Header("Messages (pop-up, empty = none)")]
     [GameText] public string startMessage = "Something happened!";
     [GameText] public string endMessage = "";
@@ -58,6 +65,21 @@ public class IncidentData : ScriptableObject
     [Tooltip("A light obstacle with no penalty (e.g. spilled oranges): Classic may start it at a day phase change. " +
              "Filled into the ClassicManager by Otsukai > Town > Fill Incident Pool.")]
     public bool lightInClassic;
+
+    /// <summary>True if it may start at this clock hour (0–24); isRunning(errandId) says if that errand runs.</summary>
+    public bool CanStartAt(float hour, System.Func<string, bool> isRunning)
+    {
+        if (!AmbientHours.IsOut(hours, hour)) return false;
+        return string.IsNullOrEmpty(onlyDuringErrandId) || (isRunning != null && isRunning(onlyDuringErrandId));
+    }
+
+    /// <summary>CanStartAt with the world clock and the running errands.</summary>
+    public bool CanStartNow()
+    {
+        float hour = WorldClock.Instance != null ? WorldClock.Instance.Clock / 60f : 12f;
+        QuestManager quest = QuestManager.Instance;
+        return CanStartAt(hour, id => quest != null && quest.GetState(id) == ErrandState.Active);
+    }
 
     /// <summary>True if this incident closes the given errand target id.</summary>
     public bool Closes(string targetId)

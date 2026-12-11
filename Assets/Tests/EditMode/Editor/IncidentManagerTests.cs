@@ -163,4 +163,24 @@ public class IncidentManagerTests
         Assert.IsFalse(rain.Closes(""));
         Assert.IsFalse(rain.Blocks(null));
     }
+
+    [Test]
+    public void CanStartAt_OnlyInsideItsHours()
+    {
+        road.hours = new[] { new Vector2(15f, 18f) };
+
+        Assert.IsFalse(road.CanStartAt(14.9f, null));
+        Assert.IsTrue(road.CanStartAt(15f, null));
+        Assert.IsFalse(road.CanStartAt(18f, null));
+    }
+
+    [Test]
+    public void CanStartAt_ErrandBound_OnlyWhileThatErrandRuns()
+    {
+        rain.onlyDuringErrandId = "WalkThePet";
+
+        Assert.IsFalse(rain.CanStartAt(10f, id => false));
+        Assert.IsTrue(rain.CanStartAt(10f, id => id == "WalkThePet"));
+        Assert.IsTrue(road.CanStartAt(10f, null));   // no hours, no errand = any time
+    }
 }

@@ -4,6 +4,8 @@ using UnityEngine;
 // While the SupaSale incident runs: shoppers crowd the supermarket door and aisles, and every shelf of the shop
 // has a small stock that the other shoppers buy up over time. An empty shelf is sold out (ShopItem asks SoldOut),
 // so a slow player misses the sale. Challenge: bonus points per item the player takes during the sale.
+// When it starts and nothing is being bought there, home calls (phone): buy a few sale items before they sell out,
+// then bring them home. Not bought when the sale ends = the errand fails (a request: no strike).
 public class SupaSale : MonoBehaviour
 {
     public string incidentId = "SupaSale";
@@ -29,6 +31,22 @@ public class SupaSale : MonoBehaviour
     public bool sellOutInClassic = false;
     public int challengeBonusPerItem = 15;
 
+    [Header("Phone call from home")]
+    [Tooltip("Who calls (family NPC Target Id). Empty = no call.")]
+    public string callerId = "Mom";
+    [Tooltip("Items on the list, picked at random from the shop's shelves.")]
+    public int listSize = 2;
+    [Tooltip("{0} = the items, e.g. \"Egg, Milk\"")]
+    [GameText] public string[] callLines =
+    {
+        "The supermarket has a time sale right now!",
+        "Could you buy {0} before it sells out?"
+    };
+    [GameText] public string listJoiner = ", ";
+    [GameText] public string buyText = "Buy the sale items at the supermarket";
+    [GameText] public string bringText = "Bring them home to {giver}";
+    [GameText] public string[] thanksLines = { "You made it! What a bargain. Thank you!" };
+
     [Header("Texts")]
     [Tooltip("When an item on the player's list sells out. {0} = item name")]
     [GameText] public string soldOutToastFormat = "{0} sold out at the sale!";
@@ -37,6 +55,7 @@ public class SupaSale : MonoBehaviour
     readonly Dictionary<string, int> stock = new Dictionary<string, int>();
     readonly Dictionary<Transform, Vector2> goals = new Dictionary<Transform, Vector2>();
     readonly Dictionary<Transform, float> waitUntil = new Dictionary<Transform, float>();
+    ErrandData callErrand;   // made when the call comes, never saved
     bool running;
     float nextBuy;
 
@@ -69,7 +88,7 @@ public class SupaSale : MonoBehaviour
     {
         bool active = IncidentManager.IsActive(incidentId);
         if (active && !running) Begin();
-        else if (!active && running) running = false;
+        else if (!active && running) { running = false; EndCall(); }
 
         // Shoppers come and go only off-screen, so nobody pops in or out in view
         ShowAll(running, false);
@@ -85,6 +104,56 @@ public class SupaSale : MonoBehaviour
         nextBuy = Time.time + Random.Range(shopperBuysEvery.x, shopperBuysEvery.y);
         Scatter(outsideShoppers, outsideArea);
         Scatter(insideShoppers, insideArea);
+        Call();
+    }
+
+    // Home calls with a short list of sale items, as a request errand from the caller
+    void Call()
+    {
+        QuestManager quest = QuestManager.Instance;
+        if (string.IsNullOrEmpty(callerId) || quest == null || listSize <= 0) return;
+        foreach (ActiveErrand e in quest.Active)
+            if (e.CurrentNavId == shopId) return;   // already shopping there
+
+        List<string> items = new List<string>(stock.Keys);
+        if (items.Count == 0) return;
+        List<ItemAmount> list = new List<ItemAmount>();
+        List<string> names = new List<string>();
+        for (int i = 0; i < listSize && items.Count > 0; i++)
+        {
+            int pick = Random.Range(0, items.Count);
+            list.Add(new ItemAmount { itemId = items[pick], amount = 1 });
+            ItemData data = quest.Inventory != null ? quest.Inventory.FindItemData(items[pick]) : null;
+            names.Add(data != null && !string.IsNullOrEmpty(data.displayName) ? Loc.T(data.displayName) : items[pick]);
+            items.RemoveAt(pick);
+        }
+
+        // shortcut: a runtime errand is not in the library, so a save during the sale forgets it; fine while sales are short
+        if (callErrand == null) callErrand = ScriptableObject.CreateInstance<ErrandData>();
+        callErrand.name = callErrand.errandId = "SaleCall";
+        callErrand.kind = ErrandKind.Request;
+        callErrand.timeLimit = 0f;
+        callErrand.steps = new[]
+        {
+            new ErrandStep { shortText = buyText, targetId = "", navTargetId = shopId, shoppingList = list.ToArray() },
+            new ErrandStep { shortText = bringText, targetId = QuestManager.GiverTarget, requiredItems = list.ToArray(),
+                             doneSpeaker = NpcRegistry.NameOf(callerId), doneLines = thanksLines }
+        };
+        quest.ForgetErrand(callErrand.errandId);
+        string caller = NpcRegistry.NameOf(callerId);
+        if (!quest.StartErrand(callErrand, 0f, null, true, callerId, caller)) return;
+
+        string[] lines = new string[callLines.Length];
+        for (int i = 0; i < lines.Length; i++) lines[i] = Loc.F(callLines[i], string.Join(Loc.T(listJoiner), names));
+        PhoneCall.Show(caller, lines);
+    }
+
+    // Sale over: a list not bought yet fails (bought and on the way home is fine)
+    void EndCall()
+    {
+        QuestManager quest = QuestManager.Instance;
+        if (callErrand == null || quest == null || quest.GetState(callErrand.errandId) != ErrandState.Active) return;
+        if (quest.GetStep(callErrand.errandId) == 0) quest.ForceFail(callErrand);
     }
 
     void Scatter(Transform[] shoppers, Rect area)
