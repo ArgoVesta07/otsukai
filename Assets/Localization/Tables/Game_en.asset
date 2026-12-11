@@ -2428,6 +2428,38 @@ MonoBehaviour:
     m_Localized: All done! Free time until {0} ({1} left)
     m_Metadata:
       m_Items: []
+  - m_Id: 18036952346619904
+    m_Localized: Incoming call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008512
+    m_Localized: On the phone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008513
+    m_Localized: The supermarket has a time sale right now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008514
+    m_Localized: Could you buy {0} before it sells out?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008515
+    m_Localized: ', '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008516
+    m_Localized: Buy the sale items at the supermarket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008517
+    m_Localized: Bring them home to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008518
+    m_Localized: You made it! What a bargain. Thank you!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
