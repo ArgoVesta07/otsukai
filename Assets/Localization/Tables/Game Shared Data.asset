@@ -2457,6 +2457,10 @@ MonoBehaviour:
     m_Key: You made it! What a bargain. Thank you!
     m_Metadata:
       m_Items: []
+  - m_Id: 18049073792905216
+    m_Key: '[E] Next {0}/{1}'
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

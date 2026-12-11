@@ -69,6 +69,12 @@ public class ShoppingMemo : MonoBehaviour
         if (IsOpen && Time.unscaledTime >= nextRefresh) Refresh();
     }
 
+    // Opens or hides the memo from code (the phone hides it during a call)
+    public static void SetOpen(bool open)
+    {
+        if (instance != null && instance.panel != null && instance.panel.activeSelf != open) instance.Toggle();
+    }
+
     // Can also be hooked to a HUD button
     public void Toggle()
     {

@@ -4,17 +4,21 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Otsukai > UI > Place Phone: the player's phone (PhoneCall) on the right of "HudCanvas": dark body, light screen
-// with "Incoming call", the caller, the line and an [E] hint. Hidden until a call comes. Running it again deletes
-// the phone and builds it fresh. Undo works.
+// Otsukai > UI > Place Phone: the player's phone (PhoneCall), design A of the HUD prototype canvas. Left side of
+// "HudCanvas", under the memo: dark phone with a round avatar (first letter of the caller), the caller's name,
+// "On the phone 0:12" and the lines as chat bubbles (the newest light, the two before it dimmed), "[E] Next 1/3"
+// under them. Hidden until a call comes. Running it again deletes the phone and builds it fresh. Undo works.
 public static class PhonePlacer
 {
     const string CanvasName = "HudCanvas";
     const string UndoName = "Place phone";
-    static readonly Color Body = new Color(0.12f, 0.13f, 0.17f);
-    static readonly Color Screen = new Color(0.87f, 0.92f, 0.86f);
-    static readonly Color Ink = new Color(0.12f, 0.13f, 0.17f);
-    static readonly Color Muted = new Color(0.36f, 0.42f, 0.38f);
+    const string CirclePath = "Assets/Art/UI/HudCircle.png";   // made by Build HUD v2
+    static readonly Color Body = new Color(0.106f, 0.118f, 0.165f);
+    static readonly Color Screen = new Color(0.137f, 0.157f, 0.22f);
+    static readonly Color Light = new Color(0.96f, 0.95f, 0.925f);
+    static readonly Color Green = new Color(0.56f, 0.82f, 0.54f);
+    static readonly Color Gold = new Color(0.94f, 0.76f, 0.29f);
+    static readonly Color Avatar = new Color(0.95f, 0.65f, 0.42f);
 
     [MenuItem("Otsukai/UI/Place Phone")]
     static void Place()
@@ -28,6 +32,8 @@ public static class PhonePlacer
         if (old != null) Undo.DestroyObjectImmediate(old.gameObject);
 
         Sprite round = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        Sprite circle = AssetDatabase.LoadAssetAtPath<Sprite>(CirclePath);
+        if (circle == null) circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
         TMP_FontAsset font = TMP_Settings.defaultFontAsset;
 
         RectTransform root = Make("Phone", canvas.transform);
@@ -36,44 +42,62 @@ public static class PhonePlacer
         PhoneCall phone = root.gameObject.AddComponent<PhoneCall>();
 
         RectTransform handset = Make("Handset", root);
-        handset.anchorMin = handset.anchorMax = handset.pivot = new Vector2(1f, 0.5f);
-        handset.anchoredPosition = new Vector2(-40f, 0f);
-        handset.sizeDelta = new Vector2(230f, 380f);
+        handset.anchorMin = handset.anchorMax = handset.pivot = new Vector2(0f, 1f);
+        handset.anchoredPosition = new Vector2(24f, -200f);   // left, under the memo's place (the memo hides during calls)
+        handset.sizeDelta = new Vector2(290f, 460f);
         Panel(handset, round, Body);
+        Column(handset, 12, 12, 10f, TextAnchor.UpperCenter);
 
         RectTransform screen = Make("Screen", handset);
-        screen.anchorMin = Vector2.zero; screen.anchorMax = Vector2.one;
-        screen.offsetMin = new Vector2(14f, 56f); screen.offsetMax = new Vector2(-14f, -40f);
         Panel(screen, round, Screen);
+        Column(screen, 14, 14, 8f, TextAnchor.UpperCenter);
+        screen.GetComponent<VerticalLayoutGroup>().childForceExpandWidth = false;   // the avatar stays round; bubbles stretch by themselves
+        screen.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
 
-        RectTransform button = Make("HomeButton", handset);
-        button.anchorMin = button.anchorMax = button.pivot = new Vector2(0.5f, 0f);
-        button.anchoredPosition = new Vector2(0f, 14f);
-        button.sizeDelta = new Vector2(30f, 30f);
-        Panel(button, round, Muted);
+        RectTransform avatar = Make("Avatar", screen);
+        Panel(avatar, circle, Avatar).type = Image.Type.Simple;
+        var al = avatar.gameObject.AddComponent<LayoutElement>();
+        al.preferredWidth = al.preferredHeight = 64f;
+        TMP_Text avatarText = Text("Text", avatar, font, 30f, Body);
+        Stretch((RectTransform)avatarText.transform);
 
-        TMP_Text status = Text("Status", screen, font, 15f, Muted, new Vector2(0f, 1f), new Vector2(1f, 1f), -10f, 22f);
-        TMP_Text caller = Text("Caller", screen, font, 24f, Ink, new Vector2(0f, 1f), new Vector2(1f, 1f), -34f, 32f);
-        caller.fontStyle = FontStyles.Bold;
-        TMP_Text line = Text("Line", screen, font, 18f, Ink, new Vector2(0f, 0f), new Vector2(1f, 1f), 0f, 0f);
-        line.rectTransform.offsetMin = new Vector2(12f, 30f);
-        line.rectTransform.offsetMax = new Vector2(-12f, -76f);
-        line.alignment = TextAlignmentOptions.TopLeft;
-        TMP_Text hint = Text("Hint", screen, font, 14f, Muted, new Vector2(0f, 0f), new Vector2(1f, 0f), 6f, 22f);
-        hint.rectTransform.pivot = new Vector2(0.5f, 0f);
+        TMP_Text caller = Text("Caller", screen, font, 22f, Light);
+        TMP_Text status = Text("Status", screen, font, 14f, Green);
+
+        var bubbles = new TMP_Text[3];
+        for (int i = 0; i < bubbles.Length; i++)
+        {
+            RectTransform box = Make("Bubble" + i, screen);
+            Panel(box, round, Light);
+            box.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var h = box.gameObject.AddComponent<HorizontalLayoutGroup>();
+            h.padding = new RectOffset(10, 10, 8, 8);
+            h.childControlWidth = h.childControlHeight = true;
+            h.childForceExpandWidth = true;
+            h.childForceExpandHeight = false;
+            bubbles[i] = Text("Text", box, font, 15f, Body);
+            bubbles[i].alignment = TextAlignmentOptions.TopLeft;
+            bubbles[i].lineSpacing = 10f;
+            box.gameObject.SetActive(false);
+        }
+
+        TMP_Text hint = Text("Hint", handset, font, 14f, Gold);
         hint.alignment = TextAlignmentOptions.Right;
-        hint.text = "[E] ▶";
 
         var so = new SerializedObject(phone);
         so.FindProperty("handset").objectReferenceValue = handset;
         so.FindProperty("callerText").objectReferenceValue = caller;
         so.FindProperty("statusText").objectReferenceValue = status;
-        so.FindProperty("bodyText").objectReferenceValue = line;
-        so.FindProperty("hiddenDrop").floatValue = 1200f;   // from the middle right, all the way off screen
+        so.FindProperty("avatarText").objectReferenceValue = avatarText;
+        so.FindProperty("hintText").objectReferenceValue = hint;
+        SerializedProperty list = so.FindProperty("bubbles");
+        list.arraySize = bubbles.Length;
+        for (int i = 0; i < bubbles.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = bubbles[i];
+        so.FindProperty("hiddenDrop").floatValue = 900f;   // slides up from below the screen
         so.ApplyModifiedPropertiesWithoutUndo();
 
         EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
-        Debug.Log("Phone: placed on the right of " + CanvasName + ".", root);
+        Debug.Log("Phone: placed on the left of " + CanvasName + " (design A).", root);
     }
 
     static RectTransform Make(string name, Transform parent)
@@ -85,25 +109,36 @@ public static class PhonePlacer
         return (RectTransform)go.transform;
     }
 
-    static void Panel(RectTransform rt, Sprite sprite, Color color)
+    static Image Panel(RectTransform rt, Sprite sprite, Color color)
     {
         Image img = rt.gameObject.AddComponent<Image>();
         img.sprite = sprite;
         img.type = Image.Type.Sliced;
         img.color = color;
         img.raycastTarget = false;
+        return img;
     }
 
-    // Text across the screen: anchors from min to max; top (y offset from the anchor) and height for a top row
-    static TMP_Text Text(string name, Transform parent, TMP_FontAsset font, float size, Color color,
-                         Vector2 min, Vector2 max, float y, float height)
+    static void Column(RectTransform rt, int padX, int padY, float spacing, TextAnchor align)
     {
-        RectTransform rt = Make(name, parent);
-        rt.anchorMin = min; rt.anchorMax = max;
-        rt.pivot = new Vector2(0.5f, 1f);
-        rt.anchoredPosition = new Vector2(0f, y);
-        rt.sizeDelta = new Vector2(-24f, height);
-        var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+        var v = rt.gameObject.AddComponent<VerticalLayoutGroup>();
+        v.padding = new RectOffset(padX, padX, padY, padY);
+        v.spacing = spacing;
+        v.childAlignment = align;
+        v.childControlWidth = v.childControlHeight = true;
+        v.childForceExpandWidth = true;
+        v.childForceExpandHeight = false;
+    }
+
+    static void Stretch(RectTransform rt)
+    {
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+    }
+
+    static TMP_Text Text(string name, Transform parent, TMP_FontAsset font, float size, Color color)
+    {
+        var t = Make(name, parent).gameObject.AddComponent<TextMeshProUGUI>();
         t.font = font;
         t.fontSize = size;
         t.color = color;
