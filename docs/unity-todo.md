@@ -205,6 +205,13 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 5. Test: P > Debug, jump to night (or set the clock to 20:00), go to the post office: "ただいま営業時間外です。", no entry. Konbini and Laundry stay open.
 6. Classic / Challenge mornings: no errand to the post office or city hall shows up before it can open in that phase.
 
+## Q. Time-of-day light (step 2)
+
+1. Pull, wait for the compile.
+2. Hierarchy: **Global Light 2D** > Add Component > **Time Of Day Light**. Ctrl+S, commit + push.
+3. Play (Free mode), P > Debug speed up the clock: morning pinkish → white noon → warm afternoon → orange evening → blue night. Inside a room: plain light by day, warm lamp light at night.
+4. Too dark or too strong? Tune the Gradient / Intensity curve on the component (x of the curve = hour).
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
