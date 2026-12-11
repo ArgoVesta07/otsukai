@@ -1,3 +1,7 @@
 ﻿"Key","en","ja"
 "{0} m","{0} m","{0} m"
 "Step {0}/{1}","Step {0}/{1}","ステップ {0}/{1}"
+"★ Errand","★ Errand","★ おつかい"
+"Request","Request","頼まれごと"
+" · from {0}"," · from {0}","・{0}から"
+"Before {0} ends: {1}","Before {0} ends: {1}","{0}のうちに　あと {1}"

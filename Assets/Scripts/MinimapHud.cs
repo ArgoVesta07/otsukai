@@ -11,7 +11,7 @@ public class MinimapHud : MonoBehaviour
     [SerializeField] RawImage view;
     [SerializeField] RectTransform pin;
     [Tooltip("Meters (tiles) from the player to the rim of the map.")]
-    [SerializeField] float radiusMeters = 24f;
+    [SerializeField] float radiusMeters = 12f;
     [SerializeField] int textureSize = 256;
     [SerializeField] Color background = new Color(0.53f, 0.73f, 0.43f);
     [Tooltip("Layers the map camera draws (keep the town and the people, leave out UI).")]

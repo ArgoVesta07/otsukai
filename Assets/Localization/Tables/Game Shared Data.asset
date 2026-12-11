@@ -2341,6 +2341,14 @@ MonoBehaviour:
     m_Key: '[E] Talk'
     m_Metadata:
       m_Items: []
+  - m_Id: 17970971372908544
+    m_Key: '{0} m'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17970971423240192
+    m_Key: Step {0}/{1}
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

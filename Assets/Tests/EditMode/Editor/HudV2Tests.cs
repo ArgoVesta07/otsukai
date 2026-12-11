@@ -8,13 +8,13 @@ public class HudV2Tests
     [Test]
     public void EdgePoint_OnScreen_ReturnsTrue()
     {
-        Assert.IsTrue(GameHud.EdgePoint(Screen, new Vector2(700f, 400f), 70f, out _, out _));
+        Assert.IsTrue(GameHud.EdgePoint(Screen, new Vector2(700f, 400f), 70f, 70f, out _, out _));
     }
 
     [Test]
     public void EdgePoint_RightOfScreen_SitsOnRightMargin()
     {
-        Assert.IsFalse(GameHud.EdgePoint(Screen, new Vector2(3000f, 360f), 70f, out Vector2 edge, out float angle));
+        Assert.IsFalse(GameHud.EdgePoint(Screen, new Vector2(3000f, 360f), 70f, 70f, out Vector2 edge, out float angle));
         Assert.AreEqual(1280f - 70f, edge.x, 0.01f);
         Assert.AreEqual(360f, edge.y, 0.01f);
         Assert.AreEqual(-90f, angle, 0.01f);   // up-pointing sprite turned to point right
@@ -23,9 +23,17 @@ public class HudV2Tests
     [Test]
     public void EdgePoint_FarCorner_StaysInsideMarginBox()
     {
-        GameHud.EdgePoint(Screen, new Vector2(-5000f, 9000f), 70f, out Vector2 edge, out _);
+        GameHud.EdgePoint(Screen, new Vector2(-5000f, 9000f), 70f, 70f, out Vector2 edge, out _);
         Assert.That(edge.x, Is.InRange(70f - 0.01f, 1210f + 0.01f));
         Assert.That(edge.y, Is.InRange(70f - 0.01f, 650f + 0.01f));
+    }
+
+    [Test]
+    public void EdgePoint_BelowScreen_StaysAboveBottomMargin()
+    {
+        Assert.IsFalse(GameHud.EdgePoint(Screen, new Vector2(640f, -2000f), 70f, 260f, out Vector2 edge, out _));
+        Assert.AreEqual(260f, edge.y, 0.01f);
+        Assert.AreEqual(640f, edge.x, 0.01f);
     }
 
     [Test]

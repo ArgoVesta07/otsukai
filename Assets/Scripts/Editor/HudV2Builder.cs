@@ -4,30 +4,52 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Otsukai > UI > Build HUD v2: the errand card, edge arrow and minimap from the HUD prototype (canvas "A + minimap").
+// Otsukai > UI > Build HUD v2: the errand card, edge arrow and minimap from the HUD prototype ("A + minimap").
 // In "HudCanvas":
-// - "ErrandPanel" (top right, under the clock): a card that grows with its text. Step 1/3, the errand text,
-//   arrow + distance in meters, and the other running errands with the [Q] hint (moved in from ListArea).
+// - "ErrandStack" (top right, under the clock): "ErrandPanel", a paper card that grows with its text (kind chip with
+//   the giver, step 1/3, the errand text, arrow + distance in meters, time left in the phase), and under it
+//   "OthersBox" with the other running errands and the [Q] hint (moved in from ListArea).
 // - "EdgeArrow": sits on the screen edge with the distance while the goal is off screen.
 // - "Minimap" (bottom right): MinimapHud, hidden inside rooms.
-// GameHud is pointed at the new objects. The old ErrandRow and ListArea are only switched off, not deleted.
-// Made once: run it again and existing pieces are kept (delete one to rebuild it). Fonts and colours are copied
-// from the old errand card; restyle on the objects.
+// The clock card gets the same paper look. GameHud is pointed at the new objects; the old ErrandRow and ListArea are
+// only switched off. Made once: Rebuild HUD v2 deletes the three pieces (the errand list goes back first) and builds again.
 public static class HudV2Builder
 {
     const string CanvasName = "HudCanvas";
     const string UndoName = "Build HUD v2";
     const float PanelWidth = 420f;
+    static readonly Color Paper = new Color(0.984f, 0.965f, 0.914f);
+    static readonly Color Ink = new Color(0.17f, 0.165f, 0.2f);
+    static readonly Color Muted = new Color(0.35f, 0.345f, 0.4f);
+    static readonly Color Late = new Color(0.54f, 0.23f, 0.18f);
     static readonly Color Gold = new Color(0.94f, 0.76f, 0.29f);
-    static readonly Color Ink = new Color(0.11f, 0.12f, 0.16f);
+    static readonly Color Amber = new Color(0.55f, 0.36f, 0f);
+    static readonly Color Dark = new Color(0.1f, 0.12f, 0.17f, 0.85f);
+
+    [MenuItem("Otsukai/UI/Rebuild HUD v2")]
+    static void Rebuild()
+    {
+        Canvas canvas = FindCanvas();
+        if (canvas == null) { Debug.LogWarning("HUD v2: no canvas named '" + CanvasName + "'."); return; }
+        RectTransform listArea = Find(canvas.transform, "ListArea");
+        foreach (string n in new[] { "OtherErrands", "SwitchHint" })
+        {
+            RectTransform t = Find(canvas.transform, n);
+            if (t != null && listArea != null) Undo.SetTransformParent(t, listArea, UndoName);
+        }
+        foreach (string n in new[] { "ErrandStack", "ErrandPanel", "EdgeArrow", "Minimap" })
+        {
+            RectTransform t = Find(canvas.transform, n);
+            if (t != null) Undo.DestroyObjectImmediate(t.gameObject);
+        }
+        Build();
+    }
 
     [MenuItem("Otsukai/UI/Build HUD v2")]
     static void Build()
     {
         GameHud hud = Object.FindAnyObjectByType<GameHud>(FindObjectsInactive.Include);
-        Canvas canvas = null;
-        foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
-            if (c.name == CanvasName) { canvas = c; break; }
+        Canvas canvas = FindCanvas();
         if (hud == null || canvas == null)
         {
             Debug.LogWarning("HUD v2: needs a GameHud and a canvas named '" + CanvasName + "' in the open scene.");
@@ -38,37 +60,42 @@ public static class HudV2Builder
         var oldShort = so.FindProperty("errandShortText").objectReferenceValue as TMP_Text;
         var oldRow = so.FindProperty("errandRow").objectReferenceValue as GameObject;
         var oldArrow = so.FindProperty("navArrow").objectReferenceValue as RectTransform;
-        Image oldCard = oldShort != null ? oldShort.GetComponentInParent<Image>() : null;
         Image oldArrowImage = oldArrow != null ? oldArrow.GetComponent<Image>() : null;
         Sprite arrowSprite = oldArrowImage != null ? oldArrowImage.sprite : null;
         Sprite circle = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Knob.psd");
         TMP_FontAsset font = oldShort != null ? oldShort.font : TMP_Settings.defaultFontAsset;
         float size = oldShort != null ? oldShort.fontSize : 20f;
-        Color textColor = oldShort != null ? oldShort.color : Color.white;
-        Color cardColor = oldCard != null ? oldCard.color : new Color(0.1f, 0.12f, 0.17f, 0.85f);
 
-        // ---- Errand panel
-        RectTransform panel = Find(canvas.transform, "ErrandPanel");
-        if (panel == null)
+        // ---- Errand card + other errands
+        if (Find(canvas.transform, "ErrandStack") == null)
         {
-            panel = Make("ErrandPanel", canvas.transform, typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
-            panel.anchorMin = panel.anchorMax = panel.pivot = Vector2.one;
-            panel.anchoredPosition = new Vector2(-30f, -90f);   // under the clock card
-            panel.sizeDelta = new Vector2(PanelWidth, 0f);
-            Image bg = panel.GetComponent<Image>();
-            bg.color = cardColor;
-            if (oldCard != null) { bg.sprite = oldCard.sprite; bg.type = oldCard.type; }
-            var v = panel.GetComponent<VerticalLayoutGroup>();
-            v.padding = new RectOffset(16, 16, 12, 12);
-            v.spacing = 6f;
-            v.childControlWidth = v.childControlHeight = true;
-            v.childForceExpandWidth = true;
-            v.childForceExpandHeight = false;
-            panel.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            RectTransform stack = Make("ErrandStack", canvas.transform, typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+            stack.anchorMin = stack.anchorMax = stack.pivot = Vector2.one;
+            stack.anchoredPosition = new Vector2(-30f, -92f);   // under the clock card
+            stack.sizeDelta = new Vector2(PanelWidth, 0f);
+            Column(stack.GetComponent<VerticalLayoutGroup>(), 0, 0, 8f);
+            stack.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            TMP_Text step = Text("StepText", panel, font, size * 0.75f, new Color(textColor.r, textColor.g, textColor.b, 0.7f));
-            TMP_Text shortText = Text("ErrandShortText", panel, font, size * 1.1f, textColor);
-            TMP_Text detail = Text("ErrandDetailText", panel, font, size, textColor);
+            RectTransform panel = Make("ErrandPanel", stack, typeof(Image), typeof(Outline), typeof(VerticalLayoutGroup));
+            Paperize(panel.gameObject);
+            Column(panel.GetComponent<VerticalLayoutGroup>(), 16, 12, 6f);
+
+            RectTransform header = Make("Header", panel, typeof(HorizontalLayoutGroup));   // lets the chip hug its text
+            var hh = header.GetComponent<HorizontalLayoutGroup>();
+            hh.childControlWidth = hh.childControlHeight = true;
+            hh.childForceExpandWidth = hh.childForceExpandHeight = false;
+            RectTransform chip = Make("KindChip", header, typeof(Image), typeof(HorizontalLayoutGroup));
+            chip.GetComponent<Image>().color = Gold;
+            var ch = chip.GetComponent<HorizontalLayoutGroup>();
+            ch.padding = new RectOffset(10, 10, 3, 3);
+            ch.childControlWidth = ch.childControlHeight = true;
+            ch.childForceExpandWidth = ch.childForceExpandHeight = false;
+            TMP_Text kind = Text("KindText", chip, font, size * 0.75f, Ink);
+            kind.textWrappingMode = TextWrappingModes.NoWrap;
+
+            TMP_Text step = Text("StepText", panel, font, size * 0.75f, Muted);
+            TMP_Text shortText = Text("ErrandShortText", panel, font, size * 1.1f, Ink);
+            TMP_Text detail = Text("ErrandDetailText", panel, font, size, Ink);
 
             RectTransform navRow = Make("NavRow", panel, typeof(HorizontalLayoutGroup));
             var h = navRow.GetComponent<HorizontalLayoutGroup>();
@@ -77,18 +104,24 @@ public static class HudV2Builder
             h.childControlWidth = h.childControlHeight = true;
             h.childForceExpandWidth = h.childForceExpandHeight = false;
             RectTransform arrow = Make("NavArrowImage", navRow, typeof(Image), typeof(LayoutElement));
-            arrow.GetComponent<Image>().sprite = arrowSprite;
-            arrow.GetComponent<Image>().color = Gold;
-            arrow.GetComponent<Image>().preserveAspect = true;
+            Image ai = arrow.GetComponent<Image>();
+            ai.sprite = arrowSprite;
+            ai.color = Ink;
+            ai.preserveAspect = true;
             var le = arrow.GetComponent<LayoutElement>();
-            le.preferredWidth = le.preferredHeight = 30f;
-            TMP_Text distance = Text("DistanceText", navRow, font, size, Gold);
+            le.preferredWidth = le.preferredHeight = 28f;
+            TMP_Text distance = Text("DistanceText", navRow, font, size, Ink);
+            TMP_Text phaseLeft = Text("PhaseLeftText", panel, font, size * 0.75f, Late);
 
-            // The other running errands and the [Q] hint move in under the card
-            Transform others = Find(canvas.transform, "OtherErrands");
-            Transform hint = Find(canvas.transform, "SwitchHint");
-            if (others != null) Undo.SetTransformParent(others, panel, UndoName);
-            if (hint != null) Undo.SetTransformParent(hint, panel, UndoName);
+            RectTransform box = Make("OthersBox", stack, typeof(Image), typeof(VerticalLayoutGroup));
+            box.GetComponent<Image>().color = Dark;
+            Column(box.GetComponent<VerticalLayoutGroup>(), 14, 8, 4f);
+            foreach (string n in new[] { "OtherErrands", "SwitchHint" })
+            {
+                RectTransform t = Find(canvas.transform, n);
+                if (t != null) Undo.SetTransformParent(t, box, UndoName);
+            }
+            LeftAlignRowPrefab(so.FindProperty("otherErrandRowPrefab").objectReferenceValue as TMP_Text);
 
             so.FindProperty("errandRow").objectReferenceValue = panel.gameObject;
             so.FindProperty("errandShortText").objectReferenceValue = shortText;
@@ -97,36 +130,51 @@ public static class HudV2Builder
             so.FindProperty("navArrow").objectReferenceValue = arrow;
             so.FindProperty("stepText").objectReferenceValue = step;
             so.FindProperty("distanceText").objectReferenceValue = distance;
+            so.FindProperty("kindText").objectReferenceValue = kind;
+            so.FindProperty("kindChip").objectReferenceValue = chip.GetComponent<Image>();
+            so.FindProperty("phaseLeftText").objectReferenceValue = phaseLeft;
+            so.FindProperty("otherErrandsBox").objectReferenceValue = box.gameObject;
+            so.FindProperty("otsukaiTextColor").colorValue = Amber;   // gold text can't be read on paper
 
-            if (oldRow != null) { Undo.RecordObject(oldRow, UndoName); oldRow.SetActive(false); }
-            Transform listArea = Find(canvas.transform, "ListArea");
+            if (oldRow != null && oldRow.transform.IsChildOf(canvas.transform) && oldRow.name == "ErrandRow")
+            { Undo.RecordObject(oldRow, UndoName); oldRow.SetActive(false); }
+            RectTransform listArea = Find(canvas.transform, "ListArea");
             if (listArea != null) { Undo.RecordObject(listArea.gameObject, UndoName); listArea.gameObject.SetActive(false); }
+
+            // Clock card in the same paper look
+            var timerCard = so.FindProperty("timerCard").objectReferenceValue as GameObject;
+            if (timerCard != null) Paperize(timerCard);
+            so.FindProperty("timerNormalColor").colorValue = Ink;
+            so.FindProperty("timerWarningColor").colorValue = Late;
         }
 
         // ---- Edge arrow
         if (Find(canvas.transform, "EdgeArrow") == null)
         {
-            RectTransform edge = Make("EdgeArrow", canvas.transform, typeof(Image));
+            RectTransform edge = Make("EdgeArrow", canvas.transform, typeof(Image), typeof(Outline));
             edge.anchorMin = edge.anchorMax = Vector2.zero;   // placed in screen pixels by GameHud
             edge.sizeDelta = new Vector2(72f, 72f);
-            Image ring = edge.GetComponent<Image>();
-            ring.sprite = circle;
-            ring.color = cardColor;
-            ring.raycastTarget = false;
+            Paperize(edge.gameObject);
+            edge.GetComponent<Image>().sprite = circle;
             RectTransform pointer = Make("Pointer", edge, typeof(Image));
             pointer.sizeDelta = new Vector2(44f, 44f);
             Image p = pointer.GetComponent<Image>();
             p.sprite = arrowSprite;
-            p.color = Gold;
+            p.color = Ink;
             p.preserveAspect = true;
             p.raycastTarget = false;
-            TMP_Text d = Text("Distance", edge, font, size * 0.9f, textColor);
-            RectTransform dr = (RectTransform)d.transform;
-            dr.anchorMin = dr.anchorMax = new Vector2(0.5f, 0f);
-            dr.pivot = new Vector2(0.5f, 1f);
-            dr.anchoredPosition = new Vector2(0f, -4f);
-            dr.sizeDelta = new Vector2(140f, size * 1.4f);
-            d.alignment = TextAlignmentOptions.Center;
+            RectTransform label = Make("Distance", edge, typeof(Image), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
+            label.anchorMin = label.anchorMax = new Vector2(0.5f, 0f);
+            label.pivot = new Vector2(0.5f, 1f);
+            label.anchoredPosition = new Vector2(0f, -6f);
+            label.GetComponent<Image>().color = Ink;
+            var lh = label.GetComponent<HorizontalLayoutGroup>();
+            lh.padding = new RectOffset(10, 10, 2, 2);
+            lh.childControlWidth = lh.childControlHeight = true;
+            var lf = label.GetComponent<ContentSizeFitter>();
+            lf.horizontalFit = lf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            TMP_Text d = Text("Text", label, font, size * 0.9f, Paper);
+            d.textWrappingMode = TextWrappingModes.NoWrap;
             edge.gameObject.SetActive(false);
 
             so.FindProperty("edgeArrow").objectReferenceValue = edge;
@@ -152,10 +200,12 @@ public static class HudV2Builder
             player.sizeDelta = new Vector2(12f, 12f);
             player.GetComponent<Image>().sprite = circle;
             player.GetComponent<Image>().color = new Color(0.85f, 0.33f, 0.31f);
-            RectTransform pin = Make("Pin", frame, typeof(Image));
+            RectTransform pin = Make("Pin", frame, typeof(Image), typeof(Outline));
             pin.sizeDelta = new Vector2(20f, 20f);
             pin.GetComponent<Image>().sprite = circle;
             pin.GetComponent<Image>().color = Gold;
+            pin.GetComponent<Outline>().effectColor = Ink;
+            pin.GetComponent<Outline>().effectDistance = new Vector2(2f, -2f);
 
             MinimapHud map = Undo.AddComponent<MinimapHud>(root.gameObject);
             var mso = new SerializedObject(map);
@@ -167,7 +217,14 @@ public static class HudV2Builder
 
         so.ApplyModifiedProperties();
         EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
-        Debug.Log("HUD v2: ErrandPanel, EdgeArrow and Minimap in '" + CanvasName + "'. Old ErrandRow and ListArea switched off.", canvas);
+        Debug.Log("HUD v2: ErrandStack, EdgeArrow and Minimap in '" + CanvasName + "'. Old ErrandRow and ListArea switched off.", canvas);
+    }
+
+    static Canvas FindCanvas()
+    {
+        foreach (Canvas c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include))
+            if (c.name == CanvasName) return c;
+        return null;
     }
 
     static RectTransform Find(Transform root, string name)
@@ -187,6 +244,28 @@ public static class HudV2Builder
         return (RectTransform)go.transform;
     }
 
+    // Cream fill with a thick ink outline (the prototype's paper card)
+    static void Paperize(GameObject go)
+    {
+        Image img = go.GetComponent<Image>();
+        if (img != null) { Undo.RecordObject(img, UndoName); img.color = Paper; }
+        Outline line = go.GetComponent<Outline>();
+        if (line == null) line = Undo.AddComponent<Outline>(go);
+        Undo.RecordObject(line, UndoName);
+        line.effectColor = Ink;
+        line.effectDistance = new Vector2(3f, -3f);
+    }
+
+    static void Column(VerticalLayoutGroup v, int padX, int padY, float spacing)
+    {
+        v.padding = new RectOffset(padX, padX, padY, padY);
+        v.spacing = spacing;
+        v.childAlignment = TextAnchor.UpperLeft;
+        v.childControlWidth = v.childControlHeight = true;
+        v.childForceExpandWidth = true;
+        v.childForceExpandHeight = false;
+    }
+
     static void Stretch(RectTransform rt, float inset)
     {
         rt.anchorMin = Vector2.zero;
@@ -204,5 +283,15 @@ public static class HudV2Builder
         t.textWrappingMode = TextWrappingModes.Normal;
         t.raycastTarget = false;
         return t;
+    }
+
+    static void LeftAlignRowPrefab(TMP_Text row)
+    {
+        if (row == null || !PrefabUtility.IsPartOfPrefabAsset(row)) return;
+        string path = AssetDatabase.GetAssetPath(row);
+        GameObject root = PrefabUtility.LoadPrefabContents(path);
+        foreach (TMP_Text t in root.GetComponentsInChildren<TMP_Text>(true)) t.alignment = TextAlignmentOptions.Left;
+        PrefabUtility.SaveAsPrefabAsset(root, path);
+        PrefabUtility.UnloadPrefabContents(root);
     }
 }

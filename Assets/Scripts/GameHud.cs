@@ -35,6 +35,7 @@ public class GameHud : MonoBehaviour
     [Header("Other errands (when more than one is running)")]
     [SerializeField] Transform otherErrandsParent;     // rows are created under this
     [SerializeField] TMP_Text otherErrandRowPrefab;    // one line of text per errand
+    [SerializeField] GameObject otherErrandsBox;       // optional box around the list, hidden while it is empty
     [SerializeField] GameObject switchHint;            // optional "[Q] Switch", shown when 2+ errands run
     [SerializeField] Key switchKey = Key.Q;
     [Tooltip("Key that expands the errand card. None = only by clicking the card (Tab opens the shopping memo).")]
@@ -82,12 +83,24 @@ public class GameHud : MonoBehaviour
     [SerializeField] TMP_Text stepText;
     [Tooltip("{0} = step number, {1} = steps in the errand. Hidden for one-step errands.")]
     [GameText] [SerializeField] string stepFormat = "Step {0}/{1}";
+    [SerializeField] TMP_Text kindText;                 // "★ Errand · from Mom"
+    [SerializeField] Image kindChip;                    // optional chip behind kindText, coloured by kind
+    [SerializeField] Color otsukaiChipColor = new Color(0.94f, 0.76f, 0.29f);
+    [SerializeField] Color requestChipColor = new Color(0.61f, 0.75f, 0.93f);
+    [GameText] [SerializeField] string otsukaiKindText = "\u2605 Errand";
+    [GameText] [SerializeField] string requestKindText = "Request";
+    [Tooltip("Added after the kind when the giver is known. {0} = giver name")]
+    [GameText] [SerializeField] string giverFormat = " \u00b7 from {0}";
+    [SerializeField] TMP_Text phaseLeftText;            // errands end with their phase (classic, challenge)
+    [Tooltip("{0} = time of day, {1} = time left in it (h:mm)")]
+    [GameText] [SerializeField] string phaseLeftFormat = "Before {0} ends: {1}";
 
     [Header("Edge arrow (optional): sits on the screen edge while the goal is off screen")]
     [SerializeField] RectTransform edgeArrow;
     [SerializeField] RectTransform edgeArrowPointer;   // turns toward the goal; its sprite points up
     [SerializeField] TMP_Text edgeDistanceText;
     [SerializeField] float edgeMargin = 70f;           // pixels kept free from the screen edge
+    [SerializeField] float edgeBottomMargin = 260f;    // more at the bottom, so it stays above the minimap
 
     // Where the arrow points this frame (MinimapHud draws its pin there)
     public static bool HasGoal { get; private set; }
@@ -359,6 +372,28 @@ public class GameHud : MonoBehaviour
             SetActive(stepText.gameObject, steps > 1);
             if (steps > 1) stepText.text = Loc.F(stepFormat, stepIndex + 1, steps);
         }
+        if (kindText != null)
+        {
+            bool known = tracked != null;
+            SetActive((kindChip != null ? kindChip.gameObject : kindText.gameObject), known);
+            if (known)
+            {
+                string kind = Loc.T(otsukai ? otsukaiKindText : requestKindText);
+                if (!string.IsNullOrEmpty(tracked.giverName)) kind += Loc.F(giverFormat, tracked.giverName);
+                kindText.text = kind;
+                if (kindChip != null) kindChip.color = otsukai ? otsukaiChipColor : requestChipColor;
+            }
+        }
+        if (phaseLeftText != null)
+        {
+            bool timed = tracked != null && WorldClock.IsActive && (ClassicManager.IsActive || ChallengeManager.IsActive);
+            SetActive(phaseLeftText.gameObject, timed);
+            if (timed)
+            {
+                int left = Mathf.CeilToInt(WorldClock.Instance.MinutesUntilNextPhase);
+                phaseLeftText.text = Loc.F(phaseLeftFormat, WorldClock.Instance.PhaseName, string.Format("{0}:{1:00}", left / 60, left % 60));
+            }
+        }
         if (tracked != shownErrand || stepIndex != shownStepIndex)
         {
             if (tracked != null && pulseSeconds > 0f) pulseLeft = pulseSeconds;   // new errand or next step
@@ -393,6 +428,8 @@ public class GameHud : MonoBehaviour
 
         if (switchHint != null)
             SetActive(switchHint, count > 1);
+        if (otherErrandsBox != null)
+            SetActive(otherErrandsBox, count > (tracked != null ? 1 : 0));
 
         if (otherErrandsParent == null || otherErrandRowPrefab == null) return;
 
@@ -535,7 +572,7 @@ public class GameHud : MonoBehaviour
         Vector2 pos = Vector2.zero;
         float angle = 0f;
         bool show = cam != null &&
-                    !EdgePoint(new Vector2(Screen.width, Screen.height), cam.WorldToScreenPoint(goal), edgeMargin, out pos, out angle);
+                    !EdgePoint(new Vector2(Screen.width, Screen.height), cam.WorldToScreenPoint(goal), edgeMargin, edgeBottomMargin, out pos, out angle);
         SetActive(edgeArrow.gameObject, show);
         if (!show) return;
 
@@ -544,20 +581,21 @@ public class GameHud : MonoBehaviour
         if (edgeDistanceText != null && edgeDistanceText.text != distance) edgeDistanceText.text = distance;
     }
 
-    // True when the point is on screen inside the margin. Otherwise edge is where the line from the screen
+    // True when the point is on screen inside the margins. Otherwise edge is where the line from the screen
     // centre to the point leaves the margin box, and angle turns an up-pointing sprite toward the point.
-    public static bool EdgePoint(Vector2 screen, Vector2 point, float margin, out Vector2 edge, out float angle)
+    public static bool EdgePoint(Vector2 screen, Vector2 point, float margin, float bottomMargin, out Vector2 edge, out float angle)
     {
         Vector2 centre = screen * 0.5f;
         Vector2 d = point - centre;
-        Vector2 half = new Vector2(Mathf.Max(1f, centre.x - margin), Mathf.Max(1f, centre.y - margin));
+        Vector2 min = new Vector2(margin, Mathf.Min(bottomMargin, centre.y - 1f));
+        Vector2 max = new Vector2(Mathf.Max(screen.x - margin, centre.x + 1f), Mathf.Max(screen.y - margin, centre.y + 1f));
         angle = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg - 90f;
         edge = point;
-        if (Mathf.Abs(d.x) <= half.x && Mathf.Abs(d.y) <= half.y) return true;
+        if (point.x >= min.x && point.x <= max.x && point.y >= min.y && point.y <= max.y) return true;
 
-        float t = Mathf.Min(d.x != 0f ? half.x / Mathf.Abs(d.x) : float.MaxValue,
-                            d.y != 0f ? half.y / Mathf.Abs(d.y) : float.MaxValue);
-        edge = centre + d * t;
+        float tx = d.x > 0f ? (max.x - centre.x) / d.x : d.x < 0f ? (min.x - centre.x) / d.x : float.MaxValue;
+        float ty = d.y > 0f ? (max.y - centre.y) / d.y : d.y < 0f ? (min.y - centre.y) / d.y : float.MaxValue;
+        edge = centre + d * Mathf.Min(tx, ty);
         return false;
     }
 
