@@ -62,7 +62,7 @@ public static class PhonePlacer
         TMP_Text hint = Text("Hint", screen, font, 14f, Muted, new Vector2(0f, 0f), new Vector2(1f, 0f), 6f, 22f);
         hint.rectTransform.pivot = new Vector2(0.5f, 0f);
         hint.alignment = TextAlignmentOptions.Right;
-        hint.text = "[E] ▶";
+        hint.text = "[E] >";   // DotGothic has no ▶
 
         var so = new SerializedObject(phone);
         so.FindProperty("handset").objectReferenceValue = handset;
