@@ -30,7 +30,6 @@ MonoBehaviour:
       - Welcome!
       idleLines:
       - Welcome! Take your time.
-
   - buildingId: Daiso
     placeName: 100-Yen Shop
     template: 1
@@ -41,7 +40,6 @@ MonoBehaviour:
       - Welcome!
       idleLines:
       - Everything here is 100 yen!
-
   - buildingId: HomeCenter
     placeName: Home Center
     template: 1
@@ -52,7 +50,6 @@ MonoBehaviour:
       - Welcome! What are you looking for?
       idleLines:
       - Garden things are in the back.
-
   - buildingId: FlowerShop
     placeName: Flower Shop
     template: 0
@@ -63,7 +60,6 @@ MonoBehaviour:
       - Welcome! Looking for flowers?
       idleLines:
       - The tulips just came in today.
-
   - buildingId: CakeShop
     placeName: Cake Shop
     template: 0
@@ -74,7 +70,6 @@ MonoBehaviour:
       - Welcome!
       idleLines:
       - The strawberry shortcake is our most popular.
-
   - buildingId: Bakery
     placeName: Bakery
     template: 0
@@ -85,7 +80,6 @@ MonoBehaviour:
       - Welcome! The bread is fresh.
       idleLines:
       - The melon bread comes out of the oven at noon.
-
   - buildingId: Butcher
     placeName: Butcher
     template: 0
@@ -96,7 +90,6 @@ MonoBehaviour:
       - Hey, welcome!
       idleLines:
       - The croquettes are good today too.
-
   - buildingId: Dagashiya
     placeName: Candy Shop
     template: 0
@@ -107,7 +100,6 @@ MonoBehaviour:
       - Oh, welcome, welcome.
       idleLines:
       - The ten-yen sweets are over there.
-
   - buildingId: PostOffice
     placeName: Post Office
     template: 2
@@ -118,7 +110,6 @@ MonoBehaviour:
       - Welcome. How can I help you?
       idleLines:
       - We sell stamps here too.
-
   - buildingId: CityHall
     placeName: City Hall
     template: 2
@@ -129,7 +120,6 @@ MonoBehaviour:
       - Hello. Please take a number.
       idleLines:
       - The residents' counter is open until five.
-
   - buildingId: Hospital
     placeName: Hospital
     template: 2
@@ -140,7 +130,6 @@ MonoBehaviour:
       - Hello. Do you have an appointment?
       idleLines:
       - Please keep your voice down in the hospital.
-
   - buildingId: Pharmacy
     placeName: Pharmacy
     template: 2
@@ -151,7 +140,6 @@ MonoBehaviour:
       - Hello. Do you have a prescription?
       idleLines:
       - Ask me anything about medicine.
-
   - buildingId: Library
     placeName: Library
     template: 3
@@ -162,7 +150,6 @@ MonoBehaviour:
       - Hello. Please speak quietly.
       idleLines:
       - You can borrow up to five books.
-
   - buildingId: Cafe
     placeName: Coffee Shop
     template: 4
@@ -173,7 +160,6 @@ MonoBehaviour:
       - Welcome! What would you like?
       idleLines:
       - Our beans are roasted here in town.
-
   - buildingId: Laundry
     placeName: Laundromat
     template: 5
