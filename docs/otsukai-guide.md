@@ -86,6 +86,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 - No scene loading in town: `Door` with **Stay In Scene** fades and moves the player to the NavTarget **Spawn At Target** (+ Spawn Offset). Town door → `<id>/In`, room exit → `<id>/Out`. **Place Name** shows above "[E] Enter".
 - `RoomArea` on each room = camera bounds while inside. `NavTarget.Find` prefers targets in the player's room, then town; inside a room the HUD arrow points at the exit when the goal is outside, and at the step's own target when it is inside.
 - Errand spots of shops are at the counter inside (`InteriorPlan.asset`); ATM, postboxes, parks, bridge and trash points stay outside.
+- Counter staff: `InteriorPlan` room `staff` (name, greeting, idle lines; `defaultStaff` for the supermarket). Build Interiors puts a Cashier sprite behind the counter and copies the staff onto the counter `ErrandSpot`: greeting before an errand step or paying, idle line on E otherwise.
 
 ### Editor tools (menu Otsukai)
 | Menu | What it does |

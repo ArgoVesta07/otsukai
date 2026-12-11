@@ -28,6 +28,19 @@ public class InteriorPlan : ScriptableObject
 
         [Tooltip("Extra furniture for this room only, placed after the template's pieces (sprites from Assets/Art/Interior).")]
         public Furniture[] furniture;
+
+        [Tooltip("The person behind the counter (cashier, receptionist). Empty name = nobody talks.")]
+        public Staff staff;
+    }
+
+    [Serializable]
+    public class Staff
+    {
+        [GameText] public string name;
+        [Tooltip("Said first when the player uses the counter (an errand step or paying), before it happens.")]
+        [GameText] public string[] greeting;
+        [Tooltip("Said on E when there is nothing to do at the counter.")]
+        [GameText] public string[] idleLines;
     }
 
     [Serializable]
@@ -51,4 +64,7 @@ public class InteriorPlan : ScriptableObject
     public int roomsPerRow = 4;
 
     public Room[] rooms;
+
+    [Tooltip("Staff for shop counters in rooms that are not in this list (the supermarket kept from its old scene).")]
+    public Staff defaultStaff;
 }

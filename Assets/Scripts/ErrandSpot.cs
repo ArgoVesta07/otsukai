@@ -36,6 +36,14 @@ public class ErrandSpot : MonoBehaviour
     [Tooltip("Who says the thanks (the cashier behind the counter). Empty = this spot.")]
     public Transform cashier;
 
+    [Header("Staff (counter of a room; Build Interiors fills these from the Interior Plan)")]
+    [GameText] public string staffName;
+    [Tooltip("Said first when the player uses this counter (errand step or paying).")]
+    [GameText] public string[] staffGreeting;
+    [Tooltip("Said on E when nothing needs this counter.")]
+    [GameText] public string[] staffIdleLines;
+    [GameText] public string talkText = "[E] Talk";
+
     [Header("Queue (incident with Queue Target Ids)")]
     [Tooltip("Shown while the player waits in line here. {0} = seconds left.")]
     [GameText] public string queueText = "Waiting in line... {0}";
@@ -44,6 +52,7 @@ public class ErrandSpot : MonoBehaviour
     float queueLeft = -1f;   // < 0 = not waiting in line
 
     bool HasInspectLines => inspectLines != null && inspectLines.Length > 0;
+    bool HasStaffTalk => !string.IsNullOrEmpty(staffName) && staffIdleLines != null && staffIdleLines.Length > 0;
 
     static readonly List<ErrandSpot> all = new List<ErrandSpot>();
 
@@ -113,30 +122,44 @@ public class ErrandSpot : MonoBehaviour
             queueLeft -= Time.deltaTime;
             if (queueLeft > 0f) { SetPrompt(Loc.F(queueText, Mathf.CeilToInt(queueLeft)), false, 100); return; }
             queueLeft = -1f;
-            Act(pay);
+            Serve(pay);
             return;
         }
 
         int promptPriority = IsCurrentErrandTarget || pay ? 100 : 0;
         if (busy) SetPrompt(null, false, 0);
         else if (needed) SetPrompt(pay ? payText : promptText, false, promptPriority);
+        else if (HasStaffTalk) SetPrompt(talkText, false, 0);
         else SetPrompt(idleLabel, true, 0);
 
         var k = Keyboard.current;
         if (k == null || !k.eKey.wasPressedThisFrame) return;
         // Only take the press when this spot does something, so a ShopItem on the same shelf still gets it
-        if (busy || (!needed && !HasInspectLines) || !InteractionState.TryUseInteract(this)) return;
+        if (busy || (!needed && !HasInspectLines && !HasStaffTalk) || !InteractionState.TryUseInteract(this)) return;
 
         if (needed)
         {
             float wait = IncidentManager.QueueSeconds(targetId);
             if (wait > 0f) queueLeft = wait;   // busy counter: stand here until the line moves
-            else Act(pay);
+            else Serve(pay);
+        }
+        else if (HasStaffTalk)
+        {
+            DialogBox.OpenOwn(staffName, staffIdleLines);
         }
         else if (HasInspectLines)
         {
             SpeechBubble.Show(transform, inspectLines, secondsPerInspectLine);
         }
+    }
+
+    // The staff greets the player first (if there is someone at this counter), then the counter does its job
+    void Serve(bool pay)
+    {
+        if (!string.IsNullOrEmpty(staffName) && staffGreeting != null && staffGreeting.Length > 0)
+            DialogBox.OpenOwn(staffName, staffGreeting, () => Act(pay));
+        else
+            Act(pay);
     }
 
     // Pays for the shop's items first (register), then finishes the errand step waiting here, if any

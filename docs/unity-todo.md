@@ -146,6 +146,14 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 5. Every place errand now says what happened (dialog box): ATM, shops, laundry, koban, post office, library, ...
 6. **BuyEggs / ClassicBuyEggs** are now shopping lists, so the eggs have to be paid at the register.
 
+## K. Staff at every counter
+1. Pull, Console clean. Import CSV `Design/localization/CounterStaff_v1_ja.csv`.
+2. Otsukai > Town > **Build Interiors** (or Rebuild Town). Ctrl+S, commit + push.
+3. Every room with a counter (konbini, supa, post office, city hall, hospital, pharmacy, library, shops, cafe) has a
+   person behind it. Walk up with nothing to do: "[E] 話す" -> one line from them.
+4. Errand step or paying there: they greet first ("いらっしゃいませ！", "ご予約はされていますか？"), then the step / payment
+   happens (and its own lines). Names and lines: `Assets/Data/InteriorPlan.asset` > room > Staff (supa: Default Staff).
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

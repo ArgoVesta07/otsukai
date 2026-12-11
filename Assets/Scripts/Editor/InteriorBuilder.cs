@@ -181,6 +181,7 @@ public static class InteriorBuilder
             trig.size = new Vector2(2f, 1.2f);
             ErrandSpot es = spotGo.AddComponent<ErrandSpot>();
             es.targetId = r.buildingId;
+            SetStaff(es, r.staff);
             spotGo.AddComponent<NavTarget>().targetId = r.buildingId;
 
             // Exit door on the bottom row, spawn point just above it
@@ -202,7 +203,7 @@ public static class InteriorBuilder
 
         EditorSceneManager.MarkSceneDirty(root.scene);
         Debug.Log("Interiors: " + built + " rooms built.");
-        AddRegisters();
+        AddRegisters(plan);
     }
 
     // Town side: the door object of the building becomes a Door into its room
@@ -252,7 +253,15 @@ public static class InteriorBuilder
     // Rooms kept from the old scenes (the supermarket) have shelves but no counter spot, so nothing could be
     // paid there: give every room with paid shelves a "Counter Spot" (the register) next to its "Counter".
     // Every room with a counter spot also gets a "Cashier" behind the counter, who thanks the player.
-    static void AddRegisters()
+    static void SetStaff(ErrandSpot spot, InteriorPlan.Staff staff)
+    {
+        if (staff == null || string.IsNullOrEmpty(staff.name)) return;
+        spot.staffName = staff.name;
+        spot.staffGreeting = staff.greeting;
+        spot.staffIdleLines = staff.idleLines;
+    }
+
+    static void AddRegisters(InteriorPlan plan)
     {
         Sprite look = AssetDatabase.LoadAssetAtPath<Sprite>(CashierSprite);
         foreach (RoomArea room in UnityEngine.Object.FindObjectsByType<RoomArea>(FindObjectsInactive.Include))
@@ -310,6 +319,7 @@ public static class InteriorBuilder
             cashier.position = desk.position + new Vector3(0f, away, 0f);
             Undo.RecordObject(spot, "Build interiors");
             spot.cashier = cashier;
+            if (string.IsNullOrEmpty(spot.staffName)) SetStaff(spot, plan.defaultStaff);   // kept rooms: once, then the Inspector wins
         }
         if (look == null) Debug.LogWarning("Interiors: " + CashierSprite + " is missing, cashiers have no sprite.");
     }
