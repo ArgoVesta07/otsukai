@@ -564,6 +564,7 @@ public class QuestManager : MonoBehaviour
         active.Remove(errand);
         completed.Add(errand.data.errandId);
         SetFlags(errand.data.flagsOnComplete);
+        if (errand.data.companionAwayUntilHour > 0f) AmbientPerson.SendAway(errand.CompanionId, errand.data.companionAwayUntilHour);
 
         Debug.Log("ERRAND COMPLETE: " + errand.data.errandId);
         if (!string.IsNullOrEmpty(errandCompleteText)) Toast.Show(Loc.T(errandCompleteText));

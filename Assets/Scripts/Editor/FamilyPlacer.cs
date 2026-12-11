@@ -47,6 +47,7 @@ public static class FamilyPlacer
             SetHome(npc.gameObject, m.roam ? data.homeId : "");
             // Escort errands (hospital, city hall) use Companion Id "Giver": the family member walks along
             if (npc.GetComponent<Follower>() == null) Undo.AddComponent<Follower>(npc.gameObject);
+            FixIds(npc, all);
             EditorSceneManager.MarkSceneDirty(npc.gameObject.scene);
         }
 
@@ -64,11 +65,32 @@ public static class FamilyPlacer
             else if (System.Array.IndexOf(data.neighbours ?? new string[0], n.targetId) >= 0)
                 AmbientPeoplePlacer.SetMover(n.gameObject, true, true, false, data.neighbourArea, data.neighbourSpeed, UndoName);
             else continue;
+            FixIds(n, all);
             others++;
             EditorSceneManager.MarkSceneDirty(n.gameObject.scene);
         }
 
         Debug.Log("Family: " + made + " made, " + updated + " updated, " + others + " pets / neighbours moving.");
+    }
+
+    // An NPC copied from another keeps that one's NavTarget id / Away Nav Id (the sister pointed at "Neighbor"),
+    // so the arrow for the other NPC found this one. NavTarget id = own Target Id; Away Nav Id never another NPC.
+    static void FixIds(NPC n, NPC[] all)
+    {
+        foreach (NavTarget nav in n.GetComponentsInChildren<NavTarget>(true))
+        {
+            if (nav.targetId == n.targetId) continue;
+            Undo.RecordObject(nav, UndoName);
+            Debug.Log("Family: NavTarget on '" + n.name + "' was '" + nav.targetId + "', now '" + n.targetId + "'.", nav);
+            nav.targetId = n.targetId;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(nav);
+        }
+        if (!string.IsNullOrEmpty(n.awayNavId) && n.awayNavId != n.targetId && Find(all, n.awayNavId) != null)
+        {
+            Undo.RecordObject(n, UndoName);
+            n.awayNavId = "";
+            PrefabUtility.RecordPrefabInstancePropertyModifications(n);
+        }
     }
 
     static void SetHome(GameObject go, string homeId)

@@ -49,6 +49,7 @@ public class AmbientPerson : MonoBehaviour
     int cur = -1, prev = -1, next = -1;      // wander
     Vector2 roamGoal; bool hasRoamGoal; RoomArea homeRoom;   // roam
     float homeLeft; bool toDoor; NavTarget homeIn, homeOut;    // home in / out
+    float awayUntil = -1f; int awayDay;                        // dropped off somewhere (school): out of sight until this hour
     NPC npc; Follower follower;
     List<int> exitPath;
     float waitLeft, shopLeft, blockedFor;
@@ -85,9 +86,34 @@ public class AmbientPerson : MonoBehaviour
         }
     }
 
+    /// <summary>The NPC with this Target Id goes out of sight where it is (dropped at school) until the clock
+    /// reaches hour, or the next day, then it is back at home.</summary>
+    public static void SendAway(string npcId, float hour)
+    {
+        if (string.IsNullOrEmpty(npcId)) return;
+        foreach (AmbientPerson p in FindObjectsByType<AmbientPerson>())
+        {
+            if (p.npc == null || p.npc.targetId != npcId) continue;
+            p.awayUntil = hour;
+            p.awayDay = WorldClock.Instance != null ? WorldClock.Instance.Day : 0;
+            p.SetVisible(false);
+        }
+    }
+
     void Update()
     {
         float dt = Time.deltaTime;
+        if (awayUntil >= 0f)
+        {
+            WorldClock clock = WorldClock.Instance;
+            bool back = clock == null || clock.Day != awayDay || clock.Clock >= awayUntil * 60f || HeldByErrand;
+            if (!back) return;
+            awayUntil = -1f;
+            if (homeIn != null) transform.position = homeIn.transform.position;   // came home
+            SetVisible(true);
+            waitLeft = Rand(roamWait);
+            return;
+        }
         if (HeldByErrand)
         {
             if (hiddenInShop) { shopLeft = 0f; SetVisible(true); }   // come out of the shop at once
