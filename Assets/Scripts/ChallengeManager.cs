@@ -75,6 +75,10 @@ public class ChallengeManager : MonoBehaviour
     [GameText] [SerializeField] string deadlineFormat = "by {0}";   // shown after the errand name on the HUD
     [Tooltip("Errand card while requests are still needed. {0} = how many more")]
     [GameText] [SerializeField] string findErrandsFormat = "Find who needs help ({0} left)";
+    [Tooltip("HUD card under the waiting ★ errand while town requests are locked.")]
+    [GameText] [SerializeField] string otsukaiFirstHint = "Town requests (!) open after you take this ★ errand.";
+    [Tooltip("A townsperson with a request says this while the ★ errand hasn't been taken yet.")]
+    [GameText] [SerializeField] string[] lockedOfferLines = { "Isn't your family looking for you? Go and see them first!" };
     [Tooltip("Pop-up at the end of a phase for the otsukai / requests that weren't done. {0} = how many")]
     [GameText] [SerializeField] string missedErrandsFormat = "{0} errand(s) missed!";
     [Tooltip("In-game minutes before a day phase ends to warn about work that would be missed. 0 = no warning.")]
@@ -126,7 +130,13 @@ public class ChallengeManager : MonoBehaviour
     public int PhaseTotal { get; private set; }   // request quota this phase
     public int PhaseDone { get; private set; }    // requests finished this phase
     public int RequestsNeeded => Mathf.Max(0, PhaseTotal - PhaseDone);
-    public int OffersLeft => offers.Count;
+    public int OffersLeft => OffersLocked ? 0 : offers.Count;
+
+    // The ★ errand comes first: town requests stay hidden until it has been taken this phase
+    bool OffersLocked => otsukaiGiver != null;
+    public bool HasLockedOffer(string npcId) => active && OffersLocked && !string.IsNullOrEmpty(npcId) && offers.ContainsKey(npcId);
+    public string OtsukaiFirstHint => active && OffersLocked && offers.Count > 0 ? Loc.T(otsukaiFirstHint) : null;
+    public string[] LockedOfferLines => lockedOfferLines;
     public string FindErrandsText => Loc.F(findErrandsFormat, RequestsNeeded);
 
     // The family member waiting with an otsukai (null = none), for the HUD card and arrow
@@ -511,7 +521,7 @@ public class ChallengeManager : MonoBehaviour
 
     public bool HasOffer(string npcId)
     {
-        return active && !string.IsNullOrEmpty(npcId) && offers.ContainsKey(npcId);
+        return active && !OffersLocked && !string.IsNullOrEmpty(npcId) && offers.ContainsKey(npcId);
     }
 
     /// <summary>Returns the current request offer for an NPC, if one is assigned.</summary>

@@ -177,6 +177,13 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    **mikoshi festival 18–22** (the night). The loose dog only during **WalkThePet** (Challenge picks it first then).
    Hours are on each incident asset (When > Hours). The Debug panel still starts anything any time.
 
+## N. ★ errand first (Challenge)
+1. Pull, import CSV `Design/localization/OtsukaiFirst_v1_ja.csv`.
+2. Challenge: at a phase start only the ★ shows; the card says "Town requests (!) open after you take this ★ errand."
+   A townsperson says "Isn't your family looking for you?". After taking the ★ errand the "!" marks appear.
+3. Any mode: while a ★ errand waits, the card and arrow show it even if a request is tracked.
+4. H (help window) in Challenge has the new line under the rules.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

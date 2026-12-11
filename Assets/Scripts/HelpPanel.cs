@@ -27,6 +27,11 @@ public class HelpPanel : MonoBehaviour
         "Every time of day: one errand (★) and town requests up to the quota. Each one you can't finish is a miss; " +
         "{0} misses and the game is over. Every finished one adds to your score. Requests start as soon as you talk.";
 
+    [Tooltip("Added under the challenge text.")]
+    [GameText] [SerializeField, TextArea(2, 4)] string challengeOrderBody =
+        "★ comes first: town requests (!) open after you take the ★ errand from your family. " +
+        "Street troubles (spilled oranges and so on) can be helped any time.";
+
     string seenMode;
 
     void Awake()
@@ -72,7 +77,7 @@ public class HelpPanel : MonoBehaviour
         if (mode == "Challenge")
         {
             titleText.text = Loc.T(challengeTitle);
-            bodyText.text = Loc.F(challengeBody, ChallengeManager.Instance.StrikesAllowed);
+            bodyText.text = Loc.F(challengeBody, ChallengeManager.Instance.StrikesAllowed) + "\n\n" + Loc.T(challengeOrderBody);
         }
         else
         {
