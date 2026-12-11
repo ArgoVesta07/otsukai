@@ -2493,6 +2493,34 @@ MonoBehaviour:
     m_Key: "\u2605 comes first: town requests (!) open after you take the \u2605 errand from your family. Street troubles (spilled oranges and so on) can be helped any time."
     m_Metadata:
       m_Items: []
+  - m_Id: 18058507147505664
+    m_Key: "Day {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894272
+    m_Key: 'Classic continued: {0} ({1} done)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894273
+    m_Key: 'New classic game: Day 1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894274
+    m_Key: New game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894275
+    m_Key: '{0} errands done'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894276
+    m_Key: Classic ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894277
+    m_Key: Your classic progress ({0}) will be deleted. Start a new game?
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -227,7 +227,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 804483123
-    m_Localized: "\u30AF\u30E9\u30B7\u30C3\u30AF\n"
+    m_Localized: "\u30AF\u30E9\u30B7\u30C3\u30AF"
     m_Metadata:
       m_Items: []
   - m_Id: 804483124
@@ -235,7 +235,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 804483125
-    m_Localized: "\u6700\u521D\u304B\u3089"
+    m_Localized: "\u65B0\u3057\u3044\u30B9\u30C8\u30FC\u30EA\u30FC"
     m_Metadata:
       m_Items: []
   - m_Id: 804483126
@@ -2492,6 +2492,34 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 18056649330880513
     m_Localized: "\u2605\u304C\u5148\uFF1A\u5BB6\u65CF\u304B\u3089\u2605\u306E\u304A\u3064\u304B\u3044\u3092\u53D7\u3051\u308B\u3068\u3001\u753A\u306E\u983C\u307E\u308C\u3054\u3068\uFF08!\uFF09\u304C\u53D7\u3051\u3089\u308C\u308B\u3088\u3046\u306B\u306A\u308A\u307E\u3059\u3002\u9053\u3067\u306E\u30CF\u30D7\u30CB\u30F3\u30B0\uFF08\u843D\u3061\u305F\u307F\u304B\u3093 \u306A\u3069\uFF09\u306F\u3044\u3064\u3067\u3082\u624B\u4F1D\u3048\u307E\u3059\u3002"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507147505664
+    m_Localized: "{0}\u65E5\u76EE\u30FB{1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894272
+    m_Localized: "\u30AF\u30E9\u30B7\u30C3\u30AF\u518D\u958B\uFF1A{0}\uFF08{1}\u4EF6\u5B8C\u4E86\uFF09"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894273
+    m_Localized: "\u30AF\u30E9\u30B7\u30C3\u30AF\u958B\u59CB\uFF1A1\u65E5\u76EE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894274
+    m_Localized: "\u306F\u3058\u3081\u304B\u3089"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894275
+    m_Localized: "{0}\u4EF6\u5B8C\u4E86"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894276
+    m_Localized: "\u30AF\u30E9\u30B7\u30C3\u30AF\uFF08{0}\uFF09"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894277
+    m_Localized: "\u30AF\u30E9\u30B7\u30C3\u30AF\u306E\u9032\u884C\uFF08{0}\uFF09\u304C\u6D88\u3048\u307E\u3059\u3002\u306F\u3058\u3081\u304B\u3089\u306B\u3057\u307E\u3059\u304B\uFF1F"
     m_Metadata:
       m_Items: []
   references:

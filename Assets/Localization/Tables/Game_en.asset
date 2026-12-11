@@ -2496,6 +2496,34 @@ MonoBehaviour:
     m_Localized: "\u2605 comes first: town requests (!) open after you take the \u2605 errand from your family. Street troubles (spilled oranges and so on) can be helped any time."
     m_Metadata:
       m_Items: []
+  - m_Id: 18058507147505664
+    m_Localized: "Day {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894272
+    m_Localized: 'Classic continued: {0} ({1} done)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894273
+    m_Localized: 'New classic game: Day 1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894274
+    m_Localized: New game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894275
+    m_Localized: '{0} errands done'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894276
+    m_Localized: Classic ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894277
+    m_Localized: Your classic progress ({0}) will be deleted. Start a new game?
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
