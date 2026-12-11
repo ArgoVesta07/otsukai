@@ -145,7 +145,7 @@ public class SupaSale : MonoBehaviour
 
         string[] lines = new string[callLines.Length];
         for (int i = 0; i < lines.Length; i++) lines[i] = Loc.F(callLines[i], string.Join(Loc.T(listJoiner), names));
-        PhoneCall.Show(caller, lines);
+        DialogBox.OpenOwn(caller, lines);   // shortcut: dialog box until the phone UI from the other branch lands, then call that
     }
 
     // Sale over: a list not bought yet fails (bought and on the way home is fine)

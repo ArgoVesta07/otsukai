@@ -160,14 +160,12 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 3. Classic: Walk your sister to school. After drop-off she is gone (in school) and is back home at 15:00
    (or the next day). The "Help people around town" arrow no longer points at her.
 
-## M. Phone, sale call, obstacles by the clock
+## M. Sale call, obstacles by the clock
 1. Pull, wait for the compile. Test Runner: the 2 new CanStartAt tests are green.
 2. Import CSV `Design/localization/PhoneSale_v1_ja.csv`.
-3. Otsukai > **UI > Place Phone** (phone on the right of HudCanvas). Ctrl+S, commit + push.
-4. Free mode: P > Misc > Start **SupaSale**: the phone rings, Mom asks for 2 sale items, E goes through the lines.
+3. Free mode: P > Misc > Start **SupaSale**: Mom calls (dialog box for now) and asks for 2 sale items.
    Buy and pay at the supa before the sale ends, bring them home. Let it end first: the errand fails (no strike).
-5. Start **HospitalVisit**: Dad's "come pick me up" now comes on the phone.
-6. Obstacles only start in their hours: school kids 6–9 / 14–16, baseball 15–18, tourists 10–16/17,
+4. Obstacles only start in their hours: school kids 6–9 / 14–16, baseball 15–18, tourists 10–16/17,
    trucks and crows 6–11, road works and pipes 8–17, uchimizu 6–10 / 16–19, supa sale 15–19,
    **mikoshi festival 18–22** (the night). The loose dog only during **WalkThePet** (Challenge picks it first then).
    Hours are on each incident asset (When > Hours). The Debug panel still starts anything any time.
