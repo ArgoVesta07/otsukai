@@ -56,6 +56,11 @@ public class ClassicManager : MonoBehaviour
     [Tooltip("Banner when classic mode starts. {0} = day phase.")]
     [GameText] [SerializeField] string startTitle = "Classic";
     [GameText] [SerializeField] string nextDayTitle = "Next day";
+    [Tooltip("{0} = day, {1} = time of day")]
+    [GameText] [SerializeField] string dayPhaseFormat = "Day {0} · {1}";
+    [Tooltip("Pop-up when classic goes on from the save. {0} = \"Day 3 · Afternoon\", {1} = errands done")]
+    [GameText] [SerializeField] string continuedFormat = "Classic continued: {0} ({1} done)";
+    [GameText] [SerializeField] string newGameText = "New classic game: Day 1";
     [Tooltip("Pop-up when night starts with errands still running. {0} = how many.")]
     [GameText] [SerializeField] string errandsExpiredFormat = "{0} errand(s) expired";
     [Tooltip("Pop-up when an errand is accepted. {0} = what to do first.")]
@@ -170,6 +175,18 @@ public class ClassicManager : MonoBehaviour
         Clock.Begin(ClockMode.Classic, day, start, dayStartHour, gameMinutesPerSecond,
                     Loc.F(startTitle, phaseName), phaseName,
                     () => Loc.T(nextDayTitle), null);
+        Toast.Show(save != null ? Loc.F(continuedFormat, Loc.F(dayPhaseFormat, day, phaseName), Completed) : Loc.T(newGameText));
+    }
+
+    /// <summary>"Day 3 · Afternoon" of the classic save and its errands done, or null without a save.</summary>
+    public string SaveLabel(out int completed)
+    {
+        completed = 0;
+        ClassicSave save = Load();
+        if (save == null) return null;
+        completed = save.completed;
+        TimeOfDayData.Phase phase = Clock != null && Clock.TimeOfDay != null ? Clock.TimeOfDay.Get(save.phaseIndex) : null;
+        return Loc.F(dayPhaseFormat, save.day, phase != null ? Loc.T(phase.name) : "");
     }
 
     // Leaves classic mode (e.g. back to free mode)

@@ -184,6 +184,15 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 3. Any mode: while a ★ errand waits, the card and arrow show it even if a request is tracked.
 4. H (help window) in Challenge has the new line under the rules.
 
+## O. Classic save: continue or new game
+1. Pull, import CSV `Design/localization/ClassicSave_v1_ja.csv`.
+2. Play Classic until a phase change (that saves), go back to free mode.
+3. Mode board: the Classic button reads "Classic (Day 1 · Afternoon)". Press it: the story panel shows
+   "Classic", Continue (Day 1 · Afternoon), "N errands done", New game, Back.
+4. Continue: the pop-up says "Classic continued: Day 1 · Afternoon (N done)".
+5. New game: asks first; Yes deletes the save and starts at Day 1 ("New classic game: Day 1").
+6. Without a save the Classic button starts right away, as before.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
