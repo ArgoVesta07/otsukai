@@ -510,6 +510,11 @@ public class QuestManager : MonoBehaviour
         if (clock == null || !WorldClock.IsActive) return true;
         if (!data.FitsHour(clock.Clock)) return false;
 
+        // Every place it needs must open before this phase ends (a night errand gets one hour)
+        float left = clock.MinutesUntilNextPhase;
+        float from = clock.Clock / 60f;
+        if (!Door.PlacesOpen(data, from, from + (left > 0f ? left : 60f) / 60f)) return false;
+
         return data.cooldownDays <= 0 ||
                !lastStartedDay.TryGetValue(data.errandId, out int last) ||
                clock.Day - last > data.cooldownDays;
@@ -813,4 +818,4 @@ public class QuestManager : MonoBehaviour
         available.Clear();
         restrictToAvailable = false;
     }
-}
+}

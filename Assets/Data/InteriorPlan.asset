@@ -17,6 +17,7 @@ MonoBehaviour:
   roomsPerRow: 4
   rooms:
   - buildingId: Konbini
+    openHours: []
     placeName: Convenience Store
     template: 1
     size: {x: 0, y: 0}
@@ -31,6 +32,8 @@ MonoBehaviour:
       idleLines:
       - Welcome! Take your time.
   - buildingId: Daiso
+    openHours:
+    - {x: 10, y: 20}
     placeName: 100-Yen Shop
     template: 1
     size: {x: 0, y: 0}
@@ -41,6 +44,8 @@ MonoBehaviour:
       idleLines:
       - Everything here is 100 yen!
   - buildingId: HomeCenter
+    openHours:
+    - {x: 9, y: 20}
     placeName: Home Center
     template: 1
     size: {x: 0, y: 0}
@@ -51,6 +56,8 @@ MonoBehaviour:
       idleLines:
       - Garden things are in the back.
   - buildingId: FlowerShop
+    openHours:
+    - {x: 10, y: 19}
     placeName: Flower Shop
     template: 0
     size: {x: 0, y: 0}
@@ -61,6 +68,8 @@ MonoBehaviour:
       idleLines:
       - The tulips just came in today.
   - buildingId: CakeShop
+    openHours:
+    - {x: 10, y: 20}
     placeName: Cake Shop
     template: 0
     size: {x: 0, y: 0}
@@ -71,6 +80,8 @@ MonoBehaviour:
       idleLines:
       - The strawberry shortcake is our most popular.
   - buildingId: Bakery
+    openHours:
+    - {x: 7, y: 19}
     placeName: Bakery
     template: 0
     size: {x: 0, y: 0}
@@ -81,6 +92,8 @@ MonoBehaviour:
       idleLines:
       - The melon bread comes out of the oven at noon.
   - buildingId: Butcher
+    openHours:
+    - {x: 10, y: 19}
     placeName: Butcher
     template: 0
     size: {x: 0, y: 0}
@@ -91,6 +104,8 @@ MonoBehaviour:
       idleLines:
       - The croquettes are good today too.
   - buildingId: Dagashiya
+    openHours:
+    - {x: 10, y: 18}
     placeName: Candy Shop
     template: 0
     size: {x: 0, y: 0}
@@ -101,6 +116,8 @@ MonoBehaviour:
       idleLines:
       - The ten-yen sweets are over there.
   - buildingId: PostOffice
+    openHours:
+    - {x: 9, y: 17}
     placeName: Post Office
     template: 2
     size: {x: 0, y: 0}
@@ -111,6 +128,8 @@ MonoBehaviour:
       idleLines:
       - We sell stamps here too.
   - buildingId: CityHall
+    openHours:
+    - {x: 8.5, y: 17}
     placeName: City Hall
     template: 2
     size: {x: 0, y: 0}
@@ -121,6 +140,8 @@ MonoBehaviour:
       idleLines:
       - The residents' counter is open until five.
   - buildingId: Hospital
+    openHours:
+    - {x: 9, y: 17}
     placeName: Hospital
     template: 2
     size: {x: 0, y: 0}
@@ -131,6 +152,8 @@ MonoBehaviour:
       idleLines:
       - Please keep your voice down in the hospital.
   - buildingId: Pharmacy
+    openHours:
+    - {x: 9, y: 19}
     placeName: Pharmacy
     template: 2
     size: {x: 0, y: 0}
@@ -141,6 +164,8 @@ MonoBehaviour:
       idleLines:
       - Ask me anything about medicine.
   - buildingId: Library
+    openHours:
+    - {x: 9, y: 19}
     placeName: Library
     template: 3
     size: {x: 0, y: 0}
@@ -151,6 +176,8 @@ MonoBehaviour:
       idleLines:
       - You can borrow up to five books.
   - buildingId: Cafe
+    openHours:
+    - {x: 7, y: 20}
     placeName: Coffee Shop
     template: 4
     size: {x: 0, y: 0}
@@ -161,6 +188,7 @@ MonoBehaviour:
       idleLines:
       - Our beans are roasted here in town.
   - buildingId: Laundry
+    openHours: []
     placeName: Laundromat
     template: 5
     size: {x: 0, y: 0}

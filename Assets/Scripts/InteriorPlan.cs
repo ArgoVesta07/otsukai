@@ -31,6 +31,9 @@ public class InteriorPlan : ScriptableObject
 
         [Tooltip("The person behind the counter (cashier, receptionist). Empty name = nobody talks.")]
         public Staff staff;
+
+        [Tooltip("Opening hours, e.g. (9, 21). (22, 6) wraps past midnight. Empty = always open. Copied onto the town door.")]
+        public Vector2[] openHours;
     }
 
     [Serializable]

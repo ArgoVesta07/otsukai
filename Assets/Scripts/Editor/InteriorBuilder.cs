@@ -231,6 +231,7 @@ public static class InteriorBuilder
             d.spawnOffset = Vector2.zero;
             d.promptText = EnterPrompt;
             d.placeName = !string.IsNullOrEmpty(r.placeName) ? r.placeName : label;
+            d.openHours = r.openHours;
 
             Transform outT = doorT.Find("Out");
             GameObject outGo = outT != null ? outT.gameObject : null;
