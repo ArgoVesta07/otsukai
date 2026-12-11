@@ -9,3 +9,5 @@ New game,New game,はじめから
 {0} errands done,{0} errands done,{0}件完了
 Classic ({0}),Classic ({0}),クラシック（{0}）
 Your classic progress ({0}) will be deleted. Start a new game?,Your classic progress ({0}) will be deleted. Start a new game?,クラシックの進行（{0}）が消えます。はじめからにしますか？
+Continue (Classic {0}),Continue (Classic {0}),つづきから（クラシック {0}）
+Classic: {0} · {1} errands done,Classic: {0} · {1} errands done,クラシック：{0}・{1}件完了

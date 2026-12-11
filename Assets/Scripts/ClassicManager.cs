@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Collections;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Classic mode: a relaxed mode with no score and no time pressure.
 // Uses the shared WorldClock (Morning -> ... -> Night, sleep in a Bed for the next day).
@@ -129,6 +131,35 @@ public class ClassicManager : MonoBehaviour
     void OnDestroy()
     {
         Unhook();
+    }
+
+    /// <summary>Set by the main menu's Continue: classic starts from the save once the town has loaded.</summary>
+    public static bool ContinueOnLoad;
+
+    void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
+    void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (ContinueOnLoad && Instance == this) StartCoroutine(ContinueNextFrame());
+    }
+
+    IEnumerator ContinueNextFrame()
+    {
+        yield return null;   // after the town's Start (clock, HUD)
+        if (!ContinueOnLoad) yield break;
+        ContinueOnLoad = false;
+        StartClassic();
+    }
+
+    /// <summary>The classic save without a clock (main menu): false when there is none.</summary>
+    public static bool PeekSave(out int day, out int phaseIndex, out int completed)
+    {
+        ClassicSave save = Load();
+        day = save != null ? save.day : 0;
+        phaseIndex = save != null ? save.phaseIndex : 0;
+        completed = save != null ? save.completed : 0;
+        return save != null;
     }
 
     // ---------- Start / stop ----------
