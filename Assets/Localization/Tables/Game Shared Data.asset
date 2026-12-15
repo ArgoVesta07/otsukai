@@ -2537,6 +2537,142 @@ MonoBehaviour:
     m_Key: Closed now (outside opening hours).
     m_Metadata:
       m_Items: []
+  - m_Id: 19537006190358528
+    m_Key: Summer festival tonight at {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135744
+    m_Key: the temple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135745
+    m_Key: the Inari shrine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135746
+    m_Key: the riverside park
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135747
+    m_Key: the shotengai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135748
+    m_Key: the station plaza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135749
+    m_Key: '[E] Buy {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135750
+    m_Key: Takoyaki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135751
+    m_Key: Yakisoba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135752
+    m_Key: Cotton candy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135753
+    m_Key: Candy apple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135754
+    m_Key: Octopus balls from a festival stall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135755
+    m_Key: Fried noodles from a festival stall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135756
+    m_Key: Fluffy and sweet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135757
+    m_Key: A red apple in shiny candy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135758
+    m_Key: There's a festival tonight. Can you take your sister? She wants a candy apple.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135759
+    m_Key: Take your sister to the festival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135760
+    m_Key: Your sister wants a candy apple. Buy one at a stall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135761
+    m_Key: Yay! A candy apple!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135762
+    m_Key: It's so pretty... thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135763
+    m_Key: That was fun! Let's go again next time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135764
+    m_Key: Could you buy two yakisoba at the festival? That's dinner tonight.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135765
+    m_Key: Buy yakisoba at the festival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135766
+    m_Key: Two portions from a festival stall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135767
+    m_Key: Bring the yakisoba to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135768
+    m_Key: Thank you! Festival food for dinner tonight.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135769
+    m_Key: A little kid got lost in the festival crowd! Could you help find them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135770
+    m_Key: Find the lost child at the festival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135771
+    m_Key: Look around the stalls and the crowd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135772
+    m_Key: Child
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135773
+    m_Key: Mama... where's mama?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135774
+    m_Key: (You take the child's hand.)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135775
+    m_Key: Take the child to their mother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135776
+    m_Key: Oh, thank goodness! Thank you so much!
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
