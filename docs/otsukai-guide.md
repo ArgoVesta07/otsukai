@@ -110,6 +110,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Orange Spill | `Incident_OrangeSpill`: a shopper ahead of the player drops oranges that roll away (E picks up, E hands back; Challenge bonus) |
 | Town > Place Street Obstacles | `Incident_<Id>` for Bicycle, Truck, SchoolGroup, Mikoshi, Uchimizu, LostTourist, BaseballTeam, TourGroup (`StreetObstacle`, moving along the street network) and Crow (`CrowThief`): obstacles on the street ahead of the player |
 | Town > Place Supa Sale | `Incident_SupaSale`: SupaSale incident, shoppers crowd the supermarket door and aisles, shelves have a small stock the crowd buys up (sold out = too slow); Challenge +15 per item taken during the sale |
+| Town > Place Night Decor | shutters on shops while closed (own art: `Assets/Art/Buildings/Shutter_<Place Id>.png`, same size as the building art, transparent except the shutter; else a generic temp shutter), shop lights and street lamps at night |
 | Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
 | Content > Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
 | Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain, Classic light obstacles = every incident with Light In Classic |

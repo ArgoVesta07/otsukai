@@ -287,6 +287,13 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    - Debug > Misc > Mikoshi: it comes along the festival street ahead of you (not on other streets).
    - At 22:00 (or rain) stalls and lanterns on screen stay, and go once they are off screen.
 
+## X. Own shutter art per shop (for later, when the building art is redrawn)
+
+- Draw `Assets/Art/Buildings/Shutter_<Place Id>.png` (e.g. `Shutter_Bakery.png`): the same size as that building's
+  art, transparent everywhere except the closed shutter / door. Then Otsukai > Town > Rebuild Steps > **Place Night
+  Decor**: it lays it exactly over the building (Console: "... N with their own Shutter_<Id> art"). Shops without one
+  keep the generic grey shutter.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

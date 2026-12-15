@@ -9,7 +9,9 @@ using UnityEngine.Rendering.Universal;
 
 // Otsukai > Town > Place Night Decor: rebuilds the "Night Decor" root (Undo works). Every piece is an HourVisibility
 // with its art as children:
-//   - a rolling shutter on each town door with opening hours, shown while the place is closed;
+//   - a rolling shutter on each town door with opening hours, shown while the place is closed: the shop's own
+//     Assets/Art/Buildings/Shutter_<Place Id>.png when there is one (drawn the same size as the building art, empty
+//     where there is no shutter; it is laid exactly over the building's Visual), else the generic temp shutter;
 //   - a warm light at each such door, shown at night while the place is open;
 //   - street lamps (Light 2D) at night, on the wander network points at least LampSpacing tiles apart.
 // The summer festival is its own object (Place Festival).
@@ -19,6 +21,7 @@ public static class NightDecorPlacer
     const string WanderCsv = "Design/town-v2/Town_Map_v2_wander.csv";
     const string SpriteFolder = "Assets/Art/TempSprites/Temp_";
     const string UndoName = "Place night decor";
+    const string OwnShutterFolder = "Assets/Art/Buildings/Shutter_";
     const float LampSpacing = 8f;
     static readonly Vector2 NightHours = new Vector2(17.5f, 6f);
     static readonly Vector2 ShutterOffset = new Vector2(0f, 0.76f);   // shutter centre above the building's bottom edge
@@ -31,7 +34,7 @@ public static class NightDecorPlacer
         GameObject root = new GameObject(RootName);
         Undo.RegisterCreatedObjectUndo(root, UndoName);
 
-        int shutters = 0, lamps = 0;
+        int shutters = 0, own = 0, lamps = 0;
 
         // Shop doors with opening hours (town side only, not room exits)
         foreach (Door door in Object.FindObjectsByType<Door>(FindObjectsInactive.Include))
@@ -45,7 +48,17 @@ public static class NightDecorPlacer
             Vector3 front = building != null && building.GetComponent<Door>() == null ? building.position : at;
 
             HourVisibility shutter = Piece(root.transform, "Shutter " + id, front + new Vector3(0f, -0.01f, 0f), null, id, true);
-            Art(shutter.transform, "Shutter", ShutterOffset);
+            Sprite ownSprite = AssetDatabase.LoadAssetAtPath<Sprite>(OwnShutterFolder + id + ".png");
+            Transform buildingVisual = building != null ? building.Find("Visual") : null;
+            if (ownSprite != null && buildingVisual != null)
+            {
+                GameObject visual = new GameObject("Visual");   // same place as the building's Visual (same size, centre pivot)
+                visual.transform.SetParent(shutter.transform, false);
+                visual.transform.position = buildingVisual.position;
+                visual.AddComponent<SpriteRenderer>().sprite = ownSprite;
+                own++;
+            }
+            else Art(shutter.transform, "Shutter", ShutterOffset);
             HourVisibility glow = Piece(root.transform, "Shop Light " + id, at, new[] { NightHours }, id, false);
             Light(glow.transform, new Color(1f, 0.85f, 0.6f), 1f, 3f);
             shutters++;
@@ -66,7 +79,8 @@ public static class NightDecorPlacer
         }
 
         EditorSceneManager.MarkSceneDirty(root.scene);
-        Debug.Log("Night decor: " + shutters + " shops (shutter + light), " + lamps + " street lamps.", root);
+        Debug.Log("Night decor: " + shutters + " shops (shutter + light, " + own + " with their own Shutter_<Id> art), " +
+                  lamps + " street lamps.", root);
     }
 
     static HourVisibility Piece(Transform parent, string name, Vector2 at, Vector2[] hours, string placeId, bool whileClosed)
