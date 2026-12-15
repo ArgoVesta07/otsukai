@@ -269,7 +269,7 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 3. Otsukai > Town > Rebuild Steps > **Place Festival** (mother with "!", child that fidgets and follows).
 4. Ctrl+S, commit + push.
 5. Test (Debug: Festival tonight, To night):
-   - The mother stands at the festival centre with "!" and shouts now and then; Tanaka and others no longer give this errand.
+   - The mother stands a little off the crowd, 2 tiles into the side street nearest the centre, with "!" and shouts now and then; Tanaka and others no longer give this errand.
    - E on her: her lines, then the errand starts; the arrow leads near the child, and within 8 tiles it hides and the
      card says "このあたりから泣き声が聞こえる…".
    - The child shuffles a little (2 tiles); E on the child, then the child follows you; E on the mother finishes it.

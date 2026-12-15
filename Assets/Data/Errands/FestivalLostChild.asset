@@ -42,7 +42,7 @@ MonoBehaviour:
     shortText: Take the child to their mother
     detailText: 
     targetId: LostChildParent
-    navTargetId: Festival
+    navTargetId: FestivalMother
     hideArrow: 0
     requiredItem: 
     requiredAmount: 1

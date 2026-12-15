@@ -317,8 +317,8 @@ FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0
 # festival spills BRANCH tiles into every side street joining it. Rows for Town_Map_v2_festival.csv (Otsukai > Town >
 # Place Festival): Area (the street and each branch, x, y, w, h tiles: the crowd walks in them), Yatai (stall,
 # bottom-centre, on the two outer lanes every 3 tiles, not at a door, a junction or the rail), Chochin (lanterns along
-# the middle every 4 tiles), Centre (errand arrow, the lost child's mother), LostChild (in the crowd, ~12 tiles off)
-# and LostArea (the search area's arrow point).
+# the middle every 4 tiles), Centre (errand arrow), LostChild (in the crowd, ~12 tiles off)
+# LostArea (the search area's arrow point) and Mother (the lost child's mother, in a side street off the crowd).
 BRANCH = 7
 FESTIVAL_STREETS = [("NakaDori","Naka-dori",(-56,-12,112,3),True), ("MinamiDori","Minami-dori",(-56,-21,112,3),True),
                     ("KitaDori","Kita-dori",(-56,9,112,3),True), ("Route180","Route 180",(-56,-31,112,3),True),
@@ -371,6 +371,15 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
     near = (child[0] + 3 * toward[0] + 0.5, child[1] + 3 * toward[1] + 0.5)
     child = (child[0] + 0.5, child[1] + 0.5)
     assert walkable((math.floor(child[0]), math.floor(child[1]))), ("lost child not on open ground", site, child)
+    # the child's mother waits a little off the crowd: 2 tiles into the side street nearest the centre (else the centre)
+    mother = c[0] + 0.5, c[1] + 0.5
+    inside = [e for e in branch_ends if abs(e[1][0]) <= 46 and abs(e[1][1]) <= 30]   # not a branch leaving the map
+    if inside:
+        far, edge = min(inside, key=lambda e: math.dist(e[1], c))
+        k = min(2, math.dist(far, edge)) / max(math.dist(far, edge), 1e-6)
+        mother = (edge[0] + (far[0] - edge[0]) * k, edge[1] + (far[1] - edge[1]) * k)
+    assert walkable((math.floor(mother[0]), math.floor(mother[1]))), ("festival mother not on open ground", site, mother)
+    FESTIVAL.append((site, "Mother", mother[0], mother[1], 1, 1, ""))
     FESTIVAL.append((site, "LostChild", child[0], child[1], 1, 1, ""))
     FESTIVAL.append((site, "LostArea", near[0], near[1], 1, 1, ""))
     assert sum(1 for r in FESTIVAL if r[0] == site and r[1] == "Yatai") >= 10, ("too few festival stalls", site)
