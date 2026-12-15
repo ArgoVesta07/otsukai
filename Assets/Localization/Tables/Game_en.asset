@@ -257,7 +257,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 804483130
-    m_Localized: Day {0}
+    m_Localized: Day {0} ({1})
     m_Metadata:
       m_Items: []
   - m_Id: 804483131
@@ -2718,6 +2718,38 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 19544234267996169
     m_Localized: Mama... where are you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615682101248
+    m_Localized: Mon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044288
+    m_Localized: Tue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044289
+    m_Localized: Wed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044290
+    m_Localized: Thu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044291
+    m_Localized: Fri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044292
+    m_Localized: Sat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044293
+    m_Localized: Sun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044294
+    m_Localized: The festival is called off because of the rain.
     m_Metadata:
       m_Items: []
   references:
