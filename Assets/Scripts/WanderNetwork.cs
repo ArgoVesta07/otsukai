@@ -97,11 +97,11 @@ public class WanderNetwork : MonoBehaviour
             else { walk = moveDir; at = p + moveDir * a; }
             if (Instance != null && Instance.Count > 0)
             {
-                int i = Instance.Nearest(at, n => !NearCrossing(Instance.points[n], crossings));
+                int i = Instance.Nearest(at, n => !NearCrossing(Instance.points[n], crossings) && !Festival.Covers(Instance.points[n]));
                 if (i < 0) return false;
                 at = Instance.points[i];
             }
-            else if (NearCrossing(at, crossings)) continue;
+            else if (NearCrossing(at, crossings) || Festival.Covers(at)) continue;
             if (!offScreen || !OnScreen(at, 3f)) return true;
         }
         return false;

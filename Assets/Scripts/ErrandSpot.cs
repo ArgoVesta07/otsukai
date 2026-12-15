@@ -28,6 +28,14 @@ public class ErrandSpot : MonoBehaviour
              "otherwise. Empty = none.")]
     public GameObject visualWhileNeeded;
 
+    [Tooltip("Said now and then over that visual while it shows and the player is near, so it can be found " +
+             "(e.g. a lost child crying). Empty = silent.")]
+    [GameText] public string[] callLines;
+    public float callEverySeconds = 5f;
+    [Tooltip("Tiles: the call is heard within this distance.")]
+    public float callRange = 12f;
+    float nextCall;
+
     [Header("Register (counter of a shop with shelves)")]
     [Tooltip("Shown while the player carries unpaid items from this shop.")]
     [GameText] public string payText = "[E] Pay";
@@ -108,6 +116,13 @@ public class ErrandSpot : MonoBehaviour
         {
             bool show = IsCurrentErrandTarget;
             if (visualWhileNeeded.activeSelf != show) visualWhileNeeded.SetActive(show);
+            if (show && callLines != null && callLines.Length > 0 && Time.time >= nextCall)
+            {
+                nextCall = Time.time + callEverySeconds;
+                PlayerMovement player = PlayerMovement.Current;
+                if (player != null && Vector2.Distance(player.transform.position, transform.position) <= callRange)
+                    SpeechBubble.Show(visualWhileNeeded.transform, new[] { callLines[Random.Range(0, callLines.Length)] }, 2f);
+            }
         }
 
         if (!playerNear) return;

@@ -63,6 +63,8 @@ public class QuestManager : MonoBehaviour
     [GameText] [SerializeField] string stepDoneFormat = "Done: {0}  Next: {1}";
     [Tooltip("When the last step is done. Empty = none.")]
     [GameText] [SerializeField] string errandCompleteText = "Errand complete!";
+    [Tooltip("Pop-up when a request (from a townsperson) is done; the line above is for otsukai.")]
+    [GameText] [SerializeField] string requestCompleteText = "Request done!";
 
     [Tooltip("Stop errand timers while the player is locked (dialogue box, loading screen).")]
     [SerializeField] bool pauseTimerWhileInteracting = true;
@@ -579,7 +581,8 @@ public class QuestManager : MonoBehaviour
         if (errand.data.companionAwayUntilHour > 0f) AmbientPerson.SendAway(errand.CompanionId, errand.data.companionAwayUntilHour);
 
         Debug.Log("ERRAND COMPLETE: " + errand.data.errandId);
-        if (!string.IsNullOrEmpty(errandCompleteText)) Toast.Show(Loc.T(errandCompleteText));
+        string doneText = errand.data.kind == ErrandKind.Request ? requestCompleteText : errandCompleteText;
+        if (!string.IsNullOrEmpty(doneText)) Toast.Show(Loc.T(doneText));
         ErrandCompleted?.Invoke(errand);
     }
 

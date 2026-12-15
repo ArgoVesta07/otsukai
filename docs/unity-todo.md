@@ -228,9 +228,10 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 2. Import CSV `Design/localization/Festival_v1_ja.csv`.
 3. Otsukai > Content > **Create Festival Errands** (4 items + 3 errands in Assets/Data, libraries filled).
 4. Otsukai > Town > **Place Night Decor** again (drops the old fixed lanterns/stalls), then **Place Festival**.
-   Console: "Festival: 5 sites, 32 stalls, 20 visitors".
+   Console: "Festival: 8 sites, 349 stalls, 55 visitors" (each site = one whole street + short branches;
+   picture: `Design/town-v2/preview_festival.png`). Run Place Festival again whenever town_map.py changes.
 5. Ctrl+S, commit + push (new assets + metas, scene).
-6. Test (Free mode): P > Debug **Festival tonight (...)** (each click = next site), **To night** → at 18:00 the site shows
+6. Test (Free mode): P > Debug **Festival tonight (...)** (each click = next street), **To night** → at 18:00 the site shows
    stalls, lanterns and the crowd until 22:00. Debug > Errands > Start **FestivalCandyApple** / **FestivalYakisoba** /
    **FestivalLostChild**: buy at a stall with E (paid at once), find the crying child, bring them to the mother at the centre.
 7. Classic / Challenge: on a festival day the morning shows "今夜は…で夏祭り！"; at night the 3 errands can be given.
