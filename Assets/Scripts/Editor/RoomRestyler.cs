@@ -22,11 +22,11 @@ public static class RoomRestyler
     [Serializable] class Item { public string key; public string name; public float w; public float h; public float wall; }
     [Serializable] class Meta { public Item[] items; }
 
-    [MenuItem("Otsukai/Town/Restyle Home And Supermarket")]
+    [MenuItem("Otsukai/Town/Setup Once/Restyle Home And Supermarket")]
     static void Restyle()
     {
         GameObject root = GameObject.Find(RootName);
-        if (root == null) { Debug.LogWarning("Restyle: no '" + RootName + "'. Run Move House And Supermarket Into Town first."); return; }
+        if (root == null) { Debug.LogWarning("Restyle: no '" + RootName + "'. The home and supermarket rooms are missing from this scene."); return; }
 
         Dictionary<string, Item> items = new Dictionary<string, Item>();
         foreach (Item it in JsonUtility.FromJson<Meta>(File.ReadAllText(ArtFolder + "interior.json")).items) items[it.key] = it;

@@ -25,7 +25,7 @@ public class TownGroundPainter : EditorWindow
     // Assets/Art/Terrain/Terrain_<Kind>.png (yard, paved, garden, farm, paddy, bamboo, hedge, grave) uses that tile.
     readonly System.Collections.Generic.Dictionary<string, TileBase> kindTiles = new System.Collections.Generic.Dictionary<string, TileBase>();
 
-    [MenuItem("Otsukai/Town/Paint Ground And Roads")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Paint Ground And Roads")]
     static void Open() => GetWindow<TownGroundPainter>("Paint Town").LoadDefaults();
 
     // Paints with the default tiles, no window, no dialog (Otsukai > Town > Rebuild Town)

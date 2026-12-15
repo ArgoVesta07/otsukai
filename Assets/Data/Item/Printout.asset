@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Printout
   displayName: Printout
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c4f8e1a1a983ba74db5afd9aeeca53fd, type: 3}
   description: 

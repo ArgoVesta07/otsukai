@@ -250,7 +250,8 @@ public class NPC : MonoBehaviour
     void UpdateOfferMarker()
     {
         bool request = (ClassicManager.IsActive && ClassicManager.Instance.HasOffer(targetId)) ||
-                       (ChallengeManager.IsActive && ChallengeManager.Instance.HasOffer(targetId));
+                       (ChallengeManager.IsActive && ChallengeManager.Instance.HasOffer(targetId)) ||
+                       (QuestManager.Instance != null && QuestManager.Instance.IsCurrentTarget(targetId));   // waiting for the player (delivery)
         bool otsukai = (ClassicManager.IsActive && ClassicManager.Instance.HasOtsukai(targetId)) ||
                        (ChallengeManager.IsActive && ChallengeManager.Instance.HasOtsukai(targetId));
 
@@ -272,8 +273,9 @@ public class NPC : MonoBehaviour
 
     void StartTalk()
     {
-        // Classic / challenge mode: finishing an errand step here, or taking an errand, comes first
-        if ((ClassicManager.IsActive || ChallengeManager.IsActive) && TryErrandTalk()) return;
+        // Finishing an errand step here (any mode, e.g. a debug-started errand in free mode), or taking an errand, comes first
+        bool stepWaitsHere = QuestManager.Instance != null && QuestManager.Instance.IsCurrentTarget(targetId);
+        if ((ClassicManager.IsActive || ChallengeManager.IsActive || stepWaitsHere) && TryErrandTalk()) return;
 
         DialogueEntry entry = FindEntry();
 
@@ -339,6 +341,12 @@ public class NPC : MonoBehaviour
                 ? challengeOffer.offerLines
                 : offerLines;
             Say(lines, DialogueStyle.Box, () => challenge.AcceptOffer(targetId));
+            return true;
+        }
+
+        if (challenge != null && challenge.HasLockedOffer(targetId))   // ★ errand first: say so
+        {
+            Say(challenge.LockedOfferLines, DialogueStyle.Bubble, null);
             return true;
         }
 

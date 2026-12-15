@@ -15,7 +15,7 @@ public static class UmbrellaStandPlacer
     static readonly Vector3 OffsetFromDoor = new Vector3(1.5f, 1f, 0f);   // inside the room, beside the door
     const string UndoName = "Place umbrella stand";
 
-    [MenuItem("Otsukai/Town/Place Umbrella Stand")]
+    [MenuItem("Otsukai/Town/Setup Once/Place Umbrella Stand")]
     static void Place()
     {
         GameObject go = GameObject.Find(Name);
@@ -51,6 +51,7 @@ public static class UmbrellaStandPlacer
         item.amountPerTake = 1;
         item.onlyWhenNeeded = false;
         item.maxCarried = 1;
+        item.payAtCounter = false;   // it's ours, nothing to pay
 
         Transform visual = go.transform.Find("Visual");
         if (visual == null)

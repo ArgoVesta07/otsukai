@@ -47,7 +47,7 @@ Also done while waiting: `design/incidents-v1.md` (incident draft, questions Q1â
 
 ## Files changed this session (by area)
 - Gameplay: `Assets/Scripts/` QuestManager, ErrandData, SaveData/SaveSystem, InteractionState, NPC, Follower, Door, SceneTransition, NavTarget, RoomArea, CameraFoll, GameHud, PlayerMovement, StairZone, InteriorPlan, TownBuilding, ShoppingMemo, ErrandSpot, Classic/ChallengeManager, StaticReset.
-- Editor tools: `Assets/Scripts/Editor/` TownLayoutImporter, TownGroundPainter, TownSpritePlacer, BuildingSpriteImporter, InteriorBuilder, SceneRoomMover, RoomRestyler, RootVisualConverter, FloorFitter.
+- Editor tools: `Assets/Scripts/Editor/` TownLayoutImporter, TownGroundPainter, TownSpritePlacer, BuildingSpriteImporter, InteriorBuilder, RoomRestyler, RootVisualConverter, FloorFitter.
 - Data/art: `Assets/Data/Errands`, `Assets/Data/Item`, `Assets/Data/InteriorPlan.asset`, `Assets/Art/Buildings`, `Assets/Art/Interior`, `Assets/Scenes/MainScene.unity`, `Assets/Prefab/House|Supermarket.prefab`, localization tables; `House.unity` / `Supermarket.unity` deleted.
 - Design/docs: `Design/town-v2/`, `Design/sprites/buildings.js`, `Design/localization/*.csv`, `docs/otsukai-guide.md`, `CLAUDE.md`, `.claude/skills/codixel/`.
 

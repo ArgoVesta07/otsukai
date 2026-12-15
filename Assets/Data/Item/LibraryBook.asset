@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: LibraryBook
   displayName: Library book
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 37195b1373107c342b312e588bcf083a, type: 3}
   description: 

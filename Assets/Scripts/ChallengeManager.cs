@@ -67,13 +67,24 @@ public class ChallengeManager : MonoBehaviour
     [GameText] [SerializeField] string gameOverTitle = "Game over";
     [GameText] [SerializeField] string gameOverFormat = "Score {0} · Reached day {1} · Best {2}";
     [GameText] [SerializeField] string newErrandFormat = "New errand: {0} (by {1})";
-    [GameText] [SerializeField] string strikeFormat = "Too late! Strike {0}/{1}";
+    [Tooltip("Pop-up for a strike. {0} = strikes, {1} = strikes allowed, {2} = why (one of the texts below)")]
+    [GameText] [SerializeField] string strikeReasonFormat = "{2} Strike {0}/{1}";
+    [Tooltip("Why: an errand ran out of time. {0} = the step it was on")]
+    [GameText] [SerializeField] string errandTooLateFormat = "Too late: {0}!";
     [GameText] [SerializeField] string scoreFormat = "+{0}";
     [GameText] [SerializeField] string deadlineFormat = "by {0}";   // shown after the errand name on the HUD
     [Tooltip("Errand card while requests are still needed. {0} = how many more")]
     [GameText] [SerializeField] string findErrandsFormat = "Find who needs help ({0} left)";
+    [Tooltip("HUD card under the waiting ★ errand while town requests are locked.")]
+    [GameText] [SerializeField] string otsukaiFirstHint = "Town requests (!) open after you take this ★ errand.";
+    [Tooltip("A townsperson with a request says this while the ★ errand hasn't been taken yet.")]
+    [GameText] [SerializeField] string[] lockedOfferLines = { "Isn't your family looking for you? Go and see them first!" };
     [Tooltip("Pop-up at the end of a phase for the otsukai / requests that weren't done. {0} = how many")]
     [GameText] [SerializeField] string missedErrandsFormat = "{0} errand(s) missed!";
+    [Tooltip("In-game minutes before a day phase ends to warn about work that would be missed. 0 = no warning.")]
+    [SerializeField] float phaseEndWarningMinutes = 30f;
+    [Tooltip("That warning. {0} = minutes left, {1} = errands still to take")]
+    [GameText] [SerializeField] string phaseEndWarningFormat = "{0} min left: take {1} more errand(s)!";
     [Tooltip("Errand card while a family member is waiting with an otsukai. {0} = their name")]
     [GameText] [SerializeField] string otsukaiWaitingFormat = "{0} has an errand for you";
     [SerializeField] float bannerSeconds = 2.5f;
@@ -98,6 +109,7 @@ public class ChallengeManager : MonoBehaviour
     readonly List<DeferredRequestPhase> deferredRequestPhases = new List<DeferredRequestPhase>();
     string otsukaiGiver;      // family member waiting with this phase's otsukai (null = none / taken)
     ErrandData otsukaiOffer;
+    bool phaseWarned;         // the phase-end warning was shown this phase
 
     static WorldClock Clock => WorldClock.Instance;
     float Now => Clock != null ? Clock.Clock : 0f;
@@ -105,12 +117,26 @@ public class ChallengeManager : MonoBehaviour
     public static bool IsActive => Instance != null && Instance.active;
     public int Day => Clock != null ? Clock.Day : 1;
     public int Score { get; private set; }
+
+    /// <summary>Extra points outside errands (e.g. returning spilled oranges), shown as "+N".</summary>
+    public void AddBonus(int points)
+    {
+        if (points <= 0) return;
+        Score += points;
+        Toast.Show(Loc.F(scoreFormat, points));
+    }
     public int Strikes { get; private set; }
     public int StrikesAllowed => strikesAllowed;
     public int PhaseTotal { get; private set; }   // request quota this phase
     public int PhaseDone { get; private set; }    // requests finished this phase
     public int RequestsNeeded => Mathf.Max(0, PhaseTotal - PhaseDone);
-    public int OffersLeft => offers.Count;
+    public int OffersLeft => OffersLocked ? 0 : offers.Count;
+
+    // The ★ errand comes first: town requests stay hidden until it has been taken this phase
+    bool OffersLocked => otsukaiGiver != null;
+    public bool HasLockedOffer(string npcId) => active && OffersLocked && !string.IsNullOrEmpty(npcId) && offers.ContainsKey(npcId);
+    public string OtsukaiFirstHint => active && OffersLocked && offers.Count > 0 ? Loc.T(otsukaiFirstHint) : null;
+    public string[] LockedOfferLines => lockedOfferLines;
     public string FindErrandsText => Loc.F(findErrandsFormat, RequestsNeeded);
 
     // The family member waiting with an otsukai (null = none), for the HUD card and arrow
@@ -235,11 +261,8 @@ public class ChallengeManager : MonoBehaviour
         int deferredRequests = DeferActiveRequests(requestsNeeded);
         int missed = (otsukaiGiver != null ? 1 : 0) + requestsNeeded - deferredRequests;
         ClearPhase();
-        if (missed == 0) return;
-
-        Toast.Show(Loc.F(missedErrandsFormat, missed));
         for (int i = 0; i < missed && active; i++)
-            AddStrike();
+            AddStrike(Loc.F(missedErrandsFormat, missed));
     }
 
     int DeferActiveRequests(int requestsNeeded)
@@ -275,6 +298,20 @@ public class ChallengeManager : MonoBehaviour
         otsukaiOffer = null;
         PhaseTotal = 0;
         PhaseDone = 0;
+        phaseWarned = false;
+    }
+
+    // Strikes EndPhase would give right now: the otsukai not taken, plus requests short of the quota that
+    // aren't running either (running ones keep their own deadlines)
+    int MissingAtPhaseEnd()
+    {
+        int running = 0;
+        QuestManager quest = QuestManager.Instance;
+        if (quest != null)
+            foreach (ActiveErrand e in quest.Active)
+                if (e != null && !e.IsOtsukai && e.data != null && phaseErrands.Contains(e.data.errandId)) running++;
+
+        return (otsukaiGiver != null ? 1 : 0) + Mathf.Max(0, RequestsNeeded - running);
     }
 
     // Night ends phase incidents; active errands continue until their deadlines.
@@ -354,6 +391,14 @@ public class ChallengeManager : MonoBehaviour
         if (InteractionState.IsInteracting) return;   // the clock is paused too
 
         TickIncidents(Time.deltaTime);
+
+        float minutesLeft = Clock.MinutesUntilNextPhase;
+        if (!phaseWarned && phaseEndWarningMinutes > 0f && minutesLeft > 0f && minutesLeft <= phaseEndWarningMinutes)
+        {
+            phaseWarned = true;
+            int missing = MissingAtPhaseEnd();
+            if (missing > 0) Toast.Show(Loc.F(phaseEndWarningFormat, Mathf.CeilToInt(minutesLeft), missing));
+        }
 
         if (Now >= nextIncidentCheckAt)
         {
@@ -476,7 +521,7 @@ public class ChallengeManager : MonoBehaviour
 
     public bool HasOffer(string npcId)
     {
-        return active && !string.IsNullOrEmpty(npcId) && offers.ContainsKey(npcId);
+        return active && !OffersLocked && !string.IsNullOrEmpty(npcId) && offers.ContainsKey(npcId);
     }
 
     /// <summary>Returns the current request offer for an NPC, if one is assigned.</summary>
@@ -528,29 +573,7 @@ public class ChallengeManager : MonoBehaviour
     // NavTarget id of the closest NPC with an errand (in this scene), or null
     public string NearestOfferNavId(Vector3 from)
     {
-        string best = null;
-        float bestDistance = float.MaxValue;
-
-        foreach (string id in offers.Keys)
-        {
-            NavTarget target = NavTarget.Find(id);
-            if (target == null) continue;
-
-            float d = (target.transform.position - from).sqrMagnitude;
-            if (d < bestDistance)
-            {
-                bestDistance = d;
-                best = id;
-            }
-        }
-
-        // None in this scene (e.g. inside a house): any id, so the arrow falls back to the exit
-        if (best == null)
-        {
-            foreach (string id in offers.Keys) return id;
-        }
-
-        return best;
+        return NavTarget.NearestOf(offers.Keys, from);
     }
 
     // Errands challenge mode may hand out right now
@@ -598,16 +621,16 @@ public class ChallengeManager : MonoBehaviour
         int points = errand.data.challengeScore + Mathf.RoundToInt(minutesLeft * bonusPerMinuteLeft);
         Score += points;
         if (!errand.IsOtsukai && phaseErrands.Contains(errand.data.errandId)) PhaseDone++;
-        ResolveDeferredRequest(errand.data.errandId, true);
+        ResolveDeferredRequest(errand, true);
         Toast.Show(Loc.F(scoreFormat, points));
     }
 
-    void ResolveDeferredRequest(string errandId, bool completed)
+    void ResolveDeferredRequest(ActiveErrand errand, bool completed)
     {
         for (int i = deferredRequestPhases.Count - 1; i >= 0; i--)
         {
             DeferredRequestPhase deferred = deferredRequestPhases[i];
-            if (!deferred.activeErrandIds.Remove(errandId)) continue;
+            if (!deferred.activeErrandIds.Remove(errand.data.errandId)) continue;
 
             if (completed)
                 deferred.requiredCompletions--;
@@ -618,7 +641,7 @@ public class ChallengeManager : MonoBehaviour
                 deferredRequestPhases.RemoveAt(i);
 
             for (int strike = 0; strike < missed && active; strike++)
-                AddStrike();
+                AddStrike(TooLate(errand));
             if (!active) return;
         }
     }
@@ -629,15 +652,23 @@ public class ChallengeManager : MonoBehaviour
         if (!active) return;
 
         if (errand.IsOtsukai)
-            AddStrike();
+            AddStrike(TooLate(errand));
         else
-            ResolveDeferredRequest(errand.data.errandId, false);
+            ResolveDeferredRequest(errand, false);
     }
 
-    void AddStrike()
+    // "Too late: Bring the coffee to Tanaka!"
+    string TooLate(ActiveErrand errand)
+    {
+        string step = errand.CurrentStep != null ? errand.Fill(Loc.T(errand.CurrentStep.shortText)) : errand.data.errandId;
+        return Loc.F(errandTooLateFormat, step);
+    }
+
+    // reason = why, already translated (shown in the strike pop-up)
+    void AddStrike(string reason)
     {
         Strikes++;
-        Toast.Show(Loc.F(strikeFormat, Strikes, strikesAllowed));
+        Toast.Show(Loc.F(strikeReasonFormat, Strikes, strikesAllowed, reason));
 
         if (Strikes >= strikesAllowed)
             GameOver();
@@ -659,8 +690,10 @@ public class ChallengeManager : MonoBehaviour
         {
             if (inc == null || !inc.allowInChallenge || inc.minDay > Day || inc.weight <= 0f) continue;
             if (IncidentManager.IsActive(inc.incidentId)) continue;
+            if (!inc.CanStartNow()) continue;         // its hours (baseball after school), or its errand (dog walk)
             if (BlocksRunningErrand(inc)) continue;   // never close a shop the player is heading to
             if (PlayerInside(inc)) continue;          // or the one they are standing in
+            if (!string.IsNullOrEmpty(inc.onlyDuringErrandId)) { StartIncident(inc); return; }   // the dog on a dog walk comes first
             options.Add(inc);
             total += inc.weight;
         }
@@ -675,6 +708,11 @@ public class ChallengeManager : MonoBehaviour
             if (roll <= 0f) { pick = inc; break; }
         }
 
+        StartIncident(pick);
+    }
+
+    void StartIncident(IncidentData pick)
+    {
         IncidentManager.Begin(pick);
         // Duration is in real seconds, like in story mode. 0 = until the day ends.
         incidentTimeLeft[pick.incidentId] = pick.duration > 0f ? pick.duration : float.MaxValue;

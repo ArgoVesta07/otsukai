@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: USBStick
   displayName: USB stick
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c66178887d50c5e4fbc4210572a8277b, type: 3}
   description: 

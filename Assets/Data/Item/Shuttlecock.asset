@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Shuttlecock
   displayName: Shuttlecock
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d347b69660ad37c459bd34b32e8e6899, type: 3}
   description: 

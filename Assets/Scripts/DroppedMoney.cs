@@ -35,7 +35,7 @@ public class DroppedMoney : MonoBehaviour
 
     void Update()
     {
-        if (player == null) { player = FindAnyObjectByType<PlayerMovement>(); if (player == null) return; }
+        if (player == null) { player = PlayerMovement.Current; if (player == null) return; }
         Vector2 pos = player.transform.position;
 
         if (!IncidentManager.IsActive(incidentId))

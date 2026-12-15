@@ -10,7 +10,7 @@ public static class DroppedMoneyPlacer
     const string SpritePath = "Assets/Art/TempSprites/Temp_DroppedMoney.png";
     const string UndoName = "Place dropped money";
 
-    [MenuItem("Otsukai/Town/Place Dropped Money")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Dropped Money")]
     public static void Place()
     {
         GameObject go = GameObject.Find(Name);

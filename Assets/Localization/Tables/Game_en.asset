@@ -257,7 +257,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 804483130
-    m_Localized: Day {0}
+    m_Localized: Day {0} ({1})
     m_Metadata:
       m_Items: []
   - m_Id: 804483131
@@ -709,7 +709,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11946052298174496
-    m_Localized: Go to the hospital with {giver}
+    m_Localized: Take {giver} to the hospital
     m_Metadata:
       m_Items: []
   - m_Id: 11946052298174497
@@ -773,7 +773,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 11946052298174512
-    m_Localized: Take your sister to the candy shop
+    m_Localized: Take your sister to the dagashiya
     m_Metadata:
       m_Items: []
   - m_Id: 11946052298174513
@@ -1762,6 +1762,1014 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 17263324239720460
     m_Localized: One more lap!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17400982043586560
+    m_Localized: 'Done: {0}  Next: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17400982098112512
+    m_Localized: Errand complete!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370112
+    m_Localized: '{2} Strike {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370113
+    m_Localized: 'Too late: {0}!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17401073953370114
+    m_Localized: '{0} min left: take {1} more errand(s)!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17617327020535808
+    m_Localized: Road works
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17617327058284544
+    m_Localized: Sorry, the road is closed. Please go around.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17620108355792896
+    m_Localized: Workers are carrying pipes around town. Watch out!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17620108359987200
+    m_Localized: The pipe workers are done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17623012747735040
+    m_Localized: Oh no! My oranges!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17623012756123648
+    m_Localized: Orange {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932018638848
+    m_Localized: '[E] Pick up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833152
+    m_Localized: '[E] Pick up the orange'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833153
+    m_Localized: '[E] Give the oranges'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833154
+    m_Localized: '[E] Pick it up'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833155
+    m_Localized: Ring ring!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833156
+    m_Localized: Watch out!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833157
+    m_Localized: Beep, beep! Backing up!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833158
+    m_Localized: Wasshoi! Wasshoi!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833159
+    m_Localized: Sorry, I'm splashing water!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833160
+    m_Localized: Excuse me!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833161
+    m_Localized: Where is the castle?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833162
+    m_Localized: Thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833163
+    m_Localized: A crow took your {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833164
+    m_Localized: Got the {0} back!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833165
+    m_Localized: Bicycles are speeding around town!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833166
+    m_Localized: Delivery trucks are blocking the streets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833167
+    m_Localized: A school group is walking around town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833168
+    m_Localized: A mikoshi parade is coming through!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833169
+    m_Localized: Shopkeepers are splashing water on the street.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833170
+    m_Localized: Lost tourists are asking for directions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17626932022833171
+    m_Localized: Crows are after shopping bags!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688134635520
+    m_Localized: Fight! Fight! Oh!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218432
+    m_Localized: Sorry!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218433
+    m_Localized: Wow, so pretty! Let's take a picture!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218434
+    m_Localized: A baseball team is running through town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17651688147218435
+    m_Localized: A tour group is sightseeing in town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17656581541031936
+    m_Localized: It's up the hill, over there!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637444481024
+    m_Localized: The castle? Go {0} from here, then take the stone stairs up the hill. You can't miss it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063936
+    m_Localized: north
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063937
+    m_Localized: south
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063938
+    m_Localized: east
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17657637457063939
+    m_Localized: west
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371083829248
+    m_Localized: '[E] Pay'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023552
+    m_Localized: Thank you very much!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023553
+    m_Localized: Please pay at the register first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023554
+    m_Localized: '@ {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023555
+    m_Localized: (not paid)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17737371088023556
+    m_Localized: Supermarket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17741538816913408
+    m_Localized: Time sale at the supermarket! Hurry before it sells out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17741538825302016
+    m_Localized: The supermarket sale is over.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17741538825302017
+    m_Localized: '{0} sold out at the sale!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359616815104
+    m_Localized: Thanks for coming with me. This will take a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009408
+    m_Localized: Go and do something else. I'll call you when I'm done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009409
+    m_Localized: Wait for {giver}'s call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009410
+    m_Localized: '{giver} is seeing the doctor. Do something else meanwhile.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009411
+    m_Localized: '{giver} (phone)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009412
+    m_Localized: I'm done at the hospital.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009413
+    m_Localized: Could you pick up my medicine at the pharmacy, then come and get me?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009414
+    m_Localized: Pharmacist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009415
+    m_Localized: Here is the medicine. Please take it after meals.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009416
+    m_Localized: Pick up {giver} at the hospital
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009417
+    m_Localized: You got the medicine, thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009418
+    m_Localized: Let's go home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009419
+    m_Localized: Walk {giver} home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009420
+    m_Localized: We're home. Thank you for today!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009421
+    m_Localized: I have some papers to sort out here. It will take a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009422
+    m_Localized: I'll call you when I'm done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009423
+    m_Localized: '{giver} is at the counter at city hall. Do something else meanwhile.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009424
+    m_Localized: All done at city hall. Can you come and get me?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009425
+    m_Localized: Pick up {giver} at city hall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009426
+    m_Localized: Thanks for waiting. Let's go home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009427
+    m_Localized: We're home. Thanks for coming with me!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009428
+    m_Localized: Yay, the dagashiya!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009429
+    m_Localized: Wait for me, I'll choose some sweets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009430
+    m_Localized: Wait while your sister picks sweets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009431
+    m_Localized: Your sister is choosing sweets at the dagashiya.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009432
+    m_Localized: Your sister looks like she's done choosing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009433
+    m_Localized: Pick up your sister at the dagashiya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009434
+    m_Localized: Look, I got ramune candy! Let's go home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009435
+    m_Localized: Walk your sister home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009436
+    m_Localized: We're home! Thanks for taking me!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009437
+    m_Localized: Walk the dog back home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009438
+    m_Localized: The dog had a good walk and looks happy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009439
+    m_Localized: The dog sniffs around the park happily.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009440
+    m_Localized: The dog watches the river flow by.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009441
+    m_Localized: The dog rolls around in the grass.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009442
+    m_Localized: You withdrew the money.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009443
+    m_Localized: Here's your fertilizer. Thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009444
+    m_Localized: Florist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009445
+    m_Localized: The flowers are lovely today. Here you go!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009446
+    m_Localized: Fresh meat for you. Say hi to your family!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009447
+    m_Localized: Grandpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009448
+    m_Localized: Oh, my bento! Thank you, I was getting hungry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009449
+    m_Localized: Here's your sponge. Thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009450
+    m_Localized: You ran the washer and the dryer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009451
+    m_Localized: The clothes are clean and warm.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009452
+    m_Localized: '{giver}''s son'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359621009453
+    m_Localized: My umbrella! Thanks, now I won't get wet on the way home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203712
+    m_Localized: Police officer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203713
+    m_Localized: Thank you for bringing it! We'll find the owner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203714
+    m_Localized: Baker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203715
+    m_Localized: Melon bread, fresh from the oven!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203716
+    m_Localized: Here's the cake. Carry it carefully, don't tilt it!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203717
+    m_Localized: Barista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203718
+    m_Localized: One coffee to go. It's hot, so be careful!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203719
+    m_Localized: You posted the letter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203720
+    m_Localized: You took the letter from the desk.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203721
+    m_Localized: The bill is paid. Here's your receipt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203722
+    m_Localized: You printed the file on the copy machine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203723
+    m_Localized: Librarian
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203724
+    m_Localized: Thank you, the book is returned.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203725
+    m_Localized: Post office clerk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203726
+    m_Localized: We'll send the parcel. It should arrive in two days.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203727
+    m_Localized: You put the trash bag under the net.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17749359625203728
+    m_Localized: Thanks! See you after school!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483938054144
+    m_Localized: Welcome!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637056
+    m_Localized: Welcome! Take your time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637057
+    m_Localized: Everything here is 100 yen!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637058
+    m_Localized: Welcome! What are you looking for?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637059
+    m_Localized: Garden things are in the back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637060
+    m_Localized: Welcome! Looking for flowers?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637061
+    m_Localized: The tulips just came in today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637062
+    m_Localized: The strawberry shortcake is our most popular.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637063
+    m_Localized: Welcome! The bread is fresh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637064
+    m_Localized: The melon bread comes out of the oven at noon.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637065
+    m_Localized: Hey, welcome!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637066
+    m_Localized: The croquettes are good today too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637067
+    m_Localized: Oh, welcome, welcome.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637068
+    m_Localized: The ten-yen sweets are over there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637069
+    m_Localized: Welcome. How can I help you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637070
+    m_Localized: We sell stamps here too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637071
+    m_Localized: City hall clerk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637072
+    m_Localized: Hello. Please take a number.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637073
+    m_Localized: The residents' counter is open until five.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637074
+    m_Localized: Receptionist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637075
+    m_Localized: Hello. Do you have an appointment?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637076
+    m_Localized: Please keep your voice down in the hospital.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637077
+    m_Localized: Hello. Do you have a prescription?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637078
+    m_Localized: Ask me anything about medicine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637079
+    m_Localized: Hello. Please speak quietly.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637080
+    m_Localized: You can borrow up to five books.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637081
+    m_Localized: Welcome! What would you like?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637082
+    m_Localized: Our beans are roasted here in town.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17964483950637083
+    m_Localized: '[E] Talk'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17970971372908544
+    m_Localized: '{0} m'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17970971423240192
+    m_Localized: Step {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858762244096
+    m_Localized: "\u2605 Errand"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858770632704
+    m_Localized: Request
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858770632705
+    m_Localized: " \xB7 from {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858770632706
+    m_Localized: 'Before {0} ends: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17976858770632707
+    m_Localized: '{0} m to go'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17978593421520896
+    m_Localized: To do
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331420565504
+    m_Localized: Score {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954112
+    m_Localized: Miss {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954113
+    m_Localized: Requests {0}/{1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954114
+    m_Localized: '[H] Help'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954115
+    m_Localized: '[H] Close'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954116
+    m_Localized: Walk around town as you like. Go to a mode board to start Classic or Challenge. At night, go home and sleep.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954117
+    m_Localized: Classic mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954118
+    m_Localized: "Your family asks you for errands (\u2605, gold) a few times a day. Town requests (blue) are optional. An errand only lasts until the time of day changes. The minimap and the distance show the way. [Q] switches the errand you follow, [Tab] opens the memo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954119
+    m_Localized: Challenge mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954120
+    m_Localized: "Every time of day: one errand (\u2605) and town requests up to the quota. Each one you can't finish is a miss; {0} misses and the game is over. Every finished one adds to your score. Requests start as soon as you talk."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954121
+    m_Localized: Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17983331428954122
+    m_Localized: Other errands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17988564318121984
+    m_Localized: All done! Free time until {0} ({1} left)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952346619904
+    m_Localized: Incoming call
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008512
+    m_Localized: On the phone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008513
+    m_Localized: The supermarket has a time sale right now!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008514
+    m_Localized: Could you buy {0} before it sells out?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008515
+    m_Localized: ', '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008516
+    m_Localized: Buy the sale items at the supermarket
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008517
+    m_Localized: Bring them home to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18036952355008518
+    m_Localized: You made it! What a bargain. Thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18049073792905216
+    m_Localized: '[E] Next {0}/{1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800031121408
+    m_Localized: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704320
+    m_Localized: Talk / Check
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704321
+    m_Localized: Switch errand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704322
+    m_Localized: Help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18053800043704323
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18056649318297600
+    m_Localized: "Town requests (!) open after you take this \u2605 errand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18056649330880512
+    m_Localized: Isn't your family looking for you? Go and see them first!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18056649330880513
+    m_Localized: "\u2605 comes first: town requests (!) open after you take the \u2605 errand from your family. Street troubles (spilled oranges and so on) can be helped any time."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507147505664
+    m_Localized: "Day {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894272
+    m_Localized: 'Classic continued: {0} ({1} done)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894273
+    m_Localized: 'New classic game: Day 1'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894274
+    m_Localized: New game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894275
+    m_Localized: '{0} errands done'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894276
+    m_Localized: Classic ({0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18058507155894277
+    m_Localized: Your classic progress ({0}) will be deleted. Start a new game?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18060021635182592
+    m_Localized: Continue (Classic {0})
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18060021643571200
+    m_Localized: "Classic: {0} \xB7 {1} errands done"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19528533151019008
+    m_Localized: '{giver}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19528533184573440
+    m_Localized: Closed now (outside opening hours).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006190358528
+    m_Localized: Summer festival tonight at {0}!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135744
+    m_Localized: the temple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135745
+    m_Localized: the Inari shrine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135746
+    m_Localized: the riverside park
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135747
+    m_Localized: the shotengai
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135748
+    m_Localized: the station plaza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135749
+    m_Localized: '[E] Buy {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135750
+    m_Localized: Takoyaki
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135751
+    m_Localized: Yakisoba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135752
+    m_Localized: Cotton candy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135753
+    m_Localized: Candy apple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135754
+    m_Localized: Octopus balls from a festival stall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135755
+    m_Localized: Fried noodles from a festival stall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135756
+    m_Localized: Fluffy and sweet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135757
+    m_Localized: A red apple in shiny candy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135758
+    m_Localized: There's a festival tonight. Can you take your sister? She wants a candy apple.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135759
+    m_Localized: Take your sister to the festival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135760
+    m_Localized: Your sister wants a candy apple. Buy one at a stall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135761
+    m_Localized: Yay! A candy apple!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135762
+    m_Localized: It's so pretty... thank you!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135763
+    m_Localized: That was fun! Let's go again next time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135764
+    m_Localized: Could you buy two yakisoba at the festival? That's dinner tonight.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135765
+    m_Localized: Buy yakisoba at the festival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135766
+    m_Localized: Two portions from a festival stall.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135767
+    m_Localized: Bring the yakisoba to {giver}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135768
+    m_Localized: Thank you! Festival food for dinner tonight.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135769
+    m_Localized: A little kid got lost in the festival crowd! Could you help find them?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135770
+    m_Localized: Find the lost child at the festival
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135771
+    m_Localized: Look around the stalls and the crowd.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135772
+    m_Localized: Child
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135773
+    m_Localized: Mama... where's mama?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135774
+    m_Localized: (You take the child's hand.)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135775
+    m_Localized: Take the child to their mother
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19537006207135776
+    m_Localized: Oh, thank goodness! Thank you so much!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234255413248
+    m_Localized: Naka-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996160
+    m_Localized: Minami-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996161
+    m_Localized: Kita-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996162
+    m_Localized: Route 180
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996163
+    m_Localized: the samurai street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996164
+    m_Localized: the west street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996165
+    m_Localized: Chuo-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996166
+    m_Localized: the east street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996167
+    m_Localized: Request done!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996168
+    m_Localized: Waaah... Mama!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996169
+    m_Localized: Mama... where are you?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615682101248
+    m_Localized: Mon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044288
+    m_Localized: Tue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044289
+    m_Localized: Wed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044290
+    m_Localized: Thu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044291
+    m_Localized: Fri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044292
+    m_Localized: Sat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044293
+    m_Localized: Sun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19554615724044294
+    m_Localized: The festival is called off because of the rain.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888784928768
+    m_Localized: My little boy... we got separated in the crowd!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888793317376
+    m_Localized: Please, could you help me find him?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888793317377
+    m_Localized: Follow the arrow, then listen for crying.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888793317378
+    m_Localized: You can hear crying somewhere near here...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888793317379
+    m_Localized: Yu-kun! Where are you?!
     m_Metadata:
       m_Items: []
   references:

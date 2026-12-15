@@ -15,7 +15,7 @@ public static class AmbientPeoplePlacer
     const string PrefabPath = "Assets/Prefab/NPC.prefab";
     const string UndoName = "Place ambient people";
 
-    [MenuItem("Otsukai/Town/Place Ambient People")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Ambient People")]
     static void Place()
     {
         AmbientPeopleData data = AssetDatabase.LoadAssetAtPath<AmbientPeopleData>(AssetPath);
@@ -66,6 +66,7 @@ public static class AmbientPeoplePlacer
             walker.points = (Vector2[])p.points.Clone();
             walker.speed = p.speed;
             walker.hours = p.hours != null ? (Vector2[])p.hours.Clone() : new Vector2[0];
+            walker.weekdaysOnly = p.weekdaysOnly;
             walker.wander = p.wander;
             walker.area = p.area;
 
@@ -73,6 +74,8 @@ public static class AmbientPeoplePlacer
             Transform visual = go.transform.Find("Visual");
             SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : go.GetComponentInChildren<SpriteRenderer>(true);
             if (sr != null) sr.color = p.tint;
+            // side-view animals look one way: turn them toward where they walk
+            if (p.sprite != null && (p.sprite.name.Contains("Cat") || p.sprite.name.Contains("Dog"))) go.AddComponent<FaceMovement>();
             placed++;
         }
 

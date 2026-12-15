@@ -22,6 +22,8 @@ public class ActiveErrand
     public string giverId;       // NPC that gave this errand (classic mode). Steps with Target Id "Giver" go there.
     public string giverName;     // that NPC's name, for "{giver}" in errand texts
     public int startedDay;       // WorldClock day it started (0 = no clock running)
+    public int clockStep = -1;   // step the step timer belongs to (wait / arrive steps)
+    public float stepTime;       // seconds spent on the current step
 
     public bool HasTimer => timeLimit > 0f;
     public bool IsOtsukai => data != null && data.kind == ErrandKind.Otsukai;
@@ -55,6 +57,14 @@ public class QuestManager : MonoBehaviour
 
     // Step Target Id meaning "the NPC who gave this errand" (classic mode)
     public const string GiverTarget = "Giver";
+
+    [Header("Pop-ups (Toast)")]
+    [Tooltip("When a step is done and another follows. {0} = the step just done, {1} = the next one. Empty = none.")]
+    [GameText] [SerializeField] string stepDoneFormat = "Done: {0}  Next: {1}";
+    [Tooltip("When the last step is done. Empty = none.")]
+    [GameText] [SerializeField] string errandCompleteText = "Errand complete!";
+    [Tooltip("Pop-up when a request (from a townsperson) is done; the line above is for otsukai.")]
+    [GameText] [SerializeField] string requestCompleteText = "Request done!";
 
     [Tooltip("Stop errand timers while the player is locked (dialogue box, loading screen).")]
     [SerializeField] bool pauseTimerWhileInteracting = true;
@@ -149,12 +159,68 @@ public class QuestManager : MonoBehaviour
             ErrandStep step = errand.CurrentStep;
             if (step == null || !step.IsShopping || !string.IsNullOrEmpty(step.targetId)) continue;
             if (!HasItemsFor(errand)) continue;   // the items stay in the bag for the next step
+            if (HasUnpaidFor(errand)) continue;   // pay at the register first
 
             Debug.Log("Errand '" + errand.data.errandId + "' shopping done: " + step.shortText);
-            errand.stepIndex++;
-            if (errand.stepIndex >= errand.data.steps.Length)
-                Complete(errand);
+            Advance(errand, step);
         }
+
+        // Wait steps finish after their time (a phone call), arrive steps when the player gets there
+        for (int i = active.Count - 1; i >= 0; i--)
+        {
+            ActiveErrand errand = active[i];
+            ErrandStep step = errand.CurrentStep;
+            if (step == null) continue;
+            if (errand.clockStep != errand.stepIndex) { errand.clockStep = errand.stepIndex; errand.stepTime = 0f; }
+            errand.stepTime += Time.deltaTime;
+
+            bool done = step.waitSeconds > 0f && errand.stepTime >= step.waitSeconds;
+            if (!done && step.arriveDistance > 0f && HasItemsFor(errand)) done = Arrived(errand, step.arriveDistance);
+            if (!done) continue;
+
+            Debug.Log("Errand '" + errand.data.errandId + "' step done by itself: " + step.shortText);
+            Advance(errand, step);
+        }
+    }
+
+    static bool Arrived(ActiveErrand errand, float distance)
+    {
+        GameObject player = PlayerMovement.FindPlayer();
+        NavTarget at = NavTarget.Find(errand.CurrentNavId);
+        return player != null && at != null &&
+               ((Vector2)(player.transform.position - at.transform.position)).sqrMagnitude <= distance * distance;
+    }
+
+    // Next step (or the end), with the step's Done Lines and the "Done / Next" pop-up
+    void Advance(ActiveErrand errand, ErrandStep done)
+    {
+        errand.stepIndex++;
+        ShowDone(errand, done);
+        if (errand.stepIndex >= errand.data.steps.Length)
+            Complete(errand);
+        else
+            AnnounceStep(errand, done);
+    }
+
+    void ShowDone(ActiveErrand errand, ErrandStep step)
+    {
+        if (step.doneLines == null || step.doneLines.Length == 0) return;
+        string[] lines = new string[step.doneLines.Length];
+        for (int i = 0; i < lines.Length; i++) lines[i] = errand.Fill(Loc.T(step.doneLines[i]));
+        string speaker = string.IsNullOrEmpty(step.doneSpeaker) ? "" : errand.Fill(Loc.T(step.doneSpeaker));
+
+        if (step.waitSeconds > 0f && speaker != "")   // a step that ends by itself = somebody calls
+        {
+            PhoneCall.Show(speaker, lines);
+            return;
+        }
+        if (!DialogBox.IsOpen)
+        {
+            DialogBox.OpenOwn(speaker, lines);
+            return;
+        }
+        GameObject player = PlayerMovement.FindPlayer();   // a box is already open: say it in a bubble instead
+        if (player != null) SpeechBubble.Show(player.transform, lines, 2.5f);
     }
 
     // ---------- Items ----------
@@ -376,11 +442,8 @@ public class QuestManager : MonoBehaviour
             if (!string.IsNullOrEmpty(step.rewardItem) && inventory != null)
                 inventory.AddItem(step.rewardItem, step.rewardAmount);
 
-            errand.stepIndex++;
             Debug.Log("Errand '" + errand.data.errandId + "' step done: " + step.shortText);
-
-            if (errand.stepIndex >= errand.data.steps.Length)
-                Complete(errand);
+            Advance(errand, step);
 
             return true;   // one step per interaction
         }
@@ -414,6 +477,17 @@ public class QuestManager : MonoBehaviour
     }
 
     // True if the player carries what the current step of this errand needs
+    /// <summary>True when everything this errand's step needs is in the bag but some of it is not paid yet.</summary>
+    public bool WaitsForPayment(ActiveErrand errand) => errand != null && HasItemsFor(errand) && HasUnpaidFor(errand);
+
+    bool HasUnpaidFor(ActiveErrand errand)
+    {
+        if (inventory == null) return false;
+        foreach (var pair in Claims(errand))
+            if (inventory.UnpaidCount(pair.Key) > 0) return true;
+        return false;
+    }
+
     public bool HasItemsFor(ActiveErrand errand)
     {
         if (errand == null || errand.CurrentStep == null) return true;
@@ -433,10 +507,17 @@ public class QuestManager : MonoBehaviour
     {
         if (data == null) return false;
         if (IncidentManager.Blocks(data)) return false;   // e.g. its shop is closed
+        if (data.festivalOnly && !Festival.IsOn) return false;
+        if (data.weekdaysOnly && !WorldClock.IsWorkday) return false;
 
         WorldClock clock = WorldClock.Instance;
         if (clock == null || !WorldClock.IsActive) return true;
         if (!data.FitsHour(clock.Clock)) return false;
+
+        // Every place it needs must open before this phase ends (a night errand gets one hour)
+        float left = clock.MinutesUntilNextPhase;
+        float from = clock.Clock / 60f;
+        if (!Door.PlacesOpen(data, from, from + (left > 0f ? left : 60f) / 60f)) return false;
 
         return data.cooldownDays <= 0 ||
                !lastStartedDay.TryGetValue(data.errandId, out int last) ||
@@ -450,8 +531,18 @@ public class QuestManager : MonoBehaviour
 
         foreach (ActiveErrand errand in active)
         {
-            if (errand.CompanionId == followerId) return true;
+            if (errand.CompanionId == followerId && !(errand.CurrentStep != null && errand.CurrentStep.companionStays))
+                return true;
         }
+        return false;
+    }
+
+    /// <summary>True while a running errand has this companion, walking along or waiting for the player.</summary>
+    public bool HasCompanion(string followerId)
+    {
+        if (string.IsNullOrEmpty(followerId)) return false;
+        foreach (ActiveErrand errand in active)
+            if (errand.CompanionId == followerId) return true;
         return false;
     }
 
@@ -488,9 +579,19 @@ public class QuestManager : MonoBehaviour
         active.Remove(errand);
         completed.Add(errand.data.errandId);
         SetFlags(errand.data.flagsOnComplete);
+        if (errand.data.companionAwayUntilHour > 0f) AmbientPerson.SendAway(errand.CompanionId, errand.data.companionAwayUntilHour);
 
         Debug.Log("ERRAND COMPLETE: " + errand.data.errandId);
+        string doneText = errand.data.kind == ErrandKind.Request ? requestCompleteText : errandCompleteText;
+        if (!string.IsNullOrEmpty(doneText)) Toast.Show(Loc.T(doneText));
         ErrandCompleted?.Invoke(errand);
+    }
+
+    // "Done: Buy eggs  Next: Bring the eggs to Mom"
+    void AnnounceStep(ActiveErrand errand, ErrandStep done)
+    {
+        if (string.IsNullOrEmpty(stepDoneFormat) || errand.CurrentStep == null) return;
+        Toast.Show(Loc.F(stepDoneFormat, errand.Fill(Loc.T(done.shortText)), errand.Fill(Loc.T(errand.CurrentStep.shortText))));
     }
 
     void Fail(ActiveErrand errand)
@@ -633,7 +734,7 @@ public class QuestManager : MonoBehaviour
 
         // Steps that go back to "Giver" need someone: a family member for an otsukai, a townsperson for a request
         List<string> givers = NpcRegistry.FreeGiversShuffled(data.kind == ErrandKind.Otsukai ? NpcRole.Family : NpcRole.Townsperson);
-        string giver = givers.Count > 0 ? givers[0] : null;
+        string giver = givers.Find(data.CanBeGivenBy) ?? (givers.Count > 0 ? givers[0] : null);   // follow Allowed Givers
         StartErrand(data, -1f, null, true, giver, giver != null ? NpcRegistry.NameOf(giver) : null);
         restrictToAvailable = wasRestricted;
     }

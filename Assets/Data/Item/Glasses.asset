@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Glasses
   displayName: Glasses
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: a607f66fc007b2d47b0e6ef5ce642228, type: 3}
   description: 

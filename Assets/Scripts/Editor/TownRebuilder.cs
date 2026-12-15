@@ -6,23 +6,30 @@ using UnityEngine;
 public static class TownRebuilder
 {
     // Menu tools without a dialog, in order. Paint Ground and Build Interiors are called directly (no dialog).
-    static readonly string[] Before = { "Otsukai/Town/Import Layout CSV" };
+    static readonly string[] Before = { "Otsukai/Town/Rebuild Steps/Import Layout CSV" };
     static readonly string[] After =
     {
-        "Otsukai/Town/Fit Map Bounds",
-        "Otsukai/Town/Place Building Sprites",
-        "Otsukai/Town/Place Road Works",
-        "Otsukai/Town/Place Loose Dog",
-        "Otsukai/Town/Place Dropped Money",
+        "Otsukai/Town/Rebuild Steps/Fit Map Bounds",
+        "Otsukai/Town/Rebuild Steps/Place Building Sprites",
+        "Otsukai/Town/Rebuild Steps/Place Road Works",
+        "Otsukai/Town/Rebuild Steps/Place Loose Dog",
+        "Otsukai/Town/Rebuild Steps/Place Dropped Money",
+        "Otsukai/Town/Rebuild Steps/Place Pipe Carrier",
+        "Otsukai/Town/Rebuild Steps/Place Orange Spill",
+        "Otsukai/Town/Rebuild Steps/Place Street Obstacles",
     };
     static readonly string[] Last =
     {
-        "Otsukai/Town/Place Townspeople",
-        "Otsukai/Town/Place Railway",
-        "Otsukai/Town/Place Trees",
-        "Otsukai/Town/Place Wander Network",
-        "Otsukai/Town/Place Ambient People",
-        "Otsukai/Tools/Apply Temp Sprites",
+        "Otsukai/Town/Rebuild Steps/Place Townspeople",
+        "Otsukai/Town/Rebuild Steps/Place Supa Sale",
+        "Otsukai/Town/Rebuild Steps/Place Railway",
+        "Otsukai/Town/Rebuild Steps/Place Trees",
+        "Otsukai/Town/Rebuild Steps/Place Wander Network",
+        "Otsukai/Town/Rebuild Steps/Place Ambient People",
+        "Otsukai/Town/Rebuild Steps/Place Night Decor",
+        "Otsukai/Town/Rebuild Steps/Place Festival",
+        "Otsukai/Town/Rebuild Steps/Apply Temp Sprites",
+        "Otsukai/Town/Rebuild Steps/Apply Item Icons",
     };
 
     [MenuItem("Otsukai/Town/Rebuild Town")]
@@ -30,7 +37,7 @@ public static class TownRebuilder
     {
         if (!EditorUtility.DisplayDialog("Rebuild town",
                 "Runs Import Layout CSV, Paint Ground And Roads, Fit Map Bounds, Place Building Sprites, Place Road Works, " +
-                "Place Loose Dog, Place Dropped Money, Build Interiors, Place Townspeople, Place Railway, Place Trees, Place Wander Network, Place Ambient People and Apply Temp Sprites, then Check Town. " +
+                "Place Loose Dog, Place Dropped Money, Place Pipe Carrier, Place Orange Spill, Place Street Obstacles, Build Interiors, Place Townspeople, Place Supa Sale, Place Railway, Place Trees, Place Wander Network, Place Ambient People, Place Night Decor, Place Festival, Apply Temp Sprites and Apply Item Icons, then Check Town. " +
                 "Ctrl+Z undoes all of it.", "Rebuild", "Cancel"))
             return;
 

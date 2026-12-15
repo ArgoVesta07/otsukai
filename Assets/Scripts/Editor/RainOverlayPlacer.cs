@@ -16,7 +16,7 @@ public static class RainOverlayPlacer
     static readonly Color Tint = new Color(0.45f, 0.55f, 0.7f, 0.22f);
     const string UndoName = "Place rain overlay";
 
-    [MenuItem("Otsukai/Town/Place Rain Overlay")]
+    [MenuItem("Otsukai/Town/Setup Once/Place Rain Overlay")]
     static void Place()
     {
         Canvas canvas = null;
@@ -45,6 +45,7 @@ public static class RainOverlayPlacer
             img.color = Tint;
             img.raycastTarget = false;
         }
+        if (overlay.GetComponent<OutdoorsOnly>() == null) Undo.AddComponent<OutdoorsOnly>(overlay);   // no rain inside rooms
         Undo.RecordObject(overlay, UndoName);
         overlay.SetActive(false);
 

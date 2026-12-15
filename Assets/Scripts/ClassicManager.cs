@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Collections;
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 // Classic mode: a relaxed mode with no score and no time pressure.
 // Uses the shared WorldClock (Morning -> ... -> Night, sleep in a Bed for the next day).
@@ -46,10 +48,21 @@ public class ClassicManager : MonoBehaviour
     [SerializeField] IncidentData weather;
     [SerializeField, Range(0f, 1f)] float weatherChancePerPhase = 0.25f;
 
+    [Header("Light obstacles (no penalty in classic)")]
+    [Tooltip("One of these may start at each day phase change (not at night) and runs until the next one.")]
+    [SerializeField] IncidentData[] lightObstacles;
+    [SerializeField, Range(0f, 1f)] float obstacleChancePerPhase = 0.5f;
+    string obstacleId;
+
     [Header("Text")]
     [Tooltip("Banner when classic mode starts. {0} = day phase.")]
     [GameText] [SerializeField] string startTitle = "Classic";
     [GameText] [SerializeField] string nextDayTitle = "Next day";
+    [Tooltip("{0} = day, {1} = time of day")]
+    [GameText] [SerializeField] string dayPhaseFormat = "Day {0} · {1}";
+    [Tooltip("Pop-up when classic goes on from the save. {0} = \"Day 3 · Afternoon\", {1} = errands done")]
+    [GameText] [SerializeField] string continuedFormat = "Classic continued: {0} ({1} done)";
+    [GameText] [SerializeField] string newGameText = "New classic game: Day 1";
     [Tooltip("Pop-up when night starts with errands still running. {0} = how many.")]
     [GameText] [SerializeField] string errandsExpiredFormat = "{0} errand(s) expired";
     [Tooltip("Pop-up when an errand is accepted. {0} = what to do first.")]
@@ -120,6 +133,35 @@ public class ClassicManager : MonoBehaviour
         Unhook();
     }
 
+    /// <summary>Set by the main menu's Continue: classic starts from the save once the town has loaded.</summary>
+    public static bool ContinueOnLoad;
+
+    void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
+    void OnDisable() => SceneManager.sceneLoaded -= OnSceneLoaded;
+
+    void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (ContinueOnLoad && Instance == this) StartCoroutine(ContinueNextFrame());
+    }
+
+    IEnumerator ContinueNextFrame()
+    {
+        yield return null;   // after the town's Start (clock, HUD)
+        if (!ContinueOnLoad) yield break;
+        ContinueOnLoad = false;
+        StartClassic();
+    }
+
+    /// <summary>The classic save without a clock (main menu): false when there is none.</summary>
+    public static bool PeekSave(out int day, out int phaseIndex, out int completed)
+    {
+        ClassicSave save = Load();
+        day = save != null ? save.day : 0;
+        phaseIndex = save != null ? save.phaseIndex : 0;
+        completed = save != null ? save.completed : 0;
+        return save != null;
+    }
+
     // ---------- Start / stop ----------
 
     public void StartClassic()
@@ -164,6 +206,18 @@ public class ClassicManager : MonoBehaviour
         Clock.Begin(ClockMode.Classic, day, start, dayStartHour, gameMinutesPerSecond,
                     Loc.F(startTitle, phaseName), phaseName,
                     () => Loc.T(nextDayTitle), null);
+        Toast.Show(save != null ? Loc.F(continuedFormat, Loc.F(dayPhaseFormat, day, phaseName), Completed) : Loc.T(newGameText));
+    }
+
+    /// <summary>"Day 3 · Afternoon" of the classic save and its errands done, or null without a save.</summary>
+    public string SaveLabel(out int completed)
+    {
+        completed = 0;
+        ClassicSave save = Load();
+        if (save == null) return null;
+        completed = save.completed;
+        TimeOfDayData.Phase phase = Clock != null && Clock.TimeOfDay != null ? Clock.TimeOfDay.Get(save.phaseIndex) : null;
+        return Loc.F(dayPhaseFormat, save.day, phase != null ? Loc.T(phase.name) : "");
     }
 
     // Leaves classic mode (e.g. back to free mode)
@@ -173,6 +227,7 @@ public class ClassicManager : MonoBehaviour
         offers.Clear();
         ClearOtsukaiOffer();
         if (weather != null) IncidentManager.End(weather.incidentId, false);
+        EndObstacle();
         Unhook();
     }
 
@@ -216,6 +271,26 @@ public class ClassicManager : MonoBehaviour
         RefreshOffers();
         if (otsukaiPhases.Contains(Clock.PhaseIndex)) GiveOtsukai();
         RollWeather();
+        RollObstacle();
+    }
+
+    void RollObstacle()
+    {
+        EndObstacle();
+        if (lightObstacles == null || lightObstacles.Length == 0) return;
+        if (UnityEngine.Random.value >= obstacleChancePerPhase) return;
+        List<IncidentData> fit = new List<IncidentData>();   // only those whose hours fit (festival at night)
+        foreach (IncidentData inc in lightObstacles) if (inc != null && inc.CanStartNow()) fit.Add(inc);
+        if (fit.Count == 0) return;
+        IncidentData pick = fit[UnityEngine.Random.Range(0, fit.Count)];
+        obstacleId = pick.incidentId;
+        IncidentManager.Begin(pick);
+    }
+
+    void EndObstacle()
+    {
+        if (obstacleId != null) IncidentManager.End(obstacleId, false);
+        obstacleId = null;
     }
 
     // New weather for the phase (never starts at night). Only a toast and the overlay; no gameplay effect here.
@@ -233,6 +308,7 @@ public class ClassicManager : MonoBehaviour
     {
         if (!active) return;
         if (weather != null) IncidentManager.End(weather.incidentId, false);
+        EndObstacle();
         ExpireErrands();   // night errands that weren't finished before sleeping
         offers.Clear();
         ClearOtsukaiOffer();
@@ -373,26 +449,7 @@ public class ClassicManager : MonoBehaviour
     /// <summary>Returns the nearest available request giver's navigation id, or null when no offers remain.</summary>
     public string NearestOfferNavId(Vector3 from)
     {
-        string best = null;
-        float bestDistance = float.MaxValue;
-
-        foreach (string id in offers.Keys)
-        {
-            NavTarget target = NavTarget.Find(id);
-            if (target == null) continue;
-
-            float distance = (target.transform.position - from).sqrMagnitude;
-            if (distance < bestDistance)
-            {
-                bestDistance = distance;
-                best = id;
-            }
-        }
-
-        if (best != null) return best;
-
-        foreach (string id in offers.Keys) return id;
-        return null;
+        return NavTarget.NearestOf(offers.Keys, from);
     }
 
     // The player talked to an NPC with an offer: start the errand, with that NPC as the giver
@@ -499,7 +556,7 @@ public class ClassicManager : MonoBehaviour
 
         try
         {
-            File.WriteAllText(SavePath, JsonUtility.ToJson(save, true));
+            SaveSystem.WriteSafely(SavePath, JsonUtility.ToJson(save, true));
         }
         catch (Exception e)
         {

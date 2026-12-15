@@ -11,7 +11,7 @@ public static class IncidentPoolTool
 {
     const string WeatherId = "Rain";
 
-    [MenuItem("Otsukai/Town/Fill Incident Pool")]
+    [MenuItem("Otsukai/Town/Setup Once/Fill Incident Pool")]
     public static void Fill()
     {
         List<IncidentData> all = new List<IncidentData>();
@@ -57,6 +57,19 @@ public static class IncidentPoolTool
                 EditorSceneManager.MarkSceneDirty(classic.gameObject.scene);
                 Debug.Log("Incident pool: ClassicManager > Weather = " + WeatherId + ".", classic);
             }
+        }
+
+        // Classic light obstacles: every incident with Light In Classic ticked
+        if (classic != null)
+        {
+            List<IncidentData> light = all.FindAll(d => d.lightInClassic);
+            SerializedObject so = new SerializedObject(classic);
+            SerializedProperty list = so.FindProperty("lightObstacles");
+            list.arraySize = light.Count;
+            for (int i = 0; i < light.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = light[i];
+            so.ApplyModifiedProperties();
+            EditorSceneManager.MarkSceneDirty(classic.gameObject.scene);
+            Debug.Log("Incident pool: " + light.Count + " light obstacles on the ClassicManager.", classic);
         }
     }
 }

@@ -29,6 +29,10 @@ public class ErrandData : ScriptableObject
              "or a Follower id such as \"Sibling\" or \"Pet\". Empty = nobody.")]
     public string companionId;
 
+    [Tooltip("When the errand is done, the companion stays at the last place (out of sight, e.g. in school) until " +
+             "this clock hour, then is back at home. 0 = walks off as usual.")]
+    public float companionAwayUntilHour = 0f;
+
     [Header("Flags")]
     [Tooltip("Flags set to 1 when the errand is completed.")]
     public string[] flagsOnComplete;
@@ -53,6 +57,12 @@ public class ErrandData : ScriptableObject
     [Header("Night")]
     [Tooltip("Classic / challenge: can NPCs give this errand at night? (Errands running when night starts fail.)")]
     public bool allowAtNight = false;
+
+    [Tooltip("Ticked = only offered while a summer festival runs (its stalls and the \"Festival\" NavTarget exist only then).")]
+    public bool festivalOnly = false;
+
+    [Tooltip("Ticked = only on weekdays (taking your sister to school).")]
+    public bool weekdaysOnly = false;
 
     [Header("Classic mode (NPC errands)")]
     [Tooltip("Can this errand be given in classic mode (otsukai by family, request by town people)? Tip: a step with " +
@@ -138,6 +148,10 @@ public class ErrandStep
     [Tooltip("No HUD arrow for this step: the player has to search (give a hint in Detail Text).")]
     public bool hideArrow;
 
+    [Tooltip("Search area: within this many tiles of the arrow's target the arrow hides and Near Hint shows. 0 = off.")]
+    public float nearRadius;
+    [GameText] public string nearHint;
+
     [Header("Items")]
     [Tooltip("Item the player must carry to complete this step. Empty = none.")]
     public string requiredItem;
@@ -147,6 +161,23 @@ public class ErrandStep
     [Tooltip("Item given to the player when this step is completed. Empty = none.")]
     public string rewardItem;
     public int rewardAmount = 1;
+
+    [Header("What happens")]
+    [Tooltip("Who says the Done Lines (dialog box name), e.g. \"Receptionist\" or \"{giver} (phone)\". Empty = nobody.")]
+    [GameText] public string doneSpeaker;
+    [Tooltip("Said when this step is done, so the player sees what happened there. {giver} works.")]
+    [GameText] [TextArea(1, 3)] public string[] doneLines;
+
+    [Tooltip("The companion stays where it is during this step (e.g. Dad at the hospital while you get his medicine).")]
+    public bool companionStays;
+
+    [Tooltip("> 0: the step finishes by itself after this many seconds (leave Target Id empty, tick Hide Arrow); " +
+             "the Done Lines then work as a phone call.")]
+    public float waitSeconds;
+
+    [Tooltip("> 0: the step finishes when the player gets this close (tiles) to the step's arrow target, no E " +
+             "needed (e.g. walking Dad home).")]
+    public float arriveDistance;
 
     [Header("Shopping list")]
     [Tooltip("Items to collect for this step, in any order (from ShopItem shelves). With an empty Target Id the step " +

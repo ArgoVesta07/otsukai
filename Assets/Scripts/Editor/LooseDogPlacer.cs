@@ -23,7 +23,7 @@ public static class LooseDogPlacer
     const float TouchRadius = 0.4f;
     const string UndoName = "Place loose dog";
 
-    [MenuItem("Otsukai/Town/Place Loose Dog")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Loose Dog")]
     static void Place()
     {
         if (!File.Exists(CsvPath))
@@ -45,6 +45,7 @@ public static class LooseDogPlacer
         col.isTrigger = true;
         col.radius = TouchRadius;
         if (dog == null) dog = Undo.AddComponent<LooseDog>(dogGo);
+        if (dogGo.GetComponent<FaceMovement>() == null) Undo.AddComponent<FaceMovement>(dogGo);   // sprite looks left
 
         Transform visual = dogGo.transform.Find("Visual");
         if (visual == null)

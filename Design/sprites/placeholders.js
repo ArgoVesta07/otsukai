@@ -1,5 +1,5 @@
 // Temporary placeholder sprites for Otsukai (16 px per tile, 3/4 top-down view, light from the top left).
-// Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree, sakura and forest tree (2x3), picnic sheet (2x2), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
+// Road worker (1x2). Player + family (Dad, Mom, GrandMother, Sibling, Pet), tree, sakura and forest tree (2x3), picnic sheet (2x2), outdoor bench (2x1), loose dog (1x1), road barrier (1x1), umbrella stand (1x1.5), six townspeople incl. Neighbor (1x2).
 // Run: node Design/sprites/placeholders.js          -> preview_placeholders.png (review sheet)
 //      node Design/sprites/placeholders.js export   -> PNGs in Assets/Art/TempSprites/
 const fs = require("fs");
@@ -333,11 +333,162 @@ const PEOPLE = {
   }),
 };
 
+// Road worker (road works incident): yellow helmet, orange safety vest with a reflective stripe, navy work clothes,
+// red light baton in the right hand. 1 x 2 tiles
+const roadWorker = () => person({
+  hair: ramp(3, 20, 0.2, [0.1, 0.22]),
+  top: ramp(3, 220, 0.35, [0.2, 0.36]), bottom: ramp(3, 220, 0.35, [0.18, 0.32]),
+  extras: b => { const helm = ramp(3, 50, 0.85, [0.45, 0.7]); b.rect(3, 1, 13, 5, helm[1]); b.rect(3, 1, 8, 2, helm[2]); b.rect(2, 4, 14, 5, helm[0]);
+                 const vest = ramp(3, 25, 0.9, [0.45, 0.65]); b.rect(4, 13, 12, 21, vest[1]); b.rect(4, 13, 6, 21, vest[2]);
+                 b.rect(4, 17, 12, 18, [235, 235, 220]);                                        // reflective stripe
+                 b.rect(13, 16, 15, 23, [230, 60, 50]); b.rect(13, 16, 15, 17, [255, 170, 150]); },   // light baton
+});
+
+// Baseball team kid out running (BaseballTeam obstacle): white uniform with a navy belt, navy cap with a brim,
+// brown glove on the left hand. 1 x 2 tiles
+const baseballKid = () => kid({
+  hair: ramp(3, 20, 0.2, [0.1, 0.22]),
+  top: ramp(3, 220, 0.05, [0.78, 0.95]), bottom: ramp(3, 220, 0.05, [0.75, 0.92]),
+  extras: b => { const cap = ramp(3, 225, 0.5, [0.18, 0.35]); b.rect(3, 6, 13, 10, cap[1]); b.rect(3, 6, 8, 7, cap[2]); b.rect(2, 9, 10, 11, cap[0]);
+                 b.rect(4, 22, 12, 23, ramp(3, 225, 0.5, [0.18, 0.35])[1]);                       // belt
+                 b.rect(1, 21, 4, 25, [150, 95, 55]); b.rect(1, 21, 4, 22, [185, 130, 80]); },      // glove
+});
+
+// Tour guide leading the TourGroup obstacle: navy blazer, white cap, small red flag on a pole in the right hand.
+// 1 x 2 tiles
+const tourGuide = () => person({
+  hair: ramp(3, 25, 0.3, [0.12, 0.26]), hairStyle: "bun",
+  top: ramp(3, 225, 0.45, [0.2, 0.36]), bottom: ramp(3, 225, 0.3, [0.25, 0.4]),
+  extras: b => { b.rect(3, 1, 13, 4, [240, 240, 235]); b.rect(3, 1, 8, 2, [255, 255, 250]); b.rect(2, 3, 11, 5, [220, 220, 215]);   // cap
+                 b.rect(14, 0, 15, 22, [120, 90, 60]);                                                   // pole
+                 b.rect(9, 0, 14, 5, [220, 50, 50]); b.rect(9, 0, 14, 1, [250, 120, 110]); b.rect(11, 2, 12, 3, [250, 250, 245]); },   // flag
+});
+
+// Long pipe carried by two road workers (PipeCarrier incident): grey steel pipe, lit on top, dark end openings. 3 x 1 tiles
+function pipe() {
+  const b = new P.Buf(3 * T, T), steel = ramp(3, 210, 0.08, [0.35, 0.72]);
+  b.rect(1, 6, 3 * T - 1, 11, steel[1]); b.rect(1, 6, 3 * T - 1, 7, steel[2]); b.rect(1, 10, 3 * T - 1, 11, steel[0]);
+  b.rect(0, 6, 2, 11, [40, 40, 45]); b.rect(3 * T - 2, 6, 3 * T, 11, [40, 40, 45]);   // openings
+  b.wall = 0;
+  return finish(b);
+}
+
+// One rolling orange (OrangeSpill incident): small round mandarin with a leaf, centred in the tile. 1 x 1 tile
+function orange() {
+  const b = new P.Buf(T, T), o = ramp(3, 30, 0.85, [0.42, 0.7]);
+  b.blob(8, 9, 4, o[0]); b.blob(7.5, 8.5, 3.2, o[1]); b.blob(6.5, 7.5, 1.4, o[2]);
+  b.rect(8, 4, 10, 5, [70, 140, 60]);
+  b.wall = 0;
+  return finish(b);
+}
+
+// Street obstacles (2026-12-10). Side view, facing right where it moves.
+// Mamachari with a rider: basket in front, rider in a grey jacket. 2 x 2 tiles
+function bicycle() {
+  const b = new P.Buf(2 * T, 2 * T), frame = [190, 60, 70], tyre = [40, 40, 45], metal = [170, 170, 175];
+  for (const cx of [7, 25]) { b.blob(cx, 26, 5, tyre); b.blob(cx, 26, 3.4, [0, 0, 0, 0]); b.pset(cx, 26, metal); }
+  b.rect(7, 25, 25, 26, frame); b.rect(13, 18, 15, 26, frame); b.rect(13, 18, 24, 19, frame);   // frame
+  b.rect(23, 15, 25, 25, metal); b.rect(22, 14, 28, 15, metal);                               // fork + bar
+  b.rect(25, 16, 31, 20, [150, 110, 60]);                                                      // basket
+  const jacket = ramp(3, 220, 0.1, [0.35, 0.6]);
+  b.rect(11, 6, 19, 16, jacket[1]); b.rect(11, 6, 13, 16, jacket[2]); b.rect(19, 9, 24, 11, jacket[1]);   // body, arm
+  b.rect(12, 16, 16, 22, [50, 55, 80]); b.rect(14, 20, 18, 24, [50, 55, 80]);                  // legs on the pedal
+  b.rect(12, 0, 19, 6, SKIN[1]); b.rect(11, 0, 19, 2, [40, 30, 30]); b.pset(17, 3, [30, 25, 30]);   // head
+  b.wall = 0;
+  return finish(b);
+}
+
+// Small delivery / garbage truck seen from above, cab at the top. 2 x 4 tiles
+function truck() {
+  const b = new P.Buf(2 * T, 4 * T), body = ramp(3, 200, 0.15, [0.6, 0.88]), cab = ramp(3, 140, 0.45, [0.35, 0.55]);
+  b.rect(2, 16, 30, 62, body[1]); b.rect(2, 16, 6, 62, body[2]); b.rect(26, 16, 30, 62, body[0]);   // cargo box
+  b.rect(4, 22, 28, 23, body[0]); b.rect(4, 40, 28, 41, body[0]);
+  b.rect(4, 2, 28, 16, cab[1]); b.rect(4, 2, 8, 16, cab[2]); b.rect(7, 4, 25, 9, [150, 200, 230]);  // cab + windscreen
+  b.rect(10, 56, 22, 58, [240, 170, 40]);                                                     // reversing light
+  b.wall = 0;
+  return finish(b);
+}
+
+// Mikoshi (portable shrine): gold roof, red body, carrying poles. 2 x 2 tiles
+function mikoshi() {
+  const b = new P.Buf(2 * T, 2 * T), gold = ramp(3, 45, 0.75, [0.45, 0.75]), red = ramp(3, 0, 0.6, [0.3, 0.5]);
+  b.rect(0, 20, 32, 22, [130, 90, 50]);                                         // poles
+  b.rect(9, 10, 23, 20, red[1]); b.rect(9, 10, 12, 20, red[2]); b.rect(20, 10, 23, 20, red[0]);
+  b.rect(5, 6, 27, 10, gold[1]); b.rect(5, 6, 16, 7, gold[2]); b.rect(8, 3, 24, 6, gold[1]);   // roof
+  b.rect(14, 0, 18, 3, gold[2]);                                                 // phoenix
+  b.rect(10, 22, 22, 26, gold[0]);                                               // base
+  b.wall = 0;
+  return finish(b);
+}
+
+// Puddle from uchimizu (water splashed on the street). 2 x 2 tiles
+function puddle() {
+  const b = new P.Buf(2 * T, 2 * T), w = ramp(3, 205, 0.45, [0.45, 0.78]);
+  b.blob(16, 17, 11, w[0]); b.blob(12, 14, 6, w[1]); b.blob(22, 20, 5, w[1]); b.blob(10, 12, 2, w[2]); b.blob(21, 18, 1.5, w[2]);
+  b.wall = 0;
+  return b;   // no outline: it lies flat on the ground
+}
+
+// Crow, side view, wings spread, facing right. 1 x 1 tile
+function crow() {
+  const b = new P.Buf(T, T), k = ramp(3, 240, 0.15, [0.08, 0.28]);
+  b.rect(4, 7, 12, 11, k[1]); b.rect(0, 4, 7, 8, k[0]); b.rect(9, 3, 14, 7, k[0]);   // body, wings
+  b.rect(11, 6, 15, 9, k[1]); b.pset(13, 7, [230, 230, 230]); b.rect(15, 8, 16, 9, [60, 60, 60]);   // head, eye, beak
+  b.rect(2, 10, 5, 12, k[1]);                                                     // tail
+  b.wall = 0;
+  return finish(b, k[2], k[0]);
+}
+
+// Night (2026-12-15). Rolling shutter over a closed shop door: grey slats, a dark bottom rail. 2 x 1.5 tiles
+function shutter() {
+  const b = new P.Buf(2 * T, 24), s = ramp(3, 210, 0.05, [0.45, 0.72]);
+  b.rect(0, 0, 2 * T, 24, s[1]);
+  for (let y = 1; y < 22; y += 3) b.rect(0, y, 2 * T, y + 1, s[0]);   // slats
+  b.rect(0, 0, 2 * T, 2, s[2]); b.rect(0, 22, 2 * T, 24, [60, 60, 65]); // box at the top, bottom rail
+  b.wall = 24;
+  return finish(b, s[1], s[0]);
+}
+
+// Festival paper lantern (chochin): red, black top and bottom caps, a white band. 1 x 1 tile
+function chochin() {
+  const b = new P.Buf(T, T), r = ramp(3, 2, 0.75, [0.38, 0.66]);
+  b.rect(7, 0, 9, 2, [40, 40, 40]);                                   // hanger
+  b.blob(8, 8.5, 5.5, r[1]); b.blob(6.5, 7, 2.2, r[2]);
+  b.rect(4, 7, 12, 9, [245, 235, 215]);                               // band
+  b.rect(5, 2, 11, 4, [30, 30, 30]); b.rect(5, 13, 11, 15, [30, 30, 30]); // caps
+  b.wall = 0;
+  return finish(b, r[1], r[0]);
+}
+
+// Festival entrance pole (one each side of the street at both ends): red pole, a stack of lanterns. 1 x 3 tiles
+function festivalPole() {
+  const b = new P.Buf(T, 3 * T), red = ramp(3, 2, 0.7, [0.3, 0.55]), lamp = chochin();
+  b.rect(7, 4, 9, 3 * T, red[1]); b.rect(7, 4, 8, 3 * T, red[2]);       // pole
+  b.rect(3, 2, 13, 4, red[0]);                                          // cap
+  const put = (y) => { for (let j = 0; j < lamp.h; j++) for (let i = 0; i < lamp.w; i++) { const c = lamp.px[j * lamp.w + i]; if (c >>> 24) b.pset(i, y + j, c); } };
+  put(5); put(15); put(25);
+  b.rect(5, 3 * T - 3, 11, 3 * T, [70, 50, 40]);                        // foot
+  b.wall = 0;
+  return finish(b, red[1], red[0]);
+}
+
+// Festival stall (yatai): striped red and white awning on two posts, wooden counter. 2 x 2 tiles
+function yatai() {
+  const b = new P.Buf(2 * T, 2 * T), wood = ramp(3, 28, 0.45, [0.3, 0.6]), red = [205, 50, 50], white = [240, 236, 230];
+  for (let x = 0; x < 2 * T; x++) for (let y = 2; y < 10; y++) b.pset(x, y, (x >> 2) % 2 ? red : white);   // awning
+  b.rect(0, 10, 2 * T, 11, [150, 35, 35]);
+  b.rect(2, 11, 4, 22, wood[0]); b.rect(28, 11, 30, 22, wood[0]);      // posts
+  b.rect(0, 20, 2 * T, 32, wood[1]); b.rect(0, 20, 2 * T, 22, wood[2]); // counter
+  b.rect(8, 16, 12, 20, [250, 200, 80]); b.rect(18, 16, 22, 20, [240, 120, 90]); // goods on the counter
+  b.wall = 32;
+  return finish(b, wood[1], wood[0]);
+}
+
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
-  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney,
-  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange, Bicycle: bicycle, BaseballKid: baseballKid, TourGuide: tourGuide, Truck: truck, Mikoshi: mikoshi, Puddle: puddle, Crow: crow,
+  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, Shutter: shutter, Chochin: chochin, Yatai: yatai, FestivalPole: festivalPole, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
@@ -353,6 +504,10 @@ if (require.main === module && process.argv[2] === "export") {
   P.save(P.sheet([{ buf: droppedMoney(), label: "DroppedMoney", scale: 8 }, { buf: scene, label: "mock: on the road, player for scale", scale: 4 }], { cols: 2, gap: 10 }),
          path.join(__dirname, "preview_money.png"));
   console.log("money preview written");
+} else if (require.main === module && process.argv[2] === "night") {
+  P.save(P.sheet(["Shutter", "Chochin", "Yatai", "FestivalPole", "Player"].map(k => ({ buf: ALL[k](), label: k, scale: 6 })), { cols: 5, gap: 12 }),
+         path.join(__dirname, "preview_night.png"));
+  console.log("night preview written");
 } else if (require.main === module && process.argv[2] === "decor") {
   const items = (process.argv[3] === "cat" ? ["Cat"] : process.argv[3] === "net" ? ["Net"] : ["Fountain", "Bench", "VendingMachine", "BikeRack", "Taxi", "Lantern"]).map(k => ({ buf: ALL[k](), label: k, scale: 6 }));
   items.push({ buf: ALL.Player(), label: "Player (scale)", scale: 6 });

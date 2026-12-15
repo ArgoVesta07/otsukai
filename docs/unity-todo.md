@@ -1,117 +1,301 @@
-# Unity to-do for Oput: town layout v3 + railway (2026-12-08, branch `claude/otsukai-unity-todo-test-yq2a3n`)
+# Unity to-do for Oput: system fixes (2026-12-09, branch `claude/busy-sagan-y02a14`)
 
-The town is now 112×72 (Takahashi layout) with a railway, 3 level crossings and trains every 60 game minutes.
-Go top to bottom; stop and report at the first red error. The previous to-do (A–D) is done and merged (PR #4).
+Errand feedback, wandering people, Challenge pacing, item icons, rain indoors. Go top to bottom; stop and report at
+the first red error. Already in the scene (checked in the repo): texts imported, Place Trees, StairZone_Hill,
+Apply Item Icons (24 icons, 8 ground items), Place Rain Overlay. The previous to-do (layout v3–v5, wandering
+people, ambient people) is merged on `main`.
 
 ## A. Get the code (5 min)
-1. GitHub Desktop: Fetch → Pull (branch `claude/otsukai-unity-todo-test-yq2a3n`).
+1. GitHub Desktop: Fetch → Pull (branch `claude/busy-sagan-y02a14`).
 2. Open Unity, wait for the compile. **Console: no red errors.**
-3. Test Runner → EditMode → Run All → **44 green** (4 new: TrainScheduleTests).
+3. Test Runner → EditMode → Run All → all green.
 
-## B. Texts (2 min)
-4. Otsukai > Localization > Import CSV → `Design/localization/TownV3_v1_ja.csv` (Hanami Spot, Castle, Temple).
+## B. One setting (1 min)
+4. Hierarchy → **ChallengeManager** → Inspector: **Game Minutes Per Second** 2 → **1** (phases and deadlines twice
+   as long in real seconds). Ctrl+S, commit + push.
 
-## C. Rebuild the town in `MainScene` (15 min). Run in this order, check the Console after each.
-**One click:** Otsukai > Town > **Rebuild Town** does steps 5–13 (plus **Place Trees**: sakura, picnic sheets,
-castle hill forest) and then **Otsukai > Check Town** (problems are
-warnings in the Console; click one to select the object). Check Town alone can be run any time.
-5. **Otsukai > Town > Import Layout CSV**: buildings, doors, spots move to the new places; also the House and
-   Supermarket prefabs, both mode boards, and the player + family standing in front of the house.
-6. **Paint Ground And Roads** (window → Paint): new ground, railway, canal.
-7. **Fit Map Bounds** (new): camera bounds 112×72, `MapBounds` edge ±56 / ±36.
-   Console: "Map bounds: 112x72 around (0, 0)."
-8. **Place Building Sprites**.
-9. **Place Road Works** and **Place Loose Dog** (new spots).
-10. **Build Interiors**: rooms move to y -60 and lower (below the map).
-11. **Place Townspeople** (new spots: Suzuki in the shotengai arcade, Tanaka at the station, Kimura in the west park,
-    Yamada by the library door, Ken on Kita-dori by the high school).
-12. **Place Railway** (new): object `Railway` with the train, `Blocked Ground` (rail, river, canal and the castle hill forest solid) and
-    `Crossing_West` / `Crossing_Chuo` / `Crossing_East`. Console: "Railway: 3 crossings, … blocked …".
-13. Tools > **Apply Temp Sprites**.
-14. By hand (not made by tools):
-    - **Neighbor** NPC: Position (-31.5, -29.5) (Route 180, next to home).
-    - **Dog**: Position (-37.5, -29.5) (left of the home door).
-    - **StairZone_Hill**: Position (40, 27), its Box Collider 2D Size (20, 6), Offset (0, 0) (the castle stairs; the
-      forest around them is solid, so only the stairs are slowed).
-    - Look in the Hierarchy for anything left on the old map (e.g. a lone sign or NPC in the middle of a road):
-      tell Claude what it is rather than deleting it.
-15. Save the scene (Ctrl+S).
+## C. Play test (20 min). P = DebugPanel.
+5. **"!" on delivery**: take a request whose step is "bring X to Y" (e.g. Suzuki shopping list): "!" shows above Y
+   while it waits, and goes away after you hand it over. Mom too when you come home with the eggs.
+6. **No queues**: on a busy street people walk through each other; one that bumps into you waits, then turns back.
+   At a closed crossing (P → Train now) they still wait.
+7. **Pop-ups**: when a step finishes, "Done: … Next: …" shows and the task card grows for a moment; at the end
+   "Errand complete!". Two messages in a row both show (queued, not overwritten).
+8. **Challenge**: take no errand until ~10:30: "30 min left: take 1 more errand(s)!". At 11:00 the strike says
+   "1 errand(s) missed! Strike 1/3". Let a taken errand run out: "Too late: <step>! Strike …".
+9. **Debug giver**: P → Start **KenShuttlecock**: the card says bring it back to **Ken**.
+10. **Found items**: P → Start **KimuraGlasses**: glasses lie at RiverBench, gone after E. KenShuttlecock: the
+    shuttlecock sits in the HillTree (tell Claude if it is too high / low).
+11. **Item icons**: open the bag: icons instead of first letters (7 items still have none: laundry ×2, coffee,
+    egg, fertilizer, flowers, wallet).
+12. **Rain**: Challenge, P → Rain on: grey-blue outside; inside the konbini no tint and normal speed; back outside
+    the rain returns.
+13. **Forest**: castle hill pines no longer stand in straight rows. **Stairs**: slow only on the castle hill stairs,
+    not on the canal path.
 
-## D. Play test (15 min). P = DebugPanel.
-16. Free mode: walk from home to the station, the shotengai and the castle hill. Camera stops at the map edge,
-    you can't walk into the river, the canal or onto the rails (only over the 3 crossings and the bridges).
-17. DebugPanel → **Train now**: lights blink ~3 s, yellow barriers appear, a green box (train) slides along the
-    rails, barriers go away. Try it standing **on** a crossing: you get moved off the track, not stuck.
-18. Same with an escort errand (sister / dog following): they wait behind you, then follow over.
-19. Let the clock run to the next full hour (or +1 hour in DebugPanel): a train comes on its own.
-20. Enter 2–3 shops (konbini, library, bakery) and leave: rooms work, the camera in the room is right.
-21. Otsukai > Localization > Collect Game Texts: send Claude the log.
-22. Commit + push in GitHub Desktop (scene + whatever Unity changed), tell Claude.
+## D. Still not tested from earlier (same session is fine)
+- **CastleBento**: Mom gives "Bring Grandpa his bento", walk up the castle stairs, the Castle spot takes it.
+- **BusyCounters**: Challenge, P → BusyCounters on, PayBills at the konbini counter, E: "Waiting in line... 6"
+  counts down; walk away and it restarts.
+- **SoldOut**: Challenge, P → SoldOutEgg on, eggs otsukai: supermarket shelf "Egg: sold out", konbini shelf works.
+- **DroppedMoney**: Challenge, P → DroppedMoney on, WithdrawCash, walk ~40 tiles: money drops; step on the
+  envelope on the way back: money back.
+- **Townspeople stop** while an errand step needs them; **family** walks between spots inside the house.
+- **Suzuki** "Find Suzuki's shopping list": **no** arrow on that step.
+
+## E. Obstacles on your way (new, 2026-12-10)
+1. Pull, commit the new `.meta` files (`Temp_RoadWorker.png`, `Temp_Pipe.png`, `PipeCarrier.cs`,
+   `PipeCarrierPlacer.cs`, `IncidentTargetTests.cs`; `PipeCarrier.asset.meta` is in the repo).
+2. Import CSV → `Design/localization/RoadWorks_v2_ja.csv`.
+3. Otsukai > Town > Rebuild Steps > **Place Road Works** (Console: "20 spots") and Otsukai > Town > Rebuild Steps > **Place Pipe Carrier**
+   (both also in Rebuild Town). Ctrl+S, commit + push.
+4. Test Runner: 6 new tests (IncidentTarget + Route) green.
+5. **Free mode** works now: P → Misc → "Incidents (debug, no timer)" → Start / End (in Challenge as before).
+6. **RoadWorks**: take an errand (P → Errands → Start), walk toward it, P → RoadWorks Start: the closure appears
+   8–20 tiles ahead **on your route** (where the arrow leads you), road worker on each side, E: "Sorry, the road...".
+7. **PipeCarrier**: P → PipeCarrier Start, walk: every 10 s two workers carry a long pipe across the street 5–9 tiles
+   ahead of you (on the route to the errand, else the way you are walking). The pipe blocks / pushes you while it
+   crosses. Settings on `Incident_PipeCarrier` (speed, length, every seconds, ahead tiles).
+
+## F. Ten obstacles (new, 2026-12-10)
+Road works, pipe carrier, loose dog + 7 new: spilled oranges, bicycle, truck, school group, mikoshi, uchimizu,
+lost tourist, crow. All show up on the street ahead of you (on the route to the tracked errand, else the way you walk).
+1. Pull, commit the new `.meta` files (scripts `Pickup`, `OrangeSpill`, `StreetObstacle`, `CrowThief`,
+   `OrangeSpillPlacer`, `StreetObstaclePlacer`; sprites `Temp_Orange/Bicycle/Truck/Mikoshi/Puddle/Crow`; the incident
+   `.asset.meta` files are in the repo). `OrangePickup.cs` is deleted (replaced by `Pickup`).
+2. Import CSV → `Design/localization/OrangeSpill_v1_ja.csv` and `StreetObstacles_v1_ja.csv`.
+3. Otsukai > Town > Rebuild Steps > **Place Orange Spill** (again: the orange template changed) and **Place Street Obstacles**
+   (both also in Rebuild Town; they run Fill Incident Pool: Console "4 light obstacles on the ClassicManager").
+   Ctrl+S, commit + push.
+4. Test each in free mode: P → Misc → "Incidents (debug, no timer)" → Start, then walk along a street
+   (take an errand first to test "on the route"):
+   - **OrangeSpill**: shopper comes, oranges roll away one by one; **E** picks one up ("みかん 1/5" at once),
+     **E** at the shopper hands them over (Challenge +20 each).
+   - **Bicycle**: rides at you along the street, "Ring ring!"; touch = pushed back + short stop.
+   - **Truck**: backs up toward you along the street, cab first away from you ("Beep, beep!" once it is in view),
+     stands 10 s, then drives off. Solid.
+   - **SchoolGroup** / **Mikoshi**: slow solid group walking toward you; mikoshi fills the street.
+   - **Uchimizu**: puddle + shopkeeper on the street 15 s; walking through the puddle is half speed.
+   - **LostTourist**: walks straight at you; if it reaches you, a short talk while you stand still: tourist
+     "Where is the castle?" → you "Go {north/east...} from here, then take the stone stairs up the hill" (real
+     direction to the castle) → tourist "Thank you!", then walks off along the streets toward the castle; it asks only once (re-run Place Street
+     Obstacles and Import `StreetObstacles_v2_ja.csv` again for the reply).
+   - **Crow**: only with an item the current errand step needs in the bag: takes it ("A crow took your ..."),
+     drops it a few tiles away; **E** on it gets it back.
+5. More natural (2026-12-10, after the first test): everything appears and disappears **outside the camera**
+   (the orange shopper walks away after the thanks), and nothing appears within 5 tiles of a level crossing.
+6. Round 3 (2026-12-10): moving obstacles **follow the streets** (bicycle, truck, groups no longer leave the road),
+   the truck backs up along the street and drives off the way it came, two obstacles never appear within 6 tiles of
+   each other (a mover waits behind another up to 3 s), the school group is a loose crowd of 7 that bobs, and two new
+   light obstacles: **BaseballTeam** (running kids, small push) and **TourGroup** (slow crowd that stops for pictures).
+   Pull, commit the new `.meta` files (`Temp_BaseballKid.png`, incidents `BaseballTeam`, `TourGroup` are in the repo),
+   Import CSV `Design/localization/StreetObstacles_v2_ja.csv`, run **Place Street Obstacles** again (rebuilds the
+   bodies, adds the two new objects, refills the pools: Console "6 light obstacles on the ClassicManager"), Ctrl+S, push.
+7. Round 4: crowds (school group, baseball team, tour group) no longer wait or overlap: each member steps aside
+   around a truck / other group and comes back to its place after. The tour group has a **guide with a flag**
+   walking in front. Pull, run **Place Street Obstacles** again (adds the guide), commit `Temp_TourGuide.png.meta`.
+8. Classic: at a phase change (50 %) one light obstacle may start: oranges, school group, mikoshi or uchimizu.
+   Every value is on the `Incident_<Id>` object (speed, every seconds, ahead tiles, push, hold...).
+
+## G. Around home (2026-12-10)
+- Player no longer drawn behind the mode board (and shop shelves, letter desk): standing props sort by their feet.
+- Family (Mom, Grandmother, Dad) + Pet + Sibling roam inside the house, go out to the front of the door for a while
+  and back in (`AmbientPerson` Home Id = Home, times on the component). Errands still stop them where they are.
+  Neighbor walks the streets near home (wander network).
+- The postbox next to home is decoration only: posting a letter now means the ekimae / yuubin / shotengai postbox
+  (PostLetter deadline 40 → 70 min).
+1. Pull, then Otsukai > Town > **Rebuild Town** (Import Layout CSV removes the home postbox spot, Place Building
+   Sprites fixes the sorting), then Otsukai > Town > **Place Family** (Console "... pets / neighbours moving").
+   Ctrl+S, commit + push.
+   Animals (pet, loose dog, cat) now turn toward where they walk (`FaceMovement`): also run **Place Loose Dog** and
+   **Place Ambient People** (both in Rebuild Town) and commit `FaceMovement.cs.meta`.
+2. Test: stand in front of / behind the mode board; watch the family for a minute (in and out of the house, also
+   from inside); start PostLetter: the arrow goes to a postbox in town, not the one by the house.
+
+## H. Paying at the register (shopping)
+1. Pull, Console clean. Test Runner: 3 new InventoryPaymentTests green.
+2. Import CSV `Design/localization/Register_v1_ja.csv`.
+3. Otsukai > Town > Setup Once > **Place Umbrella Stand** once (the stand at home stays free).
+   Then Otsukai > Town > Rebuild Steps > **Build Interiors** (or Rebuild Town): Console "added a register ('Counter Spot', Supermarket) in Room Supermarket".
+4. Ctrl+S, commit + push (new `.meta` files).
+5. Free mode: P > Errands > start a shopping otsukai (e.g. eggs). Tab: the memo shows where to buy ("（コンビニ）").
+6. Take the items: memo shows ▣ + （未払い）; the step does NOT finish yet.
+7. Try to leave the shop: toast "先にレジでお会計してください。".
+8. Counter: "[E] お会計" -> cashier "ありがとうございました！", the step finishes, the door opens.
+9. With BusyCounters running, paying waits in line first. (Konbini, Supermarket, PostOffice, Pharmacy)
+10. Every shop room has a cashier (temp shopkeeper sprite) behind the counter who says the thanks. With all items picked, the arrow points at the register, not a shelf.
+
+## I. Supa sale (new incident)
+1. Pull, Console clean. Import CSV `Design/localization/SupaSale_v1_ja.csv`.
+2. Otsukai > Town > Rebuild Steps > **Place Supa Sale** (also in Rebuild Town). Console: "7 shoppers outside, 5 inside".
+3. Ctrl+S, commit + push (new `.meta` files, `SupaSale.asset`).
+4. Free mode: P > Errands > a supermarket shopping errand, then P > Misc > Start **SupaSale**.
+   Toast "タイムセール", shoppers crowd the door and the aisles (solid, you squeeze past).
+5. Wait: shelves run out one by one ("… sold out"), a needed item gives "セールで…が売り切れた！".
+6. Challenge: each item taken during the sale gives +15. Classic: crowd only, nothing sells out.
+7. Areas are pink boxes on `Incident_SupaSale` (select it); move them in the Inspector if shoppers stand in walls.
+
+## J. Errands that make sense (escorts, lines at each place)
+1. Pull, Console clean. Import CSV `Design/localization/ErrandStory_v1_ja.csv`.
+2. Otsukai > Town > **Place Family** (Mom / Dad / Grandmother get a Follower), Ctrl+S, commit + push.
+3. P > Errands > **HospitalVisit**: the giver walks along to the hospital, says he'll call -> card "Wait for ...'s call",
+   no arrow, he stays at the hospital -> after ~40 s a phone call (dialog) -> pharmacy (pharmacist line) ->
+   back to the hospital, talk to him -> he walks home with you; the errand ends at the front door ("We're home").
+4. **CityHallVisit** the same with city hall (~35 s). **SiblingToDagashiya**: she picks sweets (~20 s), pick her up,
+   walk home. **WalkThePet**: a line at each stop, ends back home.
+5. Every place errand now says what happened (dialog box): ATM, shops, laundry, koban, post office, library, ...
+6. **BuyEggs / ClassicBuyEggs** are now shopping lists, so the eggs have to be paid at the register.
+
+## K. Staff at every counter
+1. Pull, Console clean. Import CSV `Design/localization/CounterStaff_v1_ja.csv`.
+2. Otsukai > Town > Rebuild Steps > **Build Interiors** (or Rebuild Town). Ctrl+S, commit + push.
+3. Every room with a counter (konbini, supa, post office, city hall, hospital, pharmacy, library, shops, cafe) has a
+   person behind it. Walk up with nothing to do: "[E] 話す" -> one line from them.
+4. Errand step or paying there: they greet first ("いらっしゃいませ！", "ご予約はされていますか？"), then the step / payment
+   happens (and its own lines). Names and lines: `Assets/Data/InteriorPlan.asset` > room > Staff (supa: Default Staff).
+
+## L. Sister stays at school, arrow for town requests
+1. Otsukai > Town > **Place Family**. The Console should say "NavTarget on 'Sister' was 'Neighbor', now 'Sibling'".
+2. Ctrl+S, commit + push.
+3. Classic: Walk your sister to school. After drop-off she is gone (in school) and is back home at 15:00
+   (or the next day). The "Help people around town" arrow no longer points at her.
+
+## M. Phone, sale call, obstacles by the clock
+1. Pull, wait for the compile. Test Runner: the 2 new CanStartAt tests and the 4 PhoneCallTests are green.
+2. Import CSV `Design/localization/PhoneSale_v1_ja.csv` and `Design/localization/Phone_v2_ja.csv`.
+3. Otsukai > **UI > Place Phone**: a chat panel on the left, middle (the memo hides during calls). Ctrl+S.
+   PhoneCall > Animation: pick how it comes in (Slide From Left / Slide Up / Pop / Fade), rings (Buzz / Pulse /
+   Bounce / None), shows a line (Pop / Fade / Typewriter / None) and leaves (Slide To Left / Slide Down / Shrink / Fade);
+   changes work while playing.
+4. Free mode: P > Misc > Start **SupaSale**: the phone rings, Mom asks for 2 sale items as chat bubbles,
+   "通話中 0:05" counts up, E goes through the lines. You can keep walking; E only talks to the phone meanwhile.
+   (PhoneCall > Lock Player stops the player during calls instead.)
+   Start **HospitalVisit**: Dad's "come pick me up" comes on the phone too.
+   Buy and pay at the supa before the sale ends, bring them home. Let it end first: the errand fails (no strike).
+5. Obstacles only start in their hours: school kids 6–9 / 14–16, baseball 15–18, tourists 10–16/17,
+   trucks and crows 6–11, road works and pipes 8–17, uchimizu 6–10 / 16–19, supa sale 15–19,
+   **mikoshi festival 18–22** (the night). The loose dog only during **WalkThePet** (Challenge picks it first then).
+   Hours are on each incident asset (When > Hours). The Debug panel still starts anything any time.
+
+## N. ★ errand first (Challenge)
+1. Pull, import CSV `Design/localization/OtsukaiFirst_v1_ja.csv`.
+2. Challenge: at a phase start only the ★ shows; the card says "Town requests (!) open after you take this ★ errand."
+   A townsperson says "Isn't your family looking for you?". After taking the ★ errand the "!" marks appear.
+3. Any mode: while a ★ errand waits, the card and arrow show it even if a request is tracked.
+4. H (help window) in Challenge has the new line under the rules.
+
+## O. Classic save: continue or new game
+1. Pull, import CSV `Design/localization/ClassicSave_v1_ja.csv`.
+2. Play Classic until a phase change (that saves), go back to free mode.
+3. Mode board: the Classic button reads "Classic (Day 1 · Afternoon)". Press it: the story panel shows
+   "Classic", Continue (Day 1 · Afternoon), "N errands done", New game, Back.
+4. Continue: the pop-up says "Classic continued: Day 1 · Afternoon (N done)".
+5. New game: asks first; Yes deletes the save and starts at Day 1 ("New classic game: Day 1").
+6. Without a save the Classic button starts right away, as before.
+7. Main menu: open the **MainMenu** scene, Otsukai > UI > **Add Classic Continue To Main Menu**, Ctrl+S.
+   With a classic save the menu shows "Continue (Classic Day 1 · Afternoon)" above Start and a classic line
+   under the best score; Continue goes into town and classic goes on. No save: both hidden. Move them if they overlap.
+
+## P. Shop opening hours (time of day, step 1)
+
+1. Pull, wait for the compile; Test Runner: the 3 `DoorHoursTests` pass.
+2. Import CSV `Design/localization/ShopHours_v1_ja.csv`.
+3. Otsukai > Town > Rebuild Steps > **Build Interiors** (copies the hours from `InteriorPlan.asset` onto the town doors).
+4. Supermarket door (not built by the tool): select it, set **Open Hours** size 1 = (9, 21). Ctrl+S, commit + push.
+5. Test: P > Debug, jump to night (or set the clock to 20:00), go to the post office: "ただいま営業時間外です。", no entry. Konbini and Laundry stay open.
+6. Classic / Challenge mornings: no errand to the post office or city hall shows up before it can open in that phase.
+
+## Q. Time-of-day light (step 2)
+
+1. Pull, wait for the compile.
+2. Hierarchy: **Global Light 2D** > Add Component > **Time Of Day Light**. Ctrl+S, commit + push.
+3. Play (Free mode), P > Debug speed up the clock: morning pinkish → white noon → warm afternoon → orange evening → blue night. Inside a room: plain light by day, warm lamp light at night.
+4. Too dark or too strong? Tune the Gradient / Intensity curve on the component (x of the curve = hour).
+
+## R. Night decor (step 3): shutters, shop lights, street lamps, festival
+
+1. Pull, wait for the compile and the import of 3 new temp sprites (Shutter, Chochin, Yatai); Test Runner: `DoorHoursTests` (4) pass.
+2. If not done in P: Supermarket door Open Hours = (9, 21) (so it gets a shutter too).
+3. Otsukai > Town > Rebuild Steps > **Place Night Decor** (also part of Rebuild Town). Console: "Night decor: N shops, N street lamps, 27 festival pieces".
+4. Ctrl+S, commit + push (with the 3 new .png.meta).
+5. Play, speed the clock to night: closed shops show a grey shutter, open ones (konbini) a warm light; street lamps light up from 17:30;
+   (the festival moved to section S: Place Night Decor no longer builds lanterns or stalls).
+6. Shutter in the wrong place (it is put 0.75 tile above the door object)? Tell Claude, or move `Shutter <id>/Visual` by hand.
+
+## S. Summer festival (random site, crowd, stalls, 3 night errands)
+
+1. Pull, wait for the compile.
+2. Import CSV `Design/localization/Festival_v1_ja.csv`.
+3. Otsukai > Content > **Create Festival Errands** (4 items + 3 errands in Assets/Data, libraries filled).
+4. Otsukai > Town > Rebuild Steps > **Place Night Decor** again (drops the old fixed lanterns/stalls), then **Place Festival**.
+   Console: "Festival: 8 sites, 349 stalls, 55 visitors" (each site = one whole street + short branches;
+   picture: `Design/town-v2/preview_festival.png`). Run Place Festival again whenever town_map.py changes.
+5. Ctrl+S, commit + push (new assets + metas, scene).
+6. Test (Free mode): P > Debug **Festival tonight (...)** (each click = next street), **To night** → at 18:00 the site shows
+   stalls, lanterns and the crowd until 22:00. Debug > Errands > Start **FestivalCandyApple** / **FestivalYakisoba** /
+   **FestivalLostChild**: buy at a stall with E (paid at once), find the crying child, bring them to the mother at the centre.
+7. Classic / Challenge: on a festival day the morning shows "今夜は…で夏祭り！"; at night the 3 errands can be given.
+   Chance per day: Festival > Chance Per Day (0.3).
+
+## T. Festival fixes + menu tidy
+
+1. Pull, wait for the compile. The Otsukai menu is regrouped: Town (Rebuild Town, Check Town, Place Family, Rebuild Steps >,
+   Setup Once >), Content (Create Festival Errands, Fill Errand And Item Libraries), UI, Localization, Tools.
+2. Otsukai > Town > Rebuild Steps > **Place Festival** again (adds the "Lost Area" points, new visitor looks).
+3. Ctrl+S, commit + push.
+4. Test: Festival tonight + To night, Start **FestivalLostChild**: the arrow leads to the side street where the child is,
+   the child cries within 12 tiles. Taxis and bike racks inside the festival street are gone during it, back after.
+   Road works never close the festival street; the mikoshi only comes on festival nights.
+
+## U. Odd-logic fixes (time of day, festival, weekdays)
+
+1. Pull, wait for the compile.
+2. Import CSV `Design/localization/WeekAndRain_v1_ja.csv` (also changes the HUD day label to "1日目（月）").
+3. Otsukai > Town > Rebuild Steps > **Place Trees** (picnic sheets only 10-17) and **Place Ambient People** (weekday-only people).
+4. Ctrl+S, commit + push.
+5. Test:
+   - Night: no picnic sheets in the riverside park.
+   - Festival tonight + start Rain (Debug > Misc): toast "雨のため、お祭りは中止です。", no stalls or crowd.
+   - Festival ending at 22:00 (or rain): visitors walk on and vanish only off screen; at 18:00 they come from off screen.
+   - Day 6 and 7 (Sat, Sun): no elementary school kids, office workers, school group, nor "take sister to school"; students (club activities) and kids still out.
+   - A day person walking home after their hours has no [E] Talk.
+   - The lost child's crying no longer cuts a conversation bubble.
+   - Run **Place Festival** again: the lost child now stands in the crowd on the festival street, about 12 tiles from the centre; the arrow points at the centre, follow the crying.
+
+## V. Lost child: the mother asks, search area, the child follows
+
+1. Pull, wait for the compile.
+2. Import CSV `Design/localization/Festival_v1_ja.csv` again (5 new lines).
+3. Otsukai > Town > Rebuild Steps > **Place Festival** (mother with "!", child that fidgets and follows).
+4. Ctrl+S, commit + push.
+5. Test (Debug: Festival tonight, To night):
+   - The mother stands a little off the crowd, 2 tiles into the side street nearest the centre, with "!" and shouts now and then; Tanaka and others no longer give this errand.
+   - E on her: her lines, then the errand starts; the arrow leads near the child, and within 8 tiles it hides and the
+     card says "このあたりから泣き声が聞こえる…".
+   - The child shuffles a little (2 tiles); E on the child, then the child follows you; E on the mother finishes it.
+   - After that the child stays by the mother, and no "!" until the next day.
+
+## W. Festival: mikoshi on the street, entrance poles, solid stalls, a slow end
+
+1. Pull, wait for the compile.
+2. Otsukai > Town > Rebuild Steps > **Place Street Obstacles** (the mikoshi now walks only on the festival street) and
+   **Place Festival** (entrance poles, solid stalls).
+3. Ctrl+S, commit + push (with `Temp_FestivalPole.png.meta`).
+4. Test (Debug: Festival tonight, To night):
+   - Red lantern poles stand on both sides at the two ends of the festival street.
+   - Stalls are solid: you walk around them; on a north-south street the middle lane stays open.
+   - Debug > Misc > Mikoshi: it comes along the festival street ahead of you (not on other streets).
+   - At 22:00 (or rain) stalls and lanterns on screen stay, and go once they are off screen.
+
+## X. Own shutter art per shop (for later, when the building art is redrawn)
+
+- Draw `Assets/Art/Buildings/Shutter_<Place Id>.png` (e.g. `Shutter_Bakery.png`): the same size as that building's
+  art, transparent everywhere except the closed shutter / door. Then Otsukai > Town > Rebuild Steps > **Place Night
+  Decor**: it lays it exactly over the building (Console: "... N with their own Shutter_<Id> art"). Shops without one
+  keep the generic grey shutter.
 
 ## Not done yet (next steps)
-- **Town layout v5** (new, 2026-12-09): elementary school moved east on Route 180 (70 tiles from home), hanami park
-  next to home, baseball diamond in front of the high schools, baseball club + track club (7–8 and 15–18).
-  Pull, then:
-  1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv` (club lines added).
-  2. Otsukai > Town > **Rebuild Town** (Console: "added 11 new default people"). Read **Check Town**. Ctrl+S, commit + push.
-  Also new (same Rebuild): the high school ground is all dirt (`Terrain_Field`, also the SD field) with a ball net
-  (`Temp_Net`) along the railway side. Commit the new `.meta` files.
-  3. Play: SD and the hanami park swapped places; at 15:00 the baseball team stands on the diamond and two runners
-     go up and down Kita-dori. SiblingToSchool deadline is now 80 min (Challenge).
-- **Wandering people, part 1** (new, 2026-12-09, `design/npc-wander-v1.md`): 20 new ambient people walk around town
-  on the street network (favourite area, shop visits, rest on benches, wait when blocked, walk to a door when their
-  hours end). Pull, then:
-  1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv` (new lines added).
-  2. Otsukai > Town > **Rebuild Town** (new step: Place Wander Network makes `Wander Network`; Place Ambient People
-     adds the 20 new people to your `AmbientPeople.asset`, Console "added 20 new default people"). Ctrl+S.
-  3. Test Runner: 4 new WanderGraph tests green.
-  4. Play: people walk along streets and through the shotengai, sometimes vanish into a shop and come out again,
-     stop in front of you, wait at a closed crossing (P → Train now). Evening: they walk to a door and disappear.
-- **Wandering people, part 2** (new, 2026-12-09): the 5 townspeople wander in their favourite area, Mom / Grandmother /
-  Dad walk around inside the house; anyone stops while an errand step needs them (or walks along as a companion).
-  Pull, then:
-  1. Otsukai > Town > **Place Townspeople** and Otsukai > Town > **Place Family** (adds an AmbientPerson to them;
-     settings: Wander / Area / Speed in `Townspeople.asset`, Roam in `Family.asset`). Ctrl+S.
-  2. Play: Suzuki walks around the shotengai, Tanaka around the station...; take a request from one of them whose
-     step is "talk to X": X stops where it is until you arrive. At home Mom and the others move between spots in the
-     room and wait there. Take an escort errand (Dad / hospital): he follows you, no wandering.
-- **Ambient people** (new, 2026-12-09, `design/ambient-people-v1.md`): 15 walkers / standers + a cat, decor only.
-  Pull (the cat sprite `Temp_Cat.png` is in), commit the new `.meta` files, then:
-  1. Import CSV → `Design/localization/AmbientPeople_v1_ja.csv`.
-  2. Otsukai > Town > **Place Ambient People** (also part of Rebuild Town). The first run makes
-     `Assets/Data/AmbientPeople.asset` (edit people, routes, hours, lines there, then run it again). Ctrl+S.
-  3. Test Runner: 5 new tests green. Play: people walk on Naka-dori, Minami-dori, the river path, the shotengai...;
-     stand in front of one: it stops and waits; talk (E): one line in a bubble; DebugPanel jump to night: most go home.
-- Town layout **v4** (new, 2026-12-09: 13 more buildings, ground tiles yard/paved/garden/farm/paddy/bamboo/hedge/grave,
-  decor fountain/benches/vending machines/bike racks/taxis/lanterns): Pull, then
-  1. Commit the `.meta` files Unity makes for the new PNGs (`Assets/Art/Buildings`, `TempSprites`, `Terrain`).
-  2. Otsukai > Town > **Rebuild Town** (one click), then read the **Check Town** result at the end of the Console.
-  3. Look at the map: no plain grass left, decor on the plaza / station / parks. Ctrl+S, commit + push.
-  Decor has no collider yet (you can walk through the fountain and taxis).
-- Castle errand **CastleBento** (new, 2026-12-09): Pull, then
-  1. Otsukai > Localization > Import CSV → `Design/localization/CastleBento_v1_ja.csv`.
-  2. Otsukai > **Fill Errand And Item Libraries** (Console: "2 added" in total: CastleBento + Bento).
-  3. Ctrl+S. Test: DebugPanel / Classic morning, Mom gives "Bring Grandpa his bento", walk up the castle stairs,
-     the Castle spot takes the bento.
-- Checkout queue, incident **BusyCounters** (new, 2026-12-09): Pull, then
-  1. Unity makes `Assets/Data/Incidents/BusyCounters.asset.meta` on import: commit it with the scene.
-  2. Otsukai > Localization > Import CSV → `Design/localization/BusyCounters_v1_ja.csv`.
-  3. Otsukai > Town > **Fill Incident Pool** (Console: one more incident).
-  4. Test: Test Runner, 46 green. Play in Challenge: DebugPanel → incident pool button **BusyCounters** (on),
-     take PayBills to the konbini counter, press E: "Waiting in line... 6" counts down,
-     the step finishes at 0; walk away halfway and it starts again.
-- Sold out, incidents **SoldOutEgg / SoldOutMilk / SoldOutBread** (new, 2026-12-09): Pull, then
-  1. Commit the `.meta` files Unity makes for the 3 new incident assets.
-  2. Import CSV → `Design/localization/SoldOut_v1_ja.csv`.
-  3. Otsukai > Town > **Build Interiors** (the konbini gets ShopItems "Shelf Egg / Milk / Bread" on its shelves),
-     then **Fill Incident Pool**. Ctrl+S.
-  4. Test Runner: 47 green. Play in Challenge: DebugPanel → SoldOutEgg on, take the eggs otsukai (Mom): the
-     supermarket egg shelf says "Egg: sold out", the konbini egg shelf gives eggs, the step finishes.
-- Dropped money, incident **DroppedMoney** (new, 2026-12-09), after Oput approves the envelope sprite:
-  Pull, commit the new `.meta` files, Import CSV → `Design/localization/DroppedMoney_v1_ja.csv`,
-  Otsukai > Town > **Place Dropped Money**, then **Fill Incident Pool**, Ctrl+S. Test Runner: 48 green.
-  Play in Challenge: DebugPanel → DroppedMoney on, take WithdrawCash (ATM gives Money), walk ~40 tiles:
-  "You dropped the money..." and the Money leaves the bag; walk back along the way, step on the envelope: money back.
+- Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
-- Challenge deadlines: retuned to the v3 distances (2026-12-09, `Design/town-v2/deadlines.py`); nothing to do in Unity.
 - Bell sound, TrainDelay incident (Challenge).
+- Decor has no collider yet (fountain, taxis).

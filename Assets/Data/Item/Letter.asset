@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Letter
   displayName: Letter
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 13f919eb52e4c514685891b7651a76ce, type: 3}
   description: 

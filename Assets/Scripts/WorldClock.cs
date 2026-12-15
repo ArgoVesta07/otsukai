@@ -73,6 +73,17 @@ public class WorldClock : MonoBehaviour
     public ClockMode Mode => mode;
     public bool Running => running;
     public int Day { get; private set; }
+
+    [Tooltip("Day 1 is the first of these; weekends are the last two.")]
+    [GameText] [SerializeField] string[] weekdayNames = { "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun" };
+
+    /// <summary>0 = Monday ... 6 = Sunday (day 1 = Monday).</summary>
+    public int Weekday => Mathf.Max(0, Day - 1) % 7;
+    public bool IsWeekend => Weekday >= 5;
+    public string WeekdayName => weekdayNames != null && weekdayNames.Length == 7 ? Loc.T(weekdayNames[Weekday]) : "";
+
+    /// <summary>True on a school / work day (no clock running counts as one).</summary>
+    public static bool IsWorkday => !IsActive || !Instance.IsWeekend;
     public float Clock => clock;
     public string ClockText => FormatClock(clock);
     public TimeOfDayData TimeOfDay => timeOfDay;
@@ -107,6 +118,20 @@ public class WorldClock : MonoBehaviour
                 if (p != null && p.isNight) return Mathf.Max(0f, p.startHour * 60f - clock);
             }
             return latestHour * 60f - clock;
+        }
+    }
+
+    // In-game minutes until the next phase of today starts (0 when none is left). Phases are in hour order.
+    public float MinutesUntilNextPhase
+    {
+        get
+        {
+            if (timeOfDay == null || timeOfDay.phases == null) return 0f;
+            foreach (TimeOfDayData.Phase p in timeOfDay.phases)
+            {
+                if (p != null && p.startHour * 60f > clock) return p.startHour * 60f - clock;
+            }
+            return 0f;
         }
     }
 

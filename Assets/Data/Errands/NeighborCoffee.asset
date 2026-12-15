@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: Coffee
     rewardAmount: 1
+    doneSpeaker: Barista
+    doneLines:
+    - One coffee to go. It's hot, so be careful!
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 

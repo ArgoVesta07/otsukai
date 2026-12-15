@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 // The mode menu opened by a ModeSelectPoint.
 //   Main panel:    Story / Classic / Challenge / Close   (free mode only)
 //   Story panel:   Continue (Day 2 · Afternoon) / New story / Back   (only when a story save exists)
+//                  The same panel serves Classic when a classic save exists: Continue / New game (asks, deletes the save) / Back.
 //   Confirm panel: a question with Yes / No (overwrite the story, or go back to free mode)
 // Modes are only chosen in free mode. While a mode runs, opening the menu asks "Back to free mode?".
 // Put this on a root canvas (e.g. HudCanvas). Hook the buttons to the public methods below.
@@ -45,9 +46,22 @@ public class ModeSelectUI : MonoBehaviour
     [GameText] [SerializeField] string leaveChallengeText = "Your challenge run will end. Continue?";
     [GameText] [SerializeField] string freeModeText = "Free mode";
 
+    [Header("Classic save (uses the story panel)")]
+    [GameText] [SerializeField] string storyTitle = "Story";
+    [GameText] [SerializeField] string newStoryText = "New story";
+    [GameText] [SerializeField] string classicTitle = "Classic";
+    [GameText] [SerializeField] string newClassicText = "New game";
+    [Tooltip("Under Continue. {0} = errands done")]
+    [GameText] [SerializeField] string classicDoneFormat = "{0} errands done";
+    [Tooltip("Classic button in the main panel while a save exists. {0} = \"Day 3 · Afternoon\"")]
+    [GameText] [SerializeField] string classicButtonFormat = "Classic ({0})";
+    [Tooltip("{0} = \"Day 3 · Afternoon\"")]
+    [GameText] [SerializeField] string resetClassicFormat = "Your classic progress ({0}) will be deleted. Start a new game?";
+
     [SerializeField] string gameSceneName = "MainScene";
 
     SaveData peek;           // the story save, read when the story panel opens
+    bool panelForClassic;    // the story panel is showing the classic save
     Action pendingAction;    // runs when Yes is pressed on the confirm panel
     GameObject backPanel;    // shown again when No is pressed
 
@@ -119,6 +133,42 @@ public class ModeSelectUI : MonoBehaviour
         if (mainPanel != null) mainPanel.SetActive(panel == mainPanel);
         if (storyPanel != null) storyPanel.SetActive(panel == storyPanel);
         if (confirmPanel != null) confirmPanel.SetActive(panel == confirmPanel);
+        if (panel == mainPanel) LabelClassicButton();
+        if (panel == storyPanel) LabelSavePanel(panelForClassic);
+    }
+
+    // "Classic (Day 3 · Afternoon)" on the main panel's Classic button while a save exists
+    void LabelClassicButton()
+    {
+        TMP_Text label = ButtonLabel(mainPanel, nameof(ChooseClassic));
+        if (label == null || ClassicManager.Instance == null) return;
+        string save = ClassicManager.Instance.SaveLabel(out _);
+        label.text = save != null ? Loc.F(classicButtonFormat, save) : Loc.T(classicTitle);
+    }
+
+    // The text on the button under root whose On Click calls method
+    static TMP_Text ButtonLabel(GameObject root, string method)
+    {
+        if (root == null) return null;
+        foreach (UnityEngine.UI.Button b in root.GetComponentsInChildren<UnityEngine.UI.Button>(true))
+            for (int i = 0; i < b.onClick.GetPersistentEventCount(); i++)
+                if (b.onClick.GetPersistentMethodName(i) == method) return b.GetComponentInChildren<TMP_Text>(true);
+        return null;
+    }
+
+    // Title and "New ..." button of the story panel, for story or classic (after it is shown: LocalizeText sets them on enable)
+    void LabelSavePanel(bool classic)
+    {
+        Transform title = storyPanel != null ? storyPanel.transform.Find("Title") : null;
+        TMP_Text titleText = title != null ? title.GetComponent<TMP_Text>() : null;
+        if (titleText != null) titleText.text = Loc.T(classic ? classicTitle : storyTitle);
+        TMP_Text newLabel = ButtonLabel(storyPanel, nameof(AskNewStory)) ?? ButtonLabel(storyPanel, nameof(StartNewStory));
+        if (newLabel != null) newLabel.text = Loc.T(classic ? newClassicText : newStoryText);
+        if (!classic || ClassicManager.Instance == null) return;
+
+        string save = ClassicManager.Instance.SaveLabel(out int done);
+        if (continueLabel != null) continueLabel.text = Loc.F(continueFormat, save ?? "");
+        if (storyInfoText != null) storyInfoText.text = Loc.F(classicDoneFormat, done);
     }
 
     // ---------- Main panel ----------
@@ -154,6 +204,7 @@ public class ModeSelectUI : MonoBehaviour
         if (storyInfoText != null)
             storyInfoText.text = canContinue ? "" : Loc.T(storyCompleteText);
 
+        panelForClassic = false;
         ShowOnly(storyPanel);
     }
 
@@ -162,6 +213,15 @@ public class ModeSelectUI : MonoBehaviour
         if (ClassicManager.Instance == null)
         {
             Debug.LogWarning("ClassicManager was not found in the scene.");
+            return;
+        }
+
+        // A classic save: ask Continue / New game first
+        if (ClassicManager.HasSave && storyPanel != null)
+        {
+            panelForClassic = true;
+            if (continueButton != null) continueButton.SetActive(true);
+            ShowOnly(storyPanel);   // fills the panel for classic
             return;
         }
 
@@ -237,11 +297,25 @@ public class ModeSelectUI : MonoBehaviour
 
     public void ContinueStory()
     {
+        if (panelForClassic) { SwitchMode(() => ClassicManager.Instance.StartClassic()); return; }
         SwitchMode(() => SaveSystem.LoadGame(gameSceneName));
     }
 
     public void AskNewStory()
     {
+        if (panelForClassic)
+        {
+            string save = ClassicManager.Instance.SaveLabel(out _) ?? "";
+            AskConfirm(Loc.F(resetClassicFormat, save), () =>
+            {
+                Close();
+                LeaveCurrentMode();
+                ClassicManager.DeleteSave();
+                ClassicManager.Instance.StartClassic();
+            }, storyPanel);
+            return;
+        }
+
         // Ask when an unfinished story would be overwritten (that also covers leaving the running mode)
         if (confirmPanel != null && peek != null && !peek.storyFinished)
         {

@@ -1,4 +1,4 @@
-import csv, collections, math, sys
+import csv, collections, math, random, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
@@ -164,7 +164,11 @@ REQUEST_SPOTS = [("Park Tree","ParkTree",-53.5,-13.5),("River Bench","RiverBench
 # for Otsukai > Town > Place Road Works.
 ROAD_WORKS = [("MinamiDoriSchool",-6,-21,1,3),  # Minami-dori behind the school field
               ("ShotengaiCrossing",-2,5,4,1),   # Chuo-dori between the restaurant and the butcher
-              ("KitaDoriKoban",-4,9,1,3)]       # Kita-dori by the koban
+              ("KitaDoriKoban",-4,9,1,3),       # Kita-dori by the koban
+              # v2 (2026-12-10): more spots, so one is always close to the player (IncidentTarget picks near the player)
+              ("NakaDoriWest",-30,-12,1,3), ("NakaDoriEast",14,-12,1,3), ("MinamiDoriEast",20,-21,1,3),
+              ("KitaDoriWest",-34,9,1,3), ("KitaDoriEast",18,9,1,3), ("Route180West",-10,-31,1,3),
+              ("WestStreetSouth",-42,-16,3,1), ("EastStreetSouth",26,-16,3,1)]
 # Loose dog (incident LooseDog): it appears at one of these (Unity x, y), then wanders and chases nearby.
 # Checked below: walkable ground. Written to Town_Map_v2_dogspawns.csv for Otsukai > Town > Place Loose Dog.
 DOG_SPAWNS = [("WestPark",-50.5,-13.5),        # west park, by Grandpa Kimura's bench
@@ -253,6 +257,25 @@ def bfs_blocked(src, blocked):
             if n not in dist and n not in blocked and walkable(n): dist[n]=dist[c]+1; q.append(n)
     return dist
 doors = {door(b) for b in B}
+# v3 (2026-12-10): plus a closure every 5 tiles on every road where both sides are not walkable (walls, water, hedge),
+# so there is almost always one on the player's way (IncidentTarget picks the one ahead on the route to the errand).
+def road_works_ok(rect):
+    blocked = tiles(rect)
+    if any(kind_at.get(t) not in ("road","path","arcade") or t in doors for t in blocked): return False
+    reach = bfs_blocked(door(home), blocked)
+    return all(d in reach for d in doors)
+rail_rect = next(r for k,r,_ in ground if k == "rail")
+hand = [(x+w_/2, y+h_/2) for _,x,y,w_,h_ in ROAD_WORKS]
+for k,(x0,y0,w_,h_),_ in ground:
+    if k != "road": continue
+    along_x = w_ > h_
+    for i in range(3, (w_ if along_x else h_) - 3, 5):
+        rect = (x0+i, y0, 1, h_) if along_x else (x0, y0+i, w_, 1)
+        ends = [(x0+i, y0-1), (x0+i, y0+h_)] if along_x else [(x0-1, y0+i), (x0+w_, y0+i)]
+        cx, cy = rect[0]+rect[2]/2, rect[1]+rect[3]/2
+        near_rail = any(rail_rect[1]-1 <= t[1] <= rail_rect[1]+rail_rect[3] for t in tiles(rect))   # not on a level crossing
+        if near_rail or any(walkable(t) for t in ends) or any(abs(cx-hx)+abs(cy-hy) < 4 for hx,hy in hand): continue
+        if road_works_ok(rect): ROAD_WORKS.append(("Auto_%d_%d" % rect[:2],) + rect)
 for rid,x0,y0,w_,h_ in ROAD_WORKS:
     blocked = tiles((x0,y0,w_,h_))
     for t in blocked:
@@ -285,6 +308,88 @@ for x,y in SAKURA + PICNIC:
 FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%2, W1-1, 3)
           if all(kind_at.get((x+dx, y+dy)) == "forest" and (x+dx, y+dy) not in occupied
                  for dx in (-1, 0, 1) for dy in (0, 1, 2))]
+# Nudge each tree a little (fixed seed, same result every run) so the forest doesn't look planted in rows.
+# x +-0.5 keeps the 2-wide sprite inside the 3 columns checked above; y only down, so the top stays in the forest.
+_jitter = random.Random(7)
+FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0, 0.5), 2)) for x, y in FOREST]
+
+# Night festival (matsuri, 18-22): on a festival night one whole street is picked at random (end to end) and the
+# festival spills BRANCH tiles into every side street joining it. Rows for Town_Map_v2_festival.csv (Otsukai > Town >
+# Place Festival): Area (the street and each branch, x, y, w, h tiles: the crowd walks in them), Yatai (stall,
+# bottom-centre, on the two outer lanes every 3 tiles, not at a door, a junction or the rail), Pole (entrance poles
+# at both street ends), Chochin (lanterns along
+# the middle every 4 tiles), Centre (errand arrow), LostChild (in the crowd, ~12 tiles off)
+# LostArea (the search area's arrow point) and Mother (the lost child's mother, in a side street off the crowd).
+BRANCH = 7
+FESTIVAL_STREETS = [("NakaDori","Naka-dori",(-56,-12,112,3),True), ("MinamiDori","Minami-dori",(-56,-21,112,3),True),
+                    ("KitaDori","Kita-dori",(-56,9,112,3),True), ("Route180","Route 180",(-56,-31,112,3),True),
+                    ("SamuraiStreet","the samurai street",(-56,24,86,3),True), ("WestStreet","the west street",(-42,-31,3,58),False),
+                    ("ChuoDori","Chuo-dori",(-2,-33,4,60),False), ("EastStreet","the east street",(26,-31,3,58),False)]
+FESTIVAL = []
+for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
+    street = {(x, y) for x in range(x0, x0 + w_) for y in range(y0, y0 + h_) if kind_at.get((x, y)) == "road"}
+    FESTIVAL.append((site, "Area", x0, y0, w_, h_, label))
+    # branches: side streets leaving the street, one rect per side street and side
+    along = range(x0, x0 + w_) if horiz else range(y0, y0 + h_)
+    branch_ends = []
+    for edge, step in (((y0 - 1), -1), ((y0 + h_), 1)) if horiz else (((x0 - 1), -1), ((x0 + w_), 1)):
+        run = []
+        for a in list(along) + [None]:
+            t = None if a is None else ((a, edge) if horiz else (edge, a))
+            if t is not None and kind_at.get(t) == "road": run.append(a); continue
+            if run:
+                depth = 0
+                while depth < BRANCH and all(kind_at.get((b, edge + step * depth) if horiz else (edge + step * depth, b)) == "road" for b in run):
+                    depth += 1
+                if depth:
+                    lo, hi = min(run), max(run) + 1
+                    near, far = edge, edge + step * (depth - 1)
+                    if horiz: FESTIVAL.append((site, "Area", lo, min(near, far), hi - lo, depth, ""))
+                    else: FESTIVAL.append((site, "Area", min(near, far), lo, depth, hi - lo, ""))
+                    mid = (lo + hi) / 2
+                    branch_ends.append(((mid, far + 0.5), (mid, edge + 0.5)) if horiz else ((far + 0.5, mid), (edge + 0.5, mid)))
+                run = []
+    # entrance poles: on both outer lanes at each end of the street (inside the map)
+    lanes = (y0, y0 + h_ - 1) if horiz else (x0, x0 + w_ - 1)
+    inmap = [a for a in along if any(((a, l) if horiz else (l, a)) in street and abs(a) <= (46 if horiz else 30) for l in lanes)]
+    poles = {((a, l) if horiz else (l, a)) for a in (min(inmap), max(inmap)) for l in lanes} & street if inmap else set()
+    for t in sorted(poles):
+        FESTIVAL.append((site, "Pole", t[0] + 0.5, float(t[1]), 1, 1, ""))
+    # stalls on the two outer lanes; W x H = the solid part (along the street)
+    for lane, out in ((y0, -1), (y0 + h_ - 1, 1)) if horiz else ((x0, -1), (x0 + w_ - 1, 1)):
+        for a in range(along.start, along.stop - 1, 3):
+            pair = [(a, lane), (a + 1, lane)] if horiz else [(lane, a), (lane, a + 1)]
+            outside = [(t[0], t[1] + out) if horiz else (t[0] + out, t[1]) for t in pair]
+            if all(t in street and t not in poles and t not in doors and o not in doors and kind_at.get(o) != "road" for t, o in zip(pair, outside)):
+                FESTIVAL.append((site, "Yatai", a + 1.0, float(lane), 2, 1, "") if horiz else (site, "Yatai", lane + 0.5, float(a), 1, 2, ""))
+    mid_line = y0 + h_ / 2 if horiz else x0 + w_ / 2
+    for a in range(along.start + 1, along.stop, 4):
+        t = (a, math.floor(mid_line)) if horiz else (math.floor(mid_line), a)
+        if t in street: FESTIVAL.append((site, "Chochin", a + 0.5, mid_line, 1, 1, "") if horiz else (site, "Chochin", mid_line, a + 0.5, 1, 1, ""))
+    c = (x0 + w_ // 2, y0 + h_ // 2)
+    c = min(street, key=lambda t: math.dist(t, c))
+    FESTIVAL.append((site, "Centre", c[0] + 0.5, c[1] + 0.5, 1, 1, ""))
+    # the lost child: in the crowd on the street's middle lane, about 12 tiles from the centre (in the half nearer the
+    # map middle, so never at the map edge); the HUD arrow points at LostArea, 3 tiles from the child towards the
+    # centre, and hides within the errand step's Near Radius (8): from there the crying does the rest
+    mids = [t for t in street if math.floor(mid_line) == (t[1] if horiz else t[0]) and abs(t[0]) <= 44 and abs(t[1]) <= 31] or sorted(street)
+    child = min(mids, key=lambda t: abs(math.dist(t, c) - 12) + 0.01 * abs(t[0] if horiz else t[1]))
+    toward = [(c[i] > child[i]) - (c[i] < child[i]) for i in (0, 1)]
+    near = (child[0] + 3 * toward[0] + 0.5, child[1] + 3 * toward[1] + 0.5)
+    child = (child[0] + 0.5, child[1] + 0.5)
+    assert walkable((math.floor(child[0]), math.floor(child[1]))), ("lost child not on open ground", site, child)
+    # the child's mother waits a little off the crowd: 2 tiles into the side street nearest the centre (else the centre)
+    mother = c[0] + 0.5, c[1] + 0.5
+    inside = [e for e in branch_ends if abs(e[1][0]) <= 46 and abs(e[1][1]) <= 30]   # not a branch leaving the map
+    if inside:
+        far, edge = min(inside, key=lambda e: math.dist(e[1], c))
+        k = min(2, math.dist(far, edge)) / max(math.dist(far, edge), 1e-6)
+        mother = (edge[0] + (far[0] - edge[0]) * k, edge[1] + (far[1] - edge[1]) * k)
+    assert walkable((math.floor(mother[0]), math.floor(mother[1]))), ("festival mother not on open ground", site, mother)
+    FESTIVAL.append((site, "Mother", mother[0], mother[1], 1, 1, ""))
+    FESTIVAL.append((site, "LostChild", child[0], child[1], 1, 1, ""))
+    FESTIVAL.append((site, "LostArea", near[0], near[1], 1, 1, ""))
+    assert sum(1 for r in FESTIVAL if r[0] == site and r[1] == "Yatai") >= 10, ("too few festival stalls", site)
 
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
@@ -307,6 +412,10 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in FOREST: w.writerow(["ForestTree",x,y])
     for k,x,y in DECOR: w.writerow([k,x,y])
 # Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
+with open(OUT+"/Town_Map_v2_festival.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Site","Kind","X","Y","W","H","Label"])
+    for r in FESTIVAL: w.writerow(r)
 with open(OUT+"/Town_Map_v2_crossings.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y","W","H"])
@@ -326,7 +435,8 @@ with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
         w.writerow([b[0],b[1],f"{b[2]}x{b[3]}","Yes" if b[6] else "No", b[4]+b[2]/2, b[5], d[0]+0.5, d[1]+0.5,
                     dist[b[0]], tid, spot, LABELS.get(tid, "") if spot == "Yes" else ""])
     # spots and mailboxes: size 0x0, root = the spot itself
-    extra = SPOTS + [("Postbox","Mailbox",x,y) for n,x,y in props if n=="Postbox"]
+    # the postbox next to home is decoration only: posting a letter 3 tiles from the door is no errand (2026-12-10)
+    extra = SPOTS + [("Postbox","" if (x,y)==(-38.5,-27.5) else "Mailbox",x,y) for n,x,y in props if n=="Postbox"]
     # Bus stops: decoration only (no Target Id, no errand spot), listed last so the T numbers above stay the same
     # The bus stop in front of the station is also an errand spot (a library book left there)
     extra += [("Bus Stop","BusStop" if (x,y)==(3.5,-9.5) else "",x,y) for n,x,y in props if n=="Bus Stop"]

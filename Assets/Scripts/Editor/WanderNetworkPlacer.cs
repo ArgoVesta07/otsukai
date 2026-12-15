@@ -14,7 +14,7 @@ public static class WanderNetworkPlacer
     const string RootName = "Wander Network";
     const string UndoName = "Place wander network";
 
-    [MenuItem("Otsukai/Town/Place Wander Network")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Wander Network")]
     static void Place()
     {
         if (!File.Exists(CsvPath))

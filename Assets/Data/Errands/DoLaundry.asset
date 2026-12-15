@@ -26,6 +26,13 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: CleanLaundry
     rewardAmount: 1
+    doneSpeaker: 
+    doneLines:
+    - You ran the washer and the dryer.
+    - The clothes are clean and warm.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 

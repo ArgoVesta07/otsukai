@@ -16,6 +16,7 @@ MonoBehaviour:
   rootName: Ambient People
   people:
   - id: Ambient_OfficeWorker
+    weekdaysOnly: 1
     displayName: Office worker
     points:
     - {x: -2, y: -10.5}
@@ -54,6 +55,7 @@ MonoBehaviour:
     lines:
     - Eggs are cheap at the supermarket today.
   - id: Ambient_Schoolkids
+    weekdaysOnly: 1
     displayName: Schoolkid
     points:
     - {x: 5, y: -29.5}
@@ -315,6 +317,7 @@ MonoBehaviour:
     - Nyaa.
     - Purr...
   - id: Ambient_Commuter
+    weekdaysOnly: 1
     displayName: Commuter
     points:
     - {x: 5, y: -9}
@@ -334,6 +337,7 @@ MonoBehaviour:
     lines:
     - The 8:12 train is always late.
   - id: Ambient_Salaryman
+    weekdaysOnly: 1
     displayName: Office worker
     points:
     - {x: 5, y: -9}
@@ -551,6 +555,7 @@ MonoBehaviour:
     lines:
     - Home at last.
   - id: Ambient_KitaWorker
+    weekdaysOnly: 1
     displayName: Clerk
     points:
     - {x: -15, y: 14}

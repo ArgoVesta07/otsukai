@@ -35,7 +35,7 @@ public static class SaveSystem
 
         try
         {
-            File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
+            WriteSafely(FilePath, JsonUtility.ToJson(data, true));
             lastSavedFingerprint = Fingerprint(data);
             Debug.Log("Game saved: " + FilePath);
             return true;
@@ -45,6 +45,15 @@ public static class SaveSystem
             Debug.LogWarning("Save failed: " + e.Message);
             return false;
         }
+    }
+
+    /// <summary>Writes to a temp file first, then swaps it in: a crash mid-write leaves the old save whole.</summary>
+    public static void WriteSafely(string path, string text)
+    {
+        string temp = path + ".tmp";
+        File.WriteAllText(temp, text);
+        if (File.Exists(path)) File.Replace(temp, path, null);
+        else File.Move(temp, path);
     }
 
     static SaveData Collect()

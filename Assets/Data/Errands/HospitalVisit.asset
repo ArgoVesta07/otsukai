@@ -21,11 +21,39 @@ MonoBehaviour:
     detailText: 
     targetId: Hospital
     navTargetId: 
+    hideArrow: 0
     requiredItem: 
     requiredAmount: 1
     consumeRequiredItem: 1
     rewardItem: 
     rewardAmount: 1
+    doneSpeaker: "{giver}"
+    doneLines:
+    - Thanks for coming with me. This will take a while.
+    - Go and do something else. I'll call you when I'm done.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
+    shoppingList: []
+    requiredItems: []
+  - note: 
+    shortText: Wait for {giver}'s call
+    detailText: "{giver} is seeing the doctor. Do something else meanwhile."
+    targetId: 
+    navTargetId: 
+    hideArrow: 1
+    requiredItem: 
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: 
+    rewardAmount: 1
+    doneSpeaker: "{giver} (phone)"
+    doneLines:
+    - I'm done at the hospital.
+    - Could you pick up my medicine at the pharmacy, then come and get me?
+    companionStays: 1
+    waitSeconds: 40
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 
@@ -33,23 +61,57 @@ MonoBehaviour:
     detailText: 
     targetId: Pharmacy
     navTargetId: 
+    hideArrow: 0
     requiredItem: 
     requiredAmount: 1
     consumeRequiredItem: 1
     rewardItem: Medicine
     rewardAmount: 1
+    doneSpeaker: Pharmacist
+    doneLines:
+    - Here is the medicine. Please take it after meals.
+    companionStays: 1
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 
-    shortText: Give the medicine to {giver}
+    shortText: Pick up {giver} at the hospital
     detailText: 
     targetId: Giver
-    navTargetId: 
+    navTargetId: Hospital
+    hideArrow: 0
     requiredItem: Medicine
     requiredAmount: 1
     consumeRequiredItem: 1
     rewardItem: 
     rewardAmount: 1
+    doneSpeaker: "{giver}"
+    doneLines:
+    - You got the medicine, thank you!
+    - Let's go home.
+    companionStays: 1
+    waitSeconds: 0
+    arriveDistance: 0
+    shoppingList: []
+    requiredItems: []
+  - note: 
+    shortText: Walk {giver} home
+    detailText: 
+    targetId: Home
+    navTargetId: 
+    hideArrow: 0
+    requiredItem: 
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: 
+    rewardAmount: 1
+    doneSpeaker: "{giver}"
+    doneLines:
+    - We're home. Thank you for today!
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 2.5
     shoppingList: []
     requiredItems: []
   startItems: []
@@ -68,5 +130,5 @@ MonoBehaviour:
   allowInChallenge: 1
   weight: 1
   minDay: 1
-  challengeDeadlineMinutes: 220
+  challengeDeadlineMinutes: 320
   challengeScore: 150

@@ -26,6 +26,12 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardItem: Medicine
     rewardAmount: 1
+    doneSpeaker: Pharmacist
+    doneLines:
+    - Here is the medicine. Please take it after meals.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
     shoppingList: []
     requiredItems: []
   - note: 
