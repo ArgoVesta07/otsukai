@@ -2752,6 +2752,26 @@ MonoBehaviour:
     m_Localized: The festival is called off because of the rain.
     m_Metadata:
       m_Items: []
+  - m_Id: 19563888784928768
+    m_Localized: My little boy... we got separated in the crowd!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888793317376
+    m_Localized: Please, could you help me find him?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888793317377
+    m_Localized: Follow the arrow, then listen for crying.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888793317378
+    m_Localized: You can hear crying somewhere near here...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19563888793317379
+    m_Localized: Yu-kun! Where are you?!
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
