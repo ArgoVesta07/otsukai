@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+// Summer festival (matsuri). Each morning there is a chance of a festival that night at one random site; the town
+// is told in the morning. During the hours the site's root (stalls, lanterns, the "Festival" NavTarget, the lost-child
+// spots) is shown and the crowd walks around its area. Errands with Festival Only are offered only then.
+// Built by Otsukai > Town > Place Festival from Design/town-v2/Town_Map_v2_festival.csv.
+public class Festival : MonoBehaviour
+{
+    [Serializable]
+    public class Site
+    {
+        public string id;
+        [Tooltip("Shown in the announcement, e.g. \"the temple\".")]
+        [GameText] public string placeName;
+        public GameObject root;
+        [Tooltip("World rect the crowd walks in.")]
+        public Rect area;
+    }
+
+    public static Festival Instance;
+
+    [Range(0f, 1f)] public float chancePerDay = 0.3f;
+    [Tooltip("Hours the festival runs, e.g. (18, 22).")]
+    public Vector2 hours = new Vector2(18f, 22f);
+    public Site[] sites;
+
+    [Header("Crowd")]
+    public Transform[] crowd;
+    public float walkSpeed = 0.7f;
+    [Tooltip("Seconds a visitor stands still between walks (min, max).")]
+    public Vector2 standSeconds = new Vector2(1f, 4f);
+
+    [Header("Text")]
+    [Tooltip("{0} = site place name")]
+    [GameText] public string announceFormat = "Summer festival tonight at {0}!";
+
+    int tonight = -1;      // site index, -1 = no festival
+    int tonightDay = -1;
+    bool shown;
+    readonly Dictionary<Transform, Vector2> goals = new Dictionary<Transform, Vector2>();
+    readonly Dictionary<Transform, float> waitUntil = new Dictionary<Transform, float>();
+
+    /// <summary>True while a festival is running right now.</summary>
+    public static bool IsOn => Instance != null && Instance.Running;
+
+    /// <summary>Site id of tonight's festival, or null.</summary>
+    public static string TonightSite => Instance != null && Instance.tonight >= 0 ? Instance.sites[Instance.tonight].id : null;
+
+    bool Running
+    {
+        get
+        {
+            if (tonight < 0 || !WorldClock.IsActive || WorldClock.Instance.Day != tonightDay) return false;
+            float hour = WorldClock.Instance.Clock / 60f;
+            return hour >= hours.x && hour < hours.y;
+        }
+    }
+
+    void Awake()
+    {
+        Instance = this;
+        ShowSite(-1);
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    void OnEnable()
+    {
+        if (WorldClock.Instance != null) WorldClock.Instance.DayStarted += Roll;
+    }
+
+    void OnDisable()
+    {
+        if (WorldClock.Instance != null) WorldClock.Instance.DayStarted -= Roll;
+    }
+
+    void Start()
+    {
+        if (WorldClock.Instance != null) { WorldClock.Instance.DayStarted -= Roll; WorldClock.Instance.DayStarted += Roll; }
+    }
+
+    // A new day: festival tonight or not
+    void Roll()
+    {
+        tonight = -1;
+        if (sites == null || sites.Length == 0 || UnityEngine.Random.value >= chancePerDay) return;
+        Pick(UnityEngine.Random.Range(0, sites.Length));
+    }
+
+    void Pick(int index)
+    {
+        tonight = index;
+        tonightDay = WorldClock.Instance != null ? WorldClock.Instance.Day : 0;
+        Toast.Show(Loc.F(announceFormat, Loc.T(sites[index].placeName)));
+    }
+
+    /// <summary>Debug: a festival tonight at the next site (in turn), today.</summary>
+    public void DebugTonight()
+    {
+        if (sites == null || sites.Length == 0) return;
+        Pick((tonight + 1) % sites.Length);
+    }
+
+    void Update()
+    {
+        bool run = Running;
+        if (run != shown)
+        {
+            shown = run;
+            ShowSite(run ? tonight : -1);
+            if (run) Scatter(sites[tonight].area);
+            else FailUnfinished();
+        }
+        if (run) Walk(sites[tonight].area);
+    }
+
+    // The stalls are gone: errands still needing the festival fail (a walk home after it can still finish)
+    void FailUnfinished()
+    {
+        QuestManager quest = QuestManager.Instance;
+        if (quest == null) return;
+        List<ErrandData> fail = new List<ErrandData>();
+        foreach (ActiveErrand errand in quest.Active)
+            if (errand.data != null && errand.data.festivalOnly && errand.CurrentStep != null && errand.CurrentStep.NavId == "Festival")
+                fail.Add(errand.data);
+        foreach (ErrandData data in fail) quest.ForceFail(data);
+    }
+
+    void ShowSite(int index)
+    {
+        if (sites != null)
+            for (int i = 0; i < sites.Length; i++)
+                if (sites[i].root != null) sites[i].root.SetActive(i == index);
+        if (crowd != null)
+            foreach (Transform t in crowd)
+                if (t != null) t.gameObject.SetActive(index >= 0);
+    }
+
+    void Scatter(Rect area)
+    {
+        if (crowd == null) return;
+        foreach (Transform t in crowd)
+        {
+            if (t == null) continue;
+            t.position = RandomIn(area);
+            goals[t] = RandomIn(area);
+        }
+    }
+
+    void Walk(Rect area)
+    {
+        if (crowd == null) return;
+        foreach (Transform t in crowd)
+        {
+            if (t == null || !t.gameObject.activeSelf) continue;
+            if (waitUntil.TryGetValue(t, out float until) && Time.time < until) continue;
+            if (!goals.TryGetValue(t, out Vector2 goal)) goals[t] = goal = RandomIn(area);
+
+            Vector2 next = Vector2.MoveTowards(t.position, goal, walkSpeed * Time.deltaTime);
+            Rigidbody2D rb = t.GetComponent<Rigidbody2D>();
+            if (rb != null) rb.MovePosition(next); else t.position = next;
+
+            if (Vector2.Distance(next, goal) < 0.05f)
+            {
+                goals[t] = RandomIn(area);
+                waitUntil[t] = Time.time + UnityEngine.Random.Range(standSeconds.x, standSeconds.y);
+            }
+        }
+    }
+
+    static Vector2 RandomIn(Rect r) =>
+        new Vector2(UnityEngine.Random.Range(r.xMin, r.xMax), UnityEngine.Random.Range(r.yMin, r.yMax));
+}

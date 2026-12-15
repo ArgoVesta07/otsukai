@@ -313,16 +313,33 @@ FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%
 _jitter = random.Random(7)
 FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0, 0.5), 2)) for x, y in FOREST]
 
-# Night festival (matsuri, 18-22): paper lanterns along the shotengai eaves (not in front of a door) and in front of the
-# temple, stalls on the path below the temple road between the sakura. Decoration only, no collider. Town_Map_v2_night.csv.
-_arcade_doors = [d[0] + 0.5 for d in doors if d[1] == 3]
-NIGHT = [("Chochin", x + 0.5, 3.9, 18, 22) for x in range(-39, 26, 2)
-         if all(abs(x + 0.5 - dx) >= 1.5 for dx in _arcade_doors)]
-NIGHT += [("Chochin", x + 0.5, 26.6, 18, 22) for x in range(-20, -8, 2)]
-NIGHT += [("Yatai", x, 22.0, 18, 22) for x in (-21.0, -16.0, -11.0, -6.0)]
-for k, x, y, _, _ in NIGHT:
-    t = (math.floor(x), math.floor(y))
-    assert t not in occupied and walkable(t), ("night decor not on open ground", k, x, y)
+# Night festival (matsuri, 18-22): one site is picked at random on a festival night. Per site: the area the crowd
+# walks in (x, y, w, h tiles), stalls (yatai, 2x2, bottom-centre) every 3 tiles, lowest free row, on open ground away
+# from doors and trees, paper lanterns every 2 tiles along the top, the centre (errand arrow / parent of a lost child)
+# and the far corner (the lost child). Town_Map_v2_festival.csv, for Otsukai > Town > Place Festival.
+FESTIVAL_SITES = [("Temple","the temple",(-24,22,20,5)), ("Shrine","the Inari shrine",(12,-33,16,5)),
+                  ("Riverside","the riverside park",(-24,-28,20,5)), ("Shotengai","the shotengai",(-34,1,36,3)),
+                  ("Ekimae","the station plaza",(2,20,24,4))]
+_trees = SAKURA + PICNIC + [(x, y) for k, x, y in DECOR]
+def _open(t): return t not in occupied and walkable(t) and t not in doors
+def _clear(x, y): return all(math.hypot(x - tx, y - ty) >= 1.6 for tx, ty in _trees)
+FESTIVAL = []
+for site, label, (x0, y0, w_, h_) in FESTIVAL_SITES:
+    FESTIVAL.append((site, "Area", x0, y0, w_, h_, label))
+    stalls = []
+    for x in range(x0, x0 + w_ - 1, 3):   # per column, the lowest row where a stall fits
+        y = next((y for y in range(y0, y0 + h_ - 1) if all(_open((x + dx, y + dy)) for dx in (0, 1) for dy in (0, 1))
+                  and _clear(x + 1.0, y + 1.0)), None)
+        if y is not None: stalls.append((x + 1.0, float(y)))
+    assert len(stalls) >= 3, ("too few festival stalls", site, len(stalls))
+    FESTIVAL += [(site, "Yatai", x, y, 2, 2, "") for x, y in stalls]
+    top = y0 + h_ - 1
+    FESTIVAL += [(site, "Chochin", x + 0.5, top + 0.6, 1, 1, "") for x in range(x0, x0 + w_, 2)
+                 if _open((x, top)) and _clear(x + 0.5, top + 0.6)]
+    cx, cy = x0 + w_ // 2, y0 + h_ // 2
+    corner = next(t for t in [(x0 + w_ - 1 - i, top) for i in range(w_)] if _open(t))
+    assert _open((cx, cy)), ("festival centre not open", site)
+    FESTIVAL += [(site, "Centre", cx + 0.5, cy + 0.5, 1, 1, ""), (site, "LostChild", corner[0] + 0.5, corner[1] + 0.5, 1, 1, "")]
 
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
@@ -345,10 +362,10 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in FOREST: w.writerow(["ForestTree",x,y])
     for k,x,y in DECOR: w.writerow([k,x,y])
 # Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
-with open(OUT+"/Town_Map_v2_night.csv","w",newline="") as f:
+with open(OUT+"/Town_Map_v2_festival.csv","w",newline="") as f:
     w = csv.writer(f)
-    w.writerow(["Kind","X","Y","From","To"])
-    for r in NIGHT: w.writerow(r)
+    w.writerow(["Site","Kind","X","Y","W","H","Label"])
+    for r in FESTIVAL: w.writerow(r)
 with open(OUT+"/Town_Map_v2_crossings.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y","W","H"])

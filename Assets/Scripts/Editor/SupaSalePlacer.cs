@@ -54,7 +54,7 @@ public static class SupaSalePlacer
         Debug.Log("Supa sale: '" + Name + "' ready (" + Outside + " shoppers outside, " + Inside + " inside).", go);
     }
 
-    static Transform Shopper(Transform parent, string name, string look, Vector2 at)
+    internal static Transform Shopper(Transform parent, string name, string look, Vector2 at)
     {
         GameObject s = new GameObject(name);
         Undo.RegisterCreatedObjectUndo(s, UndoName);

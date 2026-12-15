@@ -219,8 +219,22 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 3. Otsukai > Town > **Place Night Decor** (also part of Rebuild Town). Console: "Night decor: N shops, N street lamps, 27 festival pieces".
 4. Ctrl+S, commit + push (with the 3 new .png.meta).
 5. Play, speed the clock to night: closed shops show a grey shutter, open ones (konbini) a warm light; street lamps light up from 17:30;
-   18–22 red paper lanterns along the shotengai and in front of the temple, 4 stalls under the sakura below the temple.
+   (the festival moved to section S: Place Night Decor no longer builds lanterns or stalls).
 6. Shutter in the wrong place (it is put 0.75 tile above the door object)? Tell Claude, or move `Shutter <id>/Visual` by hand.
+
+## S. Summer festival (random site, crowd, stalls, 3 night errands)
+
+1. Pull, wait for the compile.
+2. Import CSV `Design/localization/Festival_v1_ja.csv`.
+3. Otsukai > Content > **Create Festival Errands** (4 items + 3 errands in Assets/Data, libraries filled).
+4. Otsukai > Town > **Place Night Decor** again (drops the old fixed lanterns/stalls), then **Place Festival**.
+   Console: "Festival: 5 sites, 32 stalls, 20 visitors".
+5. Ctrl+S, commit + push (new assets + metas, scene).
+6. Test (Free mode): P > Debug **Festival tonight (...)** (each click = next site), **To night** → at 18:00 the site shows
+   stalls, lanterns and the crowd until 22:00. Debug > Errands > Start **FestivalCandyApple** / **FestivalYakisoba** /
+   **FestivalLostChild**: buy at a stall with E (paid at once), find the crying child, bring them to the mother at the centre.
+7. Classic / Challenge: on a festival day the morning shows "今夜は…で夏祭り！"; at night the 3 errands can be given.
+   Chance per day: Festival > Chance Per Day (0.3).
 
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).

@@ -11,12 +11,11 @@ using UnityEngine.Rendering.Universal;
 // with its art as children:
 //   - a rolling shutter on each town door with opening hours, shown while the place is closed;
 //   - a warm light at each such door, shown at night while the place is open;
-//   - street lamps (Light 2D) at night, on the wander network points at least LampSpacing tiles apart;
-//   - festival lanterns and stalls from Town_Map_v2_night.csv (Kind, X, Y, From, To).
+//   - street lamps (Light 2D) at night, on the wander network points at least LampSpacing tiles apart.
+// The summer festival is its own object (Place Festival).
 public static class NightDecorPlacer
 {
     const string RootName = "Night Decor";
-    const string NightCsv = "Design/town-v2/Town_Map_v2_night.csv";
     const string WanderCsv = "Design/town-v2/Town_Map_v2_wander.csv";
     const string SpriteFolder = "Assets/Art/TempSprites/Temp_";
     const string UndoName = "Place night decor";
@@ -32,7 +31,7 @@ public static class NightDecorPlacer
         GameObject root = new GameObject(RootName);
         Undo.RegisterCreatedObjectUndo(root, UndoName);
 
-        int shutters = 0, lamps = 0, festival = 0;
+        int shutters = 0, lamps = 0;
 
         // Shop doors with opening hours (town side only, not room exits)
         foreach (Door door in Object.FindObjectsByType<Door>(FindObjectsInactive.Include))
@@ -66,21 +65,8 @@ public static class NightDecorPlacer
             lamps++;
         }
 
-        // Festival
-        foreach (string[] v in Rows(NightCsv))
-        {
-            if (v.Length < 5) continue;
-            string kind = v[0].Trim();
-            HourVisibility piece = Piece(root.transform, kind + " " + festival, new Vector2(F(v[1]), F(v[2])),
-                                         new[] { new Vector2(F(v[3]), F(v[4])) }, null, false);
-            Art(piece.transform, kind, null);
-            Light(piece.transform, kind == "Chochin" ? new Color(1f, 0.45f, 0.35f) : new Color(1f, 0.8f, 0.55f),
-                  0.7f, kind == "Chochin" ? 1.5f : 3f);
-            festival++;
-        }
-
         EditorSceneManager.MarkSceneDirty(root.scene);
-        Debug.Log("Night decor: " + shutters + " shops (shutter + light), " + lamps + " street lamps, " + festival + " festival pieces.", root);
+        Debug.Log("Night decor: " + shutters + " shops (shutter + light), " + lamps + " street lamps.", root);
     }
 
     static HourVisibility Piece(Transform parent, string name, Vector2 at, Vector2[] hours, string placeId, bool whileClosed)

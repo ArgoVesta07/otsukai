@@ -1,0 +1,171 @@
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
+
+// Otsukai > Town > Place Festival: the "Festival" object (Festival component; its numbers and texts are kept) with
+// one hidden root per site from Design/town-v2/Town_Map_v2_festival.csv (stalls that sell festival food, paper
+// lanterns, the "Festival" NavTarget with the lost child's parent, the lost child) and the crowd. Sites and crowd are
+// rebuilt on every run; Undo works.
+public static class FestivalPlacer
+{
+    const string Name = "Festival";
+    const string CsvPath = "Design/town-v2/Town_Map_v2_festival.csv";
+    const string Sprites = "Assets/Art/TempSprites/Temp_";
+    const string UndoName = "Place festival";
+    const int CrowdSize = 20;
+    static readonly string[] StallItems = { "Takoyaki", "Yakisoba", "CottonCandy", "RingoAme" };
+    static readonly string[] StallLabels = { "Takoyaki", "Yakisoba", "Cotton candy", "Candy apple" };
+    static readonly string[] Looks = { "Housewife", "OldMan", "Father", "Student", "Commuter", "Teen", "Kid", "EcoShopper" };
+
+    [MenuItem("Otsukai/Town/Place Festival")]
+    public static void Place()
+    {
+        if (!File.Exists(CsvPath)) { Debug.LogWarning("Festival: " + CsvPath + " missing. Run town_map.py."); return; }
+
+        GameObject go = GameObject.Find(Name);
+        if (go == null) { go = new GameObject(Name); Undo.RegisterCreatedObjectUndo(go, UndoName); }
+        Festival festival = go.GetComponent<Festival>();
+        if (festival == null) festival = Undo.AddComponent<Festival>(go);
+        foreach (string child in new[] { "Sites", "Crowd" })
+        {
+            Transform old = go.transform.Find(child);
+            if (old != null) Undo.DestroyObjectImmediate(old.gameObject);
+        }
+        Transform sitesRoot = Make("Sites", go.transform, Vector2.zero).transform;
+
+        // Rows: Site, Kind, X, Y, W, H, Label
+        Dictionary<string, Festival.Site> sites = new Dictionary<string, Festival.Site>();
+        List<Festival.Site> order = new List<Festival.Site>();
+        int stalls = 0;
+        string[] lines = File.ReadAllLines(CsvPath);
+        for (int i = 1; i < lines.Length; i++)
+        {
+            string[] v = lines[i].Split(',');
+            if (v.Length < 7) continue;
+            string id = v[0].Trim(), kind = v[1].Trim();
+            Vector2 at = new Vector2(F(v[2]), F(v[3]));
+            if (!sites.TryGetValue(id, out Festival.Site site))
+            {
+                GameObject siteRoot = Make("Site " + id, sitesRoot, Vector2.zero);
+                site = new Festival.Site { id = id, root = siteRoot };
+                sites[id] = site;
+                order.Add(site);
+            }
+            Transform parent = site.root.transform;
+
+            switch (kind)
+            {
+                case "Area":
+                    site.area = new Rect(at.x, at.y, F(v[4]), F(v[5]));
+                    site.placeName = v[6].Trim();
+                    break;
+                case "Yatai":
+                {
+                    int n = stalls++ % StallItems.Length;
+                    GameObject stall = Make("Yatai " + StallItems[n], parent, at);
+                    stall.AddComponent<SortingGroup>();
+                    Art(stall.transform, "Yatai");
+                    Light(stall.transform, new Color(1f, 0.8f, 0.55f), 0.8f, 3f);
+                    BoxCollider2D trig = stall.AddComponent<BoxCollider2D>();
+                    trig.isTrigger = true;
+                    trig.size = new Vector2(2f, 1f);
+                    trig.offset = new Vector2(0f, -0.3f);   // the counter side, where the player stands
+                    ShopItem shop = stall.AddComponent<ShopItem>();
+                    shop.itemId = StallItems[n];
+                    shop.shopId = "Festival";
+                    shop.payAtCounter = false;              // paid on the spot
+                    shop.promptFormat = "[E] Buy {0}";
+                    shop.idleLabel = StallLabels[n];
+                    break;
+                }
+                case "Chochin":
+                {
+                    GameObject lantern = Make("Chochin", parent, at);
+                    lantern.AddComponent<SortingGroup>();
+                    Art(lantern.transform, "Chochin");
+                    Light(lantern.transform, new Color(1f, 0.45f, 0.35f), 0.7f, 1.5f);
+                    break;
+                }
+                case "Centre":
+                {
+                    GameObject centre = Make("Centre", parent, at);
+                    centre.AddComponent<NavTarget>().targetId = "Festival";
+                    Spot(centre, "LostChildParent", "Housewife", "Worried mother");
+                    break;
+                }
+                case "LostChild":
+                    Spot(Make("Lost Child", parent, at), "LostChild", "Kid", "Crying child");
+                    break;
+            }
+        }
+        foreach (Festival.Site s in order) s.root.SetActive(false);
+
+        // Crowd
+        GameObject crowdRoot = Make("Crowd", go.transform, Vector2.zero);
+        Transform[] crowd = new Transform[CrowdSize];
+        for (int i = 0; i < CrowdSize; i++)
+            crowd[i] = SupaSalePlacer.Shopper(crowdRoot.transform, "Visitor " + (i + 1), Looks[i % Looks.Length], Vector2.zero);
+
+        Undo.RecordObject(festival, UndoName);
+        festival.sites = order.ToArray();
+        festival.crowd = crowd;
+        EditorSceneManager.MarkSceneDirty(go.scene);
+        Debug.Log("Festival: " + order.Count + " sites, " + stalls + " stalls, " + CrowdSize + " visitors.", go);
+    }
+
+    static GameObject Make(string name, Transform parent, Vector2 at)
+    {
+        GameObject go = new GameObject(name);
+        Undo.RegisterCreatedObjectUndo(go, UndoName);
+        go.transform.SetParent(parent, false);
+        go.transform.position = at;
+        return go;
+    }
+
+    // An errand spot whose person (sprite) shows only while an errand needs this spot
+    static void Spot(GameObject go, string targetId, string look, string label)
+    {
+        BoxCollider2D trig = go.AddComponent<BoxCollider2D>();
+        trig.isTrigger = true;
+        trig.size = new Vector2(1.5f, 1.5f);
+        ErrandSpot spot = go.AddComponent<ErrandSpot>();
+        spot.targetId = targetId;
+        spot.promptText = "[E] Talk";
+        GameObject person = Make("Person", go.transform, go.transform.position);
+        person.AddComponent<SortingGroup>();
+        Art(person.transform, "Ambient_" + look);
+        person.SetActive(false);
+        spot.visualWhileNeeded = person;
+        person.name = label;
+    }
+
+    static void Art(Transform parent, string key)
+    {
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(Sprites + key + ".png");
+        if (sprite == null) { Debug.LogWarning("Festival: " + Sprites + key + ".png missing."); return; }
+        GameObject visual = new GameObject("Visual");
+        visual.transform.SetParent(parent, false);
+        visual.transform.localPosition = new Vector3(0f, sprite.bounds.size.y / 2f, 0f);
+        visual.AddComponent<SpriteRenderer>().sprite = sprite;
+    }
+
+    static void Light(Transform parent, Color color, float intensity, float radius)
+    {
+        GameObject go = new GameObject("Light");
+        go.transform.SetParent(parent, false);
+        go.transform.localPosition = new Vector3(0f, 0.5f, 0f);
+        Light2D light = go.AddComponent<Light2D>();
+        light.lightType = Light2D.LightType.Point;
+        light.color = color;
+        light.intensity = intensity;
+        light.pointLightOuterRadius = radius;
+        light.pointLightInnerRadius = radius * 0.3f;
+    }
+
+    static float F(string s) => float.Parse(s.Trim(), CultureInfo.InvariantCulture);
+}

@@ -93,6 +93,8 @@ public class DebugPanel : MonoBehaviour
         if (GUILayout.Button("+30 min")) clock.DebugAddMinutes(30f);
         if (GUILayout.Button("+1 hour")) clock.DebugAddMinutes(60f);
         if (GUILayout.Button("To night")) clock.DebugJumpToNight();
+        if (Festival.Instance != null && GUILayout.Button("Festival tonight (" + (Festival.TonightSite ?? "none") + ")"))
+            Festival.Instance.DebugTonight();
         GUILayout.EndHorizontal();
 
         GUILayout.Label("Speed: x" + clock.DebugSpeed);
