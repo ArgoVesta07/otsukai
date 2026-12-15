@@ -175,9 +175,15 @@ public class Festival : MonoBehaviour
                     if (r.Contains(t.position)) { t.gameObject.SetActive(false); hidden.Add(t.gameObject); break; }
             }
 
+        // Tonight's site comes up whole; when it ends (index -1) its stalls stay and go one by one once off screen
         if (sites != null)
             for (int i = 0; i < sites.Length; i++)
-                if (sites[i].root != null) sites[i].root.SetActive(i == index);
+            {
+                GameObject root = sites[i].root;
+                if (root == null) continue;
+                if (i == index) { root.SetActive(true); foreach (Transform c in root.transform) c.gameObject.SetActive(true); }
+                else if (index >= 0 || !root.activeSelf) root.SetActive(false);
+            }
         if (crowd != null && index >= 0)   // visitors come in now; when it ends they go once off screen (HideOffScreen)
             foreach (Transform t in crowd)
                 if (t != null) t.gameObject.SetActive(true);
@@ -185,9 +191,14 @@ public class Festival : MonoBehaviour
 
     void HideOffScreen()
     {
-        if (crowd == null) return;
-        foreach (Transform t in crowd)
-            if (t != null && t.gameObject.activeSelf && !WanderNetwork.OnScreen(t.position, 1f)) t.gameObject.SetActive(false);
+        if (crowd != null)
+            foreach (Transform t in crowd)
+                if (t != null && t.gameObject.activeSelf && !WanderNetwork.OnScreen(t.position, 1f)) t.gameObject.SetActive(false);
+        if (sites == null) return;
+        foreach (Site site in sites)
+            if (site.root != null && site.root.activeSelf)
+                foreach (Transform t in site.root.transform)
+                    if (t.gameObject.activeSelf && !WanderNetwork.OnScreen(t.position, 2f)) t.gameObject.SetActive(false);
     }
 
     // Each visitor gets a rect (bigger rects get more people) and a spot in it

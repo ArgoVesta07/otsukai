@@ -275,6 +275,18 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    - The child shuffles a little (2 tiles); E on the child, then the child follows you; E on the mother finishes it.
    - After that the child stays by the mother, and no "!" until the next day.
 
+## W. Festival: mikoshi on the street, entrance poles, solid stalls, a slow end
+
+1. Pull, wait for the compile.
+2. Otsukai > Town > Rebuild Steps > **Place Street Obstacles** (the mikoshi now walks only on the festival street) and
+   **Place Festival** (entrance poles, solid stalls).
+3. Ctrl+S, commit + push (with `Temp_FestivalPole.png.meta`).
+4. Test (Debug: Festival tonight, To night):
+   - Red lantern poles stand on both sides at the two ends of the festival street.
+   - Stalls are solid: you walk around them; on a north-south street the middle lane stays open.
+   - Debug > Misc > Mikoshi: it comes along the festival street ahead of you (not on other streets).
+   - At 22:00 (or rain) stalls and lanterns on screen stay, and go once they are off screen.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

@@ -32,6 +32,8 @@ public class StreetObstacle : MonoBehaviour
     public float aheadTiles = 10f;
     [Tooltip("Seconds between two appearances while the incident runs.")]
     public float everySeconds = 15f;
+    [Tooltip("Appears only on tonight's festival street (mikoshi); other obstacles keep out of it.")]
+    public bool onFestivalStreet;
 
     [Header("Along")]
     public float speed = 2f;
@@ -281,7 +283,7 @@ public class StreetObstacle : MonoBehaviour
 
     bool TryAppear(Vector2 playerPos)
     {
-        if (!WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk, true)) return false;
+        if (!WanderNetwork.PointAheadOfPlayer(aheadTiles, moveDir, out Vector2 at, out Vector2 walk, true, onFestivalStreet)) return false;
         if (Vector2.Distance(at, playerPos) < 3f) return false;
         foreach (StreetObstacle o in outNow)
             if (o != this && o.body != null && Vector2.Distance(o.body.position, at) < spawnSpacing) return false;

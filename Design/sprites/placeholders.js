@@ -460,6 +460,18 @@ function chochin() {
   return finish(b, r[1], r[0]);
 }
 
+// Festival entrance pole (one each side of the street at both ends): red pole, a stack of lanterns. 1 x 3 tiles
+function festivalPole() {
+  const b = new P.Buf(T, 3 * T), red = ramp(3, 2, 0.7, [0.3, 0.55]), lamp = chochin();
+  b.rect(7, 4, 9, 3 * T, red[1]); b.rect(7, 4, 8, 3 * T, red[2]);       // pole
+  b.rect(3, 2, 13, 4, red[0]);                                          // cap
+  const put = (y) => { for (let j = 0; j < lamp.h; j++) for (let i = 0; i < lamp.w; i++) { const c = lamp.px[j * lamp.w + i]; if (c >>> 24) b.pset(i, y + j, c); } };
+  put(5); put(15); put(25);
+  b.rect(5, 3 * T - 3, 11, 3 * T, [70, 50, 40]);                        // foot
+  b.wall = 0;
+  return finish(b, red[1], red[0]);
+}
+
 // Festival stall (yatai): striped red and white awning on two posts, wooden counter. 2 x 2 tiles
 function yatai() {
   const b = new P.Buf(2 * T, 2 * T), wood = ramp(3, 28, 0.45, [0.3, 0.6]), red = [205, 50, 50], white = [240, 236, 230];
@@ -476,7 +488,7 @@ const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
   Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange, Bicycle: bicycle, BaseballKid: baseballKid, TourGuide: tourGuide, Truck: truck, Mikoshi: mikoshi, Puddle: puddle, Crow: crow,
-  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, Shutter: shutter, Chochin: chochin, Yatai: yatai, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, Shutter: shutter, Chochin: chochin, Yatai: yatai, FestivalPole: festivalPole, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
@@ -493,7 +505,7 @@ if (require.main === module && process.argv[2] === "export") {
          path.join(__dirname, "preview_money.png"));
   console.log("money preview written");
 } else if (require.main === module && process.argv[2] === "night") {
-  P.save(P.sheet(["Shutter", "Chochin", "Yatai", "Player"].map(k => ({ buf: ALL[k](), label: k, scale: 6 })), { cols: 4, gap: 12 }),
+  P.save(P.sheet(["Shutter", "Chochin", "Yatai", "FestivalPole", "Player"].map(k => ({ buf: ALL[k](), label: k, scale: 6 })), { cols: 5, gap: 12 }),
          path.join(__dirname, "preview_night.png"));
   console.log("night preview written");
 } else if (require.main === module && process.argv[2] === "decor") {

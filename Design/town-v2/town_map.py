@@ -316,7 +316,8 @@ FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0
 # Night festival (matsuri, 18-22): on a festival night one whole street is picked at random (end to end) and the
 # festival spills BRANCH tiles into every side street joining it. Rows for Town_Map_v2_festival.csv (Otsukai > Town >
 # Place Festival): Area (the street and each branch, x, y, w, h tiles: the crowd walks in them), Yatai (stall,
-# bottom-centre, on the two outer lanes every 3 tiles, not at a door, a junction or the rail), Chochin (lanterns along
+# bottom-centre, on the two outer lanes every 3 tiles, not at a door, a junction or the rail), Pole (entrance poles
+# at both street ends), Chochin (lanterns along
 # the middle every 4 tiles), Centre (errand arrow), LostChild (in the crowd, ~12 tiles off)
 # LostArea (the search area's arrow point) and Mother (the lost child's mother, in a side street off the crowd).
 BRANCH = 7
@@ -348,13 +349,19 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
                     mid = (lo + hi) / 2
                     branch_ends.append(((mid, far + 0.5), (mid, edge + 0.5)) if horiz else ((far + 0.5, mid), (edge + 0.5, mid)))
                 run = []
-    # stalls on the two outer lanes
+    # entrance poles: on both outer lanes at each end of the street (inside the map)
+    lanes = (y0, y0 + h_ - 1) if horiz else (x0, x0 + w_ - 1)
+    inmap = [a for a in along if any(((a, l) if horiz else (l, a)) in street and abs(a) <= (46 if horiz else 30) for l in lanes)]
+    poles = {((a, l) if horiz else (l, a)) for a in (min(inmap), max(inmap)) for l in lanes} & street if inmap else set()
+    for t in sorted(poles):
+        FESTIVAL.append((site, "Pole", t[0] + 0.5, float(t[1]), 1, 1, ""))
+    # stalls on the two outer lanes; W x H = the solid part (along the street)
     for lane, out in ((y0, -1), (y0 + h_ - 1, 1)) if horiz else ((x0, -1), (x0 + w_ - 1, 1)):
         for a in range(along.start, along.stop - 1, 3):
             pair = [(a, lane), (a + 1, lane)] if horiz else [(lane, a), (lane, a + 1)]
             outside = [(t[0], t[1] + out) if horiz else (t[0] + out, t[1]) for t in pair]
-            if all(t in street and t not in doors and o not in doors and kind_at.get(o) != "road" for t, o in zip(pair, outside)):
-                FESTIVAL.append((site, "Yatai", a + 1.0, float(lane), 2, 2, "") if horiz else (site, "Yatai", lane + 0.5, float(a), 2, 2, ""))
+            if all(t in street and t not in poles and t not in doors and o not in doors and kind_at.get(o) != "road" for t, o in zip(pair, outside)):
+                FESTIVAL.append((site, "Yatai", a + 1.0, float(lane), 2, 1, "") if horiz else (site, "Yatai", lane + 0.5, float(a), 1, 2, ""))
     mid_line = y0 + h_ / 2 if horiz else x0 + w_ / 2
     for a in range(along.start + 1, along.stop, 4):
         t = (a, math.floor(mid_line)) if horiz else (math.floor(mid_line), a)

@@ -82,7 +82,9 @@ public class WanderNetwork : MonoBehaviour
     /// False when the player is inside a room or there is no direction.</summary>
     /// <summary>offScreen: moves further ahead (up to 12 more tiles) until the point is outside the camera, false if
     /// it never is. Never a point within crossingClearance tiles of a level crossing.</summary>
-    public static bool PointAheadOfPlayer(float ahead, Vector2 moveDir, out Vector2 at, out Vector2 walk, bool offScreen = false)
+    // inFestival: only points inside tonight's festival (the mikoshi); otherwise festival points are skipped
+    public static bool PointAheadOfPlayer(float ahead, Vector2 moveDir, out Vector2 at, out Vector2 walk, bool offScreen = false,
+                                          bool inFestival = false)
     {
         at = walk = Vector2.zero;
         PlayerMovement player = PlayerMovement.Current;
@@ -97,11 +99,11 @@ public class WanderNetwork : MonoBehaviour
             else { walk = moveDir; at = p + moveDir * a; }
             if (Instance != null && Instance.Count > 0)
             {
-                int i = Instance.Nearest(at, n => !NearCrossing(Instance.points[n], crossings) && !Festival.Covers(Instance.points[n]));
+                int i = Instance.Nearest(at, n => !NearCrossing(Instance.points[n], crossings) && Festival.Covers(Instance.points[n]) == inFestival);
                 if (i < 0) return false;
                 at = Instance.points[i];
             }
-            else if (NearCrossing(at, crossings) || Festival.Covers(at)) continue;
+            else if (NearCrossing(at, crossings) || Festival.Covers(at) != inFestival) continue;
             if (!offScreen || !OnScreen(at, 3f)) return true;
         }
         return false;

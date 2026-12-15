@@ -79,12 +79,26 @@ public static class FestivalPlacer
                     trig.isTrigger = true;
                     trig.size = new Vector2(2f, 1f);
                     trig.offset = new Vector2(0f, -0.3f);   // the counter side, where the player stands
+                    BoxCollider2D solid = stall.AddComponent<BoxCollider2D>();   // W x H along the street, so a
+                    solid.size = new Vector2(F(v[4]) * 0.9f, F(v[5]) * 0.5f);   // north-south street keeps its middle lane
+                    solid.offset = new Vector2(0f, solid.size.y / 2f + 0.1f);
                     ShopItem shop = stall.AddComponent<ShopItem>();
                     shop.itemId = StallItems[n];
                     shop.shopId = "Festival";
                     shop.payAtCounter = false;              // paid on the spot
                     shop.promptFormat = "[E] Buy {0}";
                     shop.idleLabel = StallLabels[n];
+                    break;
+                }
+                case "Pole":   // entrance poles at both ends of the street
+                {
+                    GameObject pole = Make("Festival Pole", parent, at);
+                    pole.AddComponent<SortingGroup>();
+                    Art(pole.transform, "FestivalPole");
+                    Light(pole.transform, new Color(1f, 0.45f, 0.35f), 0.7f, 2f);
+                    BoxCollider2D foot = pole.AddComponent<BoxCollider2D>();
+                    foot.size = new Vector2(0.4f, 0.3f);
+                    foot.offset = new Vector2(0f, 0.15f);
                     break;
                 }
                 case "Chochin":

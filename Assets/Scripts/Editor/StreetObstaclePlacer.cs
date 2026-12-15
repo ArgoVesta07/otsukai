@@ -156,6 +156,7 @@ public static class StreetObstaclePlacer
         if (isNew)   // tuning values only on the first run, so Inspector changes survive a re-run
         {
             so.speed = s.speed; so.travelTiles = s.travel; so.staySeconds = s.stay; so.everySeconds = s.every;
+            so.onFestivalStreet = s.id == "Mikoshi";   // only during a festival, on its street
             so.aheadTiles = s.ahead; so.knockbackTiles = s.knockback; so.holdSeconds = s.hold;
             if (s.slow > 0f) so.slowFactor = s.slow;
             if (s.touch > 0f) so.touchRadius = s.touch;
