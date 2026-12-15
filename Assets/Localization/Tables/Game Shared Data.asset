@@ -2673,6 +2673,50 @@ MonoBehaviour:
     m_Key: Oh, thank goodness! Thank you so much!
     m_Metadata:
       m_Items: []
+  - m_Id: 19544234255413248
+    m_Key: Naka-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996160
+    m_Key: Minami-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996161
+    m_Key: Kita-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996162
+    m_Key: Route 180
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996163
+    m_Key: the samurai street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996164
+    m_Key: the west street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996165
+    m_Key: Chuo-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996166
+    m_Key: the east street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996167
+    m_Key: Request done!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996168
+    m_Key: Waaah... Mama!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996169
+    m_Key: Mama... where are you?
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -2676,6 +2676,50 @@ MonoBehaviour:
     m_Localized: Oh, thank goodness! Thank you so much!
     m_Metadata:
       m_Items: []
+  - m_Id: 19544234255413248
+    m_Localized: Naka-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996160
+    m_Localized: Minami-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996161
+    m_Localized: Kita-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996162
+    m_Localized: Route 180
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996163
+    m_Localized: the samurai street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996164
+    m_Localized: the west street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996165
+    m_Localized: Chuo-dori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996166
+    m_Localized: the east street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996167
+    m_Localized: Request done!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996168
+    m_Localized: Waaah... Mama!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19544234267996169
+    m_Localized: Mama... where are you?
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
