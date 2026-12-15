@@ -2,8 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Summer festival (matsuri). Each morning there is a chance of a festival that night at one random site; the town
-// is told in the morning. During the hours the site's root (stalls, lanterns, the "Festival" NavTarget, the lost-child
+// Summer festival (matsuri). Each morning there is a chance of a festival that night on one random street (end to
+// end, spilling into the side streets); the town is told in the morning. During the hours the site's root (stalls, lanterns, the "Festival" NavTarget, the lost-child
 // spots) is shown and the crowd walks around its area. Errands with Festival Only are offered only then.
 // Built by Otsukai > Town > Place Festival from Design/town-v2/Town_Map_v2_festival.csv.
 public class Festival : MonoBehaviour
@@ -15,8 +15,8 @@ public class Festival : MonoBehaviour
         [Tooltip("Shown in the announcement, e.g. \"the temple\".")]
         [GameText] public string placeName;
         public GameObject root;
-        [Tooltip("World rect the crowd walks in.")]
-        public Rect area;
+        [Tooltip("World rects the crowd walks in: the street and its branches.")]
+        public Rect[] areas;
     }
 
     public static Festival Instance;
@@ -41,6 +41,16 @@ public class Festival : MonoBehaviour
     bool shown;
     readonly Dictionary<Transform, Vector2> goals = new Dictionary<Transform, Vector2>();
     readonly Dictionary<Transform, float> waitUntil = new Dictionary<Transform, float>();
+    readonly Dictionary<Transform, Rect> walkArea = new Dictionary<Transform, Rect>();   // each visitor stays in one rect
+
+    /// <summary>True while a festival runs and p is inside it (vehicles and street obstacles keep out).</summary>
+    public static bool Covers(Vector2 p)
+    {
+        if (!IsOn) return false;
+        Rect[] areas = Instance.sites[Instance.tonight].areas;
+        if (areas != null) foreach (Rect r in areas) if (r.Contains(p)) return true;
+        return false;
+    }
 
     /// <summary>True while a festival is running right now.</summary>
     public static bool IsOn => Instance != null && Instance.Running;
@@ -113,10 +123,10 @@ public class Festival : MonoBehaviour
         {
             shown = run;
             ShowSite(run ? tonight : -1);
-            if (run) Scatter(sites[tonight].area);
+            if (run) Scatter(sites[tonight].areas);
             else FailUnfinished();
         }
-        if (run) Walk(sites[tonight].area);
+        if (run) Walk();
     }
 
     // The stalls are gone: errands still needing the festival fail (a walk home after it can still finish)
@@ -141,24 +151,32 @@ public class Festival : MonoBehaviour
                 if (t != null) t.gameObject.SetActive(index >= 0);
     }
 
-    void Scatter(Rect area)
+    // Each visitor gets a rect (bigger rects get more people) and a spot in it
+    void Scatter(Rect[] areas)
     {
-        if (crowd == null) return;
+        if (crowd == null || areas == null || areas.Length == 0) return;
+        float total = 0f;
+        foreach (Rect r in areas) total += r.width * r.height;
         foreach (Transform t in crowd)
         {
             if (t == null) continue;
+            float pick = UnityEngine.Random.value * total;
+            Rect area = areas[areas.Length - 1];
+            foreach (Rect r in areas) { pick -= r.width * r.height; if (pick <= 0f) { area = r; break; } }
+            walkArea[t] = area;
             t.position = RandomIn(area);
             goals[t] = RandomIn(area);
         }
     }
 
-    void Walk(Rect area)
+    void Walk()
     {
         if (crowd == null) return;
         foreach (Transform t in crowd)
         {
             if (t == null || !t.gameObject.activeSelf) continue;
             if (waitUntil.TryGetValue(t, out float until) && Time.time < until) continue;
+            if (!walkArea.TryGetValue(t, out Rect area)) continue;
             if (!goals.TryGetValue(t, out Vector2 goal)) goals[t] = goal = RandomIn(area);
 
             Vector2 next = Vector2.MoveTowards(t.position, goal, walkSpeed * Time.deltaTime);

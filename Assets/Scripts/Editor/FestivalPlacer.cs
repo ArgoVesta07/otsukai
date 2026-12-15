@@ -8,7 +8,7 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
 // Otsukai > Town > Place Festival: the "Festival" object (Festival component; its numbers and texts are kept) with
-// one hidden root per site from Design/town-v2/Town_Map_v2_festival.csv (stalls that sell festival food, paper
+// one hidden root per site (a whole street) from Design/town-v2/Town_Map_v2_festival.csv (stalls that sell festival food, paper
 // lanterns, the "Festival" NavTarget with the lost child's parent, the lost child) and the crowd. Sites and crowd are
 // rebuilt on every run; Undo works.
 public static class FestivalPlacer
@@ -17,7 +17,7 @@ public static class FestivalPlacer
     const string CsvPath = "Design/town-v2/Town_Map_v2_festival.csv";
     const string Sprites = "Assets/Art/TempSprites/Temp_";
     const string UndoName = "Place festival";
-    const int CrowdSize = 20;
+    const int CrowdSize = 55;
     static readonly string[] StallItems = { "Takoyaki", "Yakisoba", "CottonCandy", "RingoAme" };
     static readonly string[] StallLabels = { "Takoyaki", "Yakisoba", "Cotton candy", "Candy apple" };
     static readonly string[] Looks = { "Housewife", "OldMan", "Father", "Student", "Commuter", "Teen", "Kid", "EcoShopper" };
@@ -40,6 +40,7 @@ public static class FestivalPlacer
 
         // Rows: Site, Kind, X, Y, W, H, Label
         Dictionary<string, Festival.Site> sites = new Dictionary<string, Festival.Site>();
+        Dictionary<Festival.Site, List<Rect>> areas = new Dictionary<Festival.Site, List<Rect>>();
         List<Festival.Site> order = new List<Festival.Site>();
         int stalls = 0;
         string[] lines = File.ReadAllLines(CsvPath);
@@ -54,15 +55,16 @@ public static class FestivalPlacer
                 GameObject siteRoot = Make("Site " + id, sitesRoot, Vector2.zero);
                 site = new Festival.Site { id = id, root = siteRoot };
                 sites[id] = site;
+                areas[site] = new List<Rect>();
                 order.Add(site);
             }
             Transform parent = site.root.transform;
 
             switch (kind)
             {
-                case "Area":
-                    site.area = new Rect(at.x, at.y, F(v[4]), F(v[5]));
-                    site.placeName = v[6].Trim();
+                case "Area":   // the street (with its name), then its branches
+                    areas[site].Add(new Rect(at.x, at.y, F(v[4]), F(v[5])));
+                    if (!string.IsNullOrWhiteSpace(v[6])) site.placeName = v[6].Trim();
                     break;
                 case "Yatai":
                 {
@@ -104,7 +106,7 @@ public static class FestivalPlacer
                     break;
             }
         }
-        foreach (Festival.Site s in order) s.root.SetActive(false);
+        foreach (Festival.Site s in order) { s.areas = areas[s].ToArray(); s.root.SetActive(false); }
 
         // Crowd
         GameObject crowdRoot = Make("Crowd", go.transform, Vector2.zero);

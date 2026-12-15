@@ -313,33 +313,59 @@ FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%
 _jitter = random.Random(7)
 FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0, 0.5), 2)) for x, y in FOREST]
 
-# Night festival (matsuri, 18-22): one site is picked at random on a festival night. Per site: the area the crowd
-# walks in (x, y, w, h tiles), stalls (yatai, 2x2, bottom-centre) every 3 tiles, lowest free row, on open ground away
-# from doors and trees, paper lanterns every 2 tiles along the top, the centre (errand arrow / parent of a lost child)
-# and the far corner (the lost child). Town_Map_v2_festival.csv, for Otsukai > Town > Place Festival.
-FESTIVAL_SITES = [("Temple","the temple",(-24,22,20,5)), ("Shrine","the Inari shrine",(12,-33,16,5)),
-                  ("Riverside","the riverside park",(-24,-28,20,5)), ("Shotengai","the shotengai",(-34,1,36,3)),
-                  ("Ekimae","the station plaza",(2,20,24,4))]
-_trees = SAKURA + PICNIC + [(x, y) for k, x, y in DECOR]
-def _open(t): return t not in occupied and walkable(t) and t not in doors
-def _clear(x, y): return all(math.hypot(x - tx, y - ty) >= 1.6 for tx, ty in _trees)
+# Night festival (matsuri, 18-22): on a festival night one whole street is picked at random (end to end) and the
+# festival spills BRANCH tiles into every side street joining it. Rows for Town_Map_v2_festival.csv (Otsukai > Town >
+# Place Festival): Area (the street and each branch, x, y, w, h tiles: the crowd walks in them), Yatai (stall,
+# bottom-centre, on the two outer lanes every 3 tiles, not at a door, a junction or the rail), Chochin (lanterns along
+# the middle every 4 tiles), Centre (errand arrow, the lost child's mother) and LostChild (a branch end, else a street end).
+BRANCH = 7
+FESTIVAL_STREETS = [("NakaDori","Naka-dori",(-56,-12,112,3),True), ("MinamiDori","Minami-dori",(-56,-21,112,3),True),
+                    ("KitaDori","Kita-dori",(-56,9,112,3),True), ("Route180","Route 180",(-56,-31,112,3),True),
+                    ("SamuraiStreet","the samurai street",(-56,24,86,3),True), ("WestStreet","the west street",(-42,-31,3,58),False),
+                    ("ChuoDori","Chuo-dori",(-2,-33,4,60),False), ("EastStreet","the east street",(26,-31,3,58),False)]
 FESTIVAL = []
-for site, label, (x0, y0, w_, h_) in FESTIVAL_SITES:
+for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
+    street = {(x, y) for x in range(x0, x0 + w_) for y in range(y0, y0 + h_) if kind_at.get((x, y)) == "road"}
     FESTIVAL.append((site, "Area", x0, y0, w_, h_, label))
-    stalls = []
-    for x in range(x0, x0 + w_ - 1, 3):   # per column, the lowest row where a stall fits
-        y = next((y for y in range(y0, y0 + h_ - 1) if all(_open((x + dx, y + dy)) for dx in (0, 1) for dy in (0, 1))
-                  and _clear(x + 1.0, y + 1.0)), None)
-        if y is not None: stalls.append((x + 1.0, float(y)))
-    assert len(stalls) >= 3, ("too few festival stalls", site, len(stalls))
-    FESTIVAL += [(site, "Yatai", x, y, 2, 2, "") for x, y in stalls]
-    top = y0 + h_ - 1
-    FESTIVAL += [(site, "Chochin", x + 0.5, top + 0.6, 1, 1, "") for x in range(x0, x0 + w_, 2)
-                 if _open((x, top)) and _clear(x + 0.5, top + 0.6)]
-    cx, cy = x0 + w_ // 2, y0 + h_ // 2
-    corner = next(t for t in [(x0 + w_ - 1 - i, top) for i in range(w_)] if _open(t))
-    assert _open((cx, cy)), ("festival centre not open", site)
-    FESTIVAL += [(site, "Centre", cx + 0.5, cy + 0.5, 1, 1, ""), (site, "LostChild", corner[0] + 0.5, corner[1] + 0.5, 1, 1, "")]
+    # branches: side streets leaving the street, one rect per side street and side
+    along = range(x0, x0 + w_) if horiz else range(y0, y0 + h_)
+    branch_ends = []
+    for edge, step in (((y0 - 1), -1), ((y0 + h_), 1)) if horiz else (((x0 - 1), -1), ((x0 + w_), 1)):
+        run = []
+        for a in list(along) + [None]:
+            t = None if a is None else ((a, edge) if horiz else (edge, a))
+            if t is not None and kind_at.get(t) == "road": run.append(a); continue
+            if run:
+                depth = 0
+                while depth < BRANCH and all(kind_at.get((b, edge + step * depth) if horiz else (edge + step * depth, b)) == "road" for b in run):
+                    depth += 1
+                if depth:
+                    lo, hi = min(run), max(run) + 1
+                    near, far = edge, edge + step * (depth - 1)
+                    if horiz: FESTIVAL.append((site, "Area", lo, min(near, far), hi - lo, depth, ""))
+                    else: FESTIVAL.append((site, "Area", min(near, far), lo, depth, hi - lo, ""))
+                    mid = (lo + hi) / 2
+                    branch_ends.append((mid, far + 0.5) if horiz else (far + 0.5, mid))
+                run = []
+    # stalls on the two outer lanes
+    for lane, out in ((y0, -1), (y0 + h_ - 1, 1)) if horiz else ((x0, -1), (x0 + w_ - 1, 1)):
+        for a in range(along.start, along.stop - 1, 3):
+            pair = [(a, lane), (a + 1, lane)] if horiz else [(lane, a), (lane, a + 1)]
+            outside = [(t[0], t[1] + out) if horiz else (t[0] + out, t[1]) for t in pair]
+            if all(t in street and t not in doors and o not in doors and kind_at.get(o) != "road" for t, o in zip(pair, outside)):
+                FESTIVAL.append((site, "Yatai", a + 1.0, float(lane), 2, 2, "") if horiz else (site, "Yatai", lane + 0.5, float(a), 2, 2, ""))
+    mid_line = y0 + h_ / 2 if horiz else x0 + w_ / 2
+    for a in range(along.start + 1, along.stop, 4):
+        t = (a, math.floor(mid_line)) if horiz else (math.floor(mid_line), a)
+        if t in street: FESTIVAL.append((site, "Chochin", a + 0.5, mid_line, 1, 1, "") if horiz else (site, "Chochin", mid_line, a + 0.5, 1, 1, ""))
+    c = (x0 + w_ // 2, y0 + h_ // 2)
+    c = min(street, key=lambda t: math.dist(t, c))
+    FESTIVAL.append((site, "Centre", c[0] + 0.5, c[1] + 0.5, 1, 1, ""))
+    child = max(branch_ends, key=lambda e: math.dist(e, c)) if branch_ends else \
+        ((x0 + 1.5, y0 + 0.5) if math.dist((x0, y0), c) > 3 else (x0 + w_ - 1.5, y0 + h_ - 0.5))
+    assert walkable((math.floor(child[0]), math.floor(child[1]))), ("lost child not on open ground", site, child)
+    FESTIVAL.append((site, "LostChild", child[0], child[1], 1, 1, ""))
+    assert sum(1 for r in FESTIVAL if r[0] == site and r[1] == "Yatai") >= 10, ("too few festival stalls", site)
 
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
