@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Fertilizer
   displayName: Fertilizer
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 059428506d088954b88d0ece7737f86e, type: 3}
   description: 

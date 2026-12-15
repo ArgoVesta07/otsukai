@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: RingoAme
   displayName: Candy apple
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 8cdd6777d9a72274093b4bb380be2d77, type: 3}
   description: A red apple in shiny candy.

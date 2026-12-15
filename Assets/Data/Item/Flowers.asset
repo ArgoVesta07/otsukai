@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Flowers
   displayName: Flowers
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d34c2eb1b9877aa4d9a86600aa604397, type: 3}
   description: 

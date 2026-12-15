@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Wallet
   displayName: Wallet
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ad39ea2eed1087545a5f6169b30bac31, type: 3}
   description: 
