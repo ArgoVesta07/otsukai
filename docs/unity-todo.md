@@ -294,8 +294,17 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
   Decor**: it lays it exactly over the building (Console: "... N with their own Shutter_<Id> art"). Shops without one
   keep the generic grey shutter.
 
+## Y. Temporary item icons, solid street decor
+
+1. Pull, wait for the import (11 new PNGs in `Assets/Art/Items`).
+2. Otsukai > Town > Rebuild Steps > **Apply Item Icons** (Console: 35 icons set) and **Place Trees** (fountain, benches,
+   vending machines, bike racks, taxis, lanterns and the ball net get a solid foot; a warning names any piece left
+   without one because it stands at a door or errand spot).
+3. Ctrl+S, commit + push (with the new `.png.meta` files and `Assets/Data/Item`).
+4. Test: bag icons for laundry, coffee, egg, fertilizer, flowers, wallet and the four festival foods; walk into the
+   fountain, a bench, a vending machine and a taxi: you stop at their foot, and pass behind their top part.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
 - Bell sound, TrainDelay incident (Challenge).
-- Decor has no collider yet (fountain, taxis).

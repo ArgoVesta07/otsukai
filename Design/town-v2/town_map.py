@@ -122,7 +122,7 @@ B = [
  ("37","Tea House",6,5,-7,27,False,"shop"),       # samurai street, by the Chuo-dori end
  ("2z","Samurai House",6,5,19,27,False,"house"),
 ]
-# Decoration (no collider for now, placed like the trees): kind, x, y (tile centre)
+# Decoration (placed like the trees by Place Trees, with a solid foot): kind, x, y (tile centre)
 DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Bench",-27.5,13.5),("Bench",-19.5,13.5),
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),

@@ -8,7 +8,9 @@ using UnityEngine.Rendering;
 // Otsukai > Town > Place Trees: decoration from Design/town-v2/Town_Map_v2_trees.csv (written by town_map.py):
 // cherry trees (Sakura) by the river, the canal and the hanami park, picnic sheets, and the castle hill forest.
 // Each is a root at the bottom of its tile + a "Visual" child with Assets/Art/TempSprites/Temp_<Kind>.png.
-// No colliders: the player walks under the sakura, and the forest is already solid (Place Railway, Blocked Ground).
+// Trees have no collider (the player walks under the sakura; the forest is already solid via Place Railway, Blocked
+// Ground); street decor (fountain, benches, vending machines, bike racks, taxis, lanterns, the ball net) gets a solid
+// box at its foot, sizes in FootSize.
 // Picnic sheets lie on the ground (sorting order below people). The "Town Trees" object is rebuilt on every run;
 // change positions in town_map.py, not in the scene. Undo works.
 public static class TreePlacer
@@ -18,6 +20,15 @@ public static class TreePlacer
     const string RootName = "Town Trees";
     const string UndoName = "Place trees";
     const int GroundSortingOrder = -50;   // above the Road tilemap (-90), below everything Y-sorted (0)
+
+    // Solid foot (tiles, width x depth) per decor kind; kinds not listed walk-through
+    static readonly System.Collections.Generic.Dictionary<string, Vector2> FootSize =
+        new System.Collections.Generic.Dictionary<string, Vector2>
+        {
+            { "Fountain", new Vector2(2.6f, 1.2f) }, { "Bench", new Vector2(1.8f, 0.5f) },
+            { "VendingMachine", new Vector2(0.9f, 0.6f) }, { "BikeRack", new Vector2(1.8f, 0.5f) },
+            { "Taxi", new Vector2(2.3f, 0.9f) }, { "Lantern", new Vector2(0.5f, 0.4f) }, { "Net", new Vector2(1f, 0.3f) },
+        };
 
     [MenuItem("Otsukai/Town/Rebuild Steps/Place Trees")]
     static void Place()
@@ -34,6 +45,7 @@ public static class TreePlacer
         Undo.RegisterCreatedObjectUndo(root, UndoName);
 
         int placed = 0;
+        NavTarget[] targets = Object.FindObjectsByType<NavTarget>(FindObjectsInactive.Include);   // doors and errand spots stay reachable
         string[] lines = File.ReadAllLines(CsvPath);
         for (int i = 1; i < lines.Length; i++)
         {
@@ -55,6 +67,15 @@ public static class TreePlacer
             sr.sprite = sprite;
             // Y-sort by the root (feet), not by the sprite centre, so people walk behind the crown and in front of the trunk
             SortingGroup group = go.AddComponent<SortingGroup>();
+            if (FootSize.TryGetValue(kind, out Vector2 foot) && System.Array.Exists(targets, t =>
+                    Vector2.Distance(t.transform.position, go.transform.position) < 1.5f))
+                Debug.LogWarning("Trees: " + go.name + " stands at a door or errand spot, left without a collider.", go);
+            else if (FootSize.TryGetValue(kind, out foot))
+            {
+                BoxCollider2D box = go.AddComponent<BoxCollider2D>();
+                box.size = foot;
+                box.offset = new Vector2(0f, foot.y / 2f);
+            }
             if (kind == "PicnicSheet")
             {
                 group.sortingOrder = GroundSortingOrder;
