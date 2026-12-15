@@ -112,16 +112,18 @@ public class ErrandSpot : MonoBehaviour
 
     void Update()
     {
-        if (visualWhileNeeded != null)
+        bool hasCalls = callLines != null && callLines.Length > 0;
+        if (visualWhileNeeded != null || hasCalls)
         {
             bool show = IsCurrentErrandTarget;
-            if (visualWhileNeeded.activeSelf != show) visualWhileNeeded.SetActive(show);
-            if (show && callLines != null && callLines.Length > 0 && Time.time >= nextCall)
+            if (visualWhileNeeded != null && visualWhileNeeded.activeSelf != show) visualWhileNeeded.SetActive(show);
+            if (show && hasCalls && Time.time >= nextCall)
             {
                 nextCall = Time.time + callEverySeconds;
                 PlayerMovement player = PlayerMovement.Current;
+                Transform speaker = visualWhileNeeded != null ? visualWhileNeeded.transform : transform;
                 if (player != null && Vector2.Distance(player.transform.position, transform.position) <= callRange)
-                    SpeechBubble.Show(visualWhileNeeded.transform, new[] { callLines[Random.Range(0, callLines.Length)] }, 2f, null, true);
+                    SpeechBubble.Show(speaker, new[] { callLines[Random.Range(0, callLines.Length)] }, 2f, null, true);
             }
         }
 

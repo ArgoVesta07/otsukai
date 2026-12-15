@@ -156,7 +156,7 @@ public class Festival : MonoBehaviour
         if (quest == null) return;
         List<ErrandData> fail = new List<ErrandData>();
         foreach (ActiveErrand errand in quest.Active)
-            if (errand.data != null && errand.data.festivalOnly && errand.CurrentStep != null && errand.CurrentStep.NavId == "Festival")
+            if (errand.data != null && errand.data.festivalOnly && errand.CurrentStep != null && errand.CurrentStep.NavId.StartsWith("Festival"))
                 fail.Add(errand.data);
         foreach (ErrandData data in fail) quest.ForceFail(data);
     }

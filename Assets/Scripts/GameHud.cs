@@ -374,6 +374,8 @@ public class GameHud : MonoBehaviour
             if (!string.IsNullOrEmpty(tracked.deadlineLabel))
                 shortText += "  " + tracked.deadlineLabel;
             detailText = tracked.Fill(Loc.T(tracked.CurrentStep.detailText));
+            if (InSearchArea(tracked) && !string.IsNullOrEmpty(tracked.CurrentStep.nearHint))
+                detailText = Loc.T(tracked.CurrentStep.nearHint);
         }
         else if (OtsukaiWaitingText() != null)
         {
@@ -535,6 +537,14 @@ public class GameHud : MonoBehaviour
         }
     }
 
+    // The player is inside the tracked step's search area (Near Radius around its arrow target)
+    bool InSearchArea(ActiveErrand e)
+    {
+        if (e == null || e.CurrentStep == null || e.CurrentStep.nearRadius <= 0f || player == null) return false;
+        NavTarget at = NavTarget.Find(e.CurrentNavId);
+        return at != null && Vector2.Distance(at.transform.position, player.position) <= e.CurrentStep.nearRadius;
+    }
+
     void UpdateArrow(ActiveErrand tracked)
     {
         if (navArrow == null) return;
@@ -595,6 +605,8 @@ public class GameHud : MonoBehaviour
             NavTarget at = register != null ? register.GetComponent<NavTarget>() : null;
             if (at != null) target = at;
         }
+
+        if (InSearchArea(tracked)) target = null;   // close enough: search by the hint (and the crying)
 
         bool show = target != null && player != null;
         SetActive(navArrow.gameObject, show);

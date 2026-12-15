@@ -148,6 +148,10 @@ public class ErrandStep
     [Tooltip("No HUD arrow for this step: the player has to search (give a hint in Detail Text).")]
     public bool hideArrow;
 
+    [Tooltip("Search area: within this many tiles of the arrow's target the arrow hides and Near Hint shows. 0 = off.")]
+    public float nearRadius;
+    [GameText] public string nearHint;
+
     [Header("Items")]
     [Tooltip("Item the player must carry to complete this step. Empty = none.")]
     public string requiredItem;

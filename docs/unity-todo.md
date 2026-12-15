@@ -262,6 +262,19 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    - The lost child's crying no longer cuts a conversation bubble.
    - Run **Place Festival** again: the lost child now stands in the crowd on the festival street, about 12 tiles from the centre; the arrow points at the centre, follow the crying.
 
+## V. Lost child: the mother asks, search area, the child follows
+
+1. Pull, wait for the compile.
+2. Import CSV `Design/localization/Festival_v1_ja.csv` again (5 new lines).
+3. Otsukai > Town > Rebuild Steps > **Place Festival** (mother with "!", child that fidgets and follows).
+4. Ctrl+S, commit + push.
+5. Test (Debug: Festival tonight, To night):
+   - The mother stands at the festival centre with "!" and shouts now and then; Tanaka and others no longer give this errand.
+   - E on her: her lines, then the errand starts; the arrow leads near the child, and within 8 tiles it hides and the
+     card says "このあたりから泣き声が聞こえる…".
+   - The child shuffles a little (2 tiles); E on the child, then the child follows you; E on the mother finishes it.
+   - After that the child stays by the mother, and no "!" until the next day.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

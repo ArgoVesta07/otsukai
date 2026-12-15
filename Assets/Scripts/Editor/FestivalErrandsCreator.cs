@@ -56,14 +56,18 @@ public static class FestivalErrandsCreator
                 doneLines = new[] { "Thank you! Festival food for dinner tonight." },
             });
 
-        made += Errand("FestivalLostChild", ErrandKind.Request, null, null,
-            new[] { "A little kid got lost in the festival crowd! Could you help find them?" },
+        // given by the mother herself (SpotErrandGiver on the festival centre), never by the Classic / Challenge rolls
+        made += Errand("FestivalLostChild", ErrandKind.Request, null, "LostChild",
+            new[] { "My little boy... we got separated in the crowd!", "Please, could you help me find him?" },
             new ErrandStep
             {
                 shortText = "Find the lost child at the festival",
-                detailText = "Look around the stalls and the crowd.",
+                detailText = "Follow the arrow, then listen for crying.",
                 targetId = "LostChild",
                 navTargetId = "FestivalLostArea",
+                nearRadius = 8f,
+                nearHint = "You can hear crying somewhere near here...",
+                companionStays = true,   // the child follows only once found
                 doneSpeaker = "Child",
                 doneLines = new[] { "Mama... where's mama?", "(You take the child's hand.)" },
             },
@@ -114,6 +118,7 @@ public static class FestivalErrandsCreator
         e.weight = 3f;
         e.challengeDeadlineMinutes = 60f;
         e.challengeScore = 150;
+        if (id == "FestivalLostChild") e.offerInClassic = e.allowInChallenge = false;
         AssetDatabase.CreateAsset(e, path);
         return 1;
     }

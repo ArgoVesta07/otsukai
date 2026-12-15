@@ -17,6 +17,8 @@ public static class FestivalPlacer
     const string CsvPath = "Design/town-v2/Town_Map_v2_festival.csv";
     const string Sprites = "Assets/Art/TempSprites/Temp_";
     const string UndoName = "Place festival";
+    const string LostChildErrand = "Assets/Data/Errands/FestivalLostChild.asset";
+    const string OfferMarker = "Assets/Prefab/OfferMarker.prefab";
     const int CrowdSize = 55;
     static readonly string[] StallItems = { "Takoyaki", "Yakisoba", "CottonCandy", "RingoAme" };
     static readonly string[] StallLabels = { "Takoyaki", "Yakisoba", "Cotton candy", "Candy apple" };
@@ -98,15 +100,32 @@ public static class FestivalPlacer
                     GameObject centre = Make("Centre", parent, at);
                     centre.AddComponent<NavTarget>().targetId = "Festival";
                     Spot(centre, "LostChildParent", "Housewife", "Worried mother");
+                    SpotErrandGiver giver = centre.AddComponent<SpotErrandGiver>();
+                    giver.errand = AssetDatabase.LoadAssetAtPath<ErrandData>(LostChildErrand);
+                    if (giver.errand == null) Debug.LogWarning("Festival: " + LostChildErrand + " missing (Otsukai > Content > Create Festival Errands).");
+                    giver.shoutLines = new[] { "Yu-kun! Where are you?!" };
+                    GameObject markerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(OfferMarker);
+                    if (markerPrefab != null)
+                    {
+                        GameObject marker = (GameObject)PrefabUtility.InstantiatePrefab(markerPrefab, centre.transform);
+                        marker.transform.localPosition = new Vector3(0f, 2.4f, 0f);
+                        marker.SetActive(false);
+                        giver.marker = marker;
+                    }
                     break;
                 }
                 case "LostArea":   // where the arrow points while the child is being searched for
                     Make("Lost Area", parent, at).AddComponent<NavTarget>().targetId = "FestivalLostArea";
                     break;
                 case "LostChild":
-                    Spot(Make("Lost Child", parent, at), "LostChild", "Kid", "Crying child")
+                {
+                    GameObject child = Make("Lost Child", parent, at);
+                    Spot(child, "LostChild", "Kid", "Crying child")
                         .callLines = new[] { "Waaah... Mama!", "Mama... where are you?" };
+                    child.AddComponent<Follower>().followerId = "LostChild";   // follows once found (step 2)
+                    child.AddComponent<Fidget>();
                     break;
+                }
             }
         }
         foreach (Festival.Site s in order) { s.areas = areas[s].ToArray(); s.root.SetActive(false); }
@@ -133,7 +152,7 @@ public static class FestivalPlacer
         return go;
     }
 
-    // An errand spot whose person (sprite) shows only while an errand needs this spot
+    // An errand spot with a person (sprite), shown all festival long
     static ErrandSpot Spot(GameObject go, string targetId, string look, string label)
     {
         BoxCollider2D trig = go.AddComponent<BoxCollider2D>();
@@ -145,8 +164,6 @@ public static class FestivalPlacer
         GameObject person = Make("Person", go.transform, go.transform.position);
         person.AddComponent<SortingGroup>();
         Art(person.transform, "Ambient_" + look);
-        person.SetActive(false);
-        spot.visualWhileNeeded = person;
         person.name = label;
         return spot;
     }

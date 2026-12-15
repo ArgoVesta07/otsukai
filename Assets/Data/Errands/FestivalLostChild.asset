@@ -18,10 +18,12 @@ MonoBehaviour:
   steps:
   - note: 
     shortText: Find the lost child at the festival
-    detailText: Look around the stalls and the crowd.
+    detailText: Follow the arrow, then listen for crying.
     targetId: LostChild
     navTargetId: FestivalLostArea
     hideArrow: 0
+    nearRadius: 8
+    nearHint: You can hear crying somewhere near here...
     requiredItem: 
     requiredAmount: 1
     consumeRequiredItem: 1
@@ -31,7 +33,7 @@ MonoBehaviour:
     doneLines:
     - Mama... where's mama?
     - (You take the child's hand.)
-    companionStays: 0
+    companionStays: 1
     waitSeconds: 0
     arriveDistance: 0
     shoppingList: []
@@ -56,7 +58,7 @@ MonoBehaviour:
     shoppingList: []
     requiredItems: []
   startItems: []
-  companionId: 
+  companionId: LostChild
   companionAwayUntilHour: 0
   flagsOnComplete: []
   flagsOnFail: []
@@ -66,12 +68,13 @@ MonoBehaviour:
   cooldownDays: 0
   allowAtNight: 1
   festivalOnly: 1
-  offerInClassic: 1
+  offerInClassic: 0
   classicWeight: 3
   allowedGivers: []
   offerLines:
-  - A little kid got lost in the festival crowd! Could you help find them?
-  allowInChallenge: 1
+  - My little boy... we got separated in the crowd!
+  - Please, could you help me find him?
+  allowInChallenge: 0
   weight: 3
   minDay: 1
   challengeDeadlineMinutes: 60
