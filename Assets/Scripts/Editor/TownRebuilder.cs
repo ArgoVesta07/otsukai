@@ -28,8 +28,8 @@ public static class TownRebuilder
         "Otsukai/Town/Rebuild Steps/Place Ambient People",
         "Otsukai/Town/Rebuild Steps/Place Night Decor",
         "Otsukai/Town/Rebuild Steps/Place Festival",
-        "Otsukai/Tools/Apply Temp Sprites",
-        "Otsukai/Tools/Apply Item Icons",
+        "Otsukai/Town/Rebuild Steps/Apply Temp Sprites",
+        "Otsukai/Town/Rebuild Steps/Apply Item Icons",
     };
 
     [MenuItem("Otsukai/Town/Rebuild Town")]

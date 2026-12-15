@@ -237,6 +237,16 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 7. Classic / Challenge: on a festival day the morning shows "今夜は…で夏祭り！"; at night the 3 errands can be given.
    Chance per day: Festival > Chance Per Day (0.3).
 
+## T. Festival fixes + menu tidy
+
+1. Pull, wait for the compile. The Otsukai menu is regrouped: Town (Rebuild Town, Check Town, Place Family, Rebuild Steps >,
+   Setup Once >), Content (Create Festival Errands, Fill Errand And Item Libraries), UI, Localization, Tools.
+2. Otsukai > Town > Rebuild Steps > **Place Festival** again (adds the "Lost Area" points, new visitor looks).
+3. Ctrl+S, commit + push.
+4. Test: Festival tonight + To night, Start **FestivalLostChild**: the arrow leads to the side street where the child is,
+   the child cries within 12 tiles. Taxis and bike racks inside the festival street are gone during it, back after.
+   Road works never close the festival street; the mikoshi only comes on festival nights.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

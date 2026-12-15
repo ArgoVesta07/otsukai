@@ -16,7 +16,7 @@ public static class ItemIconPlacer
     const string UndoName = "Apply item icons";
     const float TreeHeight = 2f;   // items stuck in a tree sit up in its crown
 
-    [MenuItem("Otsukai/Tools/Apply Item Icons")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Apply Item Icons")]
     public static void Apply()
     {
         Undo.IncrementCurrentGroup();

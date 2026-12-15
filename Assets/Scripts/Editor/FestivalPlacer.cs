@@ -20,7 +20,7 @@ public static class FestivalPlacer
     const int CrowdSize = 55;
     static readonly string[] StallItems = { "Takoyaki", "Yakisoba", "CottonCandy", "RingoAme" };
     static readonly string[] StallLabels = { "Takoyaki", "Yakisoba", "Cotton candy", "Candy apple" };
-    static readonly string[] Looks = { "Housewife", "OldMan", "Father", "Student", "Commuter", "Teen", "Kid", "EcoShopper" };
+    static readonly string[] Looks = { "Housewife", "OldMan", "Father", "Teen", "Commuter", "Kid", "Tourist", "Parasol" };   // no school uniforms at night
 
     [MenuItem("Otsukai/Town/Rebuild Steps/Place Festival")]
     public static void Place()
@@ -100,6 +100,9 @@ public static class FestivalPlacer
                     Spot(centre, "LostChildParent", "Housewife", "Worried mother");
                     break;
                 }
+                case "LostArea":   // where the arrow points while the child is being searched for
+                    Make("Lost Area", parent, at).AddComponent<NavTarget>().targetId = "FestivalLostArea";
+                    break;
                 case "LostChild":
                     Spot(Make("Lost Child", parent, at), "LostChild", "Kid", "Crying child")
                         .callLines = new[] { "Waaah... Mama!", "Mama... where are you?" };

@@ -32,6 +32,10 @@ public class Festival : MonoBehaviour
     [Tooltip("Seconds a visitor stands still between walks (min, max).")]
     public Vector2 standSeconds = new Vector2(1f, 4f);
 
+    [Tooltip("Town objects whose name starts with one of these are hidden while they stand inside the festival " +
+             "(parked taxis, bike racks).")]
+    public string[] hideInside = { "Taxi", "BikeRack" };
+
     [Header("Text")]
     [Tooltip("{0} = site place name")]
     [GameText] public string announceFormat = "Summer festival tonight at {0}!";
@@ -141,8 +145,20 @@ public class Festival : MonoBehaviour
         foreach (ErrandData data in fail) quest.ForceFail(data);
     }
 
+    readonly List<GameObject> hidden = new List<GameObject>();
+
     void ShowSite(int index)
     {
+        foreach (GameObject go in hidden) if (go != null) go.SetActive(true);
+        hidden.Clear();
+        if (index >= 0 && sites[index].areas != null && hideInside != null)
+            foreach (Transform t in FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
+            {
+                if (!System.Array.Exists(hideInside, p => t.name.StartsWith(p))) continue;
+                foreach (Rect r in sites[index].areas)
+                    if (r.Contains(t.position)) { t.gameObject.SetActive(false); hidden.Add(t.gameObject); break; }
+            }
+
         if (sites != null)
             for (int i = 0; i < sites.Length; i++)
                 if (sites[i].root != null) sites[i].root.SetActive(i == index);

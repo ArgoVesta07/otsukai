@@ -30,3 +30,4 @@ MonoBehaviour:
   hours:
   - {x: 18, y: 22}
   onlyDuringErrandId: 
+  onlyDuringFestival: 1

@@ -95,7 +95,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Wander Network | `Wander Network`: street graph for wandering NPCs from `Town_Map_v2_wander.csv` (behaviour chances on the component) |
 | Town > Place Ambient People | `Ambient People`: decor walkers / standers + cat from `Assets/Data/AmbientPeople.asset` (made once with defaults), hidden outside their hours |
 | Town > Place Trees | `Town Trees`: sakura, picnic sheets and the castle hill forest from `Town_Map_v2_trees.csv` (Temp sprites, no colliders) |
-| Check Town | reports problems in the open scene, no Play needed: walkable rail/water/forest, doors/spots/people the player can't reach, errand ids missing from the scene, crossings without barriers, rooms inside the map, camera/MapBounds size |
+| Town > Check Town | reports problems in the open scene, no Play needed: walkable rail/water/forest, doors/spots/people the player can't reach, errand ids missing from the scene, crossings without barriers, rooms inside the map, camera/MapBounds size |
 | Town > Fit Map Bounds | CameraFollow bounds + `MapBounds` edge from the map size in `Town_Map_v2_ground.csv` |
 | Town > Place Railway | `Railway`: TrainSchedule + blockout train, `Blocked Ground` (rail, water, castle forest solid), `Crossing_<Id>` (LevelCrossing, barriers, lights) from `Town_Map_v2_crossings.csv` |
 | Town > Import Layout CSV | `Design/town-v2/Town_Map_v2.csv` → `Town Layout` placeholders, NavTargets, ErrandSpots + labels (renames by layout number) |
@@ -111,10 +111,10 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Street Obstacles | `Incident_<Id>` for Bicycle, Truck, SchoolGroup, Mikoshi, Uchimizu, LostTourist, BaseballTeam, TourGroup (`StreetObstacle`, moving along the street network) and Crow (`CrowThief`): obstacles on the street ahead of the player |
 | Town > Place Supa Sale | `Incident_SupaSale`: SupaSale incident, shoppers crowd the supermarket door and aisles, shelves have a small stock the crowd buys up (sold out = too slow); Challenge +15 per item taken during the sale |
 | Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
-| Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
+| Content > Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
 | Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain, Classic light obstacles = every incident with Light In Classic |
-| Tools > Apply Item Icons | `Assets/Art/Items/Item_<Item Id>.png` onto every ItemData icon; found items (request reward at a town spot, e.g. ball in the tree) as a `GroundItem` child shown only while needed |
-| Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
+| Town > Rebuild Steps > Apply Item Icons | `Assets/Art/Items/Item_<Item Id>.png` onto every ItemData icon; found items (request reward at a town spot, e.g. ball in the tree) as a `GroundItem` child shown only while needed |
+| Town > Rebuild Steps > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
 | Town > Place Road Works | `Incident_RoadWorks` barriers + two road workers per spot from `Town_Map_v2_roadworks.csv` (20 spots; the one 8–20 tiles ahead on the walking route to the tracked errand is used), fixes the Challenge incident pool |
 | Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` |

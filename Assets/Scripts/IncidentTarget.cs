@@ -45,7 +45,8 @@ public class IncidentTarget : MonoBehaviour
 
         Vector2[] spots = new Vector2[showWhileActive.Length];
         for (int i = 0; i < spots.Length; i++)
-            spots[i] = showWhileActive[i] != null ? (Vector2)showWhileActive[i].transform.position : new Vector2(1e6f, 1e6f);
+            spots[i] = showWhileActive[i] != null && !Festival.Covers(showWhileActive[i].transform.position)
+                ? (Vector2)showWhileActive[i].transform.position : new Vector2(1e6f, 1e6f);   // never inside the festival
 
         List<Vector2> route = WanderNetwork.RouteAheadOfPlayer();
         int onRoute = route != null ? PickOnRoute(route, spots, nearMin, nearMax) : -1;
