@@ -96,8 +96,6 @@ public class DebugPanel : MonoBehaviour
         GUILayout.EndHorizontal();
         if (Festival.Instance == null) GUILayout.Label("Festival: no Festival object (Otsukai > Town > Place Festival)");
         else if (GUILayout.Button("Festival tonight (now: " + (Festival.TonightSite ?? "none") + ")")) Festival.Instance.DebugTonight();
-        GUILayout.BeginHorizontal();
-        GUILayout.EndHorizontal();
 
         GUILayout.Label("Speed: x" + clock.DebugSpeed);
         GUILayout.BeginHorizontal();
