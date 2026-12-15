@@ -893,3 +893,117 @@ MonoBehaviour:
     tint: {r: 1, g: 1, b: 1, a: 1}
     lines:
     - One more lap!
+  - id: Ambient_WeekendKidA
+    weekendsOnly: 1
+    displayName: Kid
+    points:
+    - {x: -14, y: -25}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -20
+      y: -28
+      width: 16
+      height: 5
+    speed: 2.5
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 4a70f2f37e624eadb6cd68c6011e940f, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    lines:
+    - Pass the ball!
+  - id: Ambient_WeekendKidB
+    weekendsOnly: 1
+    displayName: Kid
+    points:
+    - {x: -9, y: -26}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: -20
+      y: -28
+      width: 16
+      height: 5
+    speed: 2.5
+    hours:
+    - {x: 9, y: 17}
+    sprite: {fileID: 21300000, guid: 4a70f2f37e624eadb6cd68c6011e940f, type: 3}
+    tint: {r: 0.9, g: 1, b: 0.8, a: 1}
+    lines:
+    - One more game!
+  - id: Ambient_PicnicDad
+    weekendsOnly: 1
+    displayName: Father
+    points:
+    - {x: -51, y: -14}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 10, y: 16}
+    sprite: {fileID: 21300000, guid: 5776937dea0541939805a4aebdb227db, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    lines:
+    - Nothing beats a weekend picnic.
+  - id: Ambient_PicnicMom
+    weekendsOnly: 1
+    displayName: Mother
+    points:
+    - {x: -50, y: -14}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 10, y: 16}
+    sprite: {fileID: 21300000, guid: 70f4f89588c344d7a45b37a99db3f519, type: 3}
+    tint: {r: 1, g: 0.95, b: 0.9, a: 1}
+    lines:
+    - Have another rice ball!
+  - id: Ambient_MarketVendor
+    weekendsOnly: 1
+    displayName: Vendor
+    points:
+    - {x: 14.5, y: -11.5}
+    wander: 0
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    speed: 0
+    hours:
+    - {x: 7, y: 11}
+    sprite: {fileID: 21300000, guid: 60980bb0ff954d0ca46fdfddb451345d, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    lines:
+    - Fresh vegetables from the farm!
+  - id: Ambient_MarketShopper
+    weekendsOnly: 1
+    displayName: Old man
+    points:
+    - {x: 4, y: -11}
+    wander: 1
+    area:
+      serializedVersion: 2
+      x: 2
+      y: -13
+      width: 16
+      height: 4
+    speed: 1.2
+    hours:
+    - {x: 7, y: 11}
+    sprite: {fileID: 21300000, guid: 5eb5646333da424e9d76c9f648491b19, type: 3}
+    tint: {r: 1, g: 1, b: 1, a: 1}
+    lines:
+    - The morning market only comes on weekends.

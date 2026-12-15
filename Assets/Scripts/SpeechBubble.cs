@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -6,6 +7,9 @@ using UnityEngine;
 public class SpeechBubble : MonoBehaviour
 {
     static SpeechBubble instance;
+    // Background lines that come while a bubble shows get a copy of this bubble (several people talk at once)
+    static readonly List<SpeechBubble> extras = new List<SpeechBubble>();
+    static bool makingExtra;
 
     [SerializeField] GameObject panel;
     [SerializeField] TMP_Text bodyText;
@@ -49,6 +53,12 @@ public class SpeechBubble : MonoBehaviour
 
     void Awake()
     {
+        if (makingExtra)
+        {
+            panelRect = panel.GetComponent<RectTransform>();
+            panel.SetActive(false);
+            return;
+        }
         if (instance != null && instance != this)
         {
             Destroy(gameObject);
@@ -67,7 +77,7 @@ public class SpeechBubble : MonoBehaviour
         => Show(target, newLines, secondsPerLine, finished, false);
 
     /// <summary>background = a line nobody asked for (a lost child crying, a passer-by's call): it never replaces a
-    /// bubble that is showing, and any other bubble replaces it.</summary>
+    /// bubble that is showing (it gets its own extra bubble then), and any other bubble replaces it.</summary>
     public static void Show(Transform target, string[] newLines, float secondsPerLine, Action finished, bool background)
     {
         if (instance == null)
@@ -76,23 +86,38 @@ public class SpeechBubble : MonoBehaviour
             finished?.Invoke();
             return;
         }
-        if (background && IsShowing) { finished?.Invoke(); return; }
+        (background && IsShowing ? FreeExtra() : instance).Play(target, newLines, secondsPerLine, finished);
+    }
 
-        instance.target = target;
-        instance.lines = Loc.T(newLines);   // dialogue comes straight from the Inspector
-        instance.index = 0;
-        instance.secondsPerLine = secondsPerLine;
-        instance.onFinished = finished;
+    static SpeechBubble FreeExtra()
+    {
+        extras.RemoveAll(e => e == null);   // gone with a scene change
+        foreach (SpeechBubble e in extras) if (!e.panel.activeSelf) return e;
+        makingExtra = true;
+        SpeechBubble copy = Instantiate(instance);
+        makingExtra = false;
+        copy.name = instance.name + " (extra)";
+        extras.Add(copy);
+        return copy;
+    }
 
-        instance.MeasureTarget();
-        instance.FindPlayer();
-        instance.currentSide = instance.BestSide();
-        instance.offsetNow = instance.OffsetForSide(instance.currentSide);
+    void Play(Transform newTarget, string[] newLines, float seconds, Action finished)
+    {
+        target = newTarget;
+        lines = Loc.T(newLines);   // dialogue comes straight from the Inspector
+        index = 0;
+        secondsPerLine = seconds;
+        onFinished = finished;
 
-        instance.panel.SetActive(true);
-        instance.ShowLine();
-        instance.ApplyTail();
-        instance.UpdatePosition();
+        MeasureTarget();
+        FindPlayer();
+        currentSide = BestSide();
+        offsetNow = OffsetForSide(currentSide);
+
+        panel.SetActive(true);
+        ShowLine();
+        ApplyTail();
+        UpdatePosition();
     }
 
     // Skips to the next line (or finishes after the last one).

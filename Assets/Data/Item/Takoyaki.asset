@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Takoyaki
   displayName: Takoyaki
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c653e77281312444b80b65c99166fe2c, type: 3}
   description: Octopus balls from a festival stall.

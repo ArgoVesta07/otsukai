@@ -76,7 +76,11 @@ public class SpotErrandGiver : MonoBehaviour
         for (int i = 0; i < lines.Length; i++) lines[i] = Loc.T(errand.offerLines[i]);
         ErrandData data = errand;
         string name = Loc.T(giverName);
-        DialogBox.OpenOwn(name, lines, () => quest.StartErrand(data, -1f, null, true, giverId, name));
+        DialogBox.OpenOwn(name, lines, () =>
+        {
+            quest.ForgetErrand(data.errandId);   // done on an earlier night: StartErrand refuses completed errands
+            quest.StartErrand(data, -1f, null, true, giverId, name);
+        });
     }
 
     void SetShown(bool show)

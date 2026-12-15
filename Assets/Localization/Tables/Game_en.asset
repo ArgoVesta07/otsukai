@@ -2772,6 +2772,126 @@ MonoBehaviour:
     m_Localized: Yu-kun! Where are you?!
     m_Metadata:
       m_Items: []
+  - m_Id: 19602610263912448
+    m_Localized: Pass the ball!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602610310049792
+    m_Localized: One more game!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602610310049793
+    m_Localized: Nothing beats a weekend picnic.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602610310049794
+    m_Localized: Have another rice ball!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602610310049795
+    m_Localized: Fresh vegetables from the farm!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602610310049796
+    m_Localized: The morning market only comes on weekends.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602610310049797
+    m_Localized: Vendor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248192
+    m_Localized: Ohagi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248193
+    m_Localized: Sweet rice balls in red bean paste, an offering for the temple.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248194
+    m_Localized: Omamori
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248195
+    m_Localized: A small charm from the temple, for passing exams.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248196
+    m_Localized: Could you take these ohagi to Raikyu-ji for me? My knees aren't what they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248197
+    m_Localized: Take the ohagi to the temple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248198
+    m_Localized: Raikyu-ji, up north past the shotengai.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248199
+    m_Localized: Ah, from your grandmother? Please, place them at the altar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248200
+    m_Localized: (You put your hands together for a moment.)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248201
+    m_Localized: Tell {giver} it's done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248202
+    m_Localized: Thank you, dear. That puts my heart at ease.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248203
+    m_Localized: Your sister has a big test soon. Could you get her a charm at the temple?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248204
+    m_Localized: Get a charm at the temple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248205
+    m_Localized: A charm for exams? Here you are. Good luck to her.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248206
+    m_Localized: Give the charm to your sister
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248207
+    m_Localized: A charm? For me? Thank you! I'll do my best!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248208
+    m_Localized: The temple asked for help sweeping the leaves this morning. Could you go in my place?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248209
+    m_Localized: Help sweep the temple grounds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248210
+    m_Localized: Thank you for coming so early.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248211
+    m_Localized: (You sweep the fallen leaves into a pile together.)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248212
+    m_Localized: The temple must look lovely now. Thank you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248213
+    m_Localized: Trains are running late. The crossings stay closed longer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19602655818248214
+    m_Localized: Trains are back on time.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

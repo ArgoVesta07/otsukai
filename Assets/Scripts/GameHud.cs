@@ -530,7 +530,7 @@ public class GameHud : MonoBehaviour
 
             NavTarget at = e.CurrentStep != null && !e.CurrentStep.hideArrow ? NavTarget.Find(e.CurrentNavId) : null;   // search steps stay hidden
             if (at != null && player != null)
-                text += "  " + Loc.F(distanceFormat, Mathf.RoundToInt(((Vector2)(at.transform.position - player.position)).magnitude));
+                text += "  " + Loc.F(distanceFormat, Mathf.RoundToInt(((Vector2)(WayTo(at.transform.position) - player.position)).magnitude));
             if (otherRows[row].text != text) otherRows[row].text = text;
             if (colorOtherRowsByKind) otherRows[row].color = e.IsOtsukai ? otsukaiChipColor : requestChipColor;
             row++;
@@ -612,11 +612,7 @@ public class GameHud : MonoBehaviour
         SetActive(navArrow.gameObject, show);
         if (!show) { HideGoal(); return; }
 
-        // Inside a room with the target somewhere else: point at the room's way out first
-        Vector3 goal = target.transform.position;
-        RoomArea playerRoom = RoomArea.At(player.position);
-        if (playerRoom != null && RoomArea.At(goal) != playerRoom && playerRoom.Exit != null)
-            goal = playerRoom.Exit.position;
+        Vector3 goal = WayTo(target.transform.position);
 
         // The arrow sprite points up, so subtract 90 degrees from the world angle
         Vector2 dir = goal - player.position;
@@ -632,6 +628,20 @@ public class GameHud : MonoBehaviour
             if (distanceText.text != distance) distanceText.text = distance;
         }
         UpdateEdgeArrow(goal, distance);
+    }
+
+    // Where to walk for a target: inside a room with the target elsewhere, the room's way out; in town with the target
+    // inside a room (a family member roaming the house), that building's door
+    Vector3 WayTo(Vector3 goal)
+    {
+        RoomArea playerRoom = RoomArea.At(player.position), goalRoom = RoomArea.At(goal);
+        if (playerRoom != null && goalRoom != playerRoom && playerRoom.Exit != null) return playerRoom.Exit.position;
+        if (playerRoom == null && goalRoom != null)
+        {
+            NavTarget door = NavTarget.FindExact(goalRoom.PlaceId + "/Out");
+            if (door != null) return door.transform.position;
+        }
+        return goal;
     }
 
     void HideGoal()

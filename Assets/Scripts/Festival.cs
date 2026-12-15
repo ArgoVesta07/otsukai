@@ -143,14 +143,15 @@ public class Festival : MonoBehaviour
             shown = run;
             ShowSite(run ? tonight : -1);
             if (run) Scatter(sites[tonight].areas);
-            else FailUnfinished();
+            else FailUnfinished(IncidentManager.IsActive(rainIncidentId));
         }
         Walk();
         if (!run) HideOffScreen();
     }
 
-    // The stalls are gone: errands still needing the festival fail (a walk home after it can still finish)
-    void FailUnfinished()
+    // The stalls are gone: errands still needing the festival fail (a walk home after it can still finish).
+    // Called off by rain: they are dropped instead, so no Challenge strike for the weather.
+    void FailUnfinished(bool rained)
     {
         QuestManager quest = QuestManager.Instance;
         if (quest == null) return;
@@ -158,7 +159,9 @@ public class Festival : MonoBehaviour
         foreach (ActiveErrand errand in quest.Active)
             if (errand.data != null && errand.data.festivalOnly && errand.CurrentStep != null && errand.CurrentStep.NavId.StartsWith("Festival"))
                 fail.Add(errand.data);
-        foreach (ErrandData data in fail) quest.ForceFail(data);
+        foreach (ErrandData data in fail)
+            if (rained) quest.ForgetErrand(data.errandId);
+            else quest.ForceFail(data);
     }
 
     readonly List<GameObject> hidden = new List<GameObject>();

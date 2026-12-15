@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: Egg
   displayName: Egg
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 2b1ec41ecd6f92d46a0d4ec361dd7707, type: 3}
   description: 

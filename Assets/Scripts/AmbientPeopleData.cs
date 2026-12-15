@@ -42,6 +42,8 @@ public class AmbientPersonEntry
 
     [Tooltip("Ticked = only on weekdays (school children, office workers); not on Saturday and Sunday.")]
     public bool weekdaysOnly;
+    [Tooltip("Ticked = only on Saturday and Sunday (kids playing in the park, picnics, the morning market).")]
+    public bool weekendsOnly;
 
     [Tooltip("Sprite for the Visual; empty = the prefab's sprite.")]
     public Sprite sprite;
