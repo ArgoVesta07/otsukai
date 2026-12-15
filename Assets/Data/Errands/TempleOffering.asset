@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 950534ad8bb4a4e44b451f1e65b16fd4, type: 3}
+  m_Name: TempleOffering
+  m_EditorClassIdentifier: Assembly-CSharp::ErrandData
+  errandId: TempleOffering
+  timeLimit: 180
+  kind: 1
+  steps:
+  - note: 
+    shortText: Take the ohagi to the temple
+    detailText: Raikyu-ji, up north past the shotengai.
+    targetId: Temple
+    navTargetId: 
+    hideArrow: 0
+    nearRadius: 0
+    nearHint: 
+    requiredItem: Ohagi
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: 
+    rewardAmount: 1
+    doneSpeaker: Monk
+    doneLines:
+    - Ah, from your grandmother? Please, place them at the altar.
+    - (You put your hands together for a moment.)
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
+    shoppingList: []
+    requiredItems: []
+  - note: 
+    shortText: Tell {giver} it's done
+    detailText: 
+    targetId: Giver
+    navTargetId: 
+    hideArrow: 0
+    nearRadius: 0
+    nearHint: 
+    requiredItem: 
+    requiredAmount: 1
+    consumeRequiredItem: 1
+    rewardItem: 
+    rewardAmount: 1
+    doneSpeaker: '{giver}'
+    doneLines:
+    - Thank you, dear. That puts my heart at ease.
+    companionStays: 0
+    waitSeconds: 0
+    arriveDistance: 0
+    shoppingList: []
+    requiredItems: []
+  startItems:
+  - itemId: Ohagi
+    amount: 1
+  companionId: 
+  companionAwayUntilHour: 0
+  flagsOnComplete: []
+  flagsOnFail: []
+  takeBackRewardsOnFail: 1
+  earliestHour: 8
+  latestHour: 16
+  cooldownDays: 0
+  allowAtNight: 0
+  festivalOnly: 0
+  weekdaysOnly: 0
+  offerInClassic: 1
+  classicWeight: 1
+  allowedGivers:
+  - GrandMother
+  offerLines:
+  - Could you take these ohagi to Raikyu-ji for me? My knees aren't what they were.
+  allowInChallenge: 1
+  weight: 1
+  minDay: 1
+  challengeDeadlineMinutes: 70
+  challengeScore: 120
