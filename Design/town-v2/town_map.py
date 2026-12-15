@@ -317,7 +317,7 @@ FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0
 # festival spills BRANCH tiles into every side street joining it. Rows for Town_Map_v2_festival.csv (Otsukai > Town >
 # Place Festival): Area (the street and each branch, x, y, w, h tiles: the crowd walks in them), Yatai (stall,
 # bottom-centre, on the two outer lanes every 3 tiles, not at a door, a junction or the rail), Chochin (lanterns along
-# the middle every 4 tiles), Centre (errand arrow, the lost child's mother) and LostChild (a branch end, else a street end).
+# the middle every 4 tiles), Centre (errand arrow, the lost child's mother) and LostChild (in the crowd, ~12 tiles off).
 BRANCH = 7
 FESTIVAL_STREETS = [("NakaDori","Naka-dori",(-56,-12,112,3),True), ("MinamiDori","Minami-dori",(-56,-21,112,3),True),
                     ("KitaDori","Kita-dori",(-56,9,112,3),True), ("Route180","Route 180",(-56,-31,112,3),True),
@@ -361,10 +361,11 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
     c = (x0 + w_ // 2, y0 + h_ // 2)
     c = min(street, key=lambda t: math.dist(t, c))
     FESTIVAL.append((site, "Centre", c[0] + 0.5, c[1] + 0.5, 1, 1, ""))
-    # the lost child: at the end of the branch farthest from the centre; LostArea (where the HUD arrow points while
-    # searching) is where that branch leaves the street, within earshot of the child's crying
-    child, near = max(branch_ends, key=lambda e: math.dist(e[0], c)) if branch_ends else \
-        (((x0 + 1.5, y0 + 0.5),) * 2 if math.dist((x0, y0), c) > 3 else ((x0 + w_ - 1.5, y0 + h_ - 0.5),) * 2)
+    # the lost child: in the crowd on the street's middle lane, about 12 tiles from the centre (in the half nearer the
+    # map middle, so never at the map edge); the HUD arrow (LostArea) points at the centre, the crying does the rest
+    mids = [t for t in street if math.floor(mid_line) == (t[1] if horiz else t[0]) and abs(t[0]) <= 44 and abs(t[1]) <= 31] or sorted(street)
+    child = min(mids, key=lambda t: abs(math.dist(t, c) - 12) + 0.01 * abs(t[0] if horiz else t[1]))
+    child, near = (child[0] + 0.5, child[1] + 0.5), (c[0] + 0.5, c[1] + 0.5)
     assert walkable((math.floor(child[0]), math.floor(child[1]))), ("lost child not on open ground", site, child)
     FESTIVAL.append((site, "LostChild", child[0], child[1], 1, 1, ""))
     FESTIVAL.append((site, "LostArea", near[0], near[1], 1, 1, ""))
