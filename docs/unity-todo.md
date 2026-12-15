@@ -257,9 +257,10 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    - Night: no picnic sheets in the riverside park.
    - Festival tonight + start Rain (Debug > Misc): toast "雨のため、お祭りは中止です。", no stalls or crowd.
    - Festival ending at 22:00 (or rain): visitors walk on and vanish only off screen; at 18:00 they come from off screen.
-   - Day 6 and 7 (Sat, Sun): no school kids, students, office workers, school group, nor "take sister to school".
+   - Day 6 and 7 (Sat, Sun): no elementary school kids, office workers, school group, nor "take sister to school"; students (club activities) and kids still out.
    - A day person walking home after their hours has no [E] Talk.
    - The lost child's crying no longer cuts a conversation bubble.
+   - Run **Place Festival** again: the lost child now stands in the crowd on the festival street, about 12 tiles from the centre; the arrow points at the centre, follow the crying.
 
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).

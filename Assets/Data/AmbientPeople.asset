@@ -135,7 +135,6 @@ MonoBehaviour:
     lines:
     - The croquettes at the butcher are the best.
   - id: Ambient_Student
-    weekdaysOnly: 1
     displayName: Student
     points:
     - {x: -26, y: 10.5}
@@ -357,7 +356,6 @@ MonoBehaviour:
     lines:
     - One more meeting today...
   - id: Ambient_StationGirl
-    weekdaysOnly: 1
     displayName: Student
     points:
     - {x: 5, y: -9}
@@ -521,7 +519,6 @@ MonoBehaviour:
     lines:
     - Did I turn off the iron?
   - id: Ambient_MinamiKid
-    weekdaysOnly: 1
     displayName: Kid
     points:
     - {x: 0, y: -19}
