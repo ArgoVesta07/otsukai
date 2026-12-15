@@ -439,11 +439,44 @@ function crow() {
   return finish(b, k[2], k[0]);
 }
 
+// Night (2026-12-15). Rolling shutter over a closed shop door: grey slats, a dark bottom rail. 2 x 1.5 tiles
+function shutter() {
+  const b = new P.Buf(2 * T, 24), s = ramp(3, 210, 0.05, [0.45, 0.72]);
+  b.rect(0, 0, 2 * T, 24, s[1]);
+  for (let y = 1; y < 22; y += 3) b.rect(0, y, 2 * T, y + 1, s[0]);   // slats
+  b.rect(0, 0, 2 * T, 2, s[2]); b.rect(0, 22, 2 * T, 24, [60, 60, 65]); // box at the top, bottom rail
+  b.wall = 24;
+  return finish(b, s[1], s[0]);
+}
+
+// Festival paper lantern (chochin): red, black top and bottom caps, a white band. 1 x 1 tile
+function chochin() {
+  const b = new P.Buf(T, T), r = ramp(3, 2, 0.75, [0.38, 0.66]);
+  b.rect(7, 0, 9, 2, [40, 40, 40]);                                   // hanger
+  b.blob(8, 8.5, 5.5, r[1]); b.blob(6.5, 7, 2.2, r[2]);
+  b.rect(4, 7, 12, 9, [245, 235, 215]);                               // band
+  b.rect(5, 2, 11, 4, [30, 30, 30]); b.rect(5, 13, 11, 15, [30, 30, 30]); // caps
+  b.wall = 0;
+  return finish(b, r[1], r[0]);
+}
+
+// Festival stall (yatai): striped red and white awning on two posts, wooden counter. 2 x 2 tiles
+function yatai() {
+  const b = new P.Buf(2 * T, 2 * T), wood = ramp(3, 28, 0.45, [0.3, 0.6]), red = [205, 50, 50], white = [240, 236, 230];
+  for (let x = 0; x < 2 * T; x++) for (let y = 2; y < 10; y++) b.pset(x, y, (x >> 2) % 2 ? red : white);   // awning
+  b.rect(0, 10, 2 * T, 11, [150, 35, 35]);
+  b.rect(2, 11, 4, 22, wood[0]); b.rect(28, 11, 30, 22, wood[0]);      // posts
+  b.rect(0, 20, 2 * T, 32, wood[1]); b.rect(0, 20, 2 * T, 22, wood[2]); // counter
+  b.rect(8, 16, 12, 20, [250, 200, 80]); b.rect(18, 16, 22, 20, [240, 120, 90]); // goods on the counter
+  b.wall = 32;
+  return finish(b, wood[1], wood[0]);
+}
+
 const ALL = {
   ...Object.fromEntries(Object.entries(FAMILY).map(([k, f]) => [k === "Player" ? "Player" : "NPC_" + k, f])),
   NPC_Pet: () => dog(ramp(3, 40, 0.25, [0.55, 0.85], 15), [200, 40, 50]),
   Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange, Bicycle: bicycle, BaseballKid: baseballKid, TourGuide: tourGuide, Truck: truck, Mikoshi: mikoshi, Puddle: puddle, Crow: crow,
-  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
+  Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, Shutter: shutter, Chochin: chochin, Yatai: yatai, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
@@ -459,6 +492,10 @@ if (require.main === module && process.argv[2] === "export") {
   P.save(P.sheet([{ buf: droppedMoney(), label: "DroppedMoney", scale: 8 }, { buf: scene, label: "mock: on the road, player for scale", scale: 4 }], { cols: 2, gap: 10 }),
          path.join(__dirname, "preview_money.png"));
   console.log("money preview written");
+} else if (require.main === module && process.argv[2] === "night") {
+  P.save(P.sheet(["Shutter", "Chochin", "Yatai", "Player"].map(k => ({ buf: ALL[k](), label: k, scale: 6 })), { cols: 4, gap: 12 }),
+         path.join(__dirname, "preview_night.png"));
+  console.log("night preview written");
 } else if (require.main === module && process.argv[2] === "decor") {
   const items = (process.argv[3] === "cat" ? ["Cat"] : process.argv[3] === "net" ? ["Net"] : ["Fountain", "Bench", "VendingMachine", "BikeRack", "Taxi", "Lantern"]).map(k => ({ buf: ALL[k](), label: k, scale: 6 }));
   items.push({ buf: ALL.Player(), label: "Player (scale)", scale: 6 });

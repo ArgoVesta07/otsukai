@@ -42,4 +42,17 @@ public class DoorHoursTests
     {
         Assert.IsTrue(Door.OpenBetween("NoSuchPlace", 0f, 1f));
     }
+
+    [Test]
+    public void HourVisibility_ShowsOnlyInsideItsHours()
+    {
+        made = new GameObject("TestPiece");
+        HourVisibility hv = made.AddComponent<HourVisibility>();
+        hv.hours = new[] { new Vector2(18f, 22f) };
+        Assert.IsFalse(hv.ShouldShow(12f));
+        Assert.IsTrue(hv.ShouldShow(19f));
+        hv.placeId = "NoSuchPlace";          // unknown place counts as open
+        hv.whileClosed = true;
+        Assert.IsFalse(hv.ShouldShow(19f));
+    }
 }

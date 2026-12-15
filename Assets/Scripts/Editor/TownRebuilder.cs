@@ -26,6 +26,7 @@ public static class TownRebuilder
         "Otsukai/Town/Place Trees",
         "Otsukai/Town/Place Wander Network",
         "Otsukai/Town/Place Ambient People",
+        "Otsukai/Town/Place Night Decor",
         "Otsukai/Tools/Apply Temp Sprites",
         "Otsukai/Tools/Apply Item Icons",
     };
@@ -35,7 +36,7 @@ public static class TownRebuilder
     {
         if (!EditorUtility.DisplayDialog("Rebuild town",
                 "Runs Import Layout CSV, Paint Ground And Roads, Fit Map Bounds, Place Building Sprites, Place Road Works, " +
-                "Place Loose Dog, Place Dropped Money, Place Pipe Carrier, Place Orange Spill, Place Street Obstacles, Build Interiors, Place Townspeople, Place Supa Sale, Place Railway, Place Trees, Place Wander Network, Place Ambient People, Apply Temp Sprites and Apply Item Icons, then Check Town. " +
+                "Place Loose Dog, Place Dropped Money, Place Pipe Carrier, Place Orange Spill, Place Street Obstacles, Build Interiors, Place Townspeople, Place Supa Sale, Place Railway, Place Trees, Place Wander Network, Place Ambient People, Place Night Decor, Apply Temp Sprites and Apply Item Icons, then Check Town. " +
                 "Ctrl+Z undoes all of it.", "Rebuild", "Cancel"))
             return;
 

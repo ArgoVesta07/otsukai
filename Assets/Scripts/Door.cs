@@ -68,13 +68,16 @@ public class Door : MonoBehaviour
     public bool IsOpenAt(float hour) =>
         openHours == null || openHours.Length == 0 || AmbientHours.IsOut(openHours, hour % 24f);
 
+    /// <summary>True when the place with this town door is open at this hour (an unknown place counts as open).</summary>
+    public static bool IsPlaceOpenAt(string placeId, float hour) =>
+        string.IsNullOrEmpty(placeId) || !entrances.TryGetValue(placeId, out Door door) || door == null || door.IsOpenAt(hour);
+
     /// <summary>True when the place is open at some moment between the two hours (checked every 15 minutes).</summary>
     public static bool OpenBetween(string placeId, float fromHour, float toHour)
     {
-        if (string.IsNullOrEmpty(placeId) || !entrances.TryGetValue(placeId, out Door door) || door == null) return true;
         for (float h = fromHour; h <= toHour; h += 0.25f)
         {
-            if (door.IsOpenAt(h)) return true;
+            if (IsPlaceOpenAt(placeId, h)) return true;
         }
         return false;
     }

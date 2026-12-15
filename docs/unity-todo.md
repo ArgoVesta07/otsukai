@@ -212,6 +212,16 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 3. Play (Free mode), P > Debug speed up the clock: morning pinkish → white noon → warm afternoon → orange evening → blue night. Inside a room: plain light by day, warm lamp light at night.
 4. Too dark or too strong? Tune the Gradient / Intensity curve on the component (x of the curve = hour).
 
+## R. Night decor (step 3): shutters, shop lights, street lamps, festival
+
+1. Pull, wait for the compile and the import of 3 new temp sprites (Shutter, Chochin, Yatai); Test Runner: `DoorHoursTests` (4) pass.
+2. If not done in P: Supermarket door Open Hours = (9, 21) (so it gets a shutter too).
+3. Otsukai > Town > **Place Night Decor** (also part of Rebuild Town). Console: "Night decor: N shops, N street lamps, 27 festival pieces".
+4. Ctrl+S, commit + push (with the 3 new .png.meta).
+5. Play, speed the clock to night: closed shops show a grey shutter, open ones (konbini) a warm light; street lamps light up from 17:30;
+   18–22 red paper lanterns along the shotengai and in front of the temple, 4 stalls under the sakura below the temple.
+6. Shutter in the wrong place (it is put 0.75 tile above the door object)? Tell Claude, or move `Shutter <id>/Visual` by hand.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

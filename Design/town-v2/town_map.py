@@ -313,6 +313,17 @@ FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%
 _jitter = random.Random(7)
 FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0, 0.5), 2)) for x, y in FOREST]
 
+# Night festival (matsuri, 18-22): paper lanterns along the shotengai eaves (not in front of a door) and in front of the
+# temple, stalls on the path below the temple road between the sakura. Decoration only, no collider. Town_Map_v2_night.csv.
+_arcade_doors = [d[0] + 0.5 for d in doors if d[1] == 3]
+NIGHT = [("Chochin", x + 0.5, 3.9, 18, 22) for x in range(-39, 26, 2)
+         if all(abs(x + 0.5 - dx) >= 1.5 for dx in _arcade_doors)]
+NIGHT += [("Chochin", x + 0.5, 26.6, 18, 22) for x in range(-20, -8, 2)]
+NIGHT += [("Yatai", x, 22.0, 18, 22) for x in (-21.0, -16.0, -11.0, -6.0)]
+for k, x, y, _, _ in NIGHT:
+    t = (math.floor(x), math.floor(y))
+    assert t not in occupied and walkable(t), ("night decor not on open ground", k, x, y)
+
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
 # Later rows paint over earlier ones.
@@ -334,6 +345,10 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in FOREST: w.writerow(["ForestTree",x,y])
     for k,x,y in DECOR: w.writerow([k,x,y])
 # Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
+with open(OUT+"/Town_Map_v2_night.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["Kind","X","Y","From","To"])
+    for r in NIGHT: w.writerow(r)
 with open(OUT+"/Town_Map_v2_crossings.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y","W","H"])
