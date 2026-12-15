@@ -2532,6 +2532,14 @@ MonoBehaviour:
     m_Localized: "Classic: {0} \xB7 {1} errands done"
     m_Metadata:
       m_Items: []
+  - m_Id: 19528533151019008
+    m_Localized: '{giver}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19528533184573440
+    m_Localized: Closed now (outside opening hours).
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

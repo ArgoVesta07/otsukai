@@ -2529,6 +2529,14 @@ MonoBehaviour:
     m_Key: "Classic: {0} \xB7 {1} errands done"
     m_Metadata:
       m_Items: []
+  - m_Id: 19528533151019008
+    m_Key: '{giver}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19528533184573440
+    m_Key: Closed now (outside opening hours).
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
