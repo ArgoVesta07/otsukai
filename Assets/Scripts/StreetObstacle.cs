@@ -127,7 +127,7 @@ public class StreetObstacle : MonoBehaviour
         if (bubblePending && WanderNetwork.OnScreen(body.position, 0f))
         {
             bubblePending = false;
-            SpeechBubble.Show(body.transform, appearLines);
+            SpeechBubble.Show(body.transform, appearLines, 3f, null, true);
         }
         UpdateCrowd();
 

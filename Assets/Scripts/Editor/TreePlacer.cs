@@ -55,7 +55,11 @@ public static class TreePlacer
             sr.sprite = sprite;
             // Y-sort by the root (feet), not by the sprite centre, so people walk behind the crown and in front of the trunk
             SortingGroup group = go.AddComponent<SortingGroup>();
-            if (kind == "PicnicSheet") group.sortingOrder = GroundSortingOrder;
+            if (kind == "PicnicSheet")
+            {
+                group.sortingOrder = GroundSortingOrder;
+                go.AddComponent<HourVisibility>().hours = new[] { new Vector2(10f, 17f) };   // hanami by day only
+            }
             placed++;
         }
 

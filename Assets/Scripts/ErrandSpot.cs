@@ -121,7 +121,7 @@ public class ErrandSpot : MonoBehaviour
                 nextCall = Time.time + callEverySeconds;
                 PlayerMovement player = PlayerMovement.Current;
                 if (player != null && Vector2.Distance(player.transform.position, transform.position) <= callRange)
-                    SpeechBubble.Show(visualWhileNeeded.transform, new[] { callLines[Random.Range(0, callLines.Length)] }, 2f);
+                    SpeechBubble.Show(visualWhileNeeded.transform, new[] { callLines[Random.Range(0, callLines.Length)] }, 2f, null, true);
             }
         }
 

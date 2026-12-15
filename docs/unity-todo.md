@@ -247,6 +247,20 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    the child cries within 12 tiles. Taxis and bike racks inside the festival street are gone during it, back after.
    Road works never close the festival street; the mikoshi only comes on festival nights.
 
+## U. Odd-logic fixes (time of day, festival, weekdays)
+
+1. Pull, wait for the compile.
+2. Import CSV `Design/localization/WeekAndRain_v1_ja.csv` (also changes the HUD day label to "1日目（月）").
+3. Otsukai > Town > Rebuild Steps > **Place Trees** (picnic sheets only 10-17) and **Place Ambient People** (weekday-only people).
+4. Ctrl+S, commit + push.
+5. Test:
+   - Night: no picnic sheets in the riverside park.
+   - Festival tonight + start Rain (Debug > Misc): toast "雨のため、お祭りは中止です。", no stalls or crowd.
+   - Festival ending at 22:00 (or rain): visitors walk on and vanish only off screen; at 18:00 they come from off screen.
+   - Day 6 and 7 (Sat, Sun): no school kids, students, office workers, school group, nor "take sister to school".
+   - A day person walking home after their hours has no [E] Talk.
+   - The lost child's crying no longer cuts a conversation bubble.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

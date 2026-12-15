@@ -66,6 +66,7 @@ public static class AmbientPeoplePlacer
             walker.points = (Vector2[])p.points.Clone();
             walker.speed = p.speed;
             walker.hours = p.hours != null ? (Vector2[])p.hours.Clone() : new Vector2[0];
+            walker.weekdaysOnly = p.weekdaysOnly;
             walker.wander = p.wander;
             walker.area = p.area;
 

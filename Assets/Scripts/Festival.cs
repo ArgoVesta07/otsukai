@@ -36,9 +36,15 @@ public class Festival : MonoBehaviour
              "(parked taxis, bike racks).")]
     public string[] hideInside = { "Taxi", "BikeRack" };
 
+    [Tooltip("Incident id of rain: the festival is called off while it rains.")]
+    public string rainIncidentId = "Rain";
+
     [Header("Text")]
     [Tooltip("{0} = site place name")]
     [GameText] public string announceFormat = "Summer festival tonight at {0}!";
+    [GameText] public string rainCancelText = "The festival is called off because of the rain.";
+
+    bool rainToldToday;
 
     int tonight = -1;      // site index, -1 = no festival
     int tonightDay = -1;
@@ -68,7 +74,7 @@ public class Festival : MonoBehaviour
         {
             if (tonight < 0 || !WorldClock.IsActive || WorldClock.Instance.Day != tonightDay) return false;
             float hour = WorldClock.Instance.Clock / 60f;
-            return hour >= hours.x && hour < hours.y;
+            return hour >= hours.x && hour < hours.y && !IncidentManager.IsActive(rainIncidentId);
         }
     }
 
@@ -102,6 +108,7 @@ public class Festival : MonoBehaviour
     void Roll()
     {
         tonight = -1;
+        rainToldToday = false;
         if (sites == null || sites.Length == 0 || UnityEngine.Random.value >= chancePerDay) return;
         Pick(UnityEngine.Random.Range(0, sites.Length));
     }
@@ -122,6 +129,14 @@ public class Festival : MonoBehaviour
 
     void Update()
     {
+        if (tonight >= 0 && !rainToldToday && WorldClock.IsActive && WorldClock.Instance.Day == tonightDay &&
+            WorldClock.Instance.Clock / 60f >= hours.x && WorldClock.Instance.Clock / 60f < hours.y &&
+            IncidentManager.IsActive(rainIncidentId))
+        {
+            rainToldToday = true;
+            Toast.Show(Loc.T(rainCancelText));
+        }
+
         bool run = Running;
         if (run != shown)
         {
@@ -130,7 +145,8 @@ public class Festival : MonoBehaviour
             if (run) Scatter(sites[tonight].areas);
             else FailUnfinished();
         }
-        if (run) Walk();
+        Walk();
+        if (!run) HideOffScreen();
     }
 
     // The stalls are gone: errands still needing the festival fail (a walk home after it can still finish)
@@ -162,9 +178,16 @@ public class Festival : MonoBehaviour
         if (sites != null)
             for (int i = 0; i < sites.Length; i++)
                 if (sites[i].root != null) sites[i].root.SetActive(i == index);
-        if (crowd != null)
+        if (crowd != null && index >= 0)   // visitors come in now; when it ends they go once off screen (HideOffScreen)
             foreach (Transform t in crowd)
-                if (t != null) t.gameObject.SetActive(index >= 0);
+                if (t != null) t.gameObject.SetActive(true);
+    }
+
+    void HideOffScreen()
+    {
+        if (crowd == null) return;
+        foreach (Transform t in crowd)
+            if (t != null && t.gameObject.activeSelf && !WanderNetwork.OnScreen(t.position, 1f)) t.gameObject.SetActive(false);
     }
 
     // Each visitor gets a rect (bigger rects get more people) and a spot in it
@@ -180,7 +203,9 @@ public class Festival : MonoBehaviour
             Rect area = areas[areas.Length - 1];
             foreach (Rect r in areas) { pick -= r.width * r.height; if (pick <= 0f) { area = r; break; } }
             walkArea[t] = area;
-            t.position = RandomIn(area);
+            Vector2 start = RandomIn(area);
+            for (int i = 0; i < 10 && WanderNetwork.OnScreen(start, 1f); i++) start = RandomIn(area);   // appear off screen
+            t.position = start;
             goals[t] = RandomIn(area);
         }
     }

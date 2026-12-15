@@ -61,6 +61,9 @@ public class ErrandData : ScriptableObject
     [Tooltip("Ticked = only offered while a summer festival runs (its stalls and the \"Festival\" NavTarget exist only then).")]
     public bool festivalOnly = false;
 
+    [Tooltip("Ticked = only on weekdays (taking your sister to school).")]
+    public bool weekdaysOnly = false;
+
     [Header("Classic mode (NPC errands)")]
     [Tooltip("Can this errand be given in classic mode (otsukai by family, request by town people)? Tip: a step with " +
              "Target Id \"Giver\" sends the player back to whoever asked, and \"{giver}\" in a text becomes their name.")]

@@ -64,6 +64,11 @@ public class SpeechBubble : MonoBehaviour
 
     // Shows the lines one after another next to the target. Each line auto-advances after secondsPerLine.
     public static void Show(Transform target, string[] newLines, float secondsPerLine = 3f, Action finished = null)
+        => Show(target, newLines, secondsPerLine, finished, false);
+
+    /// <summary>background = a line nobody asked for (a lost child crying, a passer-by's call): it never replaces a
+    /// bubble that is showing, and any other bubble replaces it.</summary>
+    public static void Show(Transform target, string[] newLines, float secondsPerLine, Action finished, bool background)
     {
         if (instance == null)
         {
@@ -71,6 +76,7 @@ public class SpeechBubble : MonoBehaviour
             finished?.Invoke();
             return;
         }
+        if (background && IsShowing) { finished?.Invoke(); return; }
 
         instance.target = target;
         instance.lines = Loc.T(newLines);   // dialogue comes straight from the Inspector

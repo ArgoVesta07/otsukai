@@ -21,7 +21,7 @@ public class AmbientSchedule : MonoBehaviour
         {
             AmbientPerson person = child.GetComponent<AmbientPerson>();
             if (person == null) continue;
-            bool show = !clock || AmbientHours.IsOut(person.hours, hour % 24f);
+            bool show = !clock || (AmbientHours.IsOut(person.hours, hour % 24f) && (!person.weekdaysOnly || WorldClock.IsWorkday));
             if (show && !child.gameObject.activeSelf) person.EnterTown();
             else if (!show && child.gameObject.activeSelf && !person.Leaving) person.LeaveTown();
         }

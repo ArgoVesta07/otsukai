@@ -508,6 +508,7 @@ public class QuestManager : MonoBehaviour
         if (data == null) return false;
         if (IncidentManager.Blocks(data)) return false;   // e.g. its shop is closed
         if (data.festivalOnly && !Festival.IsOn) return false;
+        if (data.weekdaysOnly && !WorldClock.IsWorkday) return false;
 
         WorldClock clock = WorldClock.Instance;
         if (clock == null || !WorldClock.IsActive) return true;
