@@ -1,9 +1,11 @@
+using System;
 using UnityEditor;
 using UnityEngine;
 
-// Otsukai > Content > Create Festival Errands: the festival food items and the three festival-night errands, as
-// assets in Assets/Data. An asset that already exists is left as it is (edit it in the Inspector), so re-running is
-// safe. Then fills the errand and item libraries.
+// Otsukai > Content > Create Festival Errands: the festival food items and the three festival-night errands.
+// Otsukai > Content > Create Temple Errands: ohagi + omamori and the three errands at Raikyu-ji temple (spot "Temple").
+// Assets go to Assets/Data. An asset that already exists is left as it is (edit it in the Inspector), so re-running
+// is safe. Then fills the errand and item libraries.
 public static class FestivalErrandsCreator
 {
     const string ItemFolder = "Assets/Data/Item/";
@@ -19,7 +21,7 @@ public static class FestivalErrandsCreator
         made += Item("RingoAme", "Candy apple", "A red apple in shiny candy.");
 
         made += Errand("FestivalCandyApple", ErrandKind.Otsukai, new[] { "Mom" }, "Sibling",
-            new[] { "There's a festival tonight. Can you take your sister? She wants a candy apple." },
+            new[] { "There's a festival tonight. Can you take your sister? She wants a candy apple." }, null,
             new ErrandStep
             {
                 shortText = "Take your sister to the festival",
@@ -38,7 +40,7 @@ public static class FestivalErrandsCreator
                 doneLines = new[] { "That was fun! Let's go again next time." },
             });
 
-        made += Errand("FestivalYakisoba", ErrandKind.Otsukai, new[] { "Mom" }, null,
+        made += Errand("FestivalYakisoba", ErrandKind.Otsukai, new[] { "Mom" }, null, null,
             new[] { "Could you buy two yakisoba at the festival? That's dinner tonight." },
             new ErrandStep
             {
@@ -59,6 +61,7 @@ public static class FestivalErrandsCreator
         // given by the mother herself (SpotErrandGiver on the festival centre), never by the Classic / Challenge rolls
         made += Errand("FestivalLostChild", ErrandKind.Request, null, "LostChild",
             new[] { "My little boy... we got separated in the crowd!", "Please, could you help me find him?" },
+            e => e.offerInClassic = e.allowInChallenge = false,
             new ErrandStep
             {
                 shortText = "Find the lost child at the festival",
@@ -85,6 +88,93 @@ public static class FestivalErrandsCreator
         Debug.Log("Festival errands: " + made + " new assets (existing ones were kept). Save the scene (Ctrl+S).");
     }
 
+    [MenuItem("Otsukai/Content/Create Temple Errands")]
+    public static void CreateTemple()
+    {
+        int made = 0;
+        made += Item("Ohagi", "Ohagi", "Sweet rice balls in red bean paste, an offering for the temple.");
+        made += Item("Omamori", "Omamori", "A small charm from the temple, for passing exams.");
+
+        made += Errand("TempleOffering", ErrandKind.Otsukai, new[] { "GrandMother" }, null,
+            new[] { "Could you take these ohagi to Raikyu-ji for me? My knees aren't what they were." },
+            e => Day(e, 8f, 16f, 70f, new[] { new ItemAmount { itemId = "Ohagi", amount = 1 } }),
+            new ErrandStep
+            {
+                shortText = "Take the ohagi to the temple",
+                detailText = "Raikyu-ji, up north past the shotengai.",
+                targetId = "Temple",
+                requiredItem = "Ohagi",
+                doneSpeaker = "Monk",
+                doneLines = new[] { "Ah, from your grandmother? Please, place them at the altar.",
+                                    "(You put your hands together for a moment.)" },
+            },
+            new ErrandStep
+            {
+                shortText = "Tell {giver} it's done",
+                targetId = "Giver",
+                doneSpeaker = "{giver}",
+                doneLines = new[] { "Thank you, dear. That puts my heart at ease." },
+            });
+
+        made += Errand("TempleOmamori", ErrandKind.Otsukai, new[] { "Mom" }, null,
+            new[] { "Your sister has a big test soon. Could you get her a charm at the temple?" },
+            e => Day(e, 8f, 17f, 90f, null),
+            new ErrandStep
+            {
+                shortText = "Get a charm at the temple",
+                detailText = "Raikyu-ji, up north past the shotengai.",
+                targetId = "Temple",
+                rewardItem = "Omamori",
+                doneSpeaker = "Monk",
+                doneLines = new[] { "A charm for exams? Here you are. Good luck to her." },
+            },
+            new ErrandStep
+            {
+                shortText = "Give the charm to your sister",
+                targetId = "Sibling",
+                requiredItem = "Omamori",
+                doneSpeaker = "Sister",
+                doneLines = new[] { "A charm? For me? Thank you! I'll do my best!" },
+            });
+
+        made += Errand("TempleSweeping", ErrandKind.Request, new[] { "Kimura" }, null,
+            new[] { "The temple asked for help sweeping the leaves this morning. Could you go in my place?" },
+            e => Day(e, 6f, 10f, 70f, null),
+            new ErrandStep
+            {
+                shortText = "Help sweep the temple grounds",
+                detailText = "Raikyu-ji, up north past the shotengai.",
+                targetId = "Temple",
+                doneSpeaker = "Monk",
+                doneLines = new[] { "Thank you for coming so early.", "(You sweep the fallen leaves into a pile together.)" },
+            },
+            new ErrandStep
+            {
+                shortText = "Tell {giver} it's done",
+                targetId = "Giver",
+                doneSpeaker = "{giver}",
+                doneLines = new[] { "The temple must look lovely now. Thank you." },
+            });
+
+        AssetDatabase.SaveAssets();
+        LibraryFiller.Fill();
+        Debug.Log("Temple errands: " + made + " new assets (existing ones were kept). Save the scene (Ctrl+S).");
+    }
+
+    // A day errand (not the festival): hours, Challenge deadline, items handed over at the start
+    static void Day(ErrandData e, float from, float to, float deadline, ItemAmount[] startItems)
+    {
+        e.festivalOnly = false;
+        e.allowAtNight = false;
+        e.earliestHour = from;
+        e.latestHour = to;
+        e.challengeDeadlineMinutes = deadline;
+        e.challengeScore = 120;
+        e.classicWeight = 1f;
+        e.weight = 1f;
+        e.startItems = startItems;
+    }
+
     static int Item(string id, string name, string description)
     {
         string path = ItemFolder + id + ".asset";
@@ -97,7 +187,9 @@ public static class FestivalErrandsCreator
         return 1;
     }
 
-    static int Errand(string id, ErrandKind kind, string[] givers, string companion, string[] offerLines, params ErrandStep[] steps)
+    // Festival defaults (night, festival only); tweak changes them for other errands
+    static int Errand(string id, ErrandKind kind, string[] givers, string companion, string[] offerLines,
+                      Action<ErrandData> tweak, params ErrandStep[] steps)
     {
         string path = ErrandFolder + id + ".asset";
         if (AssetDatabase.LoadAssetAtPath<ErrandData>(path) != null) return 0;
@@ -118,7 +210,7 @@ public static class FestivalErrandsCreator
         e.weight = 3f;
         e.challengeDeadlineMinutes = 60f;
         e.challengeScore = 150;
-        if (id == "FestivalLostChild") e.offerInClassic = e.allowInChallenge = false;
+        tweak?.Invoke(e);
         AssetDatabase.CreateAsset(e, path);
         return 1;
     }

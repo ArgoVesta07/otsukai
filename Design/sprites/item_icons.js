@@ -77,6 +77,18 @@ const ICONS = {
     b.rect(11, 7, 13, 10, [220, 190, 90]);
     return finish(b);
   },
+  Ohagi() {          // three bean-paste rice balls on a small plate
+    const b = new P.Buf(T, T), bean = ramp(3, 350, 0.35, [0.2, 0.38]);
+    b.rect(1, 11, 15, 14, W); b.rect(2, 14, 14, 15, [200, 195, 190]);
+    for (const x of [4, 8, 12]) { b.blob(x, 9, 2.6, bean[1], 1, 0, 1.2); b.blob(x - 0.7, 8, 1, bean[2]); }
+    return finish(b);
+  },
+  Omamori() {        // red charm bag with a knot
+    const b = new P.Buf(T, T), red = ramp(3, 355, 0.7, [0.35, 0.6]);
+    b.rect(5, 5, 11, 14, red[1]); b.rect(5, 5, 6, 14, red[2]); b.rect(6, 7, 10, 12, [235, 200, 90]);
+    b.rect(7, 2, 9, 5, [250, 220, 120]); b.rect(6, 1, 10, 2, [250, 220, 120]);
+    return finish(b);
+  },
   Yakisoba() {       // clear pack with brown noodles and red ginger
     const b = new P.Buf(T, T), nood = ramp(3, 30, 0.5, [0.35, 0.55]);
     b.rect(1, 6, 15, 14, [235, 235, 235]); b.rect(2, 7, 14, 13, nood[1]);

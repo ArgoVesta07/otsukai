@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -41,6 +42,10 @@ public class AmbientPerson : MonoBehaviour
     public float outsideRange = 5f;
     [Tooltip("How far ahead (tiles) it looks for something in the way, and how wide.")]
     public float lookAhead = 0.5f, lookRadius = 0.3f;
+    [Tooltip("Seconds to fade out at the house door and in on the other side.")]
+    public float doorFadeSeconds = 0.25f;
+    [Tooltip("Objects under this root (street decor) are walked around instead of waited for.")]
+    public string walkAroundRoot = "Town Trees";
 
     /// <summary>Set by errand logic: stand still where you are (e.g. you are the target of the active step).</summary>
     [System.NonSerialized] public bool holdStill;
@@ -55,6 +60,8 @@ public class AmbientPerson : MonoBehaviour
     NPC npc; Follower follower;
     List<int> exitPath;
     float waitLeft, shopLeft, blockedFor;
+    bool fading;
+    int sideSign = 1;
     bool hiddenInShop;
     System.Random rnd;
     readonly Collider2D[] hits = new Collider2D[8];
@@ -102,8 +109,14 @@ public class AmbientPerson : MonoBehaviour
         }
     }
 
+    void OnEnable()
+    {
+        if (fading) { fading = false; SetAlpha(1f); }   // switched off halfway through a door
+    }
+
     void Update()
     {
+        if (fading) return;
         float dt = Time.deltaTime;
         if (awayUntil >= 0f)
         {
@@ -141,8 +154,9 @@ public class AmbientPerson : MonoBehaviour
         else if (points != null && points.Length >= 2) goal = points[target];
         else return;
 
-        if (Blocked(pos, goal - pos))
+        if (Blocked(pos, goal - pos, out bool decor))
         {
+            if (decor && SideStep(pos, goal - pos, dt)) { blockedFor = 0f; return; }   // around a bench or a taxi
             blockedFor += dt;
             float limit = Net != null ? Net.blockedTurnSeconds : 3f;
             if (blockedFor >= limit)
@@ -294,12 +308,41 @@ public class AmbientPerson : MonoBehaviour
     // Steps out of (or into) the home: to the spawn point on the other side of the door
     void GoThroughDoor()
     {
+        if (!fading) StartCoroutine(DoorFade());
+    }
+
+    // Fades out at the door, moves to the other side, fades back in (like the player's door fade)
+    IEnumerator DoorFade()
+    {
+        fading = true;
+        for (float t = 0f; t < doorFadeSeconds; t += Time.deltaTime) { SetAlpha(1f - t / doorFadeSeconds); yield return null; }
         bool wasInside = Inside;
         transform.position = wasInside ? homeOut.transform.position : homeIn.transform.position;
         toDoor = false;
         hasRoamGoal = false;
         homeLeft = Rand(wasInside ? outsideSeconds : insideSeconds);
         waitLeft = Rand(roamWait) * 0.3f;
+        for (float t = 0f; t < doorFadeSeconds; t += Time.deltaTime) { SetAlpha(t / doorFadeSeconds); yield return null; }
+        SetAlpha(1f);
+        fading = false;
+    }
+
+    void SetAlpha(float a)
+    {
+        foreach (SpriteRenderer r in GetComponentsInChildren<SpriteRenderer>(true)) { Color c = r.color; c.a = a; r.color = c; }
+    }
+
+    // Blocked by street decor: try a step sideways (the side that worked last time first). False = both sides blocked.
+    bool SideStep(Vector2 pos, Vector2 heading, float dt)
+    {
+        Vector2 side = new Vector2(-heading.y, heading.x).normalized;
+        for (int k = 0; k < 2; k++, sideSign = -sideSign)
+            if (!Blocked(pos, side * sideSign, out _))
+            {
+                transform.position = pos + side * sideSign * speed * dt;
+                return true;
+            }
+        return false;
     }
 
     // ---- roaming
@@ -340,16 +383,24 @@ public class AmbientPerson : MonoBehaviour
 
     // ---- helpers
 
-    bool Blocked(Vector2 pos, Vector2 heading)
+    // decor = only street decor (walkAroundRoot) is in the way, nothing that moves or must be waited for
+    bool Blocked(Vector2 pos, Vector2 heading, out bool decor)
     {
+        decor = false;
         float dist = heading.magnitude;
         if (dist < 0.001f) return false;
         Vector2 probe = pos + heading / dist * Mathf.Min(lookAhead, dist);
         int n = Physics2D.OverlapCircle(probe, lookRadius, ContactFilter2D.noFilter, hits);
+        bool blocked = false, other = false;
         for (int i = 0; i < n; i++)
             if (!hits[i].isTrigger && !hits[i].transform.IsChildOf(transform)
-                && hits[i].GetComponentInParent<AmbientPerson>() == null) return true;   // people pass each other, so no queues
-        return false;
+                && hits[i].GetComponentInParent<AmbientPerson>() == null)   // people pass each other, so no queues
+            {
+                blocked = true;
+                if (hits[i].transform.root.name != walkAroundRoot) other = true;
+            }
+        decor = blocked && !other;
+        return blocked;
     }
 
     void SetVisible(bool on)
