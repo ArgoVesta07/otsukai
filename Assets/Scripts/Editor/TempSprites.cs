@@ -38,7 +38,7 @@ public static class TempSprites
         return true;
     }
 
-    [MenuItem("Otsukai/Tools/Apply Temp Sprites")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Apply Temp Sprites")]
     static void ApplyAll()
     {
         int n = 0;

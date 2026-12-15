@@ -13,7 +13,7 @@ public static class MapBoundsFitter
     const string BoundsName = "MapBounds";
     const string UndoName = "Fit map bounds";
 
-    [MenuItem("Otsukai/Town/Fit Map Bounds")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Fit Map Bounds")]
     static void Fit()
     {
         if (!TryReadMap(out Rect map))

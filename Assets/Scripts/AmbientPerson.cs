@@ -22,6 +22,8 @@ public class AmbientPerson : MonoBehaviour
     public Vector2 waitAtEnds = new Vector2(1f, 3f);
     [Tooltip("Hour ranges when the person is out (see AmbientHours). Empty = always.")]
     public Vector2[] hours;
+    [Tooltip("Ticked = out only on weekdays.")]
+    public bool weekdaysOnly;
     [Tooltip("Walk around town on the WanderNetwork instead of a fixed route.")]
     public bool wander;
     [Tooltip("Favourite area (world rect) while wandering; zero size = the whole town.")]
@@ -184,6 +186,7 @@ public class AmbientPerson : MonoBehaviour
     {
         Leaving = false; exitPath = null; shopLeft = 0f; waitLeft = 0f;
         gameObject.SetActive(true);
+        if (TryGetComponent(out NPC npc)) npc.enabled = true;
         SetVisible(true);
         if (!Wandering) return;
         int door = RandomDoor();
@@ -196,6 +199,7 @@ public class AmbientPerson : MonoBehaviour
         if (HeldByErrand) return;   // the schedule asks again next check
         if (!Wandering || hiddenInShop || next < 0) { gameObject.SetActive(false); return; }
         Leaving = true;
+        if (TryGetComponent(out NPC npc)) npc.enabled = false;   // on the way home: no chat
         exitPath = Net.IsDoor(next) ? new List<int>()
                  : WanderGraph.PathTo(next, Net.IsDoor, i => Net.Neighbours(i), Net.Count);
         if (exitPath == null) { Leaving = false; gameObject.SetActive(false); }

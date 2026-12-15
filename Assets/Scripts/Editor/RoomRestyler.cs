@@ -22,7 +22,7 @@ public static class RoomRestyler
     [Serializable] class Item { public string key; public string name; public float w; public float h; public float wall; }
     [Serializable] class Meta { public Item[] items; }
 
-    [MenuItem("Otsukai/Town/Restyle Home And Supermarket")]
+    [MenuItem("Otsukai/Town/Setup Once/Restyle Home And Supermarket")]
     static void Restyle()
     {
         GameObject root = GameObject.Find(RootName);

@@ -15,7 +15,7 @@ public static class TownspeoplePlacer
     const string DefaultAsset = "Assets/Data/Townspeople.asset";
     const string UndoName = "Place townspeople";
 
-    [MenuItem("Otsukai/Town/Place Townspeople")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Townspeople")]
     static void Place()
     {
         TownspeopleData data = LoadData();

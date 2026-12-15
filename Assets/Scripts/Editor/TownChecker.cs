@@ -17,7 +17,7 @@ public static class TownChecker
 
     static int problems;
 
-    [MenuItem("Otsukai/Check Town")]
+    [MenuItem("Otsukai/Town/Check Town")]
     static void Check() => Run();
 
     // Returns the number of problems found (Otsukai > Town > Rebuild Town runs it at the end)

@@ -15,7 +15,7 @@ public static class AmbientPeoplePlacer
     const string PrefabPath = "Assets/Prefab/NPC.prefab";
     const string UndoName = "Place ambient people";
 
-    [MenuItem("Otsukai/Town/Place Ambient People")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Ambient People")]
     static void Place()
     {
         AmbientPeopleData data = AssetDatabase.LoadAssetAtPath<AmbientPeopleData>(AssetPath);
@@ -66,6 +66,7 @@ public static class AmbientPeoplePlacer
             walker.points = (Vector2[])p.points.Clone();
             walker.speed = p.speed;
             walker.hours = p.hours != null ? (Vector2[])p.hours.Clone() : new Vector2[0];
+            walker.weekdaysOnly = p.weekdaysOnly;
             walker.wander = p.wander;
             walker.area = p.area;
 

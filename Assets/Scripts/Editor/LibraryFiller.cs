@@ -7,7 +7,7 @@ using UnityEngine;
 // so saves and the inventory can find new errands and items. Safe to re-run; one Undo step per manager.
 public static class LibraryFiller
 {
-    [MenuItem("Otsukai/Fill Errand And Item Libraries")]
+    [MenuItem("Otsukai/Content/Fill Errand And Item Libraries")]
     public static void Fill()
     {
         Fill<QuestManager, ErrandData>("errandLibrary");

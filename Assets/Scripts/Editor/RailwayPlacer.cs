@@ -32,7 +32,7 @@ public static class RailwayPlacer
 
     internal struct Rect { public string id; public int x, y, w, h; }
 
-    [MenuItem("Otsukai/Town/Place Railway")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Railway")]
     static void Place()
     {
         if (!File.Exists(GroundCsv) || !File.Exists(CrossingCsv))

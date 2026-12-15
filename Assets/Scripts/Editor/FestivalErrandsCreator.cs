@@ -63,7 +63,7 @@ public static class FestivalErrandsCreator
                 shortText = "Find the lost child at the festival",
                 detailText = "Look around the stalls and the crowd.",
                 targetId = "LostChild",
-                navTargetId = "Festival",
+                navTargetId = "FestivalLostArea",
                 doneSpeaker = "Child",
                 doneLines = new[] { "Mama... where's mama?", "(You take the child's hand.)" },
             },

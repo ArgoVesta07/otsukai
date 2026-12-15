@@ -93,7 +93,7 @@ public static class InteriorBuilder
 
     static bool TileFloor(InteriorPlan.Template t) => t == InteriorPlan.Template.Office || t == InteriorPlan.Template.Library;
 
-    [MenuItem("Otsukai/Town/Build Interiors")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Build Interiors")]
     static void Build() => Build(true);
 
     internal static void Build(bool ask)

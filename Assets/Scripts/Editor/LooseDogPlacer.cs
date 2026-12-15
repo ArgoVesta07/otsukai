@@ -23,7 +23,7 @@ public static class LooseDogPlacer
     const float TouchRadius = 0.4f;
     const string UndoName = "Place loose dog";
 
-    [MenuItem("Otsukai/Town/Place Loose Dog")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Loose Dog")]
     static void Place()
     {
         if (!File.Exists(CsvPath))

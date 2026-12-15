@@ -29,7 +29,7 @@ public static class RoadWorksPlacer
 
     struct Spot { public string id; public int x, y, w, h; }
 
-    [MenuItem("Otsukai/Town/Place Road Works")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Road Works")]
     static void Place()
     {
         if (!File.Exists(CsvPath))

@@ -23,7 +23,7 @@ public static class NightDecorPlacer
     static readonly Vector2 NightHours = new Vector2(17.5f, 6f);
     static readonly Vector2 ShutterOffset = new Vector2(0f, 0.76f);   // shutter centre above the building's bottom edge
 
-    [MenuItem("Otsukai/Town/Place Night Decor")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Night Decor")]
     public static void Place()
     {
         GameObject old = GameObject.Find(RootName);

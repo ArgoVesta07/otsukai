@@ -40,6 +40,9 @@ public class AmbientPersonEntry
     [Tooltip("Hour ranges (game clock) when the person is out, e.g. (7, 9) and (14, 17). (22, 6) wraps past midnight. Empty = always.")]
     public Vector2[] hours;
 
+    [Tooltip("Ticked = only on weekdays (school children, office workers); not on Saturday and Sunday.")]
+    public bool weekdaysOnly;
+
     [Tooltip("Sprite for the Visual; empty = the prefab's sprite.")]
     public Sprite sprite;
 

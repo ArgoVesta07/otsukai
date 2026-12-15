@@ -47,7 +47,7 @@ people, ambient people) is merged on `main`.
 1. Pull, commit the new `.meta` files (`Temp_RoadWorker.png`, `Temp_Pipe.png`, `PipeCarrier.cs`,
    `PipeCarrierPlacer.cs`, `IncidentTargetTests.cs`; `PipeCarrier.asset.meta` is in the repo).
 2. Import CSV → `Design/localization/RoadWorks_v2_ja.csv`.
-3. Otsukai > Town > **Place Road Works** (Console: "20 spots") and Otsukai > Town > **Place Pipe Carrier**
+3. Otsukai > Town > Rebuild Steps > **Place Road Works** (Console: "20 spots") and Otsukai > Town > Rebuild Steps > **Place Pipe Carrier**
    (both also in Rebuild Town). Ctrl+S, commit + push.
 4. Test Runner: 6 new tests (IncidentTarget + Route) green.
 5. **Free mode** works now: P → Misc → "Incidents (debug, no timer)" → Start / End (in Challenge as before).
@@ -64,7 +64,7 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    `OrangeSpillPlacer`, `StreetObstaclePlacer`; sprites `Temp_Orange/Bicycle/Truck/Mikoshi/Puddle/Crow`; the incident
    `.asset.meta` files are in the repo). `OrangePickup.cs` is deleted (replaced by `Pickup`).
 2. Import CSV → `Design/localization/OrangeSpill_v1_ja.csv` and `StreetObstacles_v1_ja.csv`.
-3. Otsukai > Town > **Place Orange Spill** (again: the orange template changed) and **Place Street Obstacles**
+3. Otsukai > Town > Rebuild Steps > **Place Orange Spill** (again: the orange template changed) and **Place Street Obstacles**
    (both also in Rebuild Town; they run Fill Incident Pool: Console "4 light obstacles on the ClassicManager").
    Ctrl+S, commit + push.
 4. Test each in free mode: P → Misc → "Incidents (debug, no timer)" → Start, then walk along a street
@@ -115,8 +115,8 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 ## H. Paying at the register (shopping)
 1. Pull, Console clean. Test Runner: 3 new InventoryPaymentTests green.
 2. Import CSV `Design/localization/Register_v1_ja.csv`.
-3. Otsukai > Town > **Place Umbrella Stand** once (the stand at home stays free).
-   Then Otsukai > Town > **Build Interiors** (or Rebuild Town): Console "added a register ('Counter Spot', Supermarket) in Room Supermarket".
+3. Otsukai > Town > Setup Once > **Place Umbrella Stand** once (the stand at home stays free).
+   Then Otsukai > Town > Rebuild Steps > **Build Interiors** (or Rebuild Town): Console "added a register ('Counter Spot', Supermarket) in Room Supermarket".
 4. Ctrl+S, commit + push (new `.meta` files).
 5. Free mode: P > Errands > start a shopping otsukai (e.g. eggs). Tab: the memo shows where to buy ("（コンビニ）").
 6. Take the items: memo shows ▣ + （未払い）; the step does NOT finish yet.
@@ -127,7 +127,7 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 
 ## I. Supa sale (new incident)
 1. Pull, Console clean. Import CSV `Design/localization/SupaSale_v1_ja.csv`.
-2. Otsukai > Town > **Place Supa Sale** (also in Rebuild Town). Console: "7 shoppers outside, 5 inside".
+2. Otsukai > Town > Rebuild Steps > **Place Supa Sale** (also in Rebuild Town). Console: "7 shoppers outside, 5 inside".
 3. Ctrl+S, commit + push (new `.meta` files, `SupaSale.asset`).
 4. Free mode: P > Errands > a supermarket shopping errand, then P > Misc > Start **SupaSale**.
    Toast "タイムセール", shoppers crowd the door and the aisles (solid, you squeeze past).
@@ -148,7 +148,7 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 
 ## K. Staff at every counter
 1. Pull, Console clean. Import CSV `Design/localization/CounterStaff_v1_ja.csv`.
-2. Otsukai > Town > **Build Interiors** (or Rebuild Town). Ctrl+S, commit + push.
+2. Otsukai > Town > Rebuild Steps > **Build Interiors** (or Rebuild Town). Ctrl+S, commit + push.
 3. Every room with a counter (konbini, supa, post office, city hall, hospital, pharmacy, library, shops, cafe) has a
    person behind it. Walk up with nothing to do: "[E] 話す" -> one line from them.
 4. Errand step or paying there: they greet first ("いらっしゃいませ！", "ご予約はされていますか？"), then the step / payment
@@ -200,7 +200,7 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 
 1. Pull, wait for the compile; Test Runner: the 3 `DoorHoursTests` pass.
 2. Import CSV `Design/localization/ShopHours_v1_ja.csv`.
-3. Otsukai > Town > **Build Interiors** (copies the hours from `InteriorPlan.asset` onto the town doors).
+3. Otsukai > Town > Rebuild Steps > **Build Interiors** (copies the hours from `InteriorPlan.asset` onto the town doors).
 4. Supermarket door (not built by the tool): select it, set **Open Hours** size 1 = (9, 21). Ctrl+S, commit + push.
 5. Test: P > Debug, jump to night (or set the clock to 20:00), go to the post office: "ただいま営業時間外です。", no entry. Konbini and Laundry stay open.
 6. Classic / Challenge mornings: no errand to the post office or city hall shows up before it can open in that phase.
@@ -216,7 +216,7 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 
 1. Pull, wait for the compile and the import of 3 new temp sprites (Shutter, Chochin, Yatai); Test Runner: `DoorHoursTests` (4) pass.
 2. If not done in P: Supermarket door Open Hours = (9, 21) (so it gets a shutter too).
-3. Otsukai > Town > **Place Night Decor** (also part of Rebuild Town). Console: "Night decor: N shops, N street lamps, 27 festival pieces".
+3. Otsukai > Town > Rebuild Steps > **Place Night Decor** (also part of Rebuild Town). Console: "Night decor: N shops, N street lamps, 27 festival pieces".
 4. Ctrl+S, commit + push (with the 3 new .png.meta).
 5. Play, speed the clock to night: closed shops show a grey shutter, open ones (konbini) a warm light; street lamps light up from 17:30;
    (the festival moved to section S: Place Night Decor no longer builds lanterns or stalls).
@@ -227,7 +227,7 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 1. Pull, wait for the compile.
 2. Import CSV `Design/localization/Festival_v1_ja.csv`.
 3. Otsukai > Content > **Create Festival Errands** (4 items + 3 errands in Assets/Data, libraries filled).
-4. Otsukai > Town > **Place Night Decor** again (drops the old fixed lanterns/stalls), then **Place Festival**.
+4. Otsukai > Town > Rebuild Steps > **Place Night Decor** again (drops the old fixed lanterns/stalls), then **Place Festival**.
    Console: "Festival: 8 sites, 349 stalls, 55 visitors" (each site = one whole street + short branches;
    picture: `Design/town-v2/preview_festival.png`). Run Place Festival again whenever town_map.py changes.
 5. Ctrl+S, commit + push (new assets + metas, scene).
@@ -236,6 +236,30 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    **FestivalLostChild**: buy at a stall with E (paid at once), find the crying child, bring them to the mother at the centre.
 7. Classic / Challenge: on a festival day the morning shows "今夜は…で夏祭り！"; at night the 3 errands can be given.
    Chance per day: Festival > Chance Per Day (0.3).
+
+## T. Festival fixes + menu tidy
+
+1. Pull, wait for the compile. The Otsukai menu is regrouped: Town (Rebuild Town, Check Town, Place Family, Rebuild Steps >,
+   Setup Once >), Content (Create Festival Errands, Fill Errand And Item Libraries), UI, Localization, Tools.
+2. Otsukai > Town > Rebuild Steps > **Place Festival** again (adds the "Lost Area" points, new visitor looks).
+3. Ctrl+S, commit + push.
+4. Test: Festival tonight + To night, Start **FestivalLostChild**: the arrow leads to the side street where the child is,
+   the child cries within 12 tiles. Taxis and bike racks inside the festival street are gone during it, back after.
+   Road works never close the festival street; the mikoshi only comes on festival nights.
+
+## U. Odd-logic fixes (time of day, festival, weekdays)
+
+1. Pull, wait for the compile.
+2. Import CSV `Design/localization/WeekAndRain_v1_ja.csv` (also changes the HUD day label to "1日目（月）").
+3. Otsukai > Town > Rebuild Steps > **Place Trees** (picnic sheets only 10-17) and **Place Ambient People** (weekday-only people).
+4. Ctrl+S, commit + push.
+5. Test:
+   - Night: no picnic sheets in the riverside park.
+   - Festival tonight + start Rain (Debug > Misc): toast "雨のため、お祭りは中止です。", no stalls or crowd.
+   - Festival ending at 22:00 (or rain): visitors walk on and vanish only off screen; at 18:00 they come from off screen.
+   - Day 6 and 7 (Sat, Sun): no school kids, students, office workers, school group, nor "take sister to school".
+   - A day person walking home after their hours has no [E] Talk.
+   - The lost child's crying no longer cuts a conversation bubble.
 
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).

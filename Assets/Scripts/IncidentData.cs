@@ -47,6 +47,12 @@ public class IncidentData : ScriptableObject
     [Tooltip("Only while this errand runs, e.g. \"WalkThePet\" for the loose dog. Empty = with or without errands.")]
     public string onlyDuringErrandId = "";
 
+    [Tooltip("Ticked = only on a summer festival night while it runs (e.g. the mikoshi).")]
+    public bool onlyDuringFestival;
+
+    [Tooltip("Ticked = only on weekdays (e.g. a school group).")]
+    public bool weekdaysOnly;
+
     [Header("Messages (pop-up, empty = none)")]
     [GameText] public string startMessage = "Something happened!";
     [GameText] public string endMessage = "";
@@ -78,6 +84,8 @@ public class IncidentData : ScriptableObject
     {
         float hour = WorldClock.Instance != null ? WorldClock.Instance.Clock / 60f : 12f;
         QuestManager quest = QuestManager.Instance;
+        if (onlyDuringFestival && !Festival.IsOn) return false;
+        if (weekdaysOnly && !WorldClock.IsWorkday) return false;
         return CanStartAt(hour, id => quest != null && quest.GetState(id) == ErrandState.Active);
     }
 

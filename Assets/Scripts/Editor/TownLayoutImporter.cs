@@ -17,7 +17,7 @@ public static class TownLayoutImporter
     const string DefaultCsv = "Design/town-v2/Town_Map_v2.csv";
     const string RootName = "Town Layout";
 
-    [MenuItem("Otsukai/Town/Import Layout CSV")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Import Layout CSV")]
     static void Import()
     {
         string path = File.Exists(DefaultCsv) ? DefaultCsv

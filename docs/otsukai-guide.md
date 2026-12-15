@@ -95,7 +95,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Wander Network | `Wander Network`: street graph for wandering NPCs from `Town_Map_v2_wander.csv` (behaviour chances on the component) |
 | Town > Place Ambient People | `Ambient People`: decor walkers / standers + cat from `Assets/Data/AmbientPeople.asset` (made once with defaults), hidden outside their hours |
 | Town > Place Trees | `Town Trees`: sakura, picnic sheets and the castle hill forest from `Town_Map_v2_trees.csv` (Temp sprites, no colliders) |
-| Check Town | reports problems in the open scene, no Play needed: walkable rail/water/forest, doors/spots/people the player can't reach, errand ids missing from the scene, crossings without barriers, rooms inside the map, camera/MapBounds size |
+| Town > Check Town | reports problems in the open scene, no Play needed: walkable rail/water/forest, doors/spots/people the player can't reach, errand ids missing from the scene, crossings without barriers, rooms inside the map, camera/MapBounds size |
 | Town > Fit Map Bounds | CameraFollow bounds + `MapBounds` edge from the map size in `Town_Map_v2_ground.csv` |
 | Town > Place Railway | `Railway`: TrainSchedule + blockout train, `Blocked Ground` (rail, water, castle forest solid), `Crossing_<Id>` (LevelCrossing, barriers, lights) from `Town_Map_v2_crossings.csv` |
 | Town > Import Layout CSV | `Design/town-v2/Town_Map_v2.csv` → `Town Layout` placeholders, NavTargets, ErrandSpots + labels (renames by layout number) |
@@ -111,10 +111,10 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Place Street Obstacles | `Incident_<Id>` for Bicycle, Truck, SchoolGroup, Mikoshi, Uchimizu, LostTourist, BaseballTeam, TourGroup (`StreetObstacle`, moving along the street network) and Crow (`CrowThief`): obstacles on the street ahead of the player |
 | Town > Place Supa Sale | `Incident_SupaSale`: SupaSale incident, shoppers crowd the supermarket door and aisles, shelves have a small stock the crowd buys up (sold out = too slow); Challenge +15 per item taken during the sale |
 | Town > Place Rain Overlay | grey-blue screen tint in `HudCanvas` shown while it rains |
-| Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
+| Content > Fill Errand And Item Libraries | every ErrandData / ItemData asset into QuestManager / InventoryManager libraries (run after adding errands or items) |
 | Town > Fill Incident Pool | every IncidentData into the ChallengeManager pool, Classic weather = Rain, Classic light obstacles = every incident with Light In Classic |
-| Tools > Apply Item Icons | `Assets/Art/Items/Item_<Item Id>.png` onto every ItemData icon; found items (request reward at a town spot, e.g. ball in the tree) as a `GroundItem` child shown only while needed |
-| Tools > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
+| Town > Rebuild Steps > Apply Item Icons | `Assets/Art/Items/Item_<Item Id>.png` onto every ItemData icon; found items (request reward at a town spot, e.g. ball in the tree) as a `GroundItem` child shown only while needed |
+| Town > Rebuild Steps > Apply Temp Sprites | `Assets/Art/TempSprites` onto player / NPCs / dog by id (`Temp_NPC_<Target Id>`) |
 | Town > Place Umbrella Stand | umbrella stand (ShopItem Umbrella, max 1 in the bag) next to the house exit, made once |
 | Town > Place Road Works | `Incident_RoadWorks` barriers + two road workers per spot from `Town_Map_v2_roadworks.csv` (20 spots; the one 8–20 tiles ahead on the walking route to the tracked errand is used), fixes the Challenge incident pool |
 | Town > Restyle Home And Supermarket | blockout look for `Rooms From Scenes` |
@@ -147,7 +147,7 @@ Inventory (`InventoryManager/UI/Row`, `ItemData`), `Door` + `SceneTransition` (s
 | 5 | Polish: UI animation, sound | Later |
 
 ### Phase 1.5 checklist
-- [x] Resize town to **96×64 tiles** (centre 0,0): Otsukai > Town > Paint Ground And Roads, CameraFollow `boundsSize` 96×64, `MapBounds` Edge Collider 2D around ±48 / ±32.
+- [x] Resize town to **96×64 tiles** (centre 0,0): Otsukai > Town > Rebuild Steps > Paint Ground And Roads, CameraFollow `boundsSize` 96×64, `MapBounds` Edge Collider 2D around ±48 / ±32.
 - [x] Place buildings / NPCs per the town plan (section 7). Neighbour houses 2b–2k are still placeholders (need a door-less decor house prefab).
 - [x] Props as root + Visual (Otsukai > Tools > Convert To Root + Visual): ModeBoard ×2, Bed, LetterDesk, Egg/Milk/BreadShelf. Mailboxes are Town Layout spots (no art yet).
 - [x] Interior tilemap floors (`FloorTiles`, Otsukai > Tools > Fit Floor To Walls) + camera bounds: House 22×22, Supermarket 22×12.
@@ -161,7 +161,7 @@ Inventory (`InventoryManager/UI/Row`, `ItemData`), `Door` + `SceneTransition` (s
 Source of truth: `Design/town-v2/` → `Town_Map_v2.png` (map), `Town_Map_v2.csv` (positions, doors, Target Ids,
 walking distance from home), `town_map.py` (edit positions here, then run `python3 Design/town-v2/town_map.py Design/town-v2`:
 checks overlaps / doors-on-road and rewrites PNG + CSV).
-Into the scene: **Otsukai > Town > Import Layout CSV** (TownBuilding placeholders, NavTarget at doors, ErrandSpot where
+Into the scene: **Otsukai > Town > Rebuild Steps > Import Layout CSV** (TownBuilding placeholders, NavTarget at doors, ErrandSpot where
 errands happen; re-running moves existing objects). CSV positions are Unity coords (centre 0,0), root = bottom-centre.
 
 Layout concept (north → south):
@@ -216,7 +216,7 @@ Walk = tiles door-to-door from the player's door (player speed 5 → divide by 5
 
 ## 8. Townspeople (code + data done 2026-12-08, waiting for Oput's Unity test)
 
-Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, position, Visual tint, 2 idle lines en+ja) + **Otsukai > Town > Place Townspeople** (NPC prefab instances, Townsperson + Gives Errands, NavTarget id = NPC id).
+Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, position, Visual tint, 2 idle lines en+ja) + **Otsukai > Town > Rebuild Steps > Place Townspeople** (NPC prefab instances, Townsperson + Gives Errands, NavTarget id = NPC id).
 
 | Name (en / ja) | Who | Where (Unity x, y) |
 |---|---|---|

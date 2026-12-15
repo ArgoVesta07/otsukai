@@ -345,7 +345,7 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
                     if horiz: FESTIVAL.append((site, "Area", lo, min(near, far), hi - lo, depth, ""))
                     else: FESTIVAL.append((site, "Area", min(near, far), lo, depth, hi - lo, ""))
                     mid = (lo + hi) / 2
-                    branch_ends.append((mid, far + 0.5) if horiz else (far + 0.5, mid))
+                    branch_ends.append(((mid, far + 0.5), (mid, edge + 0.5)) if horiz else ((far + 0.5, mid), (edge + 0.5, mid)))
                 run = []
     # stalls on the two outer lanes
     for lane, out in ((y0, -1), (y0 + h_ - 1, 1)) if horiz else ((x0, -1), (x0 + w_ - 1, 1)):
@@ -361,10 +361,13 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
     c = (x0 + w_ // 2, y0 + h_ // 2)
     c = min(street, key=lambda t: math.dist(t, c))
     FESTIVAL.append((site, "Centre", c[0] + 0.5, c[1] + 0.5, 1, 1, ""))
-    child = max(branch_ends, key=lambda e: math.dist(e, c)) if branch_ends else \
-        ((x0 + 1.5, y0 + 0.5) if math.dist((x0, y0), c) > 3 else (x0 + w_ - 1.5, y0 + h_ - 0.5))
+    # the lost child: at the end of the branch farthest from the centre; LostArea (where the HUD arrow points while
+    # searching) is where that branch leaves the street, within earshot of the child's crying
+    child, near = max(branch_ends, key=lambda e: math.dist(e[0], c)) if branch_ends else \
+        (((x0 + 1.5, y0 + 0.5),) * 2 if math.dist((x0, y0), c) > 3 else ((x0 + w_ - 1.5, y0 + h_ - 0.5),) * 2)
     assert walkable((math.floor(child[0]), math.floor(child[1]))), ("lost child not on open ground", site, child)
     FESTIVAL.append((site, "LostChild", child[0], child[1], 1, 1, ""))
+    FESTIVAL.append((site, "LostArea", near[0], near[1], 1, 1, ""))
     assert sum(1 for r in FESTIVAL if r[0] == site and r[1] == "Yatai") >= 10, ("too few festival stalls", site)
 
 # ---- CSV

@@ -293,7 +293,7 @@ public class GameHud : MonoBehaviour
             if (phaseChipText != null) phaseChipText.text = clock.PhaseName;
             if (phaseChip != null && phaseChipColors.Length > 0)
                 phaseChip.color = phaseChipColors[Mathf.Clamp(clock.PhaseIndex, 0, phaseChipColors.Length - 1)];
-            if (dayText != null) dayText.text = Loc.F(dayFormat, clock.Day);
+            if (dayText != null) dayText.text = Loc.F(dayFormat, clock.Day, clock.WeekdayName);
             if (dayMarker != null)
             {
                 float t = Mathf.Clamp01((clock.Clock - 360f) / (1440f - 360f));
