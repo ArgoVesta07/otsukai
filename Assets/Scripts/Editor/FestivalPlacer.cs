@@ -97,17 +97,22 @@ public static class FestivalPlacer
                 }
                 case "Centre":
                 {
-                    GameObject centre = Make("Centre", parent, at);
-                    centre.AddComponent<NavTarget>().targetId = "Festival";
-                    Spot(centre, "LostChildParent", "Housewife", "Worried mother");
-                    SpotErrandGiver giver = centre.AddComponent<SpotErrandGiver>();
+                    Make("Centre", parent, at).AddComponent<NavTarget>().targetId = "Festival";
+                    break;
+                }
+                case "Mother":   // the lost child's mother, a little off the crowd
+                {
+                    GameObject mother = Make("Lost Child Mother", parent, at);
+                    mother.AddComponent<NavTarget>().targetId = "FestivalMother";
+                    Spot(mother, "LostChildParent", "Housewife", "Worried mother");
+                    SpotErrandGiver giver = mother.AddComponent<SpotErrandGiver>();
                     giver.errand = AssetDatabase.LoadAssetAtPath<ErrandData>(LostChildErrand);
                     if (giver.errand == null) Debug.LogWarning("Festival: " + LostChildErrand + " missing (Otsukai > Content > Create Festival Errands).");
                     giver.shoutLines = new[] { "Yu-kun! Where are you?!" };
                     GameObject markerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(OfferMarker);
                     if (markerPrefab != null)
                     {
-                        GameObject marker = (GameObject)PrefabUtility.InstantiatePrefab(markerPrefab, centre.transform);
+                        GameObject marker = (GameObject)PrefabUtility.InstantiatePrefab(markerPrefab, mother.transform);
                         marker.transform.localPosition = new Vector3(0f, 2.4f, 0f);
                         marker.SetActive(false);
                         giver.marker = marker;

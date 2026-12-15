@@ -75,7 +75,7 @@ public static class FestivalErrandsCreator
             {
                 shortText = "Take the child to their mother",
                 targetId = "LostChildParent",
-                navTargetId = "Festival",
+                navTargetId = "FestivalMother",
                 doneSpeaker = "Mother",
                 doneLines = new[] { "Oh, thank goodness! Thank you so much!" },
             });
