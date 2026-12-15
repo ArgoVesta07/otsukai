@@ -6,28 +6,28 @@ using UnityEngine;
 public static class TownRebuilder
 {
     // Menu tools without a dialog, in order. Paint Ground and Build Interiors are called directly (no dialog).
-    static readonly string[] Before = { "Otsukai/Town/Import Layout CSV" };
+    static readonly string[] Before = { "Otsukai/Town/Rebuild Steps/Import Layout CSV" };
     static readonly string[] After =
     {
-        "Otsukai/Town/Fit Map Bounds",
-        "Otsukai/Town/Place Building Sprites",
-        "Otsukai/Town/Place Road Works",
-        "Otsukai/Town/Place Loose Dog",
-        "Otsukai/Town/Place Dropped Money",
-        "Otsukai/Town/Place Pipe Carrier",
-        "Otsukai/Town/Place Orange Spill",
-        "Otsukai/Town/Place Street Obstacles",
+        "Otsukai/Town/Rebuild Steps/Fit Map Bounds",
+        "Otsukai/Town/Rebuild Steps/Place Building Sprites",
+        "Otsukai/Town/Rebuild Steps/Place Road Works",
+        "Otsukai/Town/Rebuild Steps/Place Loose Dog",
+        "Otsukai/Town/Rebuild Steps/Place Dropped Money",
+        "Otsukai/Town/Rebuild Steps/Place Pipe Carrier",
+        "Otsukai/Town/Rebuild Steps/Place Orange Spill",
+        "Otsukai/Town/Rebuild Steps/Place Street Obstacles",
     };
     static readonly string[] Last =
     {
-        "Otsukai/Town/Place Townspeople",
-        "Otsukai/Town/Place Supa Sale",
-        "Otsukai/Town/Place Railway",
-        "Otsukai/Town/Place Trees",
-        "Otsukai/Town/Place Wander Network",
-        "Otsukai/Town/Place Ambient People",
-        "Otsukai/Town/Place Night Decor",
-        "Otsukai/Town/Place Festival",
+        "Otsukai/Town/Rebuild Steps/Place Townspeople",
+        "Otsukai/Town/Rebuild Steps/Place Supa Sale",
+        "Otsukai/Town/Rebuild Steps/Place Railway",
+        "Otsukai/Town/Rebuild Steps/Place Trees",
+        "Otsukai/Town/Rebuild Steps/Place Wander Network",
+        "Otsukai/Town/Rebuild Steps/Place Ambient People",
+        "Otsukai/Town/Rebuild Steps/Place Night Decor",
+        "Otsukai/Town/Rebuild Steps/Place Festival",
         "Otsukai/Tools/Apply Temp Sprites",
         "Otsukai/Tools/Apply Item Icons",
     };

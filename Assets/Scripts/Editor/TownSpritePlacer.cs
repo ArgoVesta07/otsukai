@@ -33,7 +33,7 @@ public static class TownSpritePlacer
         { "Bus Stop", "BusStop" },
     };
 
-    [MenuItem("Otsukai/Town/Place Building Sprites")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Building Sprites")]
     static void Place()
     {
         string metaPath = Folder + "buildings.json";

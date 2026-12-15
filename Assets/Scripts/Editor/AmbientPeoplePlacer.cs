@@ -15,7 +15,7 @@ public static class AmbientPeoplePlacer
     const string PrefabPath = "Assets/Prefab/NPC.prefab";
     const string UndoName = "Place ambient people";
 
-    [MenuItem("Otsukai/Town/Place Ambient People")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Ambient People")]
     static void Place()
     {
         AmbientPeopleData data = AssetDatabase.LoadAssetAtPath<AmbientPeopleData>(AssetPath);

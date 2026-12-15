@@ -19,7 +19,7 @@ public static class TreePlacer
     const string UndoName = "Place trees";
     const int GroundSortingOrder = -50;   // above the Road tilemap (-90), below everything Y-sorted (0)
 
-    [MenuItem("Otsukai/Town/Place Trees")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Trees")]
     static void Place()
     {
         if (!File.Exists(CsvPath))

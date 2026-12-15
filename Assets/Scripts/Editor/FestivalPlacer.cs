@@ -22,7 +22,7 @@ public static class FestivalPlacer
     static readonly string[] StallLabels = { "Takoyaki", "Yakisoba", "Cotton candy", "Candy apple" };
     static readonly string[] Looks = { "Housewife", "OldMan", "Father", "Student", "Commuter", "Teen", "Kid", "EcoShopper" };
 
-    [MenuItem("Otsukai/Town/Place Festival")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Festival")]
     public static void Place()
     {
         if (!File.Exists(CsvPath)) { Debug.LogWarning("Festival: " + CsvPath + " missing. Run town_map.py."); return; }

@@ -147,7 +147,7 @@ Inventory (`InventoryManager/UI/Row`, `ItemData`), `Door` + `SceneTransition` (s
 | 5 | Polish: UI animation, sound | Later |
 
 ### Phase 1.5 checklist
-- [x] Resize town to **96×64 tiles** (centre 0,0): Otsukai > Town > Paint Ground And Roads, CameraFollow `boundsSize` 96×64, `MapBounds` Edge Collider 2D around ±48 / ±32.
+- [x] Resize town to **96×64 tiles** (centre 0,0): Otsukai > Town > Rebuild Steps > Paint Ground And Roads, CameraFollow `boundsSize` 96×64, `MapBounds` Edge Collider 2D around ±48 / ±32.
 - [x] Place buildings / NPCs per the town plan (section 7). Neighbour houses 2b–2k are still placeholders (need a door-less decor house prefab).
 - [x] Props as root + Visual (Otsukai > Tools > Convert To Root + Visual): ModeBoard ×2, Bed, LetterDesk, Egg/Milk/BreadShelf. Mailboxes are Town Layout spots (no art yet).
 - [x] Interior tilemap floors (`FloorTiles`, Otsukai > Tools > Fit Floor To Walls) + camera bounds: House 22×22, Supermarket 22×12.
@@ -161,7 +161,7 @@ Inventory (`InventoryManager/UI/Row`, `ItemData`), `Door` + `SceneTransition` (s
 Source of truth: `Design/town-v2/` → `Town_Map_v2.png` (map), `Town_Map_v2.csv` (positions, doors, Target Ids,
 walking distance from home), `town_map.py` (edit positions here, then run `python3 Design/town-v2/town_map.py Design/town-v2`:
 checks overlaps / doors-on-road and rewrites PNG + CSV).
-Into the scene: **Otsukai > Town > Import Layout CSV** (TownBuilding placeholders, NavTarget at doors, ErrandSpot where
+Into the scene: **Otsukai > Town > Rebuild Steps > Import Layout CSV** (TownBuilding placeholders, NavTarget at doors, ErrandSpot where
 errands happen; re-running moves existing objects). CSV positions are Unity coords (centre 0,0), root = bottom-centre.
 
 Layout concept (north → south):
@@ -216,7 +216,7 @@ Walk = tiles door-to-door from the player's door (player speed 5 → divide by 5
 
 ## 8. Townspeople (code + data done 2026-12-08, waiting for Oput's Unity test)
 
-Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, position, Visual tint, 2 idle lines en+ja) + **Otsukai > Town > Place Townspeople** (NPC prefab instances, Townsperson + Gives Errands, NavTarget id = NPC id).
+Five townspeople next to Neighbor: `Assets/Data/Townspeople.asset` (name, id, position, Visual tint, 2 idle lines en+ja) + **Otsukai > Town > Rebuild Steps > Place Townspeople** (NPC prefab instances, Townsperson + Gives Errands, NavTarget id = NPC id).
 
 | Name (en / ja) | Who | Where (Unity x, y) |
 |---|---|---|

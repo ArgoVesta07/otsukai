@@ -17,7 +17,7 @@ public static class SupaSalePlacer
         "Housewife", "GrandmaCart", "OldMan", "EcoShopper", "Father", "Student", "Commuter", "Teen",
     };
 
-    [MenuItem("Otsukai/Town/Place Supa Sale")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Supa Sale")]
     public static void Place()
     {
         GameObject go = GameObject.Find(Name);

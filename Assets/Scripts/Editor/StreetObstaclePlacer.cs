@@ -73,7 +73,7 @@ public static class StreetObstaclePlacer
                    pauseEvery = 5f, pauseSeconds = 3f, appear = new[] { "Wow, so pretty! Let's take a picture!" } },
     };
 
-    [MenuItem("Otsukai/Town/Place Street Obstacles")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Street Obstacles")]
     public static void Place()
     {
         foreach (Spec s in Specs) Build(s);

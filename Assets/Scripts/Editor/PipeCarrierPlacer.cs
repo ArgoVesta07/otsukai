@@ -13,7 +13,7 @@ public static class PipeCarrierPlacer
     const string PipeSpritePath = "Assets/Art/TempSprites/Temp_Pipe.png";
     const string UndoName = "Place pipe carrier";
 
-    [MenuItem("Otsukai/Town/Place Pipe Carrier")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Pipe Carrier")]
     public static void Place()
     {
         GameObject go = GameObject.Find(Name);

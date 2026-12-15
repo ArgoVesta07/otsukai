@@ -11,7 +11,7 @@ public static class IncidentPoolTool
 {
     const string WeatherId = "Rain";
 
-    [MenuItem("Otsukai/Town/Fill Incident Pool")]
+    [MenuItem("Otsukai/Town/Setup Once/Fill Incident Pool")]
     public static void Fill()
     {
         List<IncidentData> all = new List<IncidentData>();

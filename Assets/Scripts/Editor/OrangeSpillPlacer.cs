@@ -14,7 +14,7 @@ public static class OrangeSpillPlacer
     const string OrangeSpritePath = "Assets/Art/TempSprites/Temp_Orange.png";
     const string UndoName = "Place orange spill";
 
-    [MenuItem("Otsukai/Town/Place Orange Spill")]
+    [MenuItem("Otsukai/Town/Rebuild Steps/Place Orange Spill")]
     public static void Place()
     {
         GameObject go = GameObject.Find(Name);
