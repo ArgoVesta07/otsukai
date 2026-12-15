@@ -41,8 +41,8 @@ public static class FestivalErrandsCreator
                 doneLines = new[] { "That was fun! Let's go again next time." },
             });
 
-        made += Errand("FestivalYakisoba", ErrandKind.Otsukai, new[] { "Mom" }, null, null,
-            new[] { "Could you buy two yakisoba at the festival? That's dinner tonight." },
+        made += Errand("FestivalYakisoba", ErrandKind.Otsukai, new[] { "Mom" }, null,
+            new[] { "Could you buy two yakisoba at the festival? That's dinner tonight." }, null,
             new ErrandStep
             {
                 shortText = "Buy yakisoba at the festival",
