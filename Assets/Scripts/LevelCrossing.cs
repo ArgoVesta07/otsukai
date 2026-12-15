@@ -16,8 +16,16 @@ public class LevelCrossing : MonoBehaviour
 
     public float blinkSeconds = 0.4f;
 
-    [Tooltip("Optional bell, played (looping) while warning and closed.")]
+    [Tooltip("Optional bell, played (looping) while warning and closed. Empty = a made-up \"kan kan\" bell is added.")]
     public AudioSource bell;
+    [Tooltip("Bell loudness right next to the crossing; it fades out with distance to the player.")]
+    [Range(0f, 1f)] public float bellVolume = 0.4f;
+    [Tooltip("Tiles from the player where the bell can no longer be heard.")]
+    public float bellHearTiles = 14f;
+    [Tooltip("Pitch of the made-up bell (Hz).")]
+    public float bellHz = 880f;
+
+    static AudioClip madeBell;
 
     [Tooltip("How far past the track edge a player on the track is put when the barriers close (tiles).")]
     public float pushMargin = 0.7f;
@@ -32,6 +40,30 @@ public class LevelCrossing : MonoBehaviour
     {
         area = GetComponent<BoxCollider2D>();
         area.isTrigger = true;
+        if (bell == null)
+        {
+            bell = gameObject.AddComponent<AudioSource>();
+            bell.clip = MadeBell(bellHz);
+            bell.loop = true;
+            bell.playOnAwake = false;
+            bell.spatialBlend = 0f;   // 2D; the volume follows the distance to the player in Update
+        }
+    }
+
+    // "Kan ... kan ...": two decaying dings per 0.8 s loop, made once in code (no audio file yet)
+    static AudioClip MadeBell(float hz)
+    {
+        if (madeBell != null) return madeBell;
+        const int rate = 44100;
+        float[] data = new float[Mathf.RoundToInt(rate * 0.8f)];
+        for (int i = 0; i < data.Length; i++)
+        {
+            float t = (i % (data.Length / 2)) / (float)rate;   // a ding at 0 s and at 0.4 s
+            data[i] = Mathf.Exp(-t * 9f) * (Mathf.Sin(2f * Mathf.PI * hz * t) + 0.35f * Mathf.Sin(2f * Mathf.PI * hz * 2.76f * t)) * 0.5f;
+        }
+        madeBell = AudioClip.Create("CrossingBell", data.Length, 1, rate, false);
+        madeBell.SetData(data, 0);
+        return madeBell;
     }
 
     void OnEnable()
@@ -68,6 +100,9 @@ public class LevelCrossing : MonoBehaviour
     void Update()
     {
         if (state == TrainSchedule.CrossingState.Open) return;
+        PlayerMovement player = PlayerMovement.Current;
+        if (bell != null && player != null)
+            bell.volume = bellVolume * Mathf.Clamp01(1f - Vector2.Distance(player.transform.position, transform.position) / bellHearTiles);
         bool even = Mathf.FloorToInt(Time.time / blinkSeconds) % 2 == 0;
         SetLights(even, !even);
     }

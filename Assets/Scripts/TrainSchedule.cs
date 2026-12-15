@@ -23,6 +23,10 @@ public class TrainSchedule : MonoBehaviour
     [Tooltip("Barriers down; the train passes in this time (real seconds).")]
     public float closedSeconds = 8f;
 
+    [Tooltip("While this incident runs, trains are late and slow: the barriers stay down Delay Factor times as long.")]
+    public string delayIncidentId = "TrainDelay";
+    public float delayFactor = 3f;
+
     [Header("Train")]
     [Tooltip("The train sprite object; hidden while no train is passing. Optional.")]
     public Transform train;
@@ -75,12 +79,13 @@ public class TrainSchedule : MonoBehaviour
 
         SetState(CrossingState.Closed);
         if (train != null) train.gameObject.SetActive(true);
-        for (float t = 0f; t < closedSeconds; t += Time.deltaTime)
+        float closed = closedSeconds * (IncidentManager.IsActive(delayIncidentId) ? delayFactor : 1f);
+        for (float t = 0f; t < closed; t += Time.deltaTime)
         {
             if (train != null)
             {
                 Vector3 p = train.position;
-                p.x = Mathf.Lerp(trainStartX, trainEndX, t / closedSeconds);
+                p.x = Mathf.Lerp(trainStartX, trainEndX, t / closed);
                 train.position = p;
             }
             yield return null;

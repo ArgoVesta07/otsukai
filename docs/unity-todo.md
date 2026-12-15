@@ -304,6 +304,24 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
 4. Test: bag icons for laundry, coffee, egg, fertilizer, flowers, wallet and the four festival foods; walk into the
    fountain, a bench, a vending machine and a taxi: you stop at their foot, and pass behind their top part.
 
+## Z. Temple errands, train delay + bell, weekend people, NPC fixes, more bubbles
+
+1. Pull, wait for the compile.
+2. Otsukai > Content > **Create Temple Errands** (Ohagi, Omamori, TempleOffering, TempleOmamori, TempleSweeping) and
+   **Create Train Delay Incident**; then Otsukai > Town > Setup Once > **Fill Incident Pool**.
+3. Otsukai > Town > Rebuild Steps > **Apply Item Icons** (ohagi, omamori) and **Place Ambient People** (weekend people).
+4. Import CSV `Design/localization/Temple_v1_ja.csv` and `Weekend_v1_ja.csv`.
+5. Ctrl+S, commit + push (new assets in `Assets/Data`, new `.png.meta`).
+6. Test:
+   - Debug > Errands: TempleOffering (Grandmother gives ohagi, E at the temple, back to her), TempleOmamori (charm at
+     the temple, give it to the sister at home), TempleSweeping (mornings, from Kimura).
+   - Debug > Misc > TrainDelay, then a train: the crossing stays closed about three times as long. Near a crossing
+     the bell rings "kan kan" (louder when close).
+   - Day 6 or 7: kids play in the riverside park, a picnic family in the west park (10-16), a morning market vendor and
+     shopper in front of the station (7-11).
+   - Family members fade out and in at the house door; walkers step around benches and taxis instead of turning back.
+   - Two people talking at once (e.g. the lost child crying while someone else speaks): both bubbles show.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

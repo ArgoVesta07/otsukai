@@ -25,6 +25,8 @@ public class AmbientPerson : MonoBehaviour
     public Vector2[] hours;
     [Tooltip("Ticked = out only on weekdays.")]
     public bool weekdaysOnly;
+    [Tooltip("Ticked = out only on Saturday and Sunday.")]
+    public bool weekendsOnly;
     [Tooltip("Walk around town on the WanderNetwork instead of a fixed route.")]
     public bool wander;
     [Tooltip("Favourite area (world rect) while wandering; zero size = the whole town.")]
