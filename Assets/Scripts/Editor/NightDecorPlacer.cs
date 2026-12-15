@@ -22,7 +22,7 @@ public static class NightDecorPlacer
     const string UndoName = "Place night decor";
     const float LampSpacing = 8f;
     static readonly Vector2 NightHours = new Vector2(17.5f, 6f);
-    static readonly Vector2 ShutterOffset = new Vector2(0f, 0.75f);   // from the door object to the shutter's centre
+    static readonly Vector2 ShutterOffset = new Vector2(0f, 0.76f);   // shutter centre above the building's bottom edge
 
     [MenuItem("Otsukai/Town/Place Night Decor")]
     public static void Place()
@@ -41,8 +41,11 @@ public static class NightDecorPlacer
             if (!door.stayInScene || id == null || !id.EndsWith("/In") || door.openHours == null || door.openHours.Length == 0) continue;
             id = id.Substring(0, id.Length - 3);
             Vector3 at = door.transform.position;
+            // The door art sits in the middle of the building's front: the building root is bottom-centre
+            Transform building = door.transform.parent;
+            Vector3 front = building != null && building.GetComponent<Door>() == null ? building.position : at;
 
-            HourVisibility shutter = Piece(root.transform, "Shutter " + id, at, null, id, true);
+            HourVisibility shutter = Piece(root.transform, "Shutter " + id, front + new Vector3(0f, -0.01f, 0f), null, id, true);
             Art(shutter.transform, "Shutter", ShutterOffset);
             HourVisibility glow = Piece(root.transform, "Shop Light " + id, at, new[] { NightHours }, id, false);
             Light(glow.transform, new Color(1f, 0.85f, 0.6f), 1f, 3f);
