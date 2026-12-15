@@ -99,7 +99,8 @@ public static class FestivalPlacer
                     break;
                 }
                 case "LostChild":
-                    Spot(Make("Lost Child", parent, at), "LostChild", "Kid", "Crying child");
+                    Spot(Make("Lost Child", parent, at), "LostChild", "Kid", "Crying child")
+                        .callLines = new[] { "Waaah... Mama!", "Mama... where are you?" };
                     break;
             }
         }
@@ -128,7 +129,7 @@ public static class FestivalPlacer
     }
 
     // An errand spot whose person (sprite) shows only while an errand needs this spot
-    static void Spot(GameObject go, string targetId, string look, string label)
+    static ErrandSpot Spot(GameObject go, string targetId, string look, string label)
     {
         BoxCollider2D trig = go.AddComponent<BoxCollider2D>();
         trig.isTrigger = true;
@@ -142,6 +143,7 @@ public static class FestivalPlacer
         person.SetActive(false);
         spot.visualWhileNeeded = person;
         person.name = label;
+        return spot;
     }
 
     static void Art(Transform parent, string key)
