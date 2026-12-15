@@ -490,6 +490,8 @@ const ALL = {
   Tree: () => tree(), Sakura: sakura, ForestTree: forestTree, PicnicSheet: picnicSheet, Bench: bench, Dog: dog, RoadBarrier: roadBarrier, UmbrellaStand: umbrellaStand, DroppedMoney: droppedMoney, RoadWorker: roadWorker, Pipe: pipe, Orange: orange, Bicycle: bicycle, BaseballKid: baseballKid, TourGuide: tourGuide, Truck: truck, Mikoshi: mikoshi, Puddle: puddle, Crow: crow,
   Fountain: fountain, VendingMachine: vendingMachine, BikeRack: bikeRack, Taxi: taxi, Lantern: lantern, Cat: cat, Net: net, Shutter: shutter, Chochin: chochin, Yatai: yatai, FestivalPole: festivalPole, ...Object.fromEntries(Object.entries(PEOPLE).map(([k, f]) => ["NPC_" + k, f])) };
 
+module.exports = { P, T, OUT, ramp, finish, ALL };   // shared with item_icons.js
+
 if (require.main === module && process.argv[2] === "export") {
   const out = path.join(__dirname, "../../Assets/Art/TempSprites");
   fs.mkdirSync(out, { recursive: true });

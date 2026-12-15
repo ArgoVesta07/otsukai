@@ -4,10 +4,9 @@ using UnityEngine;
 
 // Otsukai > Content > Create Festival Errands: the festival food items and the three festival-night errands.
 // Otsukai > Content > Create Temple Errands: ohagi + omamori and the three errands at Raikyu-ji temple (spot "Temple").
-// Otsukai > Content > Create Train Delay Incident: TrainDelay (late trains, crossings closed longer; Challenge + Classic).
 // Assets go to Assets/Data. An asset that already exists is left as it is (edit it in the Inspector), so re-running
 // is safe. Then fills the errand and item libraries.
-public static class FestivalErrandsCreator
+public static class ContentCreator
 {
     const string ItemFolder = "Assets/Data/Item/";
     const string ErrandFolder = "Assets/Data/Errands/";
@@ -160,25 +159,6 @@ public static class FestivalErrandsCreator
         AssetDatabase.SaveAssets();
         LibraryFiller.Fill();
         Debug.Log("Temple errands: " + made + " new assets (existing ones were kept). Save the scene (Ctrl+S).");
-    }
-
-    [MenuItem("Otsukai/Content/Create Train Delay Incident")]
-    public static void CreateTrainDelay()
-    {
-        const string path = "Assets/Data/Incidents/TrainDelay.asset";
-        if (AssetDatabase.LoadAssetAtPath<IncidentData>(path) != null) { Debug.Log("Train delay: " + path + " already exists."); return; }
-        IncidentData d = ScriptableObject.CreateInstance<IncidentData>();
-        d.incidentId = "TrainDelay";   // TrainSchedule.delayIncidentId: the crossings stay closed longer
-        d.duration = 0f;
-        d.endsAtPhaseChange = true;
-        d.hours = new[] { new Vector2(6f, 21f) };
-        d.startMessage = "Trains are running late. The crossings stay closed longer.";
-        d.endMessage = "Trains are back on time.";
-        d.minDay = 2;
-        d.lightInClassic = true;
-        AssetDatabase.CreateAsset(d, path);
-        AssetDatabase.SaveAssets();
-        Debug.Log("Train delay: " + path + " made. Run Otsukai > Town > Setup Once > Fill Incident Pool, then save the scene.");
     }
 
     // A day errand (not the festival): hours, Challenge deadline, items handed over at the start

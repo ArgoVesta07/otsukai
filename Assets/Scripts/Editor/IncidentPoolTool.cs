@@ -9,6 +9,26 @@ using UnityEngine;
 // the next run adds it back, so set its Weight to 0 instead. Also run by Place Road Works / Place Loose Dog.
 public static class IncidentPoolTool
 {
+    // Otsukai > Content > Create Train Delay Incident: TrainDelay (late trains, crossings closed longer; Challenge + Classic)
+    [MenuItem("Otsukai/Content/Create Train Delay Incident")]
+    public static void CreateTrainDelay()
+    {
+        const string path = "Assets/Data/Incidents/TrainDelay.asset";
+        if (AssetDatabase.LoadAssetAtPath<IncidentData>(path) != null) { Debug.Log("Train delay: " + path + " already exists."); return; }
+        IncidentData d = ScriptableObject.CreateInstance<IncidentData>();
+        d.incidentId = "TrainDelay";   // TrainSchedule.delayIncidentId: the crossings stay closed longer
+        d.duration = 0f;
+        d.endsAtPhaseChange = true;
+        d.hours = new[] { new Vector2(6f, 21f) };
+        d.startMessage = "Trains are running late. The crossings stay closed longer.";
+        d.endMessage = "Trains are back on time.";
+        d.minDay = 2;
+        d.lightInClassic = true;
+        AssetDatabase.CreateAsset(d, path);
+        AssetDatabase.SaveAssets();
+        Debug.Log("Train delay: " + path + " made. Run Otsukai > Town > Setup Once > Fill Incident Pool, then save the scene.");
+    }
+
     const string WeatherId = "Rain";
 
     [MenuItem("Otsukai/Town/Setup Once/Fill Incident Pool")]

@@ -47,6 +47,7 @@ public class LevelCrossing : MonoBehaviour
             bell.loop = true;
             bell.playOnAwake = false;
             bell.spatialBlend = 0f;   // 2D; the volume follows the distance to the player in Update
+            bell.volume = 0f;         // not full volume for the first frame of a ring
         }
     }
 

@@ -4,12 +4,7 @@
 // Then Otsukai > Town > Rebuild Steps > Apply Item Icons. Real art later replaces the file with the same name.
 const fs = require("fs");
 const path = require("path");
-const P = require(path.join(__dirname, "../../.claude/skills/codixel/core/pixel.js"));
-
-const T = 16, OUT = 2;
-const ramp = (n, hue, sat, light, shift = 20) => P.hueRamp(n, { hue, sat, shift, light });
-const LINE = [[70, 60, 70], [35, 30, 40]];
-const finish = (b) => P.crop(P.selout(b, LINE[0], LINE[1]), 1, 1, b.w, b.h);
+const { P, T, OUT, ramp, finish } = require("./placeholders.js");
 const W = [240, 236, 228], CREAM = [250, 236, 200];
 
 const ICONS = {
