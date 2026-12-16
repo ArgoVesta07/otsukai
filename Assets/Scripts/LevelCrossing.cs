@@ -11,6 +11,15 @@ public class LevelCrossing : MonoBehaviour
     [Tooltip("Barrier objects: shown and solid while closed. Their colliders must not be triggers.")]
     public GameObject[] barriers;
 
+    [Tooltip("Barrier arm pivots (the gear on each gearbox). They turn down while the bell rings and up when open.")]
+    public Transform[] arms;
+    [Tooltip("Z angle of each arm when down (0 = pointing right, 180 = pointing left); same order as Arms.")]
+    public float[] armDownAngles;
+    [Tooltip("Z angle of the arms when up (90 = straight up).")]
+    public float armUpAngle = 90f;
+    [Tooltip("Seconds an arm takes to go down or up.")]
+    public float armSeconds = 1.2f;
+
     [Tooltip("Warning lights: blink while warning and closed.")]
     public SpriteRenderer[] lights;
 
@@ -137,12 +146,27 @@ public class LevelCrossing : MonoBehaviour
 
     void Update()
     {
+        MoveArms(state != TrainSchedule.CrossingState.Open);
         if (state == TrainSchedule.CrossingState.Open) return;
         PlayerMovement player = PlayerMovement.Current;
         if (bell != null && player != null)
             bell.volume = bellVolume * Mathf.Clamp01(1f - Vector2.Distance(player.transform.position, transform.position) / bellHearTiles);
         bool even = Mathf.FloorToInt(Time.time / blinkSeconds) % 2 == 0;
         SetLights(even, !even);
+    }
+
+    // Arms go down as soon as the bell rings and are fully down before the barriers turn solid
+    void MoveArms(bool down)
+    {
+        if (arms == null) return;
+        float step = Mathf.Abs(armUpAngle - (armDownAngles != null && armDownAngles.Length > 0 ? armDownAngles[0] : 0f)) / Mathf.Max(0.01f, armSeconds) * Time.deltaTime;
+        for (int i = 0; i < arms.Length; i++)
+        {
+            if (arms[i] == null) continue;
+            float target = down ? (armDownAngles != null && i < armDownAngles.Length ? armDownAngles[i] : 0f) : armUpAngle;
+            float z = Mathf.MoveTowardsAngle(arms[i].localEulerAngles.z, target, step);
+            arms[i].localEulerAngles = new Vector3(0f, 0f, z);
+        }
     }
 
     // Lights alternate left / right like a real crossing (even index = left)
