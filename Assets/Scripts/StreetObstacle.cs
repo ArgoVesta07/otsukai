@@ -90,6 +90,9 @@ public class StreetObstacle : MonoBehaviour
     [Tooltip("Shortest time a line of the talk stays up; the hold is made long enough for the whole talk.")]
     public float talkSecondsPerLine = 1.6f;
 
+    [Tooltip("Parked (truck): stop backing up when a level crossing is this many tiles behind it.")]
+    public float crossingKeepTiles = 4f;
+
     static readonly List<StreetObstacle> outNow = new List<StreetObstacle>();
     const float spawnSpacing = 6f, blockedGiveUpSeconds = 3f;
 
@@ -187,6 +190,10 @@ public class StreetObstacle : MonoBehaviour
     void MoveTruck()
     {
         float dt = Time.fixedDeltaTime;
+        // a truck never backs toward a level crossing: it parks where it is
+        if (!drivingOff && travelled < reverseTiles)
+            for (float d = 0.5f; d <= crossingKeepTiles; d += 0.5f)
+                if (LevelCrossing.OnAnyTrack(body.position + dir * d)) { travelled = reverseTiles; break; }
         if (!drivingOff && travelled < reverseTiles)
         {
             if (FollowStreets(reverseSpeed * dt)) travelled += reverseSpeed * dt;
