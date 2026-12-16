@@ -49,7 +49,10 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     # Measured on the picture (Design/art/in/town_target_day.jpg is the whole 112x72 map, ~17.9 x 18.5 px a tile;
     # near the street picture y + 0.8 = map y, the map top stays the top).
     ("forest",(-56, 33, 34, 3), "Woods behind the samurai houses (solid)"),
-    ("path",  (-42, 28, 5, 4), "Samurai courtyard (sand, gates front and back)"),
+    # courtyard sand: wide at the street gate, narrowing to the back gate (Oput's sketch, 2026-12-16)
+    ("path",  (-42, 28, 5, 2), "Samurai courtyard (sand, gates front and back)"),
+    ("path",  (-41, 30, 3, 1), "Samurai courtyard (sand, gates front and back)"),
+    ("path",  (-41, 31, 2, 2), "Samurai courtyard (sand, gates front and back)"),
     ("yard",  (-22, 28, 2, 5), "Temple garden strip"),
     ("paved", (-20, 28, 12, 5), "Temple yard"),
     ("paved", (-22, 33, 15, 2), "Temple graveyard"),
@@ -177,26 +180,27 @@ _GR = lambda i: "Grave%d" % (1 + (i * 3) % 4)
 # the wall, garden pines in the 1-tile gaps
 DECOR += _wall_run(-56, -22, 33.25)[:-1] + [("SamuraiGate", -40.0, 33.2), ("SamuraiGate", -40.0, 28.45)]
 DECOR += [("Matsu", x, 32.9) for x in (-55.4, -48.5, -30.5)] + [("Bush", -38.2, 31.9)]
-# short front walls (G72) close the gaps between the houses and beside the courtyard gate (roots just behind the
-# houses, so the house corners cover their ends); a walled garden right of the last house with three small trees
-DECOR += [("PlasterWallShort", x, 28.55) for x in (-48.5, -41.6, -37.7, -30.5, -23.5)]
+# short front walls (G72) close the gaps between the houses, at the map edge and beside the courtyard gate (roots
+# just behind the houses, so the house corners cover their ends), a stone lantern in front of the wall right of the
+# gate; a walled garden right of the last house with three small trees
+DECOR += [("PlasterWallShort", x, 28.55) for x in (-55.5, -48.5, -41.5, -38.4, -37.6, -30.5, -23.5)] + [("TempleLantern", -38.3, 28.5)]
 DECOR += [_C("PlasterWallCornerBR", -22, 32.75), _C("PlasterWallCornerFR", -22, 28)] + _side("PlasterWallSide", -22, 29.25, 32.75)
 DECOR += [("SmallTree", -23.15, y) for y in (29.4, 30.7, 32.0)]
 # temple: walled yard, gate on the street with komainu on the sidewalk, hall behind the gate, graves behind and
 # beside the hall, a small shrine at the back, a garden strip with two trees on the west side
 # G72 wall: lower yard x -20..-8 from the sidewalk (gate gap) to y 33, graveyard x -22..-7 from 33 to the back at 35;
 # the strip x -22..-20 lies outside, between the yard and the samurai garden
-DECOR += [_C("TempleWallCornerBL", -22, 35), _C("TempleWallCornerBR", -7, 35), _C("TempleWallCornerFL", -22, 33),
-          _C("TempleWallCornerBR", -20, 33), _C("TempleWallCornerFL", -20, 28), _C("TempleWallCornerFR", -8, 28),
-          _C("TempleWallCornerBL", -8, 33), _C("TempleWallCornerFR", -7, 33)]
+# the two inner steps at y 33 are thin caps (like the picture), the side caps run past them
+DECOR += [_C("TempleWallCornerBL", -22, 35), _C("TempleWallCornerBR", -7, 35), _C("TempleWallCornerFL", -20, 28),
+          _C("TempleWallCornerFR", -8, 28), ("TempleWallCap2", -21.0, 34.0), ("TempleWallCap1", -7.5, 34.0)]
 DECOR += _run("TempleWall", -22, -7, 35) + _run("TempleWall", -20, -15, 28) + _run("TempleWall", -13, -8, 28)
-DECOR += _side("TempleWallSide", -22, 34, 35) + _side("TempleWallSide", -20, 29, 33) + _side("TempleWallSide", -8, 29, 33) + _side("TempleWallSide", -7, 34, 35)
-DECOR += [("TempleGate", -14.1, 28.45), ("KomainuL", -17.5, 28.0), ("KomainuR", -11.6, 28.0), ("TempleShrine", -18.6, 33.5)]
+DECOR += _side("TempleWallSide", -22, 34, 35) + _side("TempleWallSide", -20, 29, 34) + _side("TempleWallSide", -8, 29, 34) + _side("TempleWallSide", -7, 34, 35)
+DECOR += [("TempleGate", -14.1, 28.45), ("KomainuL", -17.5, 28.0), ("KomainuR", -11.6, 28.0), ("TempleShrine", -18.8, 33.7)]
 DECOR += [(_GR(i), round(-16.8 + 0.95 * i, 2), 34.35) for i in range(10)] + [(_GR(3), -21.2, 34.35)]
 DECOR += [(_GR(i + 2), round(-16.3 + 0.95 * i, 2), 33.45) for i in range(9)] + [(_GR(1), -21.0, 33.45)]
 DECOR += [(_GR(i + j), x, y) for i, x in enumerate((-19.4, -18.5)) for j, y in enumerate((31.9, 30.9, 29.7))]
 DECOR += [(_GR(i + j + 1), x, y) for i, x in enumerate((-10.3, -9.3)) for j, y in enumerate((32.1, 30.6, 29.3))]
-DECOR += [("SmallTree", -21.0, 32.3), ("SmallTree", -21.0, 29.8), ("Bush", -7.45, 31.9), ("Bush", -7.45, 29.2)]
+DECOR += [("SmallTree", -21.0, 29.8), ("Bush", -7.45, 31.9), ("Bush", -7.45, 29.2)]
 # east samurai houses: plaster wall with a gate where the paddy lane meets it, round trees in the gaps, paddies
 # (flat, drawn on the ground) behind the wall: two rows split by the lane
 DECOR += _wall_run(5, 25, 33.3) + [("SamuraiGate", 16.8, 33.2)]

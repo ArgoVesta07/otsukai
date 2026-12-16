@@ -28,7 +28,7 @@ PIECES = [
     ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None),
     ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
     ("SamuraiHouse", "g67_2p", (105, 143, 1894, 1564), 192), ("TempleGate", "g67_29g", (209, 91, 1791, 1429), 96),   # 3 tiles like the picture
-    ("TempleShrine", "g67_29", (20, 46, 1980, 1491), 88),   # small hall at the back of the graveyard
+    ("TempleShrine", "g67_29", (20, 46, 1980, 1491), 104),   # small hall at the back of the graveyard (3.25 tiles like the picture)
     ("Castle", "g67_28", (50, 24, 1950, 1450), 256),
     ("TeaHouse", "g70_teahouse", (0, 0, 2000, 1500), 192),   # G70, replaces the old tea house (Building_37)
 ]
@@ -141,6 +141,8 @@ def g72_pieces():
     # shorter cuts of the straight temple wall and the side caps (a cut of a seamless piece goes last in a run)
     for r in (1, 2, 3): out["TempleWall%d" % r] = out["TempleWall"].crop((0, 0, 32 * r, out["TempleWall"].height))
     for n in ("TempleWallSide", "PlasterWallSide"): out[n + "1"] = out[n].crop((0, 32, out[n].width, 64))
+    # the yard's inner steps are drawn thin like the picture: only the cap and a white edge of the wall (top 18 px)
+    for r in (1, 2): out["TempleWallCap%d" % r] = out["TempleWall"].crop((0, 0, 32 * r, 18))
     return list(out.items())
 
 def cliff_side(cliff):

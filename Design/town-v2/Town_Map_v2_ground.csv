@@ -34,7 +34,9 @@ farm,-56,1,14,8,Vegetable fields
 field,29,1,27,8,High school ground (baseball)
 diamond,48,2,7,6,Baseball diamond (lines painted on the dirt)
 forest,-56,33,34,3,Woods behind the samurai houses (solid)
-path,-42,28,5,4,"Samurai courtyard (sand, gates front and back)"
+path,-42,28,5,2,"Samurai courtyard (sand, gates front and back)"
+path,-41,30,3,1,"Samurai courtyard (sand, gates front and back)"
+path,-41,31,2,2,"Samurai courtyard (sand, gates front and back)"
 yard,-22,28,2,5,Temple garden strip
 paved,-20,28,12,5,Temple yard
 paved,-22,33,15,2,Temple graveyard
@@ -276,17 +278,18 @@ yard,-37,29,15,1,
 yard,-8,29,7,1,
 yard,2,29,1,1,
 yard,4,29,21,1,
-yard,-56,30,14,1,
-yard,-37,30,15,1,
+yard,-56,30,15,1,
+yard,-38,30,16,1,
 yard,-8,30,7,1,
 yard,2,30,1,1,
 yard,4,30,21,1,
-yard,-56,31,14,1,
-yard,-37,31,15,1,
+yard,-56,31,15,1,
+yard,-39,31,17,1,
 yard,-8,31,7,1,
 yard,2,31,1,1,
 yard,4,31,21,1,
-yard,-56,32,34,1,
+yard,-56,32,15,1,
+yard,-39,32,17,1,
 yard,-8,32,7,1,
 yard,2,32,1,1,
 yard,4,32,21,1,
