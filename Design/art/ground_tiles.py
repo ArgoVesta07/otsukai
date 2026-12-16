@@ -46,6 +46,7 @@ def make(src, w, h, wrap=True, colours=14, hue=False):
     return to_palette(seamless(im, m) if m else im, colours, hue)
 
 EDGE = Image.open(os.path.join(HERE, "in", "g61_edges.jpg")).convert("RGB")
+BR_SRC = Image.open(os.path.join(HERE, "in", "g63_bridge.png")).convert("RGB")
 def strip(y0, y1, h):
     # a G61 strip band (source rows y0..y1), 128 px wide and seamless left-right, h px tall
     src = EDGE.crop((80, y0, 80 + 436, y1)).resize((134, h), Image.LANCZOS)
@@ -91,7 +92,30 @@ def edge_set():
             "HedgeNorth": place(E["Hedge"].transpose(Image.FLIP_TOP_BOTTOM), 32 - 22), "ArcadeEdge": place(E["ArcadeEdge"], 32 - 13),
             "ParkEdge": place(park, 32 - 20), "LineCentre": line_tile([15, 16, 17]),
             "LineSouth": line_tile([27, 28, 29], 128, 128), "LineNorth": line_tile([2, 3, 4], 128, 128),
-            "DashEdge": line_tile([0, 1]), "LineEdge": line_tile([0, 1], 128, 128), "Zebra": zebra()}
+            "Drop": drop(), "DashEdge": line_tile([0, 1]), "LineEdge": line_tile([0, 1], 128, 128), "Zebra": zebra()}
+
+def drop():
+    # soft shadow at the top of a road cell where a raised sidewalk / plaza / arcade meets it (turned for the other sides)
+    im = Image.new("RGBA", (128, 32))
+    for y, a in enumerate((95, 60, 32, 12)):
+        for x in range(128): im.putpixel((x, y), (24, 26, 24, a))
+    return im
+
+def street_lamp():
+    # the lamp post on the Gemini bridge sheet, cut out (dark iron + the glass between its frame), 16x64, foot at the bottom
+    src = BR_SRC.crop((248, 282, 296, 540)).convert("RGB")
+    w, h = src.size; px = src.load()
+    mask = Image.new("L", (w, h))
+    for y in range(h):
+        dark = [x for x in range(w) if sum(px[x, y]) < 230]   # the iron; paving grout and the post's shadow are lighter
+        if dark: 
+            for x in range(min(dark), max(dark) + 1): mask.putpixel((x, y), 255)
+    box = mask.getbbox(); src = src.crop(box); mask = mask.crop(box)
+    H = 62; W = max(1, round(src.width * H / src.height))
+    rgb = to_palette(src.resize((W, H), Image.LANCZOS), 10)
+    out = Image.new("RGBA", (16, 64)); spr = rgb.convert("RGBA")
+    spr.putalpha(mask.resize((W, H), Image.LANCZOS).point(lambda v: 255 if v > 110 else 0))
+    out.alpha_composite(spr, ((16 - W) // 2, 64 - H)); return out
 
 def zebra():
     # crosswalk bars (along the road), two per tile; the painter turns it for roads running up-down
@@ -125,7 +149,14 @@ def tiles():
                       ("Garden", (1180, 804, 1820, 1444))]:
         t[name] = make(G63.crop(box), 128, 128, colours=28, hue=True)
     BR = Image.open(os.path.join(HERE, "in", "g63_bridge.png")).convert("RGB")
-    t["Bridge"] = to_palette(BR.crop((184, 700, 816, 1174)).resize((128, 96), Image.LANCZOS), 16)   # 4x3: deck, walks, parapets
+    # 6x3: parapet + walk (1 tile) | the 4-tile road, as wide as Chuo-dori | walk + parapet (1 tile)
+    # sides in stone grey (the palette has no beige stone), the deck is the town's own asphalt so the road runs on
+    br = Image.new("RGB", (192, 96))
+    for (x0, x1), dx in (((184, 332), 0), ((668, 816), 160)):
+        side = BR.crop((x0, 700, x1, 1174)).resize((32, 96), Image.LANCZOS).convert("L").convert("RGB")
+        br.paste(to_palette(side, 10), (dx, 0))
+    br.paste(t["Road"].crop((0, 0, 128, 96)), (32, 0))
+    t["Bridge"] = br
     tr = SRC.crop((XS[3] + 1, 594, XS[3] + 1 + 414, 906))                 # rails centred, 6 sleeper periods wide (wraps in x)
     t["Track"] = to_palette(tr.resize((128, 96), Image.LANCZOS))
     cr = SRC.crop((50 + 140, 1033 + 52, 50 + 140 + 240, 1033 + 364))       # two slabs wide, rails centred
@@ -179,5 +210,8 @@ if __name__ == "__main__":
     for i, (k, im) in enumerate(T.items()):
         sheet.paste(im, (mock.width + 24 + (i % 4) * 140, (i // 4) * 140))
     sheet.save(os.path.join(ROOT, "Design", "sprites", "preview_ground.png"))
-    if EXPORT: export(T, edge_set())
+    street_lamp().save(os.path.join(out, "StreetLamp.png"))
+    if EXPORT:
+        export(T, edge_set())
+        street_lamp().save(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_StreetLamp.png"))
     print("tiles:", ", ".join(T), "-> preview_ground.png")

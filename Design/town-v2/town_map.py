@@ -9,7 +9,7 @@ W0, W1, H0, H1 = -56, 56, -36, 36
 # (x0, y0, w, h) in tiles; y0 = bottom
 ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river south, castle hill north-east)
     ("river", (-56, -36, 112, 3), "Takahashi River"),
-    ("bridge",(-2, -36, 4, 3), ""),
+    ("bridge",(-3, -36, 6, 3), ""),   # the 4-wide Chuo-dori plus a sidewalk each side
     ("path",  (-56, -33, 112, 2), "Riverside path (pet walks)"),
     ("road",  (-56, -31, 112, 3), "Route 180"),
     ("park",  (-23, -28, 21, 6), "Riverside park (hanami)"),   # v5: swapped with the elementary school
@@ -301,6 +301,14 @@ for k,(x0,y0,w_,h_),_ in ground:
     if xa < xb and ya < yb: CROSSINGS.append((CROSSING_NAMES.get(x0, "Crossing%d" % x0), xa, ya, xb-xa, yb-ya))
 assert len(CROSSINGS) >= 2, ("the railway needs at least two crossings", CROSSINGS)
 
+# Nudge the sakura (fixed seed) so the rows don't look planted on a ruler; the tile stays the same.
+_sk = random.Random(11)
+SAKURA = [(round(math.floor(x) + _sk.uniform(0.15, 0.85), 2), round(math.floor(y) + _sk.uniform(0.2, 0.7), 2)) for x, y in SAKURA]
+# Bamboo grove: clumps on a loose 2-tile grid with jitter, three staggered rows, instead of two straight rows.
+_bb = random.Random(5)
+BAMBOO = [(round(x + 0.5 + _bb.uniform(-0.6, 0.6), 2), round(y + 0.5 + _bb.uniform(-0.3, 0.3), 2))
+          for gx, gy, gw, gh in ((-56, 33, 34, 3), (4, 33, 25, 3)) for y in range(gy, gy + gh)
+          for x in range(gx + (y - gy) % 2, gx + gw, 2)]
 for x,y in SAKURA + PICNIC:
     t=(math.floor(x),math.floor(y))
     assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
@@ -315,6 +323,35 @@ FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%
 # x +-0.5 keeps the 2-wide sprite inside the 3 columns checked above; y only down, so the top stays in the forest.
 _jitter = random.Random(7)
 FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0, 0.5), 2)) for x, y in FOREST]
+
+# Street lamps: every LAMP_EVERY tiles along each road, alternating sides, on the sidewalk cell next to the road
+# (not on doors, corners, crossings or next to trees/decor). (x, y) = the post's foot. Town_Map_v2_lamps.csv.
+LAMP_EVERY = 8
+_crossing_tiles = {t for c in CROSSINGS for t in tiles(c[1:5])}
+_busy = [(x, y) for x, y in SAKURA + BUSHES + PICNIC] + [(x, y) for _, x, y in DECOR] + [(x, y) for _, x, y in props]
+def _lamp_ok(t):
+    k = kind_at.get(t)
+    if not (W0 <= t[0] < W1 and H0 <= t[1] < H1) or t in occupied or t in _crossing_tiles: return False
+    if k in ("road", "lot", "rail", "river", "bridge", "hedge", "arcade", "forest", None): return False
+    if any(abs(d[0] - t[0]) <= 1 and abs(d[1] - t[1]) <= 1 for d in doors): return False
+    return all(math.hypot(bx - t[0] - 0.5, by - t[1] - 0.5) > 1.5 for bx, by in _busy)
+LAMPS = []
+for k, (x0, y0, w_, h_), _ in ground:
+    if k != "road": continue
+    horiz = w_ > h_
+    for i, a in enumerate(range(3, (w_ if horiz else h_) - 2, LAMP_EVERY)):
+        for side in ((i % 2, 1 - i % 2)):
+            if horiz:
+                t = (x0 + a, y0 + h_) if side == 0 else (x0 + a, y0 - 1)
+                foot = (t[0] + 0.5, t[1] + 0.25) if side == 0 else (t[0] + 0.5, t[1] + 0.8)
+                road_next = any(kind_at.get((t[0] + d, t[1])) == "road" for d in (-1, 1))
+            else:
+                t = (x0 - 1, y0 + a) if side == 0 else (x0 + w_, y0 + a)
+                foot = (t[0] + 0.8, t[1] + 0.5) if side == 0 else (t[0] + 0.2, t[1] + 0.5)
+                road_next = any(kind_at.get((t[0], t[1] + d)) == "road" for d in (-1, 1))
+            if not road_next and _lamp_ok(t) and all(math.hypot(foot[0] - lx, foot[1] - ly) > 4 for lx, ly in LAMPS):
+                LAMPS.append(foot); break
+assert len(LAMPS) >= 20, ("too few street lamps", len(LAMPS))
 
 # Night festival (matsuri, 18-22): on a festival night one whole street is picked at random (end to end) and the
 # festival spills BRANCH tiles into every side street joining it. Rows for Town_Map_v2_festival.csv (Otsukai > Town >
@@ -416,6 +453,10 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in BAMBOO: w.writerow(["Bamboo",x,y])
     for x,y in BUSHES: w.writerow(["Bush",x,y])
     for k,x,y in DECOR: w.writerow([k,x,y])
+with open(OUT+"/Town_Map_v2_lamps.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["X","Y"])
+    for x,y in LAMPS: w.writerow([x,y])
 # Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
 with open(OUT+"/Town_Map_v2_festival.csv","w",newline="") as f:
     w = csv.writer(f)

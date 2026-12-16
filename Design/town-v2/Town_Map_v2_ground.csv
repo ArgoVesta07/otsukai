@@ -1,7 +1,7 @@
 Kind,X,Y,W,H,Label
 ground,-56,-36,112,72,Whole map (Ground tilemap)
 river,-56,-36,112,3,Takahashi River
-bridge,-2,-36,4,3,
+bridge,-3,-36,6,3,
 path,-56,-33,112,2,Riverside path (pet walks)
 road,-56,-31,112,3,Route 180
 park,-23,-28,21,6,Riverside park (hanami)

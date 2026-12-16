@@ -13,7 +13,7 @@ def plant(name, w, h, rx, ry=3):
     al = im.split()[3].point(lambda v: 255 if v > 128 else 0)
     out = Image.new("RGBA", (w, h)); x0 = (w - im.width) // 2; y0 = h - ry - im.height
     sh = Image.new("RGBA", (w, h)); from PIL import ImageDraw
-    ImageDraw.Draw(sh).ellipse((w / 2 - w * rx, h - ry * 2, w / 2 + w * rx, h - 1), fill=(30, 32, 28, 110))
+    ImageDraw.Draw(sh).ellipse((w / 2 - w * rx, h - ry * 2 - 1, w / 2 + w * rx, h - 1), fill=(30, 32, 28, 130))   # centred on the foot row
     out.alpha_composite(sh); spr = rgb.convert("RGBA"); spr.putalpha(al); out.alpha_composite(spr, (x0, y0))
     return out
 for name, file, w, h, rx in [("bamboo", "Temp_Bamboo", 64, 96, 0.32), ("pine", "Temp_ForestTree", 96, 96, 0.22), ("tree", "Temp_Tree", 96, 96, 0.22), ("sakura", "Temp_Sakura", 96, 96, 0.3), ("bush", "Temp_Bush", 32, 32, 0.4)]:

@@ -222,6 +222,7 @@ public class TownGroundPainter : EditorWindow
                 string[] v = line.Split(',');
                 if (v.Length >= 5 && v[0] != "Id") crossings.Add(new RectInt(Int(v[1]), Int(v[2]), Int(v[3]), Int(v[4])));
             }
+        bool Raised(string n) => n != null && !RoadLike(n) && n != "river" && n != "rail" && n != "bridge";
         string K(int x, int y) => kind.TryGetValue(new Vector2Int(x, y), out string k) ? k : null;
         bool InCrossing(int x, int y) { foreach (RectInt c in crossings) if (c.Contains(new Vector2Int(x, y))) return true; return false; }
 
@@ -245,7 +246,7 @@ public class TownGroundPainter : EditorWindow
 
                 // base
                 if (k == "rail" && rail.height == 3) road.SetTile(cell, Piece("Track", Mod(x, 4), rail.yMax - 1 - y));
-                else if (k == "bridge" && bridge.width == 4 && bridge.height == 3)   // the bridge art is 4x3 tiles
+                else if (k == "bridge" && bridge.height == 3)   // the bridge art is 6x3 tiles (walk | 4-tile road | walk)
                     road.SetTile(cell, Piece("Bridge", x - bridge.xMin, bridge.yMax - 1 - y) ?? road.GetTile(cell));
                 else if (k != null)
                 {
@@ -257,6 +258,14 @@ public class TownGroundPainter : EditorWindow
                     if (c.Contains(new Vector2Int(x, y)) && c.height == 3)
                         road.SetTile(cell, Piece("Crossing", Mod(x - c.xMin, 2), c.yMax - 1 - y) ?? road.GetTile(cell));
 
+                // a soft shadow on the road where a raised sidewalk, plaza or arcade meets it (the south side gets the
+                // curb face below instead, painted from the sidewalk cell; it overwrites this one)
+                if (RoadLike(k) && k != "bridge" && !InCrossing(x, y))
+                {
+                    if (Raised(K(x, y - 1))) Turned(edges, x, y, Band("Drop", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180)));
+                    if (Raised(K(x - 1, y))) Turned(side, x, y, Band("Drop", y), left);
+                    else if (Raised(K(x + 1, y))) Turned(side, x, y, Band("Drop", y), right);
+                }
                 if (InCrossing(x, y) || k == "rail" || RoadLike(k)) continue;
                 string below = K(x, y - 1), above = K(x, y + 1);
 

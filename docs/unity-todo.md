@@ -368,6 +368,16 @@ Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gar
    parapets and lamps; the station square in stone.
 4. Ctrl+S, commit, push.
 
+## AG. Street lamps, wider bridge, curb shadows, loose trees
+1. **Pull**, wait for the import (new Temp_StreetLamp, new Bridge_* and Drop_* tiles).
+2. Otsukai > Town > Rebuild Town (layout moved: the bridge is now 6 tiles wide, sakura and bamboo are nudged, street
+   lamps have their own CSV). Or the steps alone: Import Layout CSV, Paint Ground And Roads, Place Trees, Place Night Decor,
+   Place Railway (blocked water around the wider bridge), Place Wander Network.
+3. Look: lamp posts on the sidewalks (about every 8 tiles, alternating sides) whose light comes on at night at the lamp
+   head; a thin shadow on the road along every raised sidewalk / plaza side; the bridge deck is the same asphalt as
+   Chuo-dori with a walk each side; tree shadows sit right under the roots; the bamboo grove is a loose thicket.
+4. Ctrl+S, commit, push.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
