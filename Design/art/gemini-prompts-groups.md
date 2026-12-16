@@ -982,3 +982,22 @@ Every item: a single small object for an inventory icon, 3/4 top-down view, ligh
 No text, no numbers, no labels anywhere. Plain flat #D0D0D0 background, no ground, no shadows. Match the style of the attached image.
 ```
 Save as `Design/art/in/g59_items_redo.png` → Claude: `node Design/art/split.js Design/art/in/g59_items_redo.png 32x32`
+
+### G60 Ground tiles in the town style (chat "Town") → `Design/art/in/g60_ground.png`, tiles `32x32`
+Attach `Design/art/in/town_target_day.jpg` as the style reference.
+
+```
+Using the attached town picture as the exact style and colour reference, make a pixel art GROUND TEXTURE SHEET for a
+top-down 3/4 view Japanese town game. Plain flat white background. No buildings, no people, no cars, no trees, no text.
+
+Draw 12 separate square swatches in a 4x3 grid, each swatch big (about 400x400 px) and clearly separated by white space.
+Each swatch is a seamless repeating texture seen straight from above, same light from the top-left as the reference:
+1. grass (short lawn, small darker tufts)        2. asphalt road (plain, no lines)
+3. asphalt road with a white dashed centre line  4. grey sidewalk paving stones
+5. warm red-brown brick paving (shopping arcade) 6. sandy dirt path / park ground
+7. railway ballast gravel (brown-grey stones)     8. railway track: two steel rails left-right on wooden sleepers over gravel
+9. level crossing: concrete slabs between the rails 10. river water (blue, small light ripples)
+11. stone river embankment wall top               12. school ground (packed sand)
+
+Clean pixel art, crisp 1-pixel edges, no blur, no gradients beyond 3-4 shades per colour, no outline around the swatches.
+```
