@@ -78,10 +78,6 @@ if __name__ == "__main__":
     rt = runpy.run_path(os.path.join(ROOT, "Design", "town-v2", "render_town.py"))
     for k, im in made.items():
         for c in range(4): rt["_cache"][(k, c, 0)] = im.crop((c * 32, 0, c * 32 + 32, 32))
-    g = rt["render"].__globals__; rows = g["rows"]
-    # river sakura stand in the grass strip (foot 0.45 tile lower than now); the real change goes into town_map.py
-    g["rows"] = lambda n: [[k, x, str(round(float(y) - 0.45, 2)) if k == "Sakura" and float(y) < -31 else y] for k, x, y in rows(n)] \
-        if n.endswith("trees.csv") else rows(n)
     full = rt["render"](os.path.join(out, "_town.png"))
     full.crop((0, full.height - 8 * 32, full.width, full.height)).save(os.path.join(HERE, "out", "riverbank_preview.png"))
     os.remove(os.path.join(out, "_town.png"))

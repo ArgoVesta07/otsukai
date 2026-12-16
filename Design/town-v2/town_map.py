@@ -144,6 +144,8 @@ DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",49.0,-26.75),("FenceWood",53.0
 # Hanami park like the Gemini town: trees along the back, benches facing the dirt square, hedges along the front with the entrance in the middle
 DECOR += [(k,x,-22.6) for k,x in (("SmallTree",-19.3),("Conifer",-17.3),("SmallTree",-15.3),("SmallTree",-13.3),("Conifer",-11.3),("SmallTree",-5.8))]
 DECOR += [("BenchFront",x,-24.3) for x in (-17.0,-14.0,-11.0)]
+# Riverside path: benches between the sakura, on the sand (the first one is the River Bench request spot)
+DECOR += [("BenchFront",x,-31.95) for x in (-50.5,-26.3,9.0,39.0)]
 DECOR += [("HedgeEndL",-19.25,-27.6),("Hedge",-16.5,-27.6),("HedgeEndR",-13.75,-27.6),
           ("HedgeEndL",-10.25,-27.6),("Hedge",-7.5,-27.6),("HedgeEndR",-4.75,-27.6)]
 DECOR += [("UtilityPole",4.6,-22.4),("TallBush",10.3,-23.6),("Conifer",12.2,-22.9),("SmallTree",14.6,-22.7),
@@ -197,7 +199,7 @@ DOG_SPAWNS = [("WestPark",-50.5,-13.5),        # west park, by Grandpa Kimura's 
 # Cherry trees (sakura, decoration only: no collider, the player walks under them), written to Town_Map_v2_trees.csv.
 # Along the river bank, along the Koya canal path, and a grove in the riverside park (hanami / picnic spot).
 STREET_X = {x for x in range(-42,-39)} | {x for x in range(-2,2)} | {x for x in range(26,29)}
-SAKURA = [(x+0.5,-31.9) for x in range(-54,55,5) if x not in STREET_X]   # foot mid-path, not on the river wall
+SAKURA = [(x+0.5,-32.35) for x in range(-54,55,5) if x not in STREET_X]   # foot in the grass strip by the river wall
 SAKURA += [(x+0.5,23.4) for x in range(-54,29,5) if x not in STREET_X]
 SAKURA += [(-21.5,-24.0),(-8.0,-24.0),(-3.5,-24.0),(-21.5,-27.3),(-3.0,-27.3)]   # hanami park: corners and one in the back row
 # Bamboo clumps on the bamboo groves (front row and back row, staggered) and bushes in the park corners (decoration)

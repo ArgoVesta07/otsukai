@@ -274,7 +274,13 @@ public class TownGroundPainter : EditorWindow
 
                 // "Edges": one band per cell, the first rule that fits
                 TileBase e = null;
-                if (k == "river") { if (above != "river" && !RoadLike(above)) e = Band("Embankment", x); }
+                if (k == "river")
+                {
+                    if (above != "river" && !RoadLike(above)) e = Band("Embankment", x);
+                    else if (above == "river" && K(x, y + 2) != "river" && !RoadLike(K(x, y + 2))) e = Band("EmbankmentWet", x);   // wet line under the wall
+                }
+                else if (k == "path" && (below == "river" || K(x, y - 2) == "river"))
+                    e = RoadLike(above) ? Band("RiverCurb", x) : below == "river" ? Band("RiverGrass", x) : null;   // riverside path: curb to the road, grass by the wall
                 else if (k == "hedge") e = above == "rail" ? Band("HedgeSouth", x) : below == "rail" ? Band("HedgeNorth", x) : null;
                 else if (k == "arcade") e = RoadLike(below) ? Band("ArcadeEdge", x) : null;
                 else if (RoadLike(below) && !InCrossing(x, y - 1))
