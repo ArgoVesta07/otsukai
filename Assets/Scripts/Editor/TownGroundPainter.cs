@@ -291,7 +291,9 @@ public class TownGroundPainter : EditorWindow
             for (int a = 0; a < length; a++)
             {
                 if (Junction(a)) continue;
-                bool crosswalk = (a > 0 && Junction(a - 1)) || (a < length - 1 && Junction(a + 1));
+                // not on a stub: the road must go on past the crosswalk (a road ending one tile after a crossroads gets none)
+                bool crosswalk = (a > 0 && Junction(a - 1) && a + 1 < length && !Junction(a + 1)) ||
+                                 (a < length - 1 && Junction(a + 1) && a - 1 >= 0 && !Junction(a - 1));
                 for (int b = 0; b < width; b++)
                 {
                     Vector2Int c = At(a, b);
