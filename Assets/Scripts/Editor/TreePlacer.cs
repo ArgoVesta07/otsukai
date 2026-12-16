@@ -32,6 +32,21 @@ public static class TreePlacer
             { "BenchFront", new Vector2(1.8f, 0.4f) }, { "BenchBack", new Vector2(1.8f, 0.4f) }, { "Hedge", new Vector2(4f, 0.4f) }, { "HedgeEndL", new Vector2(1.5f, 0.4f) }, { "HedgeEndR", new Vector2(1.5f, 0.4f) },
         };
 
+    // Kinds not in FootSize: north block walls are solid along their sprite (the side strips, seen from above, over
+    // their whole length), small stone things get a small foot; gates and everything else stay walk-through
+    static bool AutoFoot(string kind, Sprite sprite, out Vector2 foot)
+    {
+        Vector2 size = sprite.bounds.size;
+        foot = Vector2.zero;
+        if (kind.Contains("WallSide") || kind.Contains("WallCap")) foot = size;
+        else if (kind.Contains("Wall")) foot = new Vector2(size.x, 0.4f);
+        else if (kind.StartsWith("Grave") || kind.StartsWith("Komainu") || kind.EndsWith("Lantern")) foot = new Vector2(Mathf.Min(size.x, 0.8f), 0.4f);
+        return foot != Vector2.zero;
+    }
+
+    // Pictures that lie on the ground (the castle hill, paddies, canal bridges): drawn under people
+    static bool IsFlat(string kind) => kind == "CastleHill" || kind.StartsWith("Paddy") || kind.StartsWith("CanalBridge");
+
     [MenuItem("Otsukai/Town/Rebuild Steps/Place Trees")]
     static void Place()
     {
@@ -69,10 +84,11 @@ public static class TreePlacer
             sr.sprite = sprite;
             // Y-sort by the root (feet), not by the sprite centre, so people walk behind the crown and in front of the trunk
             SortingGroup group = go.AddComponent<SortingGroup>();
-            if (FootSize.TryGetValue(kind, out Vector2 foot) && System.Array.Exists(targets, t =>
+            bool solid = FootSize.TryGetValue(kind, out Vector2 foot) || AutoFoot(kind, sprite, out foot);
+            if (solid && System.Array.Exists(targets, t =>
                     Vector2.Distance(t.transform.position, go.transform.position) < 1.5f))
                 Debug.LogWarning("Trees: " + go.name + " stands at a door or errand spot, left without a collider.", go);
-            else if (FootSize.TryGetValue(kind, out foot))
+            else if (solid)
             {
                 BoxCollider2D box = go.AddComponent<BoxCollider2D>();
                 box.size = foot;
@@ -87,6 +103,7 @@ public static class TreePlacer
                 steps.offset = new Vector2(0f, sprite.bounds.size.y / 2f);
                 go.AddComponent<StairZone>();
             }
+            if (IsFlat(kind)) group.sortingOrder = GroundSortingOrder;
             if (kind == "PicnicSheet")
             {
                 group.sortingOrder = GroundSortingOrder;

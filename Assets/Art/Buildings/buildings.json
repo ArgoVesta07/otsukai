@@ -164,16 +164,16 @@
   {
    "key": "28",
    "name": "Castle",
-   "w": 8,
-   "h": 6,
-   "wall": 3.25
+   "w": 8.0,
+   "h": 6.0,
+   "wall": 3.0
   },
   {
    "key": "29",
    "name": "Raikyu-ji Temple",
-   "w": 12,
-   "h": 9.28,
-   "wall": 3.0
+   "w": 6.0,
+   "h": 4.438,
+   "wall": 2.0
   },
   {
    "key": "30",
@@ -227,9 +227,9 @@
   {
    "key": "37",
    "name": "Tea House",
-   "w": 6,
-   "h": 5,
-   "wall": 2.75
+   "w": 6.0,
+   "h": 5.125,
+   "wall": 2.5
   },
   {
    "key": "12a",
@@ -255,44 +255,44 @@
   {
    "key": "2p",
    "name": "Samurai House",
-   "w": 6,
-   "h": 5,
-   "wall": 3
+   "w": 6.0,
+   "h": 4.781,
+   "wall": 2.5
   },
   {
    "key": "2q",
    "name": "Samurai House",
-   "w": 6,
-   "h": 5,
-   "wall": 3
+   "w": 6.0,
+   "h": 4.781,
+   "wall": 2.5
   },
   {
    "key": "2r",
    "name": "Samurai House",
-   "w": 6,
-   "h": 5,
-   "wall": 3
+   "w": 6.0,
+   "h": 4.781,
+   "wall": 2.5
   },
   {
    "key": "2s",
    "name": "Samurai House",
-   "w": 6,
-   "h": 5,
-   "wall": 3
+   "w": 6.0,
+   "h": 4.781,
+   "wall": 2.5
   },
   {
    "key": "2t",
    "name": "Samurai House",
-   "w": 6,
-   "h": 5,
-   "wall": 3
+   "w": 6.0,
+   "h": 4.781,
+   "wall": 2.5
   },
   {
    "key": "2u",
    "name": "Samurai House",
-   "w": 6,
-   "h": 5,
-   "wall": 3
+   "w": 6.0,
+   "h": 4.781,
+   "wall": 2.5
   },
   {
    "key": "2b",
@@ -402,9 +402,9 @@
   {
    "key": "2z",
    "name": "Samurai House",
-   "w": 6,
-   "h": 5,
-   "wall": 3
+   "w": 6.0,
+   "h": 4.781,
+   "wall": 2.5
   },
   {
    "key": "2w",
