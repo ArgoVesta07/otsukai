@@ -120,11 +120,12 @@ def tiles():
     for i, name in [(0, "Grass"), (1, "Road"), (3, "Paved"), (4, "Arcade"), (5, "Path"), (6, "Gravel"), (9, "Water"), (10, "Stone"), (11, "Field")]:
         t[name] = make(swatch(i, 40 if name == "Path" else 14), 128, 128)
     t["RoadLine"] = make(swatch(2), 128, 128)
-    G63 = Image.open(os.path.join(HERE, "in", "g63_nature.png")).convert("RGB")   # transparent sheet; the swatches are opaque
-    for name, box in [("Farm", (62, 530, 308, 774)), ("Paddy", (352, 530, 598, 774)), ("Bamboo", (62, 820, 308, 1066)),
-                      ("Garden", (352, 820, 598, 1066))]:
-        t[name] = make(G63.crop(box), 128, 128, colours=28, hue=True)   # many small colours (flowers, shoots): keep more of them
-    t["Bridge"] = to_palette(G63.crop((1012, 560, 1442, 882)).resize((128, 96), Image.LANCZOS), 16)   # 4x3: deck, walks, parapets
+    G63 = Image.open(os.path.join(HERE, "in", "g63_ground.png")).convert("RGB")   # high-res swatches (opaque)
+    for name, box in [("Farm", (180, 52, 820, 692)), ("Paddy", (1180, 52, 1820, 692)), ("Bamboo", (180, 804, 820, 1444)),
+                      ("Garden", (1180, 804, 1820, 1444))]:
+        t[name] = make(G63.crop(box), 128, 128, colours=28, hue=True)
+    BR = Image.open(os.path.join(HERE, "in", "g63_bridge.png")).convert("RGB")
+    t["Bridge"] = to_palette(BR.crop((184, 700, 816, 1174)).resize((128, 96), Image.LANCZOS), 16)   # 4x3: deck, walks, parapets
     tr = SRC.crop((XS[3] + 1, 594, XS[3] + 1 + 414, 906))                 # rails centred, 6 sleeper periods wide (wraps in x)
     t["Track"] = to_palette(tr.resize((128, 96), Image.LANCZOS))
     cr = SRC.crop((50 + 140, 1033 + 52, 50 + 140 + 240, 1033 + 364))       # two slabs wide, rails centred
