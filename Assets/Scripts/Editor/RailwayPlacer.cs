@@ -184,9 +184,10 @@ public static class RailwayPlacer
     static Sprite Art(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(ArtFolder + name + ".png");
 
     // Lamp centres on the pole sprite (px from its top left) and the arm's turning point on the gearbox and on the
-    // arm sprite; keep in step with Design/sprites/crossing.js
-    static readonly Vector2[] LampPx = { new Vector2(8, 34), new Vector2(24, 34) };
-    static readonly Vector2 GearPivotPx = new Vector2(16, 12), ArmPivotPx = new Vector2(6, 4);
+    // arm sprite (as a share of its size: the arms come in two lengths); measured on the Gemini art G62
+    // (Design/art/in/g62_*.png pixelized to Assets/Art/Railway)
+    static readonly Vector2[] LampPx = { new Vector2(7, 45), new Vector2(26, 45) };
+    static readonly Vector2 GearPivotPx = new Vector2(24, 26), ArmPivotShare = new Vector2(0.149f, 0.42f);
     const float Px = 1f / 32f;
 
     // One side of the crossing: pole + gearbox (one sorting group at their feet), the arm pivot (returned) and two lamp glows
@@ -218,9 +219,9 @@ public static class RailwayPlacer
         GameObject pivot = Child(root, "Arm Pivot");
         pivot.transform.localPosition = new Vector3(localGear + (GearPivotPx.x - 16f) * Px, (48f - GearPivotPx.y) * Px, 0f);
         pivot.transform.localEulerAngles = new Vector3(0f, 0f, 90f);   // up while open
-        Vector2 armSize = arm.rect.size;
+        Vector2 armSize = arm.rect.size, armPivot = Vector2.Scale(armSize, ArmPivotShare);
         SpriteRenderer armSr = Put(Child(pivot, "Arm"), arm,
-            new Vector2((armSize.x / 2f - ArmPivotPx.x) * Px, -(armSize.y / 2f - ArmPivotPx.y) * Px), 1);
+            new Vector2((armSize.x / 2f - armPivot.x) * Px, -(armSize.y / 2f - armPivot.y) * Px), 1);
         armSr.flipY = side < 0;   // the south arm turns to 180: keep the tag under the bar
         return pivot.transform;
     }

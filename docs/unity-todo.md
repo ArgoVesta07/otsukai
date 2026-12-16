@@ -344,6 +344,13 @@ train (`LevelCrossing` Arms, Arm Seconds). Art: `Assets/Art/Railway` (Design/spr
 4. Ctrl+S, commit (with the new .meta and Tile assets), push.
 Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gardens and parks are now plain grass.
 
+## AD. Fumikiri from Gemini (G62)
+1. **Pull**, wait for the import (Crossing_Pole, Crossing_Gearbox, Crossing_Arm_3/4 in `Assets/Art/Railway` are replaced).
+2. Otsukai > Town > Rebuild Steps > **Place Railway**.
+3. DebugPanel **Train now**: lamps blink on the two round lamps, the arm turns on the motor box and covers the road.
+   If a lamp glow or the arm's turning point is off, tell Claude how many pixels (LampPx / GearPivotPx in RailwayPlacer).
+4. Ctrl+S, commit, push.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

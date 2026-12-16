@@ -1,3 +1,4 @@
+// NOTE: the game now uses the Gemini art G62 (Design/art/in/g62_*.png, pixelized); "export" here would overwrite it.
 // Level crossing (fumikiri) art for Otsukai, drawn in code at 32 px per tile, Otsukai palette (67 colours).
 // Pole 1x3 tiles (crossbuck, two lamps, striped post), lamp glow 12x12, barrier arm per road width (pivot at the pole end).
 // Run: node Design/sprites/crossing.js          -> Design/sprites/preview_crossing.png (raised | lowered, lamps on)
