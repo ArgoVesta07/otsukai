@@ -1048,3 +1048,32 @@ A Japanese railway level crossing (fumikiri) drawn as SEPARATE PARTS, well space
    Very long and thin, about 9 : 1.
 5. a single round red lamp glow, seen from the front, alone.
 ```
+
+### G63 Trees, fields and the river bridge (chat "Town", after G60–G62) → `Design/art/in/g63_nature.png`
+Attach `Design/art/in/town_target_day.jpg` and the G60 ground sheet. Game sizes after pixelize: trees 64x96 (2x3 tiles),
+bamboo clump 64x96, bush 32x32; swatches become 4x4-tile ground tiles; the bridge is a 4-tile-wide road bridge.
+
+```
+Same pixel art style, shading and outlines as the attached town pictures (top-down 3/4 view Japanese town, light from
+the top-left, soft shading, textured, not flat). Plain flat white background, no text, no people.
+
+PART A - single objects, each alone and well spaced, each with a soft dark oval shadow on the ground under it:
+1. cherry blossom (sakura) tree in full bloom, trunk visible, about 2 wide : 3 tall
+2. round green deciduous tree, about 2 : 3
+3. dark green Japanese pine / cedar tree for a hill forest, about 2 : 3
+4. a clump of green bamboo, tall and thin, about 2 : 3
+5. a small round green bush, about 1 : 1
+
+PART B - square ground textures seen straight from above, each about 400x400 px, seamless when repeated:
+6. vegetable field: straight rows of green leafy crops on brown soil
+7. rice paddy: shallow water with neat rows of young green rice
+8. bamboo grove floor: dry leaves and soil with a few small shoots
+9. flower garden: dark soil with small colourful flowers and green leaves
+
+PART C - a concrete road bridge over a river, seen from above in 3/4 view, the road runs straight up and down:
+10. a vertical strip about 500 px wide and 1000 px tall that repeats seamlessly top to bottom: grey asphalt deck in the
+    middle, a raised sidewalk on each side, low concrete parapet walls with their top and inner face along both edges,
+    lamp posts every so often
+11. the same bridge seen where it meets the riverbank: the deck, the parapets ending, and the bridge's side face and
+    one pillar going down into the blue water, about 500 x 500 px
+```
