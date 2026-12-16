@@ -7,6 +7,7 @@ road,-56,-31,112,3,Route 180
 park,-23,-28,21,6,Riverside park (hanami)
 field,43,-28,8,6,"School field (fenced, gate on Route 180)"
 yard,51,-28,5,6,School vegetable garden
+yard,17,-24,4,3,"Raised lawn behind the east trash point (stone wall, stairs up)"
 road,-56,-21,112,3,Minami-dori
 park,-55,-18,12,5,Park (pet walks)
 lot,12,-18,10,6,Supermarket parking
@@ -75,7 +76,6 @@ yard,-39,-24,8,1,
 paved,-31,-24,8,1,
 paved,2,-24,8,1,
 yard,10,-24,7,1,
-paved,17,-24,4,1,
 yard,21,-24,5,1,
 field,29,-24,14,1,
 yard,-56,-23,14,1,
@@ -84,7 +84,6 @@ paved,-31,-23,2,1,
 paved,-26,-23,3,1,
 paved,2,-23,8,1,
 yard,10,-23,7,1,
-paved,17,-23,4,1,
 yard,21,-23,5,1,
 field,29,-23,14,1,
 yard,-56,-22,14,1,
@@ -93,7 +92,6 @@ paved,-31,-22,2,1,
 paved,-26,-22,24,1,
 paved,2,-22,8,1,
 yard,10,-22,7,1,
-paved,17,-22,4,1,
 yard,21,-22,5,1,
 field,29,-22,27,1,
 yard,-56,-18,1,1,

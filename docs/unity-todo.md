@@ -391,6 +391,13 @@ Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gar
    spot is still inside the field.
 4. Ctrl+S, commit, push.
 
+## AI. Stairs up to the raised lawn (dagashiya / shrine block)
+1. **Pull**, wait for the import (new Temp_WallTile), then Otsukai > Town > **Rebuild Town** (or Place Trees alone).
+2. Look behind the east trash point (Route 180, between the house and the shrine): a stone retaining wall with stairs
+   up to the lawn. Walk up the stairs: the player slows down (StairZone on the `Stairs2` object, trigger collider).
+   The wall pieces are solid.
+3. Ctrl+S, commit, push.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

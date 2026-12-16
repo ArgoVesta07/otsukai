@@ -36,6 +36,9 @@ if __name__ == "__main__":
     for n, im in made:
         im.save("Design/art/out/g64/%s.png" % n)
         if sys.argv[-1] == "export": im.save("Assets/Art/TempSprites/Temp_%s.png" % n)
+    wall = dict(made)["Wall"]   # one-tile piece of the tileable retaining wall, for short runs
+    wall.crop((0, 0, 32, wall.height)).save("Design/art/out/g64/WallTile.png")
+    if sys.argv[-1] == "export": wall.crop((0, 0, 32, wall.height)).save("Assets/Art/TempSprites/Temp_WallTile.png")
     sheet = Image.new("RGBA", (700, 330), (140, 180, 100, 255)); x = y = 6; row_h = 0
     for n, im in made:
         if x + im.width > 694: x = 6; y += row_h + 8; row_h = 0
