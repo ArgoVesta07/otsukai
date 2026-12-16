@@ -30,7 +30,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("river", (-56, 20, 82, 2), "Koya canal (cherry trees)"),   # ends at the east street, below the castle hill
     ("path",  (-56, 22, 82, 2), ""),
     ("road",  (-56, 24, 86, 3), "Samurai street (Ishibiya-cho)"),
-    ("plaza", (-56, 27, 86, 1), "Samurai street north sidewalk"),   # buildings stand behind it, like the town picture
+    ("sidewalk",(-56, 27, 86, 1), "Samurai street north sidewalk"),   # a full tile of the sidewalk slabs: buildings stand behind it, like the town picture
     ("forest",(30, 20, 26, 16), "Castle hill forest (steep, not walkable)"),
     ("path",  (30, 24, 8, 2), "Castle path (stairs)"),   # zigzag up the hill: east, north, east to the castle gate
     ("path",  (36, 26, 2, 2), ""),
@@ -298,7 +298,7 @@ for k,r,_ in ground:
     for t in tiles(r): kind_at[t] = k   # later entries win (bridge over river, roads over park)
 for b in B:
     for t in tiles((b[4],b[5],b[2],b[3])):
-        assert kind_at.get(t) not in ("road","arcade","plaza","path","river","rail"), ("building on road", b[0], t, kind_at.get(t))
+        assert kind_at.get(t) not in ("road","arcade","plaza","sidewalk","path","river","rail"), ("building on road", b[0], t, kind_at.get(t))
 def _near(t, b):
     return max(b[4]-t[0], 0, t[0]-(b[4]+b[2]-1), b[5]-t[1], 0, t[1]-(b[5]+b[3]-1)) if False else \
         max(max(b[4]-t[0], 0, t[0]-(b[4]+b[2]-1)), max(b[5]-t[1], 0, t[1]-(b[5]+b[3]-1)))
@@ -345,13 +345,13 @@ for k, x, y in sorted(fill, key=lambda f: (f[2], f[1])):
     if runs and runs[-1][0] == k and runs[-1][2] == y and runs[-1][1] + runs[-1][3] == x: runs[-1][3] += 1
     else: runs.append([k, x, y, 1])
 ground += [(k, (x, y, w_, 1), "") for k, x, y, w_ in runs]
-WALK = ("road","arcade","plaza","path","bridge","lot","park","field","diamond","hill","yard","paved","garden","grave","farm","paddy",None)
+WALK = ("road","arcade","plaza","sidewalk","path","bridge","lot","park","field","diamond","hill","yard","paved","garden","grave","farm","paddy",None)
 def door(b):
     cx = b[4] + b[2]/2
     return (math.floor(cx - 0.01), b[5]-1)
 for b in B:
     d = door(b)
-    assert kind_at.get(d) in ("road","arcade","plaza","path","paved"), ("door not on a street", b[0], d, kind_at.get(d))
+    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved"), ("door not on a street", b[0], d, kind_at.get(d))
 for n,x,y in props:
     assert (math.floor(x),math.floor(y)) not in occupied, ("prop inside building", n)
 
@@ -496,7 +496,7 @@ for k, (x0, y0, w_, h_), _ in list(ground):
 # the sidewalk row
 for x, y in sorted((t for t, k in kind_at.items() if k in ("yard", "paved")), key=lambda t: (t[0], t[1])):
     if (x, y) in occupied or (x-1, y) not in occupied or (x+1, y) not in occupied or (x < 30 and y >= 27): continue
-    if kind_at.get((x, y-1)) in ("road", "lot", "arcade", "plaza") or any(bx == x and 0 < y - by < 8 for bx, by in GAP_BUSH): continue
+    if kind_at.get((x, y-1)) in ("road", "lot", "arcade", "plaza", "sidewalk") or any(bx == x and 0 < y - by < 8 for bx, by in GAP_BUSH): continue
     if all(math.hypot(px - x - 0.5, py - y - 0.5) > 1.5 for px, py in _spots + _clear): GAP_BUSH.append((x, y))
 
 # Street lamps: every LAMP_EVERY tiles along each road, alternating sides, on the sidewalk cell next to the road
@@ -723,7 +723,7 @@ with open(OUT+"/Town_Map_v2_wander.csv","w",newline="") as f:
 
 # ---- picture
 col = {"hedge":"#3f6b35","farm":"#b8935a","bamboo":"#5f8f3a","grave":"#a9a9a0","paddy":"#9fcf9a","garden":"#7fb069",
-       "yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3",
+       "yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3","sidewalk":"#c4c8cf",
        "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","diamond":"#e8d4a8","hill":"#9cc583","forest":"#4f7a45"}
 bc = {"house":"#f1c46d","shop":"#e8896a","shotengai":"#e7a1c4","civic":"#91aee0","trash":"#4f7d4f"}
 fig, ax = plt.subplots(figsize=(21,12.6), dpi=100)

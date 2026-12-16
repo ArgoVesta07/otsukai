@@ -22,7 +22,7 @@ hill,30,12,26,24,Castle hill (Gagyu-san)
 river,-56,20,82,2,Koya canal (cherry trees)
 path,-56,22,82,2,
 road,-56,24,86,3,Samurai street (Ishibiya-cho)
-plaza,-56,27,86,1,Samurai street north sidewalk
+sidewalk,-56,27,86,1,Samurai street north sidewalk
 forest,30,20,26,16,"Castle hill forest (steep, not walkable)"
 path,30,24,8,2,Castle path (stairs)
 path,36,26,2,2,

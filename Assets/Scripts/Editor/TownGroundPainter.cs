@@ -179,6 +179,7 @@ public class TownGroundPainter : EditorWindow
             case "road": case "lot": return "Road";
             case "paved": return "Paved";
             case "plaza": return "Stone";   // station square: stone paving, not the sidewalk slabs
+            case "sidewalk": return "Sidewalk";   // a whole tile of the sidewalk slabs, curb included (north samurai street)
             case "arcade": return "Arcade";
             case "path": return "Path";
             case "field": case "diamond": return "Field";
@@ -193,7 +194,7 @@ public class TownGroundPainter : EditorWindow
         }
     }
 
-    static bool Paved(string k) => k == "paved" || k == "plaza";
+    static bool Paved(string k) => k == "paved" || k == "plaza" || k == "sidewalk";
     static bool RoadLike(string k) => k == "road" || k == "lot" || k == "bridge";
     static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest";
 
@@ -285,7 +286,7 @@ public class TownGroundPainter : EditorWindow
                 else if (k == "arcade") e = RoadLike(below) ? Band("ArcadeEdge", x) : null;
                 else if (RoadLike(below) && !InCrossing(x, y - 1))
                 {
-                    e = Band("SidewalkSouth", x);
+                    e = k == "sidewalk" ? null : Band("SidewalkSouth", x);   // a sidewalk row has its curb in the tile
                     edges.SetTile(new Vector3Int(x, y - 1, 0), Band("CurbShadow", x));
                 }
                 else if (RoadLike(above)) e = Band("SidewalkNorth", x);

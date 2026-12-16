@@ -23,11 +23,11 @@ def piece(name, c, r):
     return _cache[k]
 def pattern(name, x, y): return piece(name, x % 4, 3 - y % 4)
 def band(name, along): return piece(name, along % 4, 0)
-BASE = {"road": "Road", "lot": "Road", "paved": "Paved", "plaza": "Stone", "arcade": "Arcade", "path": "Path", "field": "Field", "diamond": "Field",
+BASE = {"road": "Road", "lot": "Road", "paved": "Paved", "plaza": "Stone", "sidewalk": "Sidewalk", "arcade": "Arcade", "path": "Path", "field": "Field", "diamond": "Field",
         "river": "Water", "grave": "Gravel", "farm": "Farm", "paddy": "Paddy", "bamboo": "Bamboo", "garden": "Garden"}
 def road_like(k): return k in ("road", "lot", "bridge")
 def grassy(k): return k in (None, "yard", "park", "hill", "forest")
-def paved(k): return k in ("paved", "plaza")
+def paved(k): return k in ("paved", "plaza", "sidewalk")
 def raised(k): return k is not None and not road_like(k) and k not in ("river", "rail")
 
 def rows(name):
@@ -86,7 +86,7 @@ def render(out):
             elif k == "hedge": e = band("HedgeSouth", x) if above == "rail" else band("HedgeNorth", x) if below == "rail" else None
             elif k == "arcade": e = band("ArcadeEdge", x) if road_like(below) else None
             elif road_like(below) and not in_crossing(x, y - 1):
-                e = band("SidewalkSouth", x); setp("edges", x, y - 1, band("CurbShadow", x))
+                e = band("SidewalkSouth", x) if k != "sidewalk" else None; setp("edges", x, y - 1, band("CurbShadow", x))   # a sidewalk row has its curb in the tile
             elif road_like(above): e = band("SidewalkNorth", x)
             elif grassy(k) and paved(below): e = band("GrassEdge", x)
             elif grassy(k) and paved(above): setp("edges", x, y, band("GrassEdge", x), 180)

@@ -204,6 +204,13 @@ if __name__ == "__main__":
         files["Temp_%s.png" % n] = m[n]
     files.update({"Temp_%s.png" % n: im for n, im in made if n.startswith(("TempleWall", "PlasterWallS", "PlasterWallCornerFR", "PlasterWallCornerBR"))})
     if os.path.exists(os.path.join(stage, "Temp_TempleWallLow.png")): os.remove(os.path.join(stage, "Temp_TempleWallLow.png"))   # replaced by G72
+    # full sidewalk tile for the row in front of the north block: the SidewalkSouth band (slabs, curb) with its slab
+    # rows carried up over the transparent top, so no other ground shows between the band and the buildings
+    G = os.path.join(ROOT, "Assets", "Art", "Terrain", "Ground")
+    for c in range(4):
+        band = Image.open(os.path.join(G, "SidewalkSouth_%d_0.png" % c)).convert("RGBA"); t = band.copy()
+        for i, r in enumerate(list(range(10, 19)) + [19]): t.paste(band.crop((0, r, 32, r + 1)), (0, i))
+        for r in range(4): files["Sidewalk_%d_%d.png" % (c, r)] = t
     for n, im in files.items(): im.save(os.path.join(stage, n))
     # preview on grass, with a 1x2-tile person for scale, at 2x
     person = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_NPC_Dad.png")).convert("RGBA")
