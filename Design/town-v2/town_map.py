@@ -9,12 +9,14 @@ W0, W1, H0, H1 = -56, 56, -36, 36
 # (x0, y0, w, h) in tiles; y0 = bottom
 ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river south, castle hill north-east)
     ("river", (-56, -36, 112, 3), "Takahashi River"),
-    ("bridge",(-2, -36, 4, 3), ""),
+    ("bridge",(-3, -36, 6, 3), ""),   # the 4-wide Chuo-dori plus a sidewalk each side
     ("path",  (-56, -33, 112, 2), "Riverside path (pet walks)"),
     ("road",  (-56, -31, 112, 3), "Route 180"),
     ("park",  (-23, -28, 21, 6), "Riverside park (hanami)"),   # v5: swapped with the elementary school
-    ("field", (43, -28, 6, 6), "School field"),
-    ("park",  (49, -28, 7, 6), "Pocket park"),
+    ("field", (-20, -27, 15, 3), "Hanami park dirt square"),
+    ("field", (43, -28, 8, 6), "School field (fenced, gate on Route 180)"),
+    ("yard",  (51, -28, 5, 6), "School vegetable garden"),
+    ("yard",  (17, -24, 4, 3), "Raised lawn behind the east trash point (stone wall, stairs up)"),
     ("road",  (-56, -21, 112, 3), "Minami-dori"),
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
@@ -37,6 +39,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("hedge", (-56, -4, 112, 1), ""),
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
     ("field", (29, 1, 27, 8), "High school ground (baseball)"),   # all dirt, like a Japanese school ground
+    ("diamond",(48, 2, 7, 6), "Baseball diamond (lines painted on the dirt)"),
     ("bamboo",(-56, 33, 34, 3), "Bamboo grove"),
     ("grave", (-22, 33, 15, 3), "Temple graveyard"),
     ("paddy", (-1, 27, 5, 9), "Rice paddy"),
@@ -82,9 +85,9 @@ B = [
  ("6","Hospital",10,6,41,-9,True,"civic"),
  ("10","Pharmacy",4,4,52,-9,True,"shop"),
  # Sakaemachi shotengai (doors on the arcade lane)
- ("13","Flower Shop",4,5,-37,4,True,"shotengai"),
- ("24","Cake Shop",4,5,-33,4,True,"shotengai"),
- ("20","Bakery",4,5,-29,4,True,"shotengai"),
+ ("13","Flower Shop",4,5,-38,4,True,"shotengai"),
+ ("24","Cake Shop",4,5,-34,4,True,"shotengai"),
+ ("20","Bakery",5,5,-30,4,True,"shotengai"),   # 5x5 since 2026-12-16 (Gemini art)
  ("25","Coffee Shop",4,5,-25,4,True,"shotengai"),
  ("14","Restaurant",6,5,-21,4,True,"shotengai"),
  ("21","Butcher",4,5,4,4,True,"shotengai"),
@@ -127,9 +130,26 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
-         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",-12.5,-27.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
+         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
 DECOR += [("Net",x+0.5,1.5) for x in range(29,56)]   # ball net along the railway side of the high school ground
 DECOR += [("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
+# Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
+# Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
+# edge of the sidewalk (front: just above it, back: just below the north sidewalk).
+DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",49.0,-26.75),("FenceWood",53.0,-26.75),
+          ("FenceMesh",45.0,-21.2),("FenceMesh",49.0,-21.2),("FenceWood",53.0,-21.2),
+          ("VegPlot",52.0,-25.0),("VegPlot",54.5,-25.0),("VegPlot",52.0,-23.2),("VegPlot",54.5,-23.2)]
+# Dagashiya / house / shrine block: the house and the shrine on lawn with small trees and conifers behind them,
+# a utility pole on the dagashiya's paving corner
+# Hanami park like the Gemini town: trees along the back, benches facing the dirt square, hedges along the front with the entrance in the middle
+DECOR += [(k,x,-22.6) for k,x in (("SmallTree",-19.3),("Conifer",-17.3),("SmallTree",-15.3),("SmallTree",-13.3),("Conifer",-11.3),("SmallTree",-5.8))]
+DECOR += [("BenchFront",x,-24.3) for x in (-17.0,-14.0,-11.0)]
+DECOR += [("HedgeEndL",-19.25,-27.6),("Hedge",-16.5,-27.6),("HedgeEndR",-13.75,-27.6),
+          ("HedgeEndL",-10.25,-27.6),("Hedge",-7.5,-27.6),("HedgeEndR",-4.75,-27.6)]
+DECOR += [("UtilityPole",4.6,-22.4),("TallBush",10.3,-23.6),("Conifer",12.2,-22.9),("SmallTree",14.6,-22.7),
+          ("FlowerShrub",16.5,-26.6),("SmallTree",16.6,-23.4),("SmallTree",21.6,-22.7),("Conifer",23.6,-23.0),
+          ("SmallTree",25.4,-22.6),
+          ("Stairs2",19.0,-24.1)]   # paved stairs up to the raised lawn (StairZone)
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
 IDS = {"4":"Station","17":"Koban","12c":"HighSchool","12b":"JuniorHigh","3":"Konbini","11":"Library",
@@ -177,11 +197,14 @@ DOG_SPAWNS = [("WestPark",-50.5,-13.5),        # west park, by Grandpa Kimura's 
 # Cherry trees (sakura, decoration only: no collider, the player walks under them), written to Town_Map_v2_trees.csv.
 # Along the river bank, along the Koya canal path, and a grove in the riverside park (hanami / picnic spot).
 STREET_X = {x for x in range(-42,-39)} | {x for x in range(-2,2)} | {x for x in range(26,29)}
-SAKURA = [(x+0.5,-32.5) for x in range(-54,55,5) if x not in STREET_X]
-SAKURA += [(x+0.5,22.5) for x in range(-54,29,5) if x not in STREET_X]
-SAKURA += [(-21.5,-23.5),(-17.5,-23.5),(-7.5,-23.5),(-3.5,-23.5),(-21.5,-27.5),(-3.5,-27.5)]
+SAKURA = [(x+0.5,-31.9) for x in range(-54,55,5) if x not in STREET_X]   # foot mid-path, not on the river wall
+SAKURA += [(x+0.5,23.4) for x in range(-54,29,5) if x not in STREET_X]
+SAKURA += [(-21.5,-24.0),(-8.0,-24.0),(-3.5,-24.0),(-21.5,-27.3),(-3.0,-27.3)]   # hanami park: corners and one in the back row
+# Bamboo clumps on the bamboo groves (front row and back row, staggered) and bushes in the park corners (decoration)
+BAMBOO = [(x+0.5, y+0.5) for gx,gy,gw,gh in ((-56,33,34,3),(4,33,25,3)) for y in (gy, gy+2) for x in range(gx+(y-gy)//2, gx+gw, 3)]
+BUSHES = [(x, y) for px,py,pw,ph in ((-55,-18,12,5),) for x,y in ((px+0.5,py+0.5),(px+pw-0.5,py+0.5),(px+0.5,py+ph-0.5),(px+pw-0.5,py+ph-0.5))]
 # Picnic sheets under the trees (decoration; the riverside park spot is where hanami errands go)
-PICNIC = [(-14.5,-25.5),(-10.5,-25.5)]
+PICNIC = [(-17.5,-26.0),(-7.0,-26.0)]
 props = [("Postbox",-30.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
          ("Bus Stop",3.5,-9.5),("Bus Stop",40.5,-9.5)]   # first bus stop: the bus centre in front of the station
 
@@ -208,20 +231,47 @@ def _near(t, b):
 FILL = {"house":"yard","trash":"paved","shop":"paved","shotengai":"paved","civic":"paved"}
 SCHOOLS = {"12a","12b","12c"}
 fill = []
+# Lots: each open tile goes to a building of its own block (the open ground + buildings between streets), the one
+# nearest sideways first, then up/down, so lot borders are straight lines instead of steps. A block with no building
+# (a lawn) stays yard.
+def _open(t): return W0 <= t[0] < W1 and H0 <= t[1] < H1 and (t in occupied or kind_at.get(t) in (None, "hill"))
+_block, _blocks = {}, []
+for x in range(W0, W1):
+    for y in range(H0, H1):
+        if (x, y) in _block or not _open((x, y)): continue
+        comp = [(x, y)]; _block[(x, y)] = len(_blocks); q = collections.deque(comp)
+        while q:
+            c = q.popleft()
+            for dx, dy in ((1,0),(-1,0),(0,1),(0,-1)):
+                n = (c[0]+dx, c[1]+dy)
+                if n not in _block and _open(n): _block[n] = len(_blocks); comp.append(n); q.append(n)
+        _blocks.append(comp)
+def _gap(t, b):
+    return (max(b[4]-t[0], 0, t[0]-(b[4]+b[2]-1)), max(b[5]-t[1], 0, t[1]-(b[5]+b[3]-1)))
+_in_block = collections.defaultdict(list)
+for b in B: _in_block[_block.get((b[4], b[5]))].append(b)
 for x in range(W0, W1):
     for y in range(H0, H1):
         t = (x, y)
         if t in occupied or kind_at.get(t) not in (None, "hill"): continue
-        b = min(B, key=lambda b: _near(t, b))
-        k = "field" if b[0] in SCHOOLS else ("garden" if b[0] in ("29","36","37","28") else FILL[b[7]])
+        mine = _in_block.get(_block[t])
+        if not mine: k = "yard"
+        else:
+            b = min(mine, key=lambda b: _gap(t, b))
+            k = "field" if b[0] in SCHOOLS else ("garden" if b[0] in ("29","37","28") else "yard" if b[0] == "36" else FILL[b[7]])
         kind_at[t] = k; fill.append((k, x, y))
+# under each building: its own lot ground (no lawn edge drawn round a shop standing on paving)
+for b in B:
+    k = "field" if b[0] in SCHOOLS else ("garden" if b[0] in ("29","37","28") else "yard" if b[0] == "36" else FILL[b[7]])
+    for t in tiles((b[4], b[5], b[2], b[3])):
+        if kind_at.get(t) in (None, "hill"): kind_at[t] = k; fill.append((k,) + t)
 # merge horizontal runs into rects for the ground CSV
 runs = []
 for k, x, y in sorted(fill, key=lambda f: (f[2], f[1])):
     if runs and runs[-1][0] == k and runs[-1][2] == y and runs[-1][1] + runs[-1][3] == x: runs[-1][3] += 1
     else: runs.append([k, x, y, 1])
 ground += [(k, (x, y, w_, 1), "") for k, x, y, w_ in runs]
-WALK = ("road","arcade","plaza","path","bridge","lot","park","field","hill","yard","paved","garden","grave","farm","paddy",None)
+WALK = ("road","arcade","plaza","path","bridge","lot","park","field","diamond","hill","yard","paved","garden","grave","farm","paddy",None)
 def door(b):
     cx = b[4] + b[2]/2
     return (math.floor(cx - 0.01), b[5]-1)
@@ -298,6 +348,14 @@ for k,(x0,y0,w_,h_),_ in ground:
     if xa < xb and ya < yb: CROSSINGS.append((CROSSING_NAMES.get(x0, "Crossing%d" % x0), xa, ya, xb-xa, yb-ya))
 assert len(CROSSINGS) >= 2, ("the railway needs at least two crossings", CROSSINGS)
 
+# Nudge the sakura (fixed seed) so the rows don't look planted on a ruler; the tile stays the same.
+_sk = random.Random(11)
+SAKURA = [(round(math.floor(x) + _sk.uniform(0.15, 0.85), 2), round(y + _sk.uniform(-0.15, 0.15), 2)) for x, y in SAKURA]
+# Bamboo grove: clumps on a loose 2-tile grid with jitter, three staggered rows, instead of two straight rows.
+_bb = random.Random(5)
+BAMBOO = [(round(x + 0.5 + _bb.uniform(-0.6, 0.6), 2), round(y + 0.5 + _bb.uniform(-0.3, 0.3), 2))
+          for gx, gy, gw, gh in ((-56, 33, 34, 3), (4, 33, 25, 3)) for y in range(gy, gy + gh)
+          for x in range(gx + (y - gy) % 2, gx + gw, 2)]
 for x,y in SAKURA + PICNIC:
     t=(math.floor(x),math.floor(y))
     assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
@@ -305,13 +363,80 @@ for x,y in SAKURA + PICNIC:
 
 # Hill forest trees (decoration on the solid castle-hill forest): a staggered grid, only where the tree and the
 # 3x3 tiles its sprite covers are all forest, so the stairs and the castle stay clear. Kind ForestTree in the CSV.
-FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 3) for x in range(W0+1+(y//3)%2, W1-1, 3)
+FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 2) for x in range(W0+1+(y//2)%2, W1-1, 2)
           if all(kind_at.get((x+dx, y+dy)) == "forest" and (x+dx, y+dy) not in occupied
                  for dx in (-1, 0, 1) for dy in (0, 1, 2))]
 # Nudge each tree a little (fixed seed, same result every run) so the forest doesn't look planted in rows.
 # x +-0.5 keeps the 2-wide sprite inside the 3 columns checked above; y only down, so the top stays in the forest.
 _jitter = random.Random(7)
 FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0, 0.5), 2)) for x, y in FOREST]
+
+# Trees: round trees (kind Tree, walk-through) on a loose grid over lawns and yards, and a ring along the edges of
+# the school grounds. A tree stands where its 3x3-tile sprite covers no building (so it never hides a front), its
+# trunk is not on a sidewalk, and it keeps clear of doors, spots, decor and the other trees.
+_tr = random.Random(3)
+_spots = [(x, y) for _, _, x, y in SPOTS + REQUEST_SPOTS]
+_clear = [(x, y) for x, y in SAKURA + BUSHES + PICNIC] + [(x, y) for _, x, y in DECOR] + [(x, y) for _, x, y in props]
+def _tree_ok(x, y, lawn=True):
+    t = (math.floor(x), math.floor(y))
+    k = kind_at.get(t)
+    if lawn and k not in ("yard", "park", "hill"): return False
+    if t in occupied or any((t[0]+dx, t[1]+dy) in occupied for dx in (-1, 0, 1) for dy in (0, 1, 2)): return False
+    if any(kind_at.get((t[0]+dx, t[1]+dy)) in ("road", "lot", "bridge", "rail", "river") for dx, dy in ((0,-1),(-1,0),(1,0))): return False
+    # the crown (two tiles above the trunk) must not hang over a road or the railway (over the canal is fine)
+    if any(kind_at.get((t[0]+dx, t[1]+dy)) in ("road", "lot", "bridge", "rail", "hedge") for dx in (-1, 0, 1) for dy in (1, 2)): return False
+    if any(abs(d[0] - t[0]) <= 2 and abs(d[1] - t[1]) <= 2 for d in doors): return False
+    return all(math.hypot(px - x, py - y) > 2.2 for px, py in _spots + _clear + TREES)
+TREES, GAP_BUSH = [], []
+for gy in range(H0 + 1, H1 - 2, 3):
+    for gx in range(W0 + 1 + (gy // 3) % 2, W1 - 1, 3):
+        x, y = gx + 0.5 + _tr.uniform(-0.6, 0.6), gy + 0.5 + _tr.uniform(-0.4, 0.4)
+        if _tree_ok(x, y): TREES.append((round(x, 2), round(y, 2)))
+for k, (x0, y0, w_, h_), _ in list(ground):
+    if k != "field": continue
+    ring = [(x0 + 0.5, y) for y in range(y0 + 1, y0 + h_)] + [(x0 + w_ - 0.5, y) for y in range(y0 + 1, y0 + h_)] + \
+           [(x, y0 + h_ - 2.5) for x in range(x0 + 2, x0 + w_ - 1)]   # crowns end at the ground's top edge
+    for x, y in ring[::1]:
+        if kind_at.get((math.floor(x), math.floor(y))) == "field" and _tree_ok(x, y + 0.5 if isinstance(y, int) else y, lawn=False):
+            TREES.append((x, y + 0.5 if isinstance(y, int) else y))
+
+# Bushes in the 1-tile gaps between neighbouring buildings: one per gap, in its lowest lawn/paving tile that is not
+# the sidewalk row
+for x, y in sorted((t for t, k in kind_at.items() if k in ("yard", "paved")), key=lambda t: (t[0], t[1])):
+    if (x-1, y) not in occupied or (x+1, y) not in occupied: continue
+    if kind_at.get((x, y-1)) in ("road", "lot", "arcade", "plaza") or any(bx == x and 0 < y - by < 8 for bx, by in GAP_BUSH): continue
+    if all(math.hypot(px - x - 0.5, py - y - 0.5) > 1.5 for px, py in _spots + _clear): GAP_BUSH.append((x, y))
+
+# Street lamps: every LAMP_EVERY tiles along each road, alternating sides, on the sidewalk cell next to the road
+# (not on doors, corners, crossings or next to trees/decor). (x, y) = the post's foot. Town_Map_v2_lamps.csv.
+LAMP_EVERY = 8
+_crossing_tiles = {t for c in CROSSINGS for t in tiles(c[1:5])}
+_busy = [(x, y) for x, y in SAKURA + BUSHES + PICNIC + TREES] + [(x + 0.5, y + 0.5) for x, y in GAP_BUSH] + [(x, y) for _, x, y in DECOR] + [(x, y) for _, x, y in props]
+def _lamp_ok(t):
+    k = kind_at.get(t)
+    if not (W0 <= t[0] < W1 and H0 <= t[1] < H1) or t in occupied or t in _crossing_tiles: return False
+    if k in ("road", "lot", "rail", "river", "bridge", "hedge", "arcade", "forest", None): return False
+    if any(abs(d[0] - t[0]) <= 1 and abs(d[1] - t[1]) <= 1 for d in doors): return False
+    # fences and gates are 4 tiles wide: keep the post off their whole length
+    if any(k.startswith(("Fence", "SchoolGate")) and abs(x - t[0] - 0.5) < 3 and abs(y - t[1] - 0.5) < 1.5 for k, x, y in DECOR): return False
+    return all(math.hypot(bx - t[0] - 0.5, by - t[1] - 0.5) > 1.5 for bx, by in _busy)
+LAMPS = []
+for k, (x0, y0, w_, h_), _ in ground:
+    if k != "road": continue
+    horiz = w_ > h_
+    for i, a in enumerate(range(3, (w_ if horiz else h_) - 2, LAMP_EVERY)):
+        for side in ((i % 2, 1 - i % 2)):
+            if horiz:
+                t = (x0 + a, y0 + h_) if side == 0 else (x0 + a, y0 - 1)
+                foot = (t[0] + 0.5, t[1] + 0.25) if side == 0 else (t[0] + 0.5, t[1] + 0.8)
+                road_next = any(kind_at.get((t[0] + d, t[1])) == "road" for d in (-1, 1))
+            else:
+                t = (x0 - 1, y0 + a) if side == 0 else (x0 + w_, y0 + a)
+                foot = (t[0] + 0.8, t[1] + 0.5) if side == 0 else (t[0] + 0.2, t[1] + 0.5)
+                road_next = any(kind_at.get((t[0], t[1] + d)) == "road" for d in (-1, 1))
+            if not road_next and _lamp_ok(t) and all(math.hypot(foot[0] - lx, foot[1] - ly) > 4 for lx, ly in LAMPS):
+                LAMPS.append(foot); break
+assert len(LAMPS) >= 20, ("too few street lamps", len(LAMPS))
 
 # Night festival (matsuri, 18-22): on a festival night one whole street is picked at random (end to end) and the
 # festival spills BRANCH tiles into every side street joining it. Rows for Town_Map_v2_festival.csv (Otsukai > Town >
@@ -410,7 +535,15 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
     for x,y in FOREST: w.writerow(["ForestTree",x,y])
+    for x,y in BAMBOO: w.writerow(["Bamboo",x,y])
+    for x,y in BUSHES: w.writerow(["Bush",x,y])
+    for x,y in TREES: w.writerow(["Tree",x,y])
+    for x,y in GAP_BUSH: w.writerow(["Bush",x+0.5,y+0.5])
     for k,x,y in DECOR: w.writerow([k,x,y])
+with open(OUT+"/Town_Map_v2_lamps.csv","w",newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["X","Y"])
+    for x,y in LAMPS: w.writerow([x,y])
 # Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
 with open(OUT+"/Town_Map_v2_festival.csv","w",newline="") as f:
     w = csv.writer(f)
@@ -497,7 +630,7 @@ with open(OUT+"/Town_Map_v2_wander.csv","w",newline="") as f:
 # ---- picture
 col = {"hedge":"#3f6b35","farm":"#b8935a","bamboo":"#5f8f3a","grave":"#a9a9a0","paddy":"#9fcf9a","garden":"#7fb069",
        "yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3",
-       "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","hill":"#9cc583","forest":"#4f7a45"}
+       "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","diamond":"#e8d4a8","hill":"#9cc583","forest":"#4f7a45"}
 bc = {"house":"#f1c46d","shop":"#e8896a","shotengai":"#e7a1c4","civic":"#91aee0","trash":"#4f7d4f"}
 fig, ax = plt.subplots(figsize=(21,12.6), dpi=100)
 ax.add_patch(Rectangle((W0,H0),W1-W0,H1-H0,color="#97c46d",zorder=0))
@@ -520,7 +653,7 @@ for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
 for k,x,y in DECOR:
     assert (math.floor(x),math.floor(y)) not in occupied, ("decor inside a building", k, x, y)
-dc = {"Net":"#4c8a55","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
+dc = {"BenchFront":"#a0703c","Hedge":"#3f6b35","HedgeEndL":"#3f6b35","HedgeEndR":"#3f6b35","WallTile":"#7a7a7a","Stairs2":"#b0b0b0","UtilityPole":"#8a8a8a","TallBush":"#4c8a55","Conifer":"#2f5f3a","SmallTree":"#4c8a55","FlowerShrub":"#c07090","Net":"#4c8a55","SchoolGate":"#3f7d4f","FenceMesh":"#4c8a55","FenceWood":"#9a6b3f","VegPlot":"#6b8f3a","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
       "Lantern":"#c9c3b5","ShrineGate":"#d9472b"}
 for k,x,y in DECOR:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,facecolor=dc[k],edgecolor="#222",lw=0.6,zorder=5.5))

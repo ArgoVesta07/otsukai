@@ -24,7 +24,7 @@ const MAP = [
   ["g02_neighbour_houses", 3, [B("2d"), B("2h"), B("2l")]], ["g02_neighbour_houses", 4, [B("2e"), B("2i"), B("2m")]],
   ["g02_neighbour_houses", 5, [B("2w"), B("2y")]], ["g02_neighbour_houses", 6, [B("2x")]], ["g03_apartment", 1, [B("2v")]],
   // shotengai
-  ["g04_shotengai_1", 1, [B("13")]], ["g04_shotengai_1", 2, [B("20")]], ["g04_shotengai_1", 3, [B("21")]],
+  ["g04_shotengai_1", 1, [B("13")]], ["bakery_v3", 1, [B("20")]], ["g04_shotengai_1", 3, [B("21")]],
   ["g04_shotengai_1", 4, [B("22")]], ["g04_shotengai_1", 5, [B("24")]], ["g04_shotengai_1", 6, [B("25")]],
   ["g05_shotengai_2", 1, [B("31")]], ["g05_shotengai_2", 2, [B("32")]], ["g05_shotengai_2", 3, [B("33")]], ["g05_shotengai_2", 4, [B("34")]],
   ["g06_shotengai_big", 1, [B("30")]], ["g06_shotengai_big", 2, [B("14")]],
@@ -38,7 +38,7 @@ const MAP = [
   ["g13_civic_large_2", 1, [B("12b"), B("12c")]],
   // old town
   ["g14_old_town_1", 1, [B("36")]], ["g14_old_town_1", 2, ["2p", "2q", "2r", "2s", "2t", "2u", "2z"].map(B)],
-  ["g14_old_town_1", 3, [B("37")]], ["g14_old_town_1", 4, [B("28")]], ["g15_old_town_large_1", 1, [B("29")]],
+  ["g14_old_town_1", 3, [B("37")]], ["g14_old_town_1", 4, [B("28")]], ["g66_29", 1, [B("29")]],
   // people and animals
   ["g16_people_1", 1, [T("Player")]], ["g16_people_1", 2, [T("NPC_Mom")]], ["g16_people_1", 3, [T("NPC_Dad")]],
   ["g16_people_1", 4, [T("NPC_GrandMother")]], ["g16_people_1", 5, [T("NPC_Sibling")]], ["g16_people_1", 6, [T("NPC_Neighbor")]],

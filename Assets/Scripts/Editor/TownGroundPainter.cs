@@ -10,6 +10,10 @@ using UnityEngine.Tilemaps;
 // Pick the tiles in the window. Defaults: placeholder grass / road of the "Town" palette, and the blockout tiles of
 // Design/sprites/terrain.js (Assets/Art/Terrain) for water and the railway (Tile assets made in Assets/Art/Terrain/Tiles).
 // The railway is gravel with the track on its middle row; streets painted over it leave the crossings as road.
+// With the Gemini ground art (Design/art/ground_tiles.py export -> Assets/Art/Terrain/Ground/<Name>_<col>_<row>.png)
+// it paints those instead, in a 4x4 pattern, the track over the whole 3-row railway and the crossing slabs, and adds
+// three overlay tilemaps it makes when missing: "Edges" (sidewalks, curbs, hedges, river wall), "Edges Side" (the
+// sidewalks along roads to the left / right, the tiles turned 90 degrees) and "Road Paint" (centre and edge lines).
 public class TownGroundPainter : EditorWindow
 {
     const string CsvPath = "Design/town-v2/Town_Map_v2_ground.csv";
@@ -98,6 +102,8 @@ public class TownGroundPainter : EditorWindow
             painted++;
         }
 
+        if (Piece("Grass", 0, 0) != null) PaintGeminiArt(ground, road, lines);
+
         EditorSceneManager.MarkSceneDirty(ground.gameObject.scene);
         Debug.Log("Town paint: " + painted + " areas painted from " + CsvPath + ".");
     }
@@ -131,6 +137,230 @@ public class TownGroundPainter : EditorWindow
         tile.sprite = sprite;
         AssetDatabase.CreateAsset(tile, path);
         return tile;
+    }
+
+    // ---- Gemini ground art (Assets/Art/Terrain/Ground)
+    const string GroundArt = TerrainFolder + "Ground/";
+    const string CrossingCsv = "Design/town-v2/Town_Map_v2_crossings.csv";
+    static readonly System.Collections.Generic.Dictionary<string, TileBase> pieces = new System.Collections.Generic.Dictionary<string, TileBase>();
+
+    // A Tile for Ground/<name>_<col>_<row>.png (made once in Terrain/Tiles/Ground); null if the PNG is missing
+    static TileBase Piece(string name, int col, int row)
+    {
+        string key = name + "_" + col + "_" + row;
+        if (pieces.TryGetValue(key, out TileBase cached) && cached != null) return cached;
+        Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(GroundArt + key + ".png");
+        if (sprite == null) return null;
+        string folder = TerrainFolder + "Tiles/Ground";
+        if (!AssetDatabase.IsValidFolder(TerrainFolder + "Tiles")) AssetDatabase.CreateFolder("Assets/Art/Terrain", "Tiles");
+        if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder(TerrainFolder + "Tiles", "Ground");
+        string path = folder + "/" + key + ".asset";
+        Tile tile = AssetDatabase.LoadAssetAtPath<Tile>(path);
+        if (tile == null)
+        {
+            tile = CreateInstance<Tile>();
+            tile.sprite = sprite;
+            tile.flags = TileFlags.None;   // lets the side sidewalks and lines turn 90 degrees
+            AssetDatabase.CreateAsset(tile, path);
+        }
+        pieces[key] = tile;
+        return tile;
+    }
+
+    static int Mod(int a, int m) => ((a % m) + m) % m;
+    static TileBase Pattern(string name, int x, int y) => Piece(name, Mod(x, 4), 3 - Mod(y, 4));
+    static TileBase Band(string name, int along) => Piece(name, Mod(along, 4), 0);
+
+    // Kind -> base art; null = grass from the Ground tilemap shows through; "" = keep the older tile of that kind
+    static string BaseArt(string kind)
+    {
+        switch (kind)
+        {
+            case "road": case "lot": return "Road";
+            case "paved": return "Paved";
+            case "plaza": return "Stone";   // station square: stone paving, not the sidewalk slabs
+            case "arcade": return "Arcade";
+            case "path": return "Path";
+            case "field": case "diamond": return "Field";
+            case "river": return "Water";
+            case "grave": return "Gravel";
+            case "farm": return "Farm";
+            case "paddy": return "Paddy";
+            case "bamboo": return "Bamboo";
+            case "garden": return "Garden";
+            case "yard": case "park": case "hill": case "forest": case "hedge": return null;
+            default: return "";   // anything new keeps its older tile
+        }
+    }
+
+    static bool Paved(string k) => k == "paved" || k == "plaza";
+    static bool RoadLike(string k) => k == "road" || k == "lot" || k == "bridge";
+    static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest";
+
+    void PaintGeminiArt(Tilemap ground, Tilemap road, string[] csv)
+    {
+        var kind = new System.Collections.Generic.Dictionary<Vector2Int, string>();
+        var roads = new System.Collections.Generic.List<RectInt>();
+        var lots = new System.Collections.Generic.List<RectInt>();
+        RectInt map = default, rail = default, bridge = default, diamond = default;
+        for (int i = 1; i < csv.Length; i++)
+        {
+            string[] v = csv[i].Split(',');
+            if (v.Length < 5) continue;
+            string k = v[0].Trim();
+            RectInt r = new RectInt(Int(v[1]), Int(v[2]), Int(v[3]), Int(v[4]));
+            if (k == "ground") { map = r; continue; }
+            if (k == "rail") rail = r;
+            if (k == "bridge") bridge = r;
+            if (k == "diamond") diamond = r;
+            if (k == "road") roads.Add(r);
+            if (k == "lot") lots.Add(r);
+            for (int x = r.xMin; x < r.xMax; x++) for (int y = r.yMin; y < r.yMax; y++) kind[new Vector2Int(x, y)] = k;
+        }
+        var crossings = new System.Collections.Generic.List<RectInt>();
+        if (File.Exists(CrossingCsv))
+            foreach (string line in File.ReadAllLines(CrossingCsv))
+            {
+                string[] v = line.Split(',');
+                if (v.Length >= 5 && v[0] != "Id") crossings.Add(new RectInt(Int(v[1]), Int(v[2]), Int(v[3]), Int(v[4])));
+            }
+        bool Raised(string n) => n != null && !RoadLike(n) && n != "river" && n != "rail" && n != "bridge";
+        string K(int x, int y) => kind.TryGetValue(new Vector2Int(x, y), out string k) ? k : null;
+        bool InCrossing(int x, int y) { foreach (RectInt c in crossings) if (c.Contains(new Vector2Int(x, y))) return true; return false; }
+
+        Tilemap edges = OverlayMap(road, "Edges", -88), side = OverlayMap(road, "Edges Side", -87), paint = OverlayMap(road, "Road Paint", -86);
+        Undo.RegisterCompleteObjectUndo(new Object[] { edges, side, paint }, "Paint town");
+        edges.ClearAllTiles(); side.ClearAllTiles(); paint.ClearAllTiles();
+        Matrix4x4 left = Matrix4x4.Rotate(Quaternion.Euler(0, 0, 90)), right = Matrix4x4.Rotate(Quaternion.Euler(0, 0, -90));
+        void Turned(Tilemap m, int x, int y, TileBase t, Matrix4x4 turn)
+        {
+            if (t == null) return;
+            Vector3Int c = new Vector3Int(x, y, 0);
+            m.SetTile(c, t); m.SetTransformMatrix(c, turn);
+        }
+
+        for (int x = map.xMin; x < map.xMax; x++)
+            for (int y = map.yMin; y < map.yMax; y++)
+            {
+                Vector3Int cell = new Vector3Int(x, y, 0);
+                ground.SetTile(cell, Pattern("Grass", x, y));
+                string k = K(x, y);
+
+                // base
+                if (k == "rail" && rail.height == 3) road.SetTile(cell, Piece("Track", Mod(x, 4), rail.yMax - 1 - y));
+                else if (k == "bridge" && bridge.height == 3)   // the bridge art is 6x3 tiles (walk | 4-tile road | walk)
+                    road.SetTile(cell, Piece("Bridge", x - bridge.xMin, bridge.yMax - 1 - y) ?? road.GetTile(cell));
+                else if (k != null)
+                {
+                    string art = BaseArt(k);
+                    if (art == null) road.SetTile(cell, null);
+                    else if (art != "") road.SetTile(cell, Pattern(art, x, y) ?? road.GetTile(cell));
+                }
+                if (k == "diamond") paint.SetTile(cell, Piece("Diamond", x - diamond.xMin, diamond.yMax - 1 - y));   // chalk lines
+                foreach (RectInt c in crossings)
+                    if (c.Contains(new Vector2Int(x, y)) && c.height == 3)
+                        road.SetTile(cell, Piece("Crossing", Mod(x - c.xMin, 2), c.yMax - 1 - y) ?? road.GetTile(cell));
+
+                // a soft shadow on the road where a raised sidewalk, plaza or arcade meets it (the south side gets the
+                // curb face below instead, painted from the sidewalk cell; it overwrites this one)
+                if (RoadLike(k) && k != "bridge" && !InCrossing(x, y))
+                {
+                    if (Raised(K(x, y - 1))) Turned(edges, x, y, Band("Drop", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180)));
+                    if (Raised(K(x - 1, y))) Turned(side, x, y, Band("Drop", y), left);
+                    else if (Raised(K(x + 1, y))) Turned(side, x, y, Band("Drop", y), right);
+                }
+                if (InCrossing(x, y) || k == "rail" || RoadLike(k)) continue;
+                string below = K(x, y - 1), above = K(x, y + 1);
+
+                // "Edges": one band per cell, the first rule that fits
+                TileBase e = null;
+                if (k == "river") { if (above != "river" && !RoadLike(above)) e = Band("Embankment", x); }
+                else if (k == "hedge") e = above == "rail" ? Band("HedgeSouth", x) : below == "rail" ? Band("HedgeNorth", x) : null;
+                else if (k == "arcade") e = RoadLike(below) ? Band("ArcadeEdge", x) : null;
+                else if (RoadLike(below) && !InCrossing(x, y - 1))
+                {
+                    e = Band("SidewalkSouth", x);
+                    edges.SetTile(new Vector3Int(x, y - 1, 0), Band("CurbShadow", x));
+                }
+                else if (RoadLike(above)) e = Band("SidewalkNorth", x);
+                else if (Grassy(k) && Paved(below)) e = Band("GrassEdge", x);
+                else if (Grassy(k) && Paved(above)) { Turned(edges, x, y, Band("GrassEdge", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180))); }
+                else if ((k == "path" || k == "field") && Grassy(below)) e = Band("ParkEdge", x);
+                if (e != null) edges.SetTile(cell, e);
+
+                // "Edges Side": sidewalk along a road on the left or right
+                if (k == "river" || k == "hedge" || k == "arcade") continue;
+                if (RoadLike(K(x - 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), left);
+                else if (RoadLike(K(x + 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), right);
+                else if (Grassy(k) && Paved(K(x + 1, y))) Turned(side, x, y, Band("GrassEdge", y), left);    // grass tufts over the paving
+                else if (Grassy(k) && Paved(K(x - 1, y))) Turned(side, x, y, Band("GrassEdge", y), right);
+            }
+
+        // "Road Paint": dashed centre line, a crosswalk on each side of every crossing of two roads, parking bays
+        bool Shared(int x, int y)
+        {
+            int n = 0;
+            foreach (RectInt o in roads) if (o.Contains(new Vector2Int(x, y))) n++;
+            return n > 1;
+        }
+        foreach (RectInt r in roads)
+        {
+            bool horizontal = r.width > r.height;
+            int width = horizontal ? r.height : r.width, length = horizontal ? r.width : r.height;
+            Vector2Int At(int a, int b) => horizontal ? new Vector2Int(r.xMin + a, r.yMin + b) : new Vector2Int(r.xMin + b, r.yMin + a);
+            bool Junction(int a) { for (int b = 0; b < width; b++) { Vector2Int c = At(a, b); if (Shared(c.x, c.y)) return true; } return false; }
+            Matrix4x4 along = horizontal ? Matrix4x4.identity : left;
+            for (int a = 0; a < length; a++)
+            {
+                if (Junction(a)) continue;
+                // not on a stub: the road must go on past the crosswalk (a road ending one tile after a crossroads gets none)
+                bool crosswalk = (a > 0 && Junction(a - 1) && a + 1 < length && !Junction(a + 1)) ||
+                                 (a < length - 1 && Junction(a + 1) && a - 1 >= 0 && !Junction(a - 1));
+                for (int b = 0; b < width; b++)
+                {
+                    Vector2Int c = At(a, b);
+                    if (InCrossing(c.x, c.y) || K(c.x, c.y) != "road") continue;
+                    int step = horizontal ? c.x : c.y;
+                    if (crosswalk) { Turned(paint, c.x, c.y, Band("Zebra", horizontal ? c.x : c.y), horizontal ? Matrix4x4.identity : left); continue; }
+                    if (width == 3 && b == 1) Turned(paint, c.x, c.y, Band("LineCentre", step), along);
+                    else if (width == 4 && b == 1) Turned(paint, c.x, c.y, Band("DashEdge", step), horizontal ? Matrix4x4.identity : right);
+                    else if (width == 4 && b == 2) Turned(paint, c.x, c.y, Band("DashEdge", step), horizontal ? Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180)) : left);
+                }
+            }
+        }
+        // the bridge deck carries on Chuo-dori's lane lines (deck = the 4 middle columns of the 6-wide bridge)
+        if (bridge.height == 3 && bridge.width == 6)
+            for (int y = bridge.yMin; y < bridge.yMax; y++)
+            {
+                Turned(paint, bridge.xMin + 2, y, Band("DashEdge", y), right);
+                Turned(paint, bridge.xMin + 3, y, Band("DashEdge", y), left);
+            }
+        // parking: a bay line on the left edge of each cell in the two rows along each long side (the aisle between stays clear)
+        foreach (RectInt r in lots)
+            for (int x = r.xMin + 1; x < r.xMax; x++)
+                for (int y = r.yMin; y < r.yMax; y++)
+                {
+                    int row = y - r.yMin;
+                    if (row < 2 || row >= r.height - 2) Turned(paint, x, y, Band("LineEdge", y), left);
+                }
+    }
+
+    // A tilemap next to the Road tilemap (same grid and sorting layer), made when missing
+    static Tilemap OverlayMap(Tilemap road, string name, int order)
+    {
+        Transform t = road.transform.parent.Find(name);
+        if (t == null)
+        {
+            GameObject go = new GameObject(name, typeof(Tilemap), typeof(TilemapRenderer));
+            Undo.RegisterCreatedObjectUndo(go, "Paint town");
+            go.transform.SetParent(road.transform.parent, false);
+            t = go.transform;
+        }
+        TilemapRenderer source = road.GetComponent<TilemapRenderer>(), r = t.GetComponent<TilemapRenderer>();
+        r.sortingLayerID = source.sortingLayerID;
+        r.sortingOrder = order;
+        r.sharedMaterial = source.sharedMaterial;
+        return t.GetComponent<Tilemap>();
     }
 
     static void Fill(Tilemap map, BoundsInt area, TileBase tile)

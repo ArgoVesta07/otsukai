@@ -2,46 +2,77 @@ GIMP Palette
 Name: Otsukai
 Columns: 6
 #
-24 24 27	Ink / stone 1
-61 62 74	Ink / stone 2
-97 102 121	Ink / stone 3
-139 146 163	Ink / stone 4
-187 192 199	Ink / stone 5
-233 235 236	Ink / stone 6
-169 103 86	Skin 1
-208 148 113	Skin 2
-214 195 174	Skin 3
-59 38 32	Wood 1
-108 68 47	Wood 2
-152 107 66	Wood 3
-174 148 107	Wood 4
-87 41 56	Roof red 1
-141 49 54	Roof red 2
-188 92 65	Roof red 3
-193 158 123	Roof red 4
-190 111 65	Warm light 1
-233 194 103	Warm light 2
-231 231 187	Warm light 3
-33 58 48	Leaf 1
-51 112 60	Leaf 2
-100 161 74	Leaf 3
-167 181 125	Leaf 4
-42 45 70	Roof blue 1
-60 82 120	Roof blue 2
-82 136 166	Roof blue 3
-134 178 182	Roof blue 4
-107 140 174	Water / glass 1
-182 215 215	Water / glass 2
-186 120 159	Sakura 1
-224 194 197	Sakura 2
-137 107 92	Earth 1
-189 184 157	Earth 2
-52 75 68	Paint green 1
-80 142 106	Paint green 2
-140 176 146	Paint green 3
-197 169 150	Cream 1
-224 203 174	Cream 2
-233 229 215	Cream 3
-88 103 127	Soft glass 1
-118 153 178	Soft glass 2
-177 196 201	Soft glass 3
+19 19 22	Ink / stone 1
+47 48 57	Ink / stone 2
+75 78 92	Ink / stone 3
+102 108 129	Ink / stone 4
+135 142 159	Ink / stone 5
+171 177 187	Ink / stone 6
+207 210 215	Ink / stone 7
+241 242 243	Ink / stone 8
+135 82 69	Skin 1
+181 106 77	Skin 2
+205 142 106	Skin 3
+212 179 152	Skin 4
+224 210 194	Skin 5
+46 30 25	Wood 1
+82 51 39	Wood 2
+120 76 49	Wood 3
+155 105 63	Wood 4
+177 137 90	Wood 5
+186 165 130	Wood 6
+69 33 45	Roof red 1
+110 43 54	Roof red 2
+154 50 50	Roof red 3
+193 84 62	Roof red 4
+197 138 109	Roof red 5
+206 179 151	Roof red 6
+159 93 55	Warm light 1
+210 141 63	Warm light 2
+233 193 99	Warm light 3
+232 222 158	Warm light 4
+239 239 209	Warm light 5
+26 45 37	Leaf 1
+42 84 56	Leaf 2
+55 126 59	Leaf 3
+92 165 72	Leaf 4
+145 182 110	Leaf 5
+185 196 151	Leaf 6
+35 36 57	Roof blue 1
+51 62 94	Roof blue 2
+64 93 134	Roof blue 3
+81 133 170	Roof blue 4
+121 167 183	Roof blue 5
+160 194 197	Roof blue 6
+72 102 132	Water / glass 1
+95 155 186	Water / glass 2
+148 199 209	Water / glass 3
+206 228 228	Water / glass 4
+169 86 134	Sakura 1
+202 118 153	Sakura 2
+220 164 178	Sakura 3
+234 214 216	Sakura 4
+98 76 66	Earth 1
+151 119 87	Earth 2
+183 165 130	Earth 3
+206 202 182	Earth 4
+46 66 60	Paint green 1
+72 119 95	Paint green 2
+104 164 124	Paint green 3
+159 188 163	Paint green 4
+179 143 117	Cream 1
+201 170 138	Cream 2
+220 196 163	Cream 3
+229 218 197	Cream 4
+241 238 229	Cream 5
+75 88 109	Soft glass 1
+98 130 160	Soft glass 2
+145 173 188	Soft glass 3
+195 209 213	Soft glass 4
+60 61 64	Asphalt 1
+80 82 86	Asphalt 2
+101 104 109	Asphalt 3
+124 127 132	Asphalt 4
+150 150 146	Stone 1
+176 175 170	Stone 2
+202 201 195	Stone 3

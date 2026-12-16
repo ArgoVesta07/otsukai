@@ -35,7 +35,7 @@ const pre = Math.max(1, opt("--pre", 2));
 const mid = pre > 1 && src.w > w * pre ? P.resize(src, w * pre, h * pre, { alpha: 0.5 }) : src;
 // --colors N: first reduce the picture to its own N main colours (merges fine texture like roof tiles), then map
 // those to the palette. 0 = map straight to the palette.
-const nCol = opt("--colors", 16);
+const nCol = opt("--colors", 32);
 const reduced = nCol > 0 ? P.quantize(mid, nCol).buf : mid;
 const full = P.quantize(reduced, ALL.length, { palette: ALL }).buf;
 let small = P.resize(full, w, h, { mode: true });
