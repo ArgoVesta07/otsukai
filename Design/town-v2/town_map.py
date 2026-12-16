@@ -30,6 +30,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("river", (-56, 20, 82, 2), "Koya canal (cherry trees)"),   # ends at the east street, below the castle hill
     ("path",  (-56, 22, 82, 2), ""),
     ("road",  (-56, 24, 86, 3), "Samurai street (Ishibiya-cho)"),
+    ("plaza", (-56, 27, 86, 1), "Samurai street north sidewalk"),   # buildings stand behind it, like the town picture
     ("forest",(30, 20, 26, 16), "Castle hill forest (steep, not walkable)"),
     ("path",  (30, 24, 8, 2), "Castle path (stairs)"),   # zigzag up the hill: east, north, east to the castle gate
     ("path",  (36, 26, 2, 2), ""),
@@ -44,17 +45,17 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     # graveyard, a farm lane north from Chuo-dori and rice paddies behind the east samurai houses
     # Measured on the picture (Design/art/in/town_target_day.jpg is the whole 112x72 map, ~17.9 x 18.5 px a tile;
     # near the street picture y + 0.8 = map y, the map top stays the top).
-    ("forest",(-56, 32, 34, 4), "Woods behind the samurai houses (solid)"),
-    ("path",  (-42, 27, 5, 4), "Samurai courtyard (sand, gates front and back)"),
-    ("yard",  (-22, 27, 2, 6), "Temple garden strip"),
-    ("paved", (-20, 27, 12, 6), "Temple yard"),
+    ("forest",(-56, 33, 34, 3), "Woods behind the samurai houses (solid)"),
+    ("path",  (-42, 28, 5, 4), "Samurai courtyard (sand, gates front and back)"),
+    ("yard",  (-22, 28, 2, 5), "Temple garden strip"),
+    ("paved", (-20, 28, 12, 5), "Temple yard"),
     ("paved", (-22, 33, 15, 2), "Temple graveyard"),
     ("forest",(-22, 35, 15, 1), "Woods behind the temple"),
     ("forest",(-7, 33, 6, 3), "Bamboo grove behind the tea house (solid)"),
-    ("path",  (-1, 27, 3, 9), "Farm lane"),
-    ("bamboo",(3, 27, 1, 9), "Bamboo along the farm lane"),
-    ("path",  (16, 32, 2, 4), "Paddy lane"),
-    ("forest",(25, 27, 5, 6), "Bamboo grove (solid)"),
+    ("path",  (-1, 28, 3, 8), "Farm lane"),
+    ("bamboo",(3, 28, 1, 8), "Bamboo along the farm lane"),
+    ("path",  (16, 33, 2, 3), "Paddy lane"),
+    ("forest",(25, 28, 5, 5), "Bamboo grove (solid)"),
     ("garden",(-29, -23, 3, 2), "Home garden"),
     ("road",  (-42, -31, 3, 58), ""),         # west street, Route 180 -> samurai street (crosses the railway)
     ("road",  (-2, -33, 4, 60), ""),          # Chuo-dori, bridge -> samurai street (crosses the railway)
@@ -112,13 +113,13 @@ B = [
  ("12c","High School",11,7,31,12,False,"civic"),
  ("12b","Junior High",11,7,44,12,False,"civic"),
  # Samurai street (Ishibiya-cho) and the castle
- ("2p","Samurai House",6,5,-55,27,False,"house"),
- ("2q","Samurai House",6,5,-48,27,False,"house"),
- ("2r","Samurai House",6,5,-37,27,False,"house"),
- ("2s","Samurai House",6,5,-30,27,False,"house"),
- ("29","Raikyu-ji Temple",6,4,-17,29,False,"civic"),   # main hall behind the gate, graveyard behind and beside it
- ("2t","Samurai House",6,5,5,27,False,"house"),
- ("2u","Samurai House",6,5,12,27,False,"house"),
+ ("2p","Samurai House",6,5,-55,28,False,"house"),
+ ("2q","Samurai House",6,5,-48,28,False,"house"),
+ ("2r","Samurai House",6,5,-37,28,False,"house"),
+ ("2s","Samurai House",6,5,-30,28,False,"house"),
+ ("29","Raikyu-ji Temple",6,3,-17,30,False,"civic"),   # main hall behind the gate, graveyard behind and beside it
+ ("2t","Samurai House",6,5,5,28,False,"house"),
+ ("2u","Samurai House",6,5,12,28,False,"house"),
  ("28","Castle",8,6,45,30,False,"civic"),       # Bitchu-Matsuyama style castle on the hill: errand goal
  # ---- v4 fill: more houses and small shops so the town doesn't look empty (decor, not enterable)
  ("2v","Apartment",6,6,-15,12,False,"house"),     # Kita-dori, between the plaza and the koban
@@ -132,8 +133,8 @@ B = [
  ("2x","House",4,5,22,-18,False,"house"),
  ("2y","House",4,5,52,-18,False,"house"),
  ("36","Shrine",5,5,21,-28,False,"civic"),        # small Inari shrine on Route 180
- ("37","Tea House",6,5,-7,27,False,"shop"),       # samurai street, by the Chuo-dori end
- ("2z","Samurai House",6,5,19,27,False,"house"),
+ ("37","Tea House",6,5,-7,28,False,"shop"),       # samurai street, by the Chuo-dori end
+ ("2z","Samurai House",6,5,19,28,False,"house"),
 ]
 # Decoration (placed like the trees by Place Trees, with a solid foot): kind, x, y (tile centre)
 DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Bench",-27.5,13.5),("Bench",-19.5,13.5),
@@ -171,23 +172,23 @@ _C = lambda k, x, root: (k, x, root - 0.02 + 0.5)   # wall corner on the cap lin
 _GR = lambda i: "Grave%d" % (1 + (i * 3) % 4)
 # west samurai houses: one plaster wall right behind the roofs, a sand courtyard with a gate on the street and one in
 # the wall, garden pines in the 1-tile gaps
-DECOR += _wall_run(-56, -22, 32.25)[:-1] + [("SamuraiGate", -40.0, 32.2), ("SamuraiGate", -40.0, 27.45)]
-DECOR += [("Matsu", x, 31.9) for x in (-55.4, -48.5, -30.5)] + [("Bush", -38.2, 30.9)]
+DECOR += _wall_run(-56, -22, 33.25)[:-1] + [("SamuraiGate", -40.0, 33.2), ("SamuraiGate", -40.0, 28.45)]
+DECOR += [("Matsu", x, 32.9) for x in (-55.4, -48.5, -30.5)] + [("Bush", -38.2, 31.9)]
 # short front walls (G72) close the gaps between the houses and beside the courtyard gate (roots just behind the
 # houses, so the house corners cover their ends); a walled garden right of the last house with three small trees
-DECOR += [("PlasterWallShort", x, 27.55) for x in (-48.5, -41.6, -37.7, -30.5, -23.5)]
-DECOR += [_C("PlasterWallCornerBR", -22, 31.75), _C("PlasterWallCornerFR", -22, 27)] + _side("PlasterWallSide", -22, 28.25, 31.75)
-DECOR += [("SmallTree", -23.15, y) for y in (28.4, 29.7, 31.0)]
+DECOR += [("PlasterWallShort", x, 28.55) for x in (-48.5, -41.6, -37.7, -30.5, -23.5)]
+DECOR += [_C("PlasterWallCornerBR", -22, 32.75), _C("PlasterWallCornerFR", -22, 28)] + _side("PlasterWallSide", -22, 29.25, 32.75)
+DECOR += [("SmallTree", -23.15, y) for y in (29.4, 30.7, 32.0)]
 # temple: walled yard, gate on the street with komainu on the sidewalk, hall behind the gate, graves behind and
 # beside the hall, a small shrine at the back, a garden strip with two trees on the west side
-# G72 wall: lower yard x -20..-8 from the street (gate gap) to y 33, graveyard x -22..-7 from 33 to the back at 35;
+# G72 wall: lower yard x -20..-8 from the sidewalk (gate gap) to y 33, graveyard x -22..-7 from 33 to the back at 35;
 # the strip x -22..-20 lies outside, between the yard and the samurai garden
 DECOR += [_C("TempleWallCornerBL", -22, 35), _C("TempleWallCornerBR", -7, 35), _C("TempleWallCornerFL", -22, 33),
-          _C("TempleWallCornerBR", -20, 33), _C("TempleWallCornerFL", -20, 27), _C("TempleWallCornerFR", -8, 27),
+          _C("TempleWallCornerBR", -20, 33), _C("TempleWallCornerFL", -20, 28), _C("TempleWallCornerFR", -8, 28),
           _C("TempleWallCornerBL", -8, 33), _C("TempleWallCornerFR", -7, 33)]
-DECOR += _run("TempleWall", -22, -7, 35) + _run("TempleWall", -20, -15, 27) + _run("TempleWall", -13, -8, 27)
-DECOR += _side("TempleWallSide", -22, 34, 35) + _side("TempleWallSide", -20, 28, 33) + _side("TempleWallSide", -8, 28, 33) + _side("TempleWallSide", -7, 34, 35)
-DECOR += [("TempleGate", -14.1, 27.45), ("KomainuL", -17.5, 27.0), ("KomainuR", -11.6, 27.0), ("TempleShrine", -18.6, 33.5)]
+DECOR += _run("TempleWall", -22, -7, 35) + _run("TempleWall", -20, -15, 28) + _run("TempleWall", -13, -8, 28)
+DECOR += _side("TempleWallSide", -22, 34, 35) + _side("TempleWallSide", -20, 29, 33) + _side("TempleWallSide", -8, 29, 33) + _side("TempleWallSide", -7, 34, 35)
+DECOR += [("TempleGate", -14.1, 28.45), ("KomainuL", -17.5, 28.0), ("KomainuR", -11.6, 28.0), ("TempleShrine", -18.6, 33.5)]
 DECOR += [(_GR(i), round(-16.8 + 0.95 * i, 2), 34.35) for i in range(10)] + [(_GR(3), -21.2, 34.35)]
 DECOR += [(_GR(i + 2), round(-16.3 + 0.95 * i, 2), 33.45) for i in range(9)] + [(_GR(1), -21.0, 33.45)]
 DECOR += [(_GR(i + j), x, y) for i, x in enumerate((-19.4, -18.5)) for j, y in enumerate((31.9, 30.9, 29.7))]
@@ -195,10 +196,10 @@ DECOR += [(_GR(i + j + 1), x, y) for i, x in enumerate((-10.3, -9.3)) for j, y i
 DECOR += [("SmallTree", -21.0, 32.3), ("SmallTree", -21.0, 29.8), ("Bush", -7.45, 31.9), ("Bush", -7.45, 29.2)]
 # east samurai houses: plaster wall with a gate where the paddy lane meets it, round trees in the gaps, paddies
 # (flat, drawn on the ground) behind the wall: two rows split by the lane
-DECOR += _wall_run(5, 25, 32.3) + [("SamuraiGate", 16.8, 32.2)]
-DECOR += [("SmallTree", 4.4, 32.4), ("SmallTree", 11.5, 32.2), ("SmallTree", 18.5, 32.2), ("Bush", 11.5, 30.0), ("Bush", 2.5, 32.0)]
+DECOR += _wall_run(5, 25, 33.3) + [("SamuraiGate", 16.8, 33.2)]
+DECOR += [("SmallTree", 4.4, 33.4), ("SmallTree", 11.5, 33.2), ("SmallTree", 18.5, 33.2), ("Bush", 11.5, 31.0), ("Bush", 2.5, 33.0)]
 PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # w, h (tiles)
-DECOR += [("PaddyL", 10.0, 33.65), ("PaddyS", 6.5, 35.5), ("PaddyM", 12.75, 35.5), ("PaddyR", 23.25, 33.65), ("PaddyRT", 23.25, 35.5)]
+DECOR += [("PaddyL", 10.0, 34.25), ("PaddyS", 6.5, 36.0), ("PaddyM", 12.75, 36.0), ("PaddyR", 23.25, 34.25), ("PaddyRT", 23.25, 36.0)]   # placeholder until G76
 # canal bridges (G71, flat on the ground) where the west street and Chuo-dori cross the Koya canal (y 20-22)
 DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
 # castle hill: earthy cliff under the upper path, stepping up right of its end, a slope left of the castle, a stone
@@ -433,7 +434,7 @@ def _grove(x0, y0, w, h, step=1.3):
             x = x0 + 0.5 + i * step + (j % 2) * step / 2
             if x < x0 + w: pts.append((round(x + _bb.uniform(-0.25, 0.25), 2), round(y0 + 0.4 + j * step * 0.8 + _bb.uniform(-0.2, 0.2), 2)))
     return pts
-BAMBOO = _grove(-7, 33, 6, 3) + _grove(25.5, 27, 4.5, 3.0) + [(round(3.4 + _bb.uniform(-0.15, 0.15), 2), r + 0.5) for r in _steps(27, 36, 0.9)]
+BAMBOO = _grove(-7, 33, 6, 3) + _grove(25.5, 28, 4.5, 3.0) + [(round(3.4 + _bb.uniform(-0.15, 0.15), 2), r + 0.5) for r in _steps(28, 36, 0.9)]
 for x,y in SAKURA + PICNIC:
     t=(math.floor(x),math.floor(y))
     assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
@@ -453,7 +454,7 @@ for _j in range(12):
 # the north block (west of the castle hill) is laid out by hand: staggered rows right behind the walls
 FOREST = [(x, y) for x, y in FOREST if not (x < 30 and y >= 26.5)]
 FOREST += [(round(x + _jitter.uniform(-0.3, 0.3), 2), round(y + _jitter.uniform(-0.15, 0.15), 2))
-           for x0, x1, rows_ in ((-56, -22, (33.0, 34.6)), (-22, -7, (35.1,))) for j, y in enumerate(rows_)
+           for x0, x1, rows_ in ((-56, -22, (33.9, 35.3)), (-22, -7, (35.1,))) for j, y in enumerate(rows_)
            for x in range(x0 + 1 + j % 2, x1, 2)]
 # castle hill: no tree on the cliff face and the path above it (trees below the cliff cover only its foot), right of
 # the path end, or on the slope left of the castle
@@ -688,7 +689,7 @@ def wadd(p, tag=""):
         if abs(q[0]-p[0])<0.6 and abs(q[1]-p[1])<0.6: return i
     wnodes.append(p); wtag.append(tag); return len(wnodes)-1
 for k,(x0,y0,w_,h_),lab in ground:
-    if k not in WANDER_STREETS or lab in ("Samurai courtyard (sand, gates front and back)", "Paddy lane"): continue   # yards, not streets
+    if k not in WANDER_STREETS or lab in ("Samurai courtyard (sand, gates front and back)", "Paddy lane", "Farm lane"): continue   # yards, not streets
     if w_ >= h_: line = [(x0+0.5+i, y0+h_/2) for i in range(0, w_, 4)] + [(x0+w_-0.5, y0+h_/2)]
     else:        line = [(x0+w_/2, y0+0.5+i) for i in range(0, h_, 4)] + [(x0+w_/2, y0+h_-0.5)]
     ids = [wadd(p) for p in line if walkable(_tile(p))]

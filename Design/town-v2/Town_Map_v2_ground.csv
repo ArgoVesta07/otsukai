@@ -22,6 +22,7 @@ hill,30,12,26,24,Castle hill (Gagyu-san)
 river,-56,20,82,2,Koya canal (cherry trees)
 path,-56,22,82,2,
 road,-56,24,86,3,Samurai street (Ishibiya-cho)
+plaza,-56,27,86,1,Samurai street north sidewalk
 forest,30,20,26,16,"Castle hill forest (steep, not walkable)"
 path,30,24,8,2,Castle path (stairs)
 path,36,26,2,2,
@@ -31,17 +32,17 @@ hedge,-56,-4,112,1,
 farm,-56,1,14,8,Vegetable fields
 field,29,1,27,8,High school ground (baseball)
 diamond,48,2,7,6,Baseball diamond (lines painted on the dirt)
-forest,-56,32,34,4,Woods behind the samurai houses (solid)
-path,-42,27,5,4,"Samurai courtyard (sand, gates front and back)"
-yard,-22,27,2,6,Temple garden strip
-paved,-20,27,12,6,Temple yard
+forest,-56,33,34,3,Woods behind the samurai houses (solid)
+path,-42,28,5,4,"Samurai courtyard (sand, gates front and back)"
+yard,-22,28,2,5,Temple garden strip
+paved,-20,28,12,5,Temple yard
 paved,-22,33,15,2,Temple graveyard
 forest,-22,35,15,1,Woods behind the temple
 forest,-7,33,6,3,Bamboo grove behind the tea house (solid)
-path,-1,27,3,9,Farm lane
-bamboo,3,27,1,9,Bamboo along the farm lane
-path,16,32,2,4,Paddy lane
-forest,25,27,5,6,Bamboo grove (solid)
+path,-1,28,3,8,Farm lane
+bamboo,3,28,1,8,Bamboo along the farm lane
+path,16,33,2,3,Paddy lane
+forest,25,28,5,5,Bamboo grove (solid)
 garden,-29,-23,3,2,Home garden
 road,-42,-31,3,58,
 road,-2,-33,4,60,
@@ -264,11 +265,6 @@ field,29,20,1,1,
 field,29,21,1,1,
 field,29,22,1,1,
 field,29,23,1,1,
-yard,-56,27,14,1,
-yard,-37,27,15,1,
-yard,-8,27,7,1,
-yard,2,27,1,1,
-yard,4,27,21,1,
 yard,-56,28,14,1,
 yard,-37,28,15,1,
 yard,-8,28,7,1,
@@ -284,14 +280,15 @@ yard,-37,30,15,1,
 yard,-8,30,7,1,
 yard,2,30,1,1,
 yard,4,30,21,1,
-yard,-56,31,34,1,
+yard,-56,31,14,1,
+yard,-37,31,15,1,
 yard,-8,31,7,1,
 yard,2,31,1,1,
 yard,4,31,21,1,
+yard,-56,32,34,1,
 yard,-8,32,7,1,
 yard,2,32,1,1,
-yard,4,32,12,1,
-yard,18,32,7,1,
+yard,4,32,21,1,
 yard,2,33,1,1,
 yard,4,33,12,1,
 yard,18,33,12,1,
