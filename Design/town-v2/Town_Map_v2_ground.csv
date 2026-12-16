@@ -5,8 +5,8 @@ bridge,-3,-36,6,3,
 path,-56,-33,112,2,Riverside path (pet walks)
 road,-56,-31,112,3,Route 180
 park,-23,-28,21,6,Riverside park (hanami)
-field,43,-28,6,6,School field
-park,49,-28,7,6,Pocket park
+field,43,-28,8,6,"School field (fenced, gate on Route 180)"
+yard,51,-28,5,6,School vegetable garden
 road,-56,-21,112,3,Minami-dori
 park,-55,-18,12,5,Park (pet walks)
 lot,12,-18,10,6,Supermarket parking

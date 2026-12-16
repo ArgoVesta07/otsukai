@@ -13,8 +13,8 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("path",  (-56, -33, 112, 2), "Riverside path (pet walks)"),
     ("road",  (-56, -31, 112, 3), "Route 180"),
     ("park",  (-23, -28, 21, 6), "Riverside park (hanami)"),   # v5: swapped with the elementary school
-    ("field", (43, -28, 6, 6), "School field"),
-    ("park",  (49, -28, 7, 6), "Pocket park"),
+    ("field", (43, -28, 8, 6), "School field (fenced, gate on Route 180)"),
+    ("yard",  (51, -28, 5, 6), "School vegetable garden"),
     ("road",  (-56, -21, 112, 3), "Minami-dori"),
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
@@ -131,6 +131,12 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",-12.5,-27.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
 DECOR += [("Net",x+0.5,1.5) for x in range(29,56)]   # ball net along the railway side of the high school ground
 DECOR += [("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
+# Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
+# Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
+# edge of the sidewalk (front: just above it, back: just below the north sidewalk).
+DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",49.0,-26.75),("FenceWood",53.0,-26.75),
+          ("FenceMesh",45.0,-21.2),("FenceMesh",49.0,-21.2),("FenceWood",53.0,-21.2),
+          ("VegPlot",52.0,-25.0),("VegPlot",54.5,-25.0),("VegPlot",52.0,-23.2),("VegPlot",54.5,-23.2)]
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
 IDS = {"4":"Station","17":"Koban","12c":"HighSchool","12b":"JuniorHigh","3":"Konbini","11":"Library",
@@ -183,7 +189,7 @@ SAKURA += [(x+0.5,22.5) for x in range(-54,29,5) if x not in STREET_X]
 SAKURA += [(-21.5,-23.5),(-17.5,-23.5),(-7.5,-23.5),(-3.5,-23.5),(-21.5,-27.5),(-3.5,-27.5)]
 # Bamboo clumps on the bamboo groves (front row and back row, staggered) and bushes in the park corners (decoration)
 BAMBOO = [(x+0.5, y+0.5) for gx,gy,gw,gh in ((-56,33,34,3),(4,33,25,3)) for y in (gy, gy+2) for x in range(gx+(y-gy)//2, gx+gw, 3)]
-BUSHES = [(x, y) for px,py,pw,ph in ((-23,-28,21,6),(49,-28,7,6),(-55,-18,12,5)) for x,y in ((px+0.5,py+0.5),(px+pw-0.5,py+0.5),(px+0.5,py+ph-0.5),(px+pw-0.5,py+ph-0.5))]
+BUSHES = [(x, y) for px,py,pw,ph in ((-23,-28,21,6),(-55,-18,12,5)) for x,y in ((px+0.5,py+0.5),(px+pw-0.5,py+0.5),(px+0.5,py+ph-0.5),(px+pw-0.5,py+ph-0.5))]
 # Picnic sheets under the trees (decoration; the riverside park spot is where hanami errands go)
 PICNIC = [(-14.5,-25.5),(-10.5,-25.5)]
 props = [("Postbox",-30.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
@@ -393,6 +399,8 @@ def _lamp_ok(t):
     if not (W0 <= t[0] < W1 and H0 <= t[1] < H1) or t in occupied or t in _crossing_tiles: return False
     if k in ("road", "lot", "rail", "river", "bridge", "hedge", "arcade", "forest", None): return False
     if any(abs(d[0] - t[0]) <= 1 and abs(d[1] - t[1]) <= 1 for d in doors): return False
+    # fences and gates are 4 tiles wide: keep the post off their whole length
+    if any(k.startswith(("Fence", "SchoolGate")) and abs(x - t[0] - 0.5) < 3 and abs(y - t[1] - 0.5) < 1.5 for k, x, y in DECOR): return False
     return all(math.hypot(bx - t[0] - 0.5, by - t[1] - 0.5) > 1.5 for bx, by in _busy)
 LAMPS = []
 for k, (x0, y0, w_, h_), _ in ground:
@@ -627,7 +635,7 @@ for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
 for k,x,y in DECOR:
     assert (math.floor(x),math.floor(y)) not in occupied, ("decor inside a building", k, x, y)
-dc = {"Net":"#4c8a55","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
+dc = {"Net":"#4c8a55","SchoolGate":"#3f7d4f","FenceMesh":"#4c8a55","FenceWood":"#9a6b3f","VegPlot":"#6b8f3a","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
       "Lantern":"#c9c3b5","ShrineGate":"#d9472b"}
 for k,x,y in DECOR:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,facecolor=dc[k],edgecolor="#222",lw=0.6,zorder=5.5))

@@ -1,5 +1,6 @@
 # G64 lot props (Design/art/in/g64_lot_props.png, transparent) -> pixel sprites at game size, Otsukai palette.
 # python3 Design/art/lot_props.py          -> Design/art/out/g64/<Name>.png + Design/sprites/preview_lot_props.png
+# python3 Design/art/lot_props.py export   -> also Assets/Art/TempSprites/Temp_<Name>.png (Place Trees uses them by kind)
 # Run from the repo root. Sizes are px at 32 px per tile; tileable ones (fence, hedge, wall) are 128 px wide.
 import sys
 sys.path.insert(0, "Design/art")
@@ -32,7 +33,9 @@ if __name__ == "__main__":
     import os
     os.makedirs("Design/art/out/g64", exist_ok=True)
     made = [(n, prop(b, s)) for n, b, s in PROPS]
-    for n, im in made: im.save("Design/art/out/g64/%s.png" % n)
+    for n, im in made:
+        im.save("Design/art/out/g64/%s.png" % n)
+        if sys.argv[-1] == "export": im.save("Assets/Art/TempSprites/Temp_%s.png" % n)
     sheet = Image.new("RGBA", (700, 330), (140, 180, 100, 255)); x = y = 6; row_h = 0
     for n, im in made:
         if x + im.width > 694: x = 6; y += row_h + 8; row_h = 0
