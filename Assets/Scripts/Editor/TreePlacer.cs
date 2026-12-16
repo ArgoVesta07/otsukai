@@ -28,8 +28,6 @@ public static class TreePlacer
             { "Fountain", new Vector2(2.6f, 1.2f) }, { "Bench", new Vector2(1.8f, 0.5f) },
             { "VendingMachine", new Vector2(0.9f, 0.6f) }, { "BikeRack", new Vector2(1.8f, 0.5f) },
             { "Taxi", new Vector2(2.3f, 0.9f) }, { "Lantern", new Vector2(0.5f, 0.4f) }, { "Net", new Vector2(1f, 0.3f) },
-            { "WallTile", new Vector2(1f, 0.4f) }, { "FenceMesh", new Vector2(4f, 0.3f) }, { "FenceWood", new Vector2(4f, 0.3f) }, { "FenceEnd", new Vector2(0.4f, 0.3f) },
-            { "BenchFront", new Vector2(1.8f, 0.4f) }, { "Hedge", new Vector2(4f, 0.4f) }, { "HedgeEndL", new Vector2(1.5f, 0.4f) }, { "HedgeEndR", new Vector2(1.5f, 0.4f) },
         };
 
     [MenuItem("Otsukai/Town/Rebuild Steps/Place Trees")]
@@ -77,15 +75,6 @@ public static class TreePlacer
                 BoxCollider2D box = go.AddComponent<BoxCollider2D>();
                 box.size = foot;
                 box.offset = new Vector2(0f, foot.y / 2f);
-            }
-            if (kind.StartsWith("Stairs"))   // walked on: drawn under people, slows the player (StairZone)
-            {
-                group.sortingOrder = GroundSortingOrder;
-                BoxCollider2D steps = go.AddComponent<BoxCollider2D>();
-                steps.isTrigger = true;
-                steps.size = sprite.bounds.size;
-                steps.offset = new Vector2(0f, sprite.bounds.size.y / 2f);
-                go.AddComponent<StairZone>();
             }
             if (kind == "PicnicSheet")
             {

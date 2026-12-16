@@ -27,9 +27,9 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 5,Daiso,8x5,Yes,35.0,-9,34.5,-9.5,88,Daiso,Yes,100-Yen Shop
 6,Hospital,10x6,Yes,46.0,-9,45.5,-9.5,99,Hospital,Yes,Hospital
 10,Pharmacy,4x4,Yes,54.0,-9,53.5,-9.5,107,Pharmacy,Yes,Pharmacy
-13,Flower Shop,4x5,Yes,-36.0,4,-36.5,3.5,40,FlowerShop,Yes,Flower Shop
-24,Cake Shop,4x5,Yes,-32.0,4,-32.5,3.5,44,CakeShop,Yes,Cake Shop
-20,Bakery,5x5,Yes,-27.5,4,-27.5,3.5,49,Bakery,Yes,Bakery
+13,Flower Shop,4x5,Yes,-35.0,4,-35.5,3.5,41,FlowerShop,Yes,Flower Shop
+24,Cake Shop,4x5,Yes,-31.0,4,-31.5,3.5,45,CakeShop,Yes,Cake Shop
+20,Bakery,4x5,Yes,-27.0,4,-27.5,3.5,49,Bakery,Yes,Bakery
 25,Coffee Shop,4x5,Yes,-23.0,4,-23.5,3.5,53,Cafe,Yes,Coffee Shop
 14,Restaurant,6x5,Yes,-18.0,4,-18.5,3.5,58,Restaurant,Yes,Restaurant
 21,Butcher,4x5,Yes,6.0,4,5.5,3.5,72,Butcher,Yes,Butcher

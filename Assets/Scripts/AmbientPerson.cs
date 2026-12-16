@@ -156,9 +156,6 @@ public class AmbientPerson : MonoBehaviour
         else if (points != null && points.Length >= 2) goal = points[target];
         else return;
 
-        Vector2 way = goal - pos;
-        if (way.sqrMagnitude > 0.0001f && LevelCrossing.WaitBefore(pos, pos + way.normalized * lookAhead)) return;   // wait for the train
-
         if (Blocked(pos, goal - pos, out bool decor))
         {
             if (decor && SideStep(pos, goal - pos, dt)) { blockedFor = 0f; return; }   // around a bench or a taxi

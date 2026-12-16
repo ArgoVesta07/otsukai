@@ -13,17 +13,16 @@ using UnityEngine.Rendering.Universal;
 //     Assets/Art/Buildings/Shutter_<Place Id>.png when there is one (drawn the same size as the building art, empty
 //     where there is no shutter; it is laid exactly over the building's Visual), else the generic temp shutter;
 //   - a warm light at each such door, shown at night while the place is open;
-//   - street lamps from Design/town-v2/Town_Map_v2_lamps.csv (town_map.py puts them on the sidewalks): the post
-//     (Temp_StreetLamp) stands all day, its Light 2D at the lamp head comes on at night.
+//   - street lamps (Light 2D) at night, on the wander network points at least LampSpacing tiles apart.
 // The summer festival is its own object (Place Festival).
 public static class NightDecorPlacer
 {
     const string RootName = "Night Decor";
-    const string LampCsv = "Design/town-v2/Town_Map_v2_lamps.csv";
+    const string WanderCsv = "Design/town-v2/Town_Map_v2_wander.csv";
     const string SpriteFolder = "Assets/Art/TempSprites/Temp_";
     const string UndoName = "Place night decor";
     const string OwnShutterFolder = "Assets/Art/Buildings/Shutter_";
-    const float LampHead = 1.75f;   // tiles from the post's foot to the lamp head (Temp_StreetLamp is 2 tiles tall)
+    const float LampSpacing = 8f;
     static readonly Vector2 NightHours = new Vector2(17.5f, 6f);
     static readonly Vector2 ShutterOffset = new Vector2(0f, 0.76f);   // shutter centre above the building's bottom edge
 
@@ -65,17 +64,17 @@ public static class NightDecorPlacer
             shutters++;
         }
 
-        // Street lamps on the sidewalks: a post that is always there, a light at its head at night
-        foreach (string[] v in Rows(LampCsv))
+        // Street lamps on the wander network, thinned out
+        List<Vector2> kept = new List<Vector2>();
+        foreach (string[] v in Rows(WanderCsv))
         {
-            Vector2 foot = new Vector2(F(v[0]), F(v[1]));
-            GameObject post = new GameObject("Street Lamp " + lamps);
-            post.transform.SetParent(root.transform, false);
-            post.transform.position = foot;
-            post.AddComponent<SortingGroup>();
-            Art(post.transform, "StreetLamp", null);
-            HourVisibility night = Piece(post.transform, "Night", foot + new Vector2(0f, LampHead - 0.5f), new[] { NightHours }, null, false);
-            Light(night.transform, new Color(1f, 0.95f, 0.8f), 0.8f, 4f);
+            Vector2 p = new Vector2(F(v[1]), F(v[2]));
+            bool near = false;
+            foreach (Vector2 k in kept) if (Vector2.Distance(k, p) < LampSpacing) { near = true; break; }
+            if (near) continue;
+            kept.Add(p);
+            HourVisibility lamp = Piece(root.transform, "Street Lamp " + lamps, p, new[] { NightHours }, null, false);
+            Light(lamp.transform, new Color(1f, 0.95f, 0.8f), 0.8f, 4f);
             lamps++;
         }
 
@@ -128,7 +127,7 @@ public static class NightDecorPlacer
         for (int i = 1; i < lines.Length; i++)
         {
             string[] v = lines[i].Split(',');
-            if (v.Length >= 2 && !string.IsNullOrWhiteSpace(v[0])) yield return v;
+            if (v.Length >= 3 && !string.IsNullOrWhiteSpace(v[0])) yield return v;
         }
     }
 

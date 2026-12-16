@@ -11,8 +11,7 @@ using UnityEngine;
 // - "Blocked Ground": solid colliders over every rail, water and forest (steep castle hill) tile (Town_Map_v2_ground.csv, last row wins, so
 //   streets painted over the rail leave the crossings open and the bridge stays walkable);
 // - one "Crossing_<Id>" per row of Town_Map_v2_crossings.csv: LevelCrossing, a trigger over the track tiles,
-//   two barriers (invisible solid lines, on while closed) and the fumikiri art from Assets/Art/Railway
-//   (Design/sprites/crossing.js): a pole with two lamps and a gearbox with a turning arm on each side.
+//   two barriers (solid, shown while closed) and two warning lights.
 // Blockout looks use Unity's built-in UI box sprite with a tint (on a "Visual" child), until the visual session makes real art.
 // Running it again updates everything in place (crossings no longer in the CSV are removed); Undo works.
 public static class RailwayPlacer
@@ -28,6 +27,8 @@ public static class RailwayPlacer
 
     internal static readonly HashSet<string> BlockedKinds = new HashSet<string> { "rail", "river", "forest", "bamboo", "hedge" };
     static readonly Color TrainColor = new Color(0.25f, 0.45f, 0.35f);
+    static readonly Color BarrierColor = new Color(0.95f, 0.8f, 0.2f);
+    static readonly Color LightColor = new Color(0.9f, 0.15f, 0.15f);
 
     internal struct Rect { public string id; public int x, y, w, h; }
 
@@ -152,101 +153,23 @@ public static class RailwayPlacer
         float north = c.h / 2f + BarrierThickness / 2f, south = -north;
         GameObject[] barriers = { Barrier(go, "Barrier North", north, c.w, box), Barrier(go, "Barrier South", south, c.w, box) };
 
-        // old blockout lights (first version of this tool)
-        foreach (string old in new[] { "Light Left", "Light Right" })
+        // lights at the roadside, left and right of the north barrier (blink in turn)
+        SpriteRenderer[] lights =
         {
-            Transform t = go.transform.Find(old);
-            if (t != null) Undo.DestroyObjectImmediate(t.gameObject);
-        }
-
-        // Fumikiri art: north of the track the pole and gearbox stand west of the road, south of it east of the road;
-        // each arm turns on its gearbox and lies across the road when down.
-        Sprite pole = Art("Crossing_Pole"), gear = Art("Crossing_Gearbox"), glow = Art("Crossing_Glow");
-        Sprite arm = Art("Crossing_Arm_" + c.w) ?? Art("Crossing_Arm_4");
-        List<SpriteRenderer> lights = new List<SpriteRenderer>();
-        List<Transform> arms = new List<Transform>();
-        float feet = c.h / 2f + BarrierThickness;
-        if (pole != null && gear != null && glow != null && arm != null)
-        {
-            arms.Add(Side(go, "Side North", 1, feet, c.w, pole, gear, arm, glow, lights));
-            arms.Add(Side(go, "Side South", -1, -feet, c.w, pole, gear, arm, glow, lights));
-        }
-        else Debug.LogWarning("Railway: crossing art missing in " + ArtFolder + " (run 'node Design/sprites/crossing.js export').");
+            Light(go, "Light Left", new Vector2(-c.w / 2f - 0.4f, north + 0.4f), box),
+            Light(go, "Light Right", new Vector2(c.w / 2f + 0.4f, north + 0.4f), box)
+        };
 
         Undo.RecordObject(crossing, UndoName);
         crossing.barriers = barriers;
-        crossing.lights = lights.ToArray();
-        crossing.arms = arms.ToArray();
-        crossing.armDownAngles = new[] { 0f, 180f };
+        crossing.lights = lights;
     }
 
-    const string ArtFolder = "Assets/Art/Railway/";
-    static Sprite Art(string name) => AssetDatabase.LoadAssetAtPath<Sprite>(ArtFolder + name + ".png");
-
-    // Lamp centres on the pole sprite (px from its top left) and the arm's turning point on the gearbox and on the
-    // arm sprite (as a share of its size: the arms come in two lengths); measured on the Gemini art G62
-    // (Design/art/in/g62_*.png pixelized to Assets/Art/Railway)
-    static readonly Vector2[] LampPx = { new Vector2(7, 45), new Vector2(26, 45) };
-    static readonly Vector2 GearPivotPx = new Vector2(24, 26), ArmPivotShare = new Vector2(0.149f, 0.42f);
-    const float Px = 1f / 32f;
-
-    // One side of the crossing: pole + gearbox (one sorting group at their feet), the arm pivot (returned) and two lamp glows
-    static Transform Side(GameObject crossing, string name, int side, float feetY, int roadWidth, Sprite pole, Sprite gear,
-                          Sprite arm, Sprite glow, List<SpriteRenderer> lights)
-    {
-        GameObject root = Child(crossing, name);
-        float gearX = side * -(roadWidth / 2f + 0.5f), poleX = side * -(roadWidth / 2f + 1.5f);
-        root.transform.localPosition = new Vector3((gearX + poleX) / 2f, feetY, 0f);
-        if (root.GetComponent<UnityEngine.Rendering.SortingGroup>() == null) Undo.AddComponent<UnityEngine.Rendering.SortingGroup>(root);
-        BoxCollider2D foot = root.GetComponent<BoxCollider2D>();
-        if (foot == null) foot = Undo.AddComponent<BoxCollider2D>(root);
-        Undo.RecordObject(foot, UndoName);
-        foot.isTrigger = false;
-        foot.size = new Vector2(1.6f, 0.4f);
-        foot.offset = new Vector2(0f, 0.2f);
-        float localGear = gearX - (gearX + poleX) / 2f, localPole = poleX - (gearX + poleX) / 2f;
-
-        Put(Child(root, "Pole"), pole, new Vector2(localPole, 1.5f), 0);
-        Put(Child(root, "Gearbox"), gear, new Vector2(localGear, 0.75f), 0);
-        foreach (Vector2 lamp in LampPx)
-        {
-            GameObject l = Child(root, lamp.x < 16 ? "Lamp Left" : "Lamp Right");
-            SpriteRenderer sr = Put(l, glow, new Vector2(localPole + (lamp.x - 16f) * Px, (96f - lamp.y) * Px), 2);
-            sr.enabled = false;
-            lights.Add(sr);
-        }
-
-        GameObject pivot = Child(root, "Arm Pivot");
-        pivot.transform.localPosition = new Vector3(localGear + (GearPivotPx.x - 16f) * Px, (48f - GearPivotPx.y) * Px, 0f);
-        pivot.transform.localEulerAngles = new Vector3(0f, 0f, 90f);   // up while open
-        Vector2 armSize = arm.rect.size, armPivot = Vector2.Scale(armSize, ArmPivotShare);
-        SpriteRenderer armSr = Put(Child(pivot, "Arm"), arm,
-            new Vector2((armSize.x / 2f - armPivot.x) * Px, -(armSize.y / 2f - armPivot.y) * Px), 1);
-        armSr.flipY = side < 0;   // the south arm turns to 180: keep the tag under the bar
-        return pivot.transform;
-    }
-
-    static SpriteRenderer Put(GameObject go, Sprite sprite, Vector2 localPos, int order)
-    {
-        go.transform.localPosition = localPos;
-        go.transform.localRotation = Quaternion.identity;   // made under the turned arm pivot, it would keep a -90 turn
-        go.transform.localScale = Vector3.one;
-        SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
-        if (sr == null) sr = Undo.AddComponent<SpriteRenderer>(go);
-        Undo.RecordObject(sr, UndoName);
-        sr.sprite = sprite;
-        sr.color = Color.white;
-        sr.sortingOrder = order;
-        return sr;
-    }
-
-    // Invisible solid line across the road, on while closed (the arm is the picture)
     static GameObject Barrier(GameObject parent, string name, float y, float width, Sprite box)
     {
         GameObject b = Child(parent, name);
         b.transform.localPosition = new Vector3(0f, y, 0f);
-        Transform oldVisual = b.transform.Find("Visual");
-        if (oldVisual != null) Undo.DestroyObjectImmediate(oldVisual.gameObject);
+        Box(b, box, BarrierColor, new Vector2(width, BarrierThickness));
         BoxCollider2D col = b.GetComponent<BoxCollider2D>();
         if (col == null) col = Undo.AddComponent<BoxCollider2D>(b);
         Undo.RecordObject(col, UndoName);
@@ -255,6 +178,15 @@ public static class RailwayPlacer
         col.size = new Vector2(width, BarrierThickness);
         b.SetActive(false);   // LevelCrossing shows it while closed
         return b;
+    }
+
+    static SpriteRenderer Light(GameObject parent, string name, Vector2 pos, Sprite box)
+    {
+        GameObject l = Child(parent, name);
+        l.transform.localPosition = pos;
+        SpriteRenderer sr = Box(l, box, LightColor, new Vector2(0.4f, 0.4f));
+        sr.enabled = false;
+        return sr;
     }
 
     // The named child of parent, made if missing; its transform and active state are recorded for Undo

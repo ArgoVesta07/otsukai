@@ -334,8 +334,6 @@ MonoBehaviour:
   promptText: '[E] Enter'
   placeName: 
   closedText: Closed for now.
-  openHours: []
-  afterHoursText: Closed now (outside opening hours).
   payFirstText: Please pay at the register first.
 --- !u!114 &8349002314369525202
 MonoBehaviour:

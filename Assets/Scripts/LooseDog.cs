@@ -17,8 +17,6 @@ public class LooseDog : MonoBehaviour
     [SerializeField] float chaseSpeed = 3.5f;
     [Tooltip("Seconds between new wander points.")]
     [SerializeField] float wanderPause = 1.5f;
-    [Tooltip("Tiles ahead it checks for a ringing level crossing: it stops before stepping onto one.")]
-    [SerializeField] float crossingLookAhead = 0.7f;
 
     [Header("Touching the player")]
     [SerializeField] float pushDistance = 1.5f;
@@ -68,8 +66,6 @@ public class LooseDog : MonoBehaviour
 
         if (chase)
         {
-            Vector2 to = (Vector2)player.transform.position - pos;
-            if (to.sqrMagnitude > 0.0001f && LevelCrossing.WaitBefore(pos, pos + to.normalized * crossingLookAhead)) return;   // not across a ringing crossing
             transform.position = Vector2.MoveTowards(pos, player.transform.position, chaseSpeed * Time.deltaTime);
             return;
         }
@@ -79,8 +75,6 @@ public class LooseDog : MonoBehaviour
             wanderTarget = home + Random.insideUnitCircle * wanderRadius;
             nextWanderAt = Time.time + wanderPause;
         }
-        Vector2 w = wanderTarget - pos;
-        if (w.sqrMagnitude > 0.0001f && LevelCrossing.WaitBefore(pos, pos + w.normalized * crossingLookAhead)) return;
         transform.position = Vector2.MoveTowards(pos, wanderTarget, wanderSpeed * Time.deltaTime);
     }
 

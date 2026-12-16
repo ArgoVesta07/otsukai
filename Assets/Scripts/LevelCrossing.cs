@@ -11,15 +11,6 @@ public class LevelCrossing : MonoBehaviour
     [Tooltip("Barrier objects: shown and solid while closed. Their colliders must not be triggers.")]
     public GameObject[] barriers;
 
-    [Tooltip("Barrier arm pivots (the gear on each gearbox). They turn down while the bell rings and up when open.")]
-    public Transform[] arms;
-    [Tooltip("Z angle of each arm when down (0 = pointing right, 180 = pointing left); same order as Arms.")]
-    public float[] armDownAngles;
-    [Tooltip("Z angle of the arms when up (90 = straight up).")]
-    public float armUpAngle = 90f;
-    [Tooltip("Seconds an arm takes to go down or up.")]
-    public float armSeconds = 1.2f;
-
     [Tooltip("Warning lights: blink while warning and closed.")]
     public SpriteRenderer[] lights;
 
@@ -38,47 +29,12 @@ public class LevelCrossing : MonoBehaviour
 
     [Tooltip("How far past the track edge a player on the track is put when the barriers close (tiles).")]
     public float pushMargin = 0.7f;
-    [Tooltip("Tiles north and south of the track (the barriers) where walkers and vehicles wait while the bell rings.")]
-    public float barrierMargin = 0.7f;
 
     BoxCollider2D area;
     TrainSchedule.CrossingState state;
 
-    // True while the barriers are down
+    // True while the barriers are down (bikes and other walkers check this)
     public bool IsClosed => state == TrainSchedule.CrossingState.Closed;
-
-    static readonly System.Collections.Generic.List<LevelCrossing> all = new System.Collections.Generic.List<LevelCrossing>();
-
-    /// <summary>True when p is on a crossing, or within its Barrier Margin of the barriers, while the bell rings
-    /// (warning or closed): walkers and vehicles wait there. trackOnly = the track itself, no margin.</summary>
-    public static bool ShutAt(Vector2 p, bool trackOnly = false)
-    {
-        foreach (LevelCrossing c in all)
-            if (c.state != TrainSchedule.CrossingState.Open && c.area != null
-                && OnTrack(c.area.bounds, p, trackOnly ? 0f : c.barrierMargin)) return true;
-        return false;
-    }
-
-    /// <summary>Is p on the track of any crossing, whatever its state (nobody stops there for a photo)?</summary>
-    public static bool OnAnyTrack(Vector2 p)
-    {
-        foreach (LevelCrossing c in all)
-            if (c.area != null && OnTrack(c.area.bounds, p, 0f)) return true;
-        return false;
-    }
-
-    /// <summary>Is p on the track area, or within margin tiles beyond it to the north or south (the barriers)?</summary>
-    public static bool OnTrack(Bounds track, Vector2 p, float margin)
-    {
-        track.Expand(new Vector3(0f, margin * 2f, 0f));
-        return track.Contains(new Vector3(p.x, p.y, track.center.z));
-    }
-
-    /// <summary>Should something at pos wait before moving on to ahead, while a crossing rings? One already on the
-    /// track keeps going (it clears the track); one near the barriers may walk away but not onto the track; one
-    /// further off stops before it reaches the barriers.</summary>
-    public static bool WaitBefore(Vector2 pos, Vector2 ahead)
-        => !ShutAt(pos, true) && (ShutAt(ahead, true) || (ShutAt(ahead) && !ShutAt(pos)));
 
     void Awake()
     {
@@ -113,14 +69,12 @@ public class LevelCrossing : MonoBehaviour
 
     void OnEnable()
     {
-        if (!all.Contains(this)) all.Add(this);
         TrainSchedule.Register(this);
         SetState(TrainSchedule.State);
     }
 
     void OnDisable()
     {
-        all.Remove(this);
         TrainSchedule.Unregister(this);
         SetState(TrainSchedule.CrossingState.Open);
     }
@@ -129,7 +83,7 @@ public class LevelCrossing : MonoBehaviour
     {
         state = newState;
         bool closed = newState == TrainSchedule.CrossingState.Closed;
-        if (closed) { MovePlayerOffTrack(); MovePeopleOffTrack(); }
+        if (closed) MovePlayerOffTrack();
 
         if (barriers != null)
             foreach (GameObject b in barriers)
@@ -146,7 +100,6 @@ public class LevelCrossing : MonoBehaviour
 
     void Update()
     {
-        MoveArms(state != TrainSchedule.CrossingState.Open);
         if (state == TrainSchedule.CrossingState.Open) return;
         PlayerMovement player = PlayerMovement.Current;
         if (bell != null && player != null)
@@ -155,41 +108,12 @@ public class LevelCrossing : MonoBehaviour
         SetLights(even, !even);
     }
 
-    // Arms go down as soon as the bell rings and are fully down before the barriers turn solid
-    void MoveArms(bool down)
-    {
-        if (arms == null) return;
-        float step = Mathf.Abs(armUpAngle - (armDownAngles != null && armDownAngles.Length > 0 ? armDownAngles[0] : 0f)) / Mathf.Max(0.01f, armSeconds) * Time.deltaTime;
-        for (int i = 0; i < arms.Length; i++)
-        {
-            if (arms[i] == null) continue;
-            float target = down ? (armDownAngles != null && i < armDownAngles.Length ? armDownAngles[i] : 0f) : armUpAngle;
-            float z = Mathf.MoveTowardsAngle(arms[i].localEulerAngles.z, target, step);
-            arms[i].localEulerAngles = new Vector3(0f, 0f, z);
-        }
-    }
-
     // Lights alternate left / right like a real crossing (even index = left)
     void SetLights(bool left, bool right)
     {
         if (lights == null) return;
         for (int i = 0; i < lights.Length; i++)
             if (lights[i] != null) lights[i].enabled = i % 2 == 0 ? left : right;
-    }
-
-    // Town people still on the track when the barriers come down step to the nearer side, like the player
-    void MovePeopleOffTrack()
-    {
-        if (area == null) return;
-        Bounds b = area.bounds;
-        foreach (AmbientPerson p in FindObjectsByType<AmbientPerson>())
-        {
-            Vector2 pos = p.transform.position;
-            if (!b.Contains(new Vector3(pos.x, pos.y, b.center.z))) continue;
-            pos.y = pos.y >= b.center.y ? b.max.y + pushMargin : b.min.y - pushMargin;
-            p.transform.position = pos;
-        }
-        StreetObstacle.ClearTrack(b, pushMargin);
     }
 
     void MovePlayerOffTrack()
