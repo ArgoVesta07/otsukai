@@ -30,15 +30,17 @@ PIECES = [
     ("SamuraiHouse", "g67_2p", (105, 143, 1894, 1564), 192), ("TempleGate", "g67_29g", (209, 91, 1791, 1429), 96),   # 3 tiles like the picture
     ("TempleShrine", "g67_29", (20, 46, 1980, 1491), 88),   # small hall at the back of the graveyard
     ("Castle", "g67_28", (50, 24, 1950, 1450), 256),
+    ("TeaHouse", "g70_teahouse", (0, 0, 2000, 1500), 192),   # G70, replaces the old tea house (Building_37)
 ]
 
-def piece(src, box, w):
+COLOURS = {"TeaHouse": 128}   # more colours where a small part (the bushes) would lose its green
+def piece(src, box, w, colours=24):
     im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA").crop(box)
     im = im.crop(im.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
     w = w or max(1, round(im.width * K)); h = max(1, round(im.height * w / im.width))
     small = im.resize((w, h), Image.BOX)
     if src == "g69_north_ground" and box[1] == 800: small = earth_rock(small)
-    out = to_palette(small.convert("RGB"), 24, hue=True).convert("RGBA")
+    out = to_palette(small.convert("RGB"), colours, hue=True).convert("RGBA")
     out.putalpha(small.split()[3].point(lambda v: 255 if v > 140 else 0)); return out
 
 def paddy():
@@ -141,7 +143,7 @@ def earth_rock(im):
 
 if __name__ == "__main__":
     out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
-    made = [(n, piece(s, b, w)) for n, s, b, w in PIECES] + [("Paddy", paddy())]
+    made = [(n, piece(s, b, w, COLOURS.get(n, 24))) for n, s, b, w in PIECES] + [("Paddy", paddy())]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
     PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # = town_map.py
@@ -153,7 +155,7 @@ if __name__ == "__main__":
     stage = os.path.join(HERE, "out", "north_stage"); os.makedirs(stage, exist_ok=True)
     m = dict(made)
     files = {"Building_%s.png" % k: m["SamuraiHouse"] for k in ("2p", "2q", "2r", "2s", "2t", "2u", "2z")}
-    files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Temp_ForestTree.png": m["ForestTreeDark"],
+    files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Building_37.png": m["TeaHouse"], "Temp_ForestTree.png": m["ForestTreeDark"],
                   "Temp_ForestTree2.png": m["RoundTree"].transpose(Image.FLIP_LEFT_RIGHT),
                   "Temp_StoneWallCornerL.png": m["StoneWallCorner"].transpose(Image.FLIP_LEFT_RIGHT),
                   "Temp_PlasterWallCornerL.png": m["PlasterWallCorner"].transpose(Image.FLIP_LEFT_RIGHT)})
