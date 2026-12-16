@@ -1139,3 +1139,56 @@ proportions <W>:<H> (width : height) and the building fills it edge to edge.
 | g66_19b.png | small garbage station hut with green roof | 3:2 |
 | g66_36.png | small Inari shrine with a red torii in front | 5:5 |
 | g66_12a.png | elementary school (cream building, clock in the middle) | 14:6 |
+
+### G67 Buildings of the north block (samurai street, temple, castle; one building per picture, chat "Buildings") → `Design/art/in/g67_<id>.png`
+Attach `town_target_day.jpg` each time and say which building in it to copy (top row of the picture). Same rules as
+G66: transparent background (or plain flat white), the building alone, front view from slightly above (3/4
+top-down), orthographic, no ground, no shadow, no text. At least 1000 px wide.
+
+```
+Pixel art, same style as the attached town picture. Draw only the <BUILDING> from the top row of the picture, alone,
+centred, front view from slightly above (3/4 top-down view, orthographic, no perspective), the front facing the
+viewer, the roof seen a little from above. Light from the top left. Transparent background, no ground tiles, no
+shadow, no other objects, no text. The picture must have the proportions <W>:<H> (width : height) and the building
+fills it edge to edge.
+```
+
+| File | Building | W:H (tiles) |
+|---|---|---|
+| g67_2p.png | two-storey samurai house: wide dark blue-grey tiled roof, white plaster walls, dark wooden beams and lattice windows, wooden entrance in the middle | 6:5 |
+| g67_29.png | temple main hall: dark tiled roof with curved eaves, wooden front with a short stair and offering box in the middle | 6:5 |
+| g67_29g.png | temple front gate (small roofed gate building, dark tiled roof, open wooden doors in the middle) | 4:3 |
+| g67_28.png | castle keep on a tall grey stone base (white walls, dark layered roofs, small windows) | 8:7 |
+
+### G68 Walls, gates and small props of the north block (chat "Town") → `Design/art/in/g68_north_props.png`
+Attach `town_target_day.jpg`. One sheet, transparent background, every object separate with empty space around it.
+
+```
+Pixel art sprite sheet, same style, palette and top-down 3/4 view as the top row of the attached town picture
+(samurai street, temple and graveyard). Transparent background. Every object separate, with clear empty space
+between them, no text, no labels, no ground tiles, no shadows. Light from the top left. Draw:
+Row 1 - white plaster wall with a dark tiled roof cap (like behind the samurai houses, about 1 tile tall): one
+        straight segment 4 tiles long that tiles left-right seamlessly, its left end, its right end, and a corner piece.
+Row 2 - small roofed samurai gate in that wall (2 tiles wide, about 2 tiles tall, dark tiled roof, closed wooden doors).
+Row 3 - grey stone temple wall with a dark tiled cap: one straight segment 4 tiles long that tiles left-right
+        seamlessly, the same wall as a vertical segment that tiles up-down, and a corner piece.
+Row 4 - four different small grey Japanese gravestones (each about 1 tile, tall stone on a base), a small stone
+        lantern, a pair of stone guardian lions (komainu, left and right).
+Row 5 - small Japanese garden pine (matsu) with a crooked trunk and flat cloud-shaped green layers (about 2 tiles wide,
+        2 tiles tall), and a round dense deciduous forest tree like the forest in the picture (2x3 tiles).
+```
+
+### G69 Ground of the north block (chat "Town", after G60) → `Design/art/in/g69_north_ground.png`
+Attach `town_target_day.jpg` and the G60 ground sheet. Transparent background, every piece separate.
+
+```
+Pixel art ground pieces, same style as the attached town picture, top-down 3/4 view, 32 px per tile. Transparent
+background, every piece separate with empty space around it, no text, no props. Draw:
+1. rice paddy: a flooded field 4x4 tiles, light blue water with short green rice shoots in rows, that tiles
+   seamlessly in both directions
+2. the grass bund (raised earth path) around a paddy: one straight horizontal strip 4 tiles long that tiles
+   left-right, the same as a vertical strip that tiles up-down, and the four corners
+3. rock cliff face of the castle hill: grey-brown rock with grass on the top edge, a straight strip 4 tiles long and
+   2 tiles tall that tiles left-right seamlessly, its left end and its right end
+4. dirt stairs going up the cliff (seen from the front, 2 tiles wide, 2 tiles tall, earth steps with wooden edges)
+```
