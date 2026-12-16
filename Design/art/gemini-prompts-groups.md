@@ -1001,3 +1001,29 @@ Each swatch is a seamless repeating texture seen straight from above, same light
 
 Clean pixel art, crisp 1-pixel edges, no blur, no gradients beyond 3-4 shades per colour, no outline around the swatches.
 ```
+
+### G61 Edges and curbs (chat "Town", after G60) → `Design/art/in/g61_edges.png`
+Attach `Design/art/in/town_target_day.jpg` and the G60 result. Long straight strips only: the corners are made in code.
+
+```
+Same pixel art style and colours as the attached pictures (top-down 3/4 view Japanese town, light from the top-left).
+Plain flat white background, no text, no people, no cars, no buildings.
+
+Draw 8 long horizontal STRIPS, one under the other, each about 1600 px wide, clearly separated by white space.
+Each strip repeats seamlessly left-right. Seen in 3/4 view, so raised things show their top AND their front face:
+1. sidewalk along a road: grey paving stones on top, a raised concrete curb at the bottom edge showing its light top
+   and darker front face, then a thin strip of asphalt with a soft shadow under the curb  (strip height about 260 px)
+2. the same sidewalk seen from the other side: asphalt at the TOP, curb front face hidden, only the curb top line
+   (strip height about 200 px)
+3. grass lawn meeting a paved sidewalk: grass on top, a low dark-green edge with a few tufts hanging over the paving
+   (strip height about 200 px)
+4. river embankment: stone paving on top, then a tall vertical stone retaining wall face going down into the water,
+   dark wet line and small ripples at the bottom (strip height about 400 px)
+5. railway embankment: gravel top, low concrete edge, a green hedge strip along it (strip height about 260 px)
+6. shopping arcade brick paving meeting the road: brick on top, a thin granite edge, then asphalt (about 200 px)
+7. dirt park ground meeting grass: sandy dirt on top, soft uneven grass edge (about 200 px)
+8. plain asphalt road in NEUTRAL grey (not blue), very subtle speckles, with a white solid edge line near the bottom
+   (about 200 px)
+
+Clean pixel art, crisp edges, no blur, 3-5 shades per colour, same scale as the G60 tiles.
+```
