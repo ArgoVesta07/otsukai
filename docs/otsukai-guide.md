@@ -33,7 +33,7 @@ Repo: https://github.com/ArgoVesta07/otsukai — Oput commits with GitHub Deskto
   `BuildingSpriteImporter` PPU 32, blockout and temp sprites saved at 32 px (still drawn on the 16 px grid, 2×2 per
   pixel), Pixel Perfect Camera Assets PPU 32 + Reference 768×432. Terrain tiles (`Assets/Art/Terrain`) too; the old tiles in `Assets/Art/Placeholders` stay 16 px.
 - **Pixel Perfect Camera** (URP): Assets PPU 32, Reference 768×432 (same view as 384×216 at 16), Upscale Render Texture on.
-- Palette: 43 colours, `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these.
+- Palette: 74 colours (since 2026-12-16, was 43; 4 neutral road greys and 3 neutral stone greys added for the ground, stairs and curbs), `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these; `pixelize.js` allows up to 32 per sprite by default.
 - Renderer2D: Transparency Sort Mode = **Custom Axis (0, 1, 0)** (Y-sort).
 - Object structure: **root** (scale 1, Sorting Group, colliders, scripts) + child **Visual** (SpriteRenderer, Y offset = half height). Swapping final art = only replace the sprite in Visual.
 - Buildings: root at **bottom-centre**; wall collider covers only the lower (wall) part, not the roof.
@@ -195,7 +195,7 @@ Layout concept (north → south):
 | 17 | Koban | 4×4 | no | 12, 19 | Koban | 86 |
 | 18 | Juntendo | 12×7 | yes | 38, -11 | HomeCenter | 82 |
 | 19 / 19b | Gomi station | 3×2 | — | -23.5, -27 / 18.5, -27 | TrashArea / TrashAreaEast | 5 / 47 |
-| 20 | Bakery | 4×5 | yes | -14, 11 | Bakery | 52 |
+| 20 | Bakery | 5×5 | yes | -14, 11 | Bakery | 52 |
 | 21 | Butcher | 4×5 | yes | 4, 11 | Butcher | 70 |
 | 22 | Yaoya | 4×5 | yes | 8, 11 | Greengrocer | 74 |
 | 23 | Shiyakusho | 12×7 | yes | -41, 19 | CityHall | 59 |
