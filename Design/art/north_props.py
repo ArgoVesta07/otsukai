@@ -1,0 +1,93 @@
+# North block (samurai street, temple, castle hill) from Oput's Gemini pictures G67-G69 (Design/art/in, transparent)
+# -> pixel sprites at game size, Otsukai palette. The sheets are drawn at ~125 px per tile, so most pieces use one
+# scale (32/125); buildings are sized by their width in tiles.
+# python3 Design/art/north_props.py          -> Design/art/out/north/<Name>.png + Design/art/out/north_preview.png
+# python3 Design/art/north_props.py export   -> also Assets/Art/... (after Oput approves)
+import os, sys
+from PIL import Image
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
+sys.path.insert(0, HERE)
+from ground_tiles import to_palette
+IN = os.path.join(HERE, "in")
+K = 32 / 125   # sheet px -> game px
+
+# name, source, box (x0, y0, x1, y1) in the source, width in game px (None = K scale)
+PIECES = [
+    ("PlasterWall", "g68_north_props", (250, 79, 750, 242), 128), ("PlasterWallEndL", "g68_north_props", (873, 74, 1000, 242), None),
+    ("PlasterWallEndR", "g68_north_props", (1125, 74, 1251, 242), None), ("PlasterWallCorner", "g68_north_props", (1375, 28, 1502, 242), None),
+    ("SamuraiGate", "g68_north_props", (250, 292, 653, 628), None),
+    ("StoneWall", "g68_north_props", (250, 697, 750, 873), 128), ("StoneWallSide", "g68_north_props", (873, 567, 965, 873), None),
+    ("StoneWallCorner", "g68_north_props", (1100, 645, 1249, 873), None),
+    ("Grave1", "g68_north_props", (267, 912, 386, 1128), None), ("Grave2", "g68_north_props", (491, 921, 610, 1128), None),
+    ("Grave3", "g68_north_props", (715, 936, 835, 1120), None), ("Grave4", "g68_north_props", (940, 934, 1060, 1126), None),
+    ("TempleLantern", "g68_north_props", (1205, 934, 1276, 1120), None),
+    ("KomainuL", "g68_north_props", (1398, 932, 1515, 1120), None), ("KomainuR", "g68_north_props", (1622, 932, 1740, 1120), None),
+    ("Matsu", "g68_north_props", (250, 1203, 494, 1464), None), ("RoundTree", "g68_north_props", (539, 1184, 743, 1464), None),
+    ("Cliff", "g69_north_ground", (250, 800, 1000, 1055), 192), ("CliffEndL", "g69_north_ground", (1050, 800, 1250, 1055), None),
+    ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None), ("CliffStairs", "g69_north_ground", (250, 1106, 750, 1494), None),
+    ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
+]
+
+def piece(src, box, w):
+    im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA").crop(box)
+    im = im.crop(im.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
+    w = w or max(1, round(im.width * K)); h = max(1, round(im.height * w / im.width))
+    small = im.resize((w, h), Image.BOX)
+    if src == "g69_north_ground" and box[1] == 800: small = grey_rock(small)
+    out = to_palette(small.convert("RGB"), 24, hue=True).convert("RGBA")
+    out.putalpha(small.split()[3].point(lambda v: 255 if v > 140 else 0)); return out
+
+def paddy():
+    # flooded rice field, 4x4 tiles: the town's river water with one G69 rice shoot planted on a 16 px grid (rows
+    # staggered), so it matches the river and tiles without a seam
+    water = Image.new("RGBA", (128, 128))
+    for c in range(4):
+        for r in range(4):
+            water.paste(Image.open(os.path.join(ROOT, "Assets", "Art", "Terrain", "Ground", "Water_%d_%d.png" % (c, r))).convert("RGBA"), (c * 32, r * 32))
+    # lighter than the river (shallow water): each water colour one step up the Water ramp
+    up = {(72, 102, 132): (95, 155, 186), (95, 155, 186): (148, 199, 209), (148, 199, 209): (206, 228, 228)}
+    water.putdata([up.get(c[:3], c[:3]) + (255,) for c in water.getdata()])
+    # one rice tuft (the G69 shoot drawn small): three blades, dark at the foot, light at the tips, a ripple under it
+    shoot = Image.new("RGBA", (9, 11)); sp = shoot.load()
+    dark, mid, light, ripple = (42, 84, 56, 255), (55, 126, 59, 255), (145, 182, 110, 255), (206, 228, 228, 255)
+    for (x0, y0), (x1, y1) in (((4, 9), (4, 0)), ((4, 9), (0, 2)), ((4, 9), (8, 2))):
+        n = max(abs(x1 - x0), abs(y1 - y0))
+        for i in range(n + 1):
+            x, y = round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)
+            sp[x, y] = light if i >= n - 1 else mid if i >= n // 2 else dark
+    for x in (2, 3, 5, 6): sp[x, 10] = ripple
+    for gy in range(8):
+        for gx in range(8):
+            x, y = gx * 16 + (8 if gy % 2 else 0) + 4, gy * 16 + 3
+            for dx in (0, -128):   # wrap the staggered rows
+                water.alpha_composite(shoot, (x + dx, y)) if 0 <= x + dx + 8 and x + dx < 128 else None
+    return water
+
+def grey_rock(im):
+    # the palette has no grey-brown: rock (not grass) goes to grey by brightness, grass keeps its colour
+    px = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            if a and not (g > r + 10 and g > b + 10): v = int(r * 0.3 + g * 0.59 + b * 0.11); px[x, y] = (v, v, v, a)
+    return im
+
+if __name__ == "__main__":
+    out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
+    made = [(n, piece(s, b, w)) for n, s, b, w in PIECES] + [("Paddy", paddy())]
+    for n, im in made: im.save(os.path.join(out, n + ".png"))
+    # preview on grass, with a 1x2-tile person for scale, at 2x
+    person = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_NPC_Dad.png")).convert("RGBA")
+    rows, row, x = [], [], 0
+    for n, im in [("Person", person)] + made:
+        if x + im.width > 700: rows.append(row); row, x = [], 0
+        row.append(im); x += im.width + 12
+    rows.append(row)
+    H = sum(max(i.height for i in r) + 16 for r in rows)
+    sheet = Image.new("RGBA", (720, H), (110, 160, 95, 255)); y = 8
+    for r in rows:
+        h = max(i.height for i in r); x = 8
+        for im in r: sheet.alpha_composite(im, (x, y + h - im.height)); x += im.width + 12
+        y += h + 16
+    sheet.resize((sheet.width * 2, sheet.height * 2), Image.NEAREST).save(os.path.join(HERE, "out", "north_preview.png"))
+    print("north pieces:", ", ".join(n for n, _ in made), "-> Design/art/out/north_preview.png")
