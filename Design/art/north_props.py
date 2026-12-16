@@ -216,6 +216,31 @@ def castle_hill():
     small = c.convert("RGB").resize((26 * 32, 16 * 32), Image.BOX)
     return sand_to_path(small, to_palette(small, 64, hue=True)).convert("RGBA")
 
+# G78 paddy kit (Oput's Gemini sheet, transparent): a paddy of any size is 9-sliced from its complete paddy (rounded
+# grass bund round the water) with the planted field tiled inside, drawn at the sheet's scale and shrunk once
+PADDY_KIT_SCALE = 0.25   # sheet px -> game px: a rice row every ~12 px, the bund ~12 px like the town picture
+def paddy_kit(w, h):
+    kit_ = Image.open(os.path.join(IN, "g78_paddy_kit.png")).convert("RGBA")
+    p, field = kit_.crop((153, 1156, 647, 1405)), kit_.crop((1400, 50, 1800, 450))
+    W, H = round(w * 32 / PADDY_KIT_SCALE), round(h * 32 / PADDY_KIT_SCALE)
+    L, R, T, B = 70, 70, 75, 65   # corner sizes (bund + the rounded water corner)
+    c = Image.new("RGBA", (W, H))
+    for x in range(0, W, field.width):
+        for y in range(0, H, field.height): c.paste(field, (x, y))
+    def run(src, x0, y0, x1, y1, horiz):
+        n = x1 - x0 if horiz else y1 - y0; step = src.width if horiz else src.height
+        for k in range(0, n, step):
+            part = src.crop((0, 0, min(step, n - k), src.height)) if horiz else src.crop((0, 0, src.width, min(step, n - k)))
+            c.paste(part, (x0 + k, y0) if horiz else (x0, y0 + k))
+    run(p.crop((200, 0, 249, T)), L, 0, W - R, 0, True); run(p.crop((200, p.height - B, 249, p.height)), L, H - B, W - R, 0, True)
+    run(p.crop((0, 100, L, 149)), 0, T, 0, H - B, False); run(p.crop((p.width - R, 100, p.width, 149)), W - R, T, 0, H - B, False)
+    for box, at in (((0, 0, L, T), (0, 0)), ((p.width - R, 0, p.width, T), (W - R, 0)),
+                    ((0, p.height - B, L, p.height), (0, H - B)), ((p.width - R, p.height - B, p.width, p.height), (W - R, H - B))):
+        corner = p.crop(box); c.paste(corner, at)
+    small = c.resize((round(w * 32), round(h * 32)), Image.BOX)
+    out = to_palette(small.convert("RGB"), 32, hue=True).convert("RGBA")
+    out.putalpha(small.split()[3].point(lambda v: 255 if v > 128 else 0)); return out
+
 EARTH = [(46, 30, 25), (98, 76, 66), (151, 119, 87), (183, 165, 130), (206, 202, 182)]   # dark wood + the Earth ramp
 def earth_rock(im):
     # the castle hill cliff is earthy like the town picture: rock (not grass) goes to the Earth ramp by brightness rank
@@ -241,9 +266,9 @@ if __name__ == "__main__":
              ("HillTree3", kit_sprite("Tree3", 62)), ("HillLantern", kit_sprite("Lantern", 28))]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
-    PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # = town_map.py
+    PADDIES = {"PaddyL": (11.4, 1.8), "PaddyS": (4.7, 1.8), "PaddyM": (6.3, 1.8), "PaddyR": (10.5, 1.8), "PaddyRT": (10.5, 1.8)}   # = town_map.py
     made += [("ForestTreeDark", ramp_shift(m["RoundTree"], -1)), ("CliffSide", cliff_side(m["Cliff"]))] + g72_pieces()
-    made += [(n, paddy_field(round(w * 32), round(h * 32), m["Paddy"])) for n, (w, h) in PADDIES.items()]
+    made += [(n, paddy_kit(w, h)) for n, (w, h) in PADDIES.items()]
     for n, im in made: im.save(os.path.join(out, n + ".png"))
     # stage: the same pictures under their game file names (render_town.py reads them with OTSUKAI_ART_STAGE)
     stage = os.path.join(HERE, "out", "north_stage"); os.makedirs(stage, exist_ok=True)

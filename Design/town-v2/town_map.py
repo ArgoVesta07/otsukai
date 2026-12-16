@@ -204,10 +204,14 @@ DECOR += [("SmallTree", -21.0, 29.8), ("Bush", -7.45, 31.9), ("Bush", -7.45, 29.
 # (flat, drawn on the ground) behind the wall: two rows split by the lane
 DECOR += _wall_run(5, 25, 33.3) + [("SamuraiGate", 16.8, 33.2)]
 DECOR += [("SmallTree", 4.4, 33.4), ("SmallTree", 11.5, 33.2), ("SmallTree", 18.5, 33.2), ("Bush", 11.5, 31.0), ("Bush", 2.5, 33.0)]
-PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # w, h (tiles)
-DECOR += [("PaddyL", 10.0, 34.25), ("PaddyS", 6.5, 36.0), ("PaddyM", 12.75, 36.0), ("PaddyR", 23.25, 34.25), ("PaddyRT", 23.25, 36.0)]   # placeholder until G76
+PADDIES = {"PaddyL": (11.4, 1.8), "PaddyS": (4.7, 1.8), "PaddyM": (6.3, 1.8), "PaddyR": (10.5, 1.8), "PaddyRT": (10.5, 1.8)}   # w, h (tiles), G78 kit
+# like the town picture: a long paddy each side of the lane right behind the wall, the next row cut by the map's top edge
+DECOR += [("PaddyL", 10.1, 34.2), ("PaddyS", 6.75, 36.2), ("PaddyM", 12.65, 36.2), ("PaddyR", 23.25, 34.2), ("PaddyRT", 23.25, 36.2)]
 # canal bridges (G71, flat on the ground) where the west street and Chuo-dori cross the Koya canal (y 20-22)
 DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
+# benches on the canal path, in the gaps between the cherry trees and clear of the lamps, facing the canal (south, so
+# their front shows)
+DECOR += [("BenchFront", x, 22.6) for x in (-51.1, -46.0, -31.0, -26.0, -16.0, -11.05, 9.0, 13.7)]
 # castle hill: its ground (grass, path, cliffs; G77 kit) as one piece lying over x 30..56, y 20..36, the stone lantern
 # by the bend; the castle stands on top, the trees are FOREST
 DECOR += [("CastleHill", 43.0, 20.5), ("HillLantern", 38.9, 24.6)]
