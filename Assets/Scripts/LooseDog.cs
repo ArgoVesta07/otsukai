@@ -66,6 +66,8 @@ public class LooseDog : MonoBehaviour
 
         if (chase)
         {
+            Vector2 to = (Vector2)player.transform.position - pos;
+            if (to.sqrMagnitude > 0.0001f && LevelCrossing.WaitBefore(pos, pos + to.normalized * 0.7f)) return;   // not across a ringing crossing
             transform.position = Vector2.MoveTowards(pos, player.transform.position, chaseSpeed * Time.deltaTime);
             return;
         }
@@ -75,6 +77,8 @@ public class LooseDog : MonoBehaviour
             wanderTarget = home + Random.insideUnitCircle * wanderRadius;
             nextWanderAt = Time.time + wanderPause;
         }
+        Vector2 w = wanderTarget - pos;
+        if (w.sqrMagnitude > 0.0001f && LevelCrossing.WaitBefore(pos, pos + w.normalized * 0.7f)) return;
         transform.position = Vector2.MoveTowards(pos, wanderTarget, wanderSpeed * Time.deltaTime);
     }
 

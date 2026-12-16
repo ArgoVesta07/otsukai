@@ -235,6 +235,7 @@ public class Festival : MonoBehaviour
             if (!goals.TryGetValue(t, out Vector2 goal)) goals[t] = goal = RandomIn(area);
 
             Vector2 next = Vector2.MoveTowards(t.position, goal, walkSpeed * Time.deltaTime);
+            if (LevelCrossing.WaitBefore(t.position, next + (goal - next).normalized * 0.7f)) continue;   // train coming
             Rigidbody2D rb = t.GetComponent<Rigidbody2D>();
             if (rb != null) rb.MovePosition(next); else t.position = next;
 

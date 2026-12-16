@@ -322,6 +322,12 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    - Family members fade out and in at the house door; walkers step around benches and taxis instead of turning back.
    - Two people talking at once (e.g. the lost child crying while someone else speaks): both bubbles show.
 
+## AA. Final art: bakery (2026-12-16)
+Palette is 67 colours now (pixelize up to 32 per sprite). The bakery is the first building with final art (Gemini,
+pixelized), 5x5 tiles; flower, cake and bakery shops moved 1 tile west to make room.
+1. Pull. 2. Otsukai > Town > Rebuild Town. 3. Ctrl+S, commit + push.
+4. Check: the bakery art at the shotengai, its door still on the arcade lane, the wall collider stops where the roof starts.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

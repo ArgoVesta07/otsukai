@@ -169,6 +169,7 @@ public class StreetObstacle : MonoBehaviour
         {
             Vector2 to = (Vector2)player.transform.position - body.position;
             if (to.sqrMagnitude > 0.01f) { dir = to.normalized; Face(); }
+            if (LevelCrossing.WaitBefore(body.position, body.position + dir * 1.2f)) return;   // not across a ringing crossing
             body.MovePosition(body.position + dir * step);
         }
         else if (!FollowStreets(step)) return;
@@ -208,6 +209,7 @@ public class StreetObstacle : MonoBehaviour
     bool FollowStreets(float step)
     {
         WanderNetwork net = WanderNetwork.Instance;
+        if (LevelCrossing.WaitBefore(body.position, body.position + dir * 1.6f)) return false;   // bell ringing ahead
         if (net == null || node < 0)
         {
             body.MovePosition(body.position + dir * step);
