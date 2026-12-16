@@ -196,6 +196,7 @@ public class TownGroundPainter : EditorWindow
     {
         var kind = new System.Collections.Generic.Dictionary<Vector2Int, string>();
         var roads = new System.Collections.Generic.List<RectInt>();
+        var lots = new System.Collections.Generic.List<RectInt>();
         RectInt map = default, rail = default;
         for (int i = 1; i < csv.Length; i++)
         {
@@ -206,6 +207,7 @@ public class TownGroundPainter : EditorWindow
             if (k == "ground") { map = r; continue; }
             if (k == "rail") rail = r;
             if (k == "road") roads.Add(r);
+            if (k == "lot") lots.Add(r);
             for (int x = r.xMin; x < r.xMax; x++) for (int y = r.yMin; y < r.yMax; y++) kind[new Vector2Int(x, y)] = k;
         }
         var crossings = new System.Collections.Generic.List<RectInt>();
@@ -272,25 +274,44 @@ public class TownGroundPainter : EditorWindow
                 else if (RoadLike(K(x + 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), right);
             }
 
-        // "Road Paint": dashed centre line on 3-wide roads, solid edge lines on wider ones; not where roads cross
+        // "Road Paint": dashed centre line, a crosswalk on each side of every crossing of two roads, parking bays
+        bool Shared(int x, int y)
+        {
+            int n = 0;
+            foreach (RectInt o in roads) if (o.Contains(new Vector2Int(x, y))) n++;
+            return n > 1;
+        }
         foreach (RectInt r in roads)
         {
             bool horizontal = r.width > r.height;
             int width = horizontal ? r.height : r.width, length = horizontal ? r.width : r.height;
+            Vector2Int At(int a, int b) => horizontal ? new Vector2Int(r.xMin + a, r.yMin + b) : new Vector2Int(r.xMin + b, r.yMin + a);
+            bool Junction(int a) { for (int b = 0; b < width; b++) { Vector2Int c = At(a, b); if (Shared(c.x, c.y)) return true; } return false; }
+            Matrix4x4 along = horizontal ? Matrix4x4.identity : left;
             for (int a = 0; a < length; a++)
+            {
+                if (Junction(a)) continue;
+                bool crosswalk = (a > 0 && Junction(a - 1)) || (a < length - 1 && Junction(a + 1));
                 for (int b = 0; b < width; b++)
                 {
-                    int x = horizontal ? r.xMin + a : r.xMin + b, y = horizontal ? r.yMin + b : r.yMin + a;
-                    int shared = 0;
-                    foreach (RectInt o in roads) if (o.Contains(new Vector2Int(x, y))) shared++;
-                    if (shared > 1 || InCrossing(x, y) || K(x, y) != "road") continue;
-                    string line = null; Matrix4x4 turn = Matrix4x4.identity;
-                    if (width == 3 && b == 1) { line = "LineCentre"; turn = horizontal ? Matrix4x4.identity : left; }
-                    else if (width >= 4 && b == 0) { line = horizontal ? "LineSouth" : "LineNorth"; turn = horizontal ? Matrix4x4.identity : left; }
-                    else if (width >= 4 && b == width - 1) { line = "LineNorth"; turn = horizontal ? Matrix4x4.identity : right; }
-                    if (line != null) Turned(paint, x, y, Band(line, horizontal ? x : y), turn);
+                    Vector2Int c = At(a, b);
+                    if (InCrossing(c.x, c.y) || K(c.x, c.y) != "road") continue;
+                    int step = horizontal ? c.x : c.y;
+                    if (crosswalk) { Turned(paint, c.x, c.y, Band("Zebra", horizontal ? c.x : c.y), horizontal ? Matrix4x4.identity : left); continue; }
+                    if (width == 3 && b == 1) Turned(paint, c.x, c.y, Band("LineCentre", step), along);
+                    else if (width == 4 && b == 1) Turned(paint, c.x, c.y, Band("DashEdge", step), horizontal ? Matrix4x4.identity : right);
+                    else if (width == 4 && b == 2) Turned(paint, c.x, c.y, Band("DashEdge", step), horizontal ? Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180)) : left);
                 }
+            }
         }
+        // parking: a bay line on the left edge of each cell in the two rows along each long side (the aisle between stays clear)
+        foreach (RectInt r in lots)
+            for (int x = r.xMin + 1; x < r.xMax; x++)
+                for (int y = r.yMin; y < r.yMax; y++)
+                {
+                    int row = y - r.yMin;
+                    if (row < 2 || row >= r.height - 2) Turned(paint, x, y, Band("LineEdge", y), left);
+                }
     }
 
     // A tilemap next to the Road tilemap (same grid and sorting layer), made when missing

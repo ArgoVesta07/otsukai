@@ -351,6 +351,14 @@ Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gar
    If a lamp glow or the arm's turning point is off, tell Claude how many pixels (LampPx / GearPivotPx in RailwayPlacer).
 4. Ctrl+S, commit, push.
 
+## AE. Road paint: crosswalks, Chuo-dori centre line, parking bays
+1. **Pull**, wait for the import (12 new tiles in `Assets/Art/Terrain/Ground`).
+2. Otsukai > Town > Rebuild Steps > **Paint Ground And Roads**, then **Place Railway** again (see AD: the arms only move
+   to their new turning point when Place Railway runs after the pull).
+3. Look: a zebra crossing on each side of every crossroads, the dashed centre line stops at it; Chuo-dori has a dashed
+   centre line between its two lanes; the supermarket and home centre car parks have bay lines with a clear aisle.
+4. Ctrl+S, commit, push.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

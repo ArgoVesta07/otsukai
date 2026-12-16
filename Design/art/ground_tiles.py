@@ -86,7 +86,20 @@ def edge_set():
             "Embankment": place(E["Embankment"], 0), "HedgeSouth": place(E["Hedge"], 0),
             "HedgeNorth": place(E["Hedge"].transpose(Image.FLIP_TOP_BOTTOM), 32 - 22), "ArcadeEdge": place(E["ArcadeEdge"], 32 - 13),
             "ParkEdge": place(park, 32 - 20), "LineCentre": line_tile([15, 16, 17]),
-            "LineSouth": line_tile([27, 28, 29], 128, 128), "LineNorth": line_tile([2, 3, 4], 128, 128)}
+            "LineSouth": line_tile([27, 28, 29], 128, 128), "LineNorth": line_tile([2, 3, 4], 128, 128),
+            "DashEdge": line_tile([0, 1]), "LineEdge": line_tile([0, 1], 128, 128), "Zebra": zebra()}
+
+def zebra():
+    # crosswalk bars (along the road), two per tile; the painter turns it for roads running up-down
+    im = Image.new("RGBA", (128, 32), (0, 0, 0, 0)); px = im.load()
+    for top in (4, 20):
+        for y in range(top, top + 8):
+            for x in range(128):
+                if 3 <= x % 32 < 29:
+                    c = (241, 242, 243) if y == top else (207, 210, 215)
+                    if (x * 7 + y * 13) % 29 == 0: c = (171, 177, 187)
+                    px[x, y] = c + (255,)
+    return im
 
 def export(T, E):
     # Assets/Art/Terrain/Ground/<Name>_<col>_<row>.png, one 32x32 sprite each; col = x mod 4, row from the top
