@@ -23,7 +23,7 @@ public static class NightDecorPlacer
     const string SpriteFolder = "Assets/Art/TempSprites/Temp_";
     const string UndoName = "Place night decor";
     const string OwnShutterFolder = "Assets/Art/Buildings/Shutter_";
-    const float LampHead = 1.75f;   // tiles from the post's foot to the lamp head (Temp_StreetLamp is 2 tiles tall)
+    const float LampHead = 2.1f;   // tiles from the post's foot to the lamp glass (Temp_StreetLamp is 2.5 tiles tall)
     static readonly Vector2 NightHours = new Vector2(17.5f, 6f);
     static readonly Vector2 ShutterOffset = new Vector2(0f, 0.76f);   // shutter centre above the building's bottom edge
 

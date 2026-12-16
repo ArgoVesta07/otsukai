@@ -119,16 +119,17 @@ def diamond():
     return im
 
 def street_lamp():
-    # Oput's lamp picture (Design/art/in/street_lamp.png, transparent), 62 px tall in a 16x64 sprite, foot at the bottom
+    # Oput's lamp picture (Design/art/in/street_lamp.png, transparent), 80 px tall (2.5 tiles: taller than a person,
+    # the head ~14 px wide) in a 16x80 sprite, foot at the bottom
     src = Image.open(os.path.join(HERE, "in", "street_lamp.png")).convert("RGBA")
     src = src.crop(src.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
-    H = 62; W = min(16, max(1, round(src.width * H / src.height)))
+    H = 80; W = min(16, max(1, round(src.width * H / src.height)))
     im = src.resize((W, H), Image.BOX)
     spr = to_palette(im.convert("RGB"), 12, hue=True)
     # the glass lands on cream / skin tones: any warm colour becomes the warm light ramp (lit glass), the iron stays grey
     spr.putdata([((239, 239, 209) if sum(c) > 560 else (232, 222, 158)) if c[0] - c[2] > 30 else c for c in spr.getdata()])
     spr = spr.convert("RGBA"); spr.putalpha(im.split()[3].point(lambda v: 255 if v > 140 else 0))
-    out = Image.new("RGBA", (16, 64)); out.alpha_composite(spr, ((16 - W) // 2, 64 - H)); return out
+    out = Image.new("RGBA", (16, H)); out.alpha_composite(spr, ((16 - W) // 2, 0)); return out
 
 def zebra():
     # crosswalk bars (along the road), two per tile; the painter turns it for roads running up-down
