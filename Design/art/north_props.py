@@ -260,7 +260,9 @@ def earth_rock(im):
 if __name__ == "__main__":
     out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
     made = [(n, piece(s, b, w, COLOURS.get(n, 24))) for n, s, b, w in PIECES]
-    made += [(n, piece("g71_canal_bridge", b, w, length=2.6)) for n, b, w in BRIDGES] + [("Paddy", paddy())]
+    # Oput widened the bridges in Unity (x scale 1.31 / 1.24): stretched across, same length
+    made += [(n, (lambda im: im.resize((round(im.width * {"CanalBridge3": 1.305, "CanalBridge4": 1.236}[n]), im.height), Image.NEAREST))(
+        piece("g71_canal_bridge", b, w, length=2.6))) for n, b, w in BRIDGES] + [("Paddy", paddy())]
     # castle hill ground built from the G77 kit (the G73 painting is no longer used), plus its tree and lantern sprites
     made += [("CastleHill", castle_hill()), ("HillTree1", kit_sprite("Tree1", 64)), ("HillTree2", kit_sprite("Tree2", 62)),
              ("HillTree3", kit_sprite("Tree3", 62)), ("HillLantern", kit_sprite("Lantern", 28))]

@@ -234,6 +234,25 @@ DECOR += [("UtilityPole",4.6,-22.4),("TallBush",10.3,-23.6),("Conifer",12.2,-22.
           ("FlowerShrub",16.5,-26.6),("SmallTree",16.6,-23.4),("SmallTree",21.6,-22.7),("Conifer",23.6,-23.0),
           ("SmallTree",25.4,-22.6),
           ("Stairs2",19.0,-24.1)]   # paved stairs up to the raised lawn (StairZone)
+# Oput's placement fixes made in Unity (2026-12-16, read off the Visual offsets in MainScene): kind, x, y as generated
+# above -> x, y where he put it. Change the generators above and these stop matching (the run then fails: redo them).
+HAND_MOVES = [("PlasterWall", -53.0, 33.25, -55.42, 33.25), ("PlasterWall", -49.0, 33.25, -51.42, 33.25),
+    ("PlasterWall", -45.0, 33.25, -47.42, 33.25), ("PlasterWall", -41.0, 33.25, -43.42, 33.25),
+    ("PlasterWall", -37.0, 33.25, -36.55, 33.25), ("PlasterWall", -33.0, 33.25, -32.55, 33.25),
+    ("PlasterWall", -29.0, 33.25, -28.55, 33.25), ("PlasterWall", -25.0, 33.25, -24.55, 33.25),
+    ("PlasterWallEndL", 5.5, 33.3, 4.67, 33.3), ("PlasterWall", 8.0, 33.3, 7.17, 33.3), ("PlasterWall", 12.0, 33.3, 11.17, 33.3),
+    ("PlasterWall", 16.0, 33.3, 15.17, 33.3), ("PlasterWall", 20.0, 33.3, 24.02, 33.3), ("PlasterWall", 22.0, 33.3, 26.02, 33.3),
+    ("PlasterWallEndR", 24.5, 33.3, 28.52, 33.3),
+    ("PlasterWallShort", -41.5, 28.55, -41.65, 28.55), ("PlasterWallShort", -38.4, 28.55, -37.37, 28.55),
+    ("SamuraiGate", -40.0, 28.45, -39.5, 28.41), ("SamuraiGate", -40.0, 33.2, -40.0, 33.07), ("SamuraiGate", 16.8, 33.2, 16.69, 33.13),
+    ("TempleLantern", -38.3, 28.5, -38.3, 28.15), ("Matsu", -55.4, 32.9, -55.4, 32.38), ("Matsu", -48.5, 32.9, -48.5, 32.13),
+    ("Matsu", -30.5, 32.9, -30.5, 32.4), ("TempleWallCap1", -7.5, 34.0, -7.75, 33.32), ("TempleWallCap2", -21.0, 34.0, -20.72, 33.28),
+    ("TempleWallSide1", -8.0, 33.5, -7.01, 33.5)]
+HAND_ADD = [("PlasterWall", 20.14, 33.3)]   # he copied a wall piece into the gap the moved east wall left
+for k, x0, y0, x1, y1 in HAND_MOVES:
+    i = next(i for i, (kk, x, y) in enumerate(DECOR) if kk == k and abs(x - x0) < 0.01 and abs(y - y0) < 0.01)
+    DECOR[i] = (k, x1, y1)
+DECOR += HAND_ADD
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
 IDS = {"4":"Station","17":"Koban","12c":"HighSchool","12b":"JuniorHigh","3":"Konbini","11":"Library",
@@ -445,6 +464,8 @@ def _grove(x0, y0, w, h, step=1.3):
             if x < x0 + w: pts.append((round(x + _bb.uniform(-0.25, 0.25), 2), round(y0 + 0.4 + j * step * 0.8 + _bb.uniform(-0.2, 0.2), 2)))
     return pts
 BAMBOO = _grove(-7, 33, 6, 3) + _grove(25.5, 28, 4.5, 3.0) + [(round(3.4 + _bb.uniform(-0.15, 0.15), 2), r + 0.5) for r in _steps(28, 36, 0.9)]
+for x0, y0, x1, y1 in ((27.54, 28.55, 26.21, 28.9), (28.49, 28.58, 27.94, 28.86), (29.92, 28.47, 29.33, 28.87)):   # Oput, in Unity
+    i = next(i for i, (x, y) in enumerate(BAMBOO) if abs(x - x0) < 0.01 and abs(y - y0) < 0.01); BAMBOO[i] = (x1, y1)
 for x,y in SAKURA + PICNIC:
     t=(math.floor(x),math.floor(y))
     assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
