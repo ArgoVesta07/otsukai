@@ -20,6 +20,9 @@ public class Follower : MonoBehaviour
     [Tooltip("Stays this far behind the player, or behind the companion in front of it (tiles).")]
     public float keepDistance = 1.2f;
 
+    [Tooltip("Tiles ahead it checks for a ringing level crossing: it stops before stepping onto one.")]
+    public float crossingLookAhead = 0.7f;
+
     [Tooltip("Farther than this = jump next to the player (e.g. the trail was lost).")]
     public float catchUpDistance = 15f;
 
@@ -99,7 +102,7 @@ public class Follower : MonoBehaviour
         // Walk the leader's path; without one (yet), straight at them
         Vector2 target = trail.Next(pos, 0.05f, out Vector2 next) ? next : leaderPos;
         Vector2 way = target - pos;
-        if (way.sqrMagnitude > 0.0001f && LevelCrossing.WaitBefore(pos, pos + way.normalized * 0.7f)) return;   // wait for the train
+        if (way.sqrMagnitude > 0.0001f && LevelCrossing.WaitBefore(pos, pos + way.normalized * crossingLookAhead)) return;   // wait for the train
         MoveTo(Vector2.MoveTowards(pos, target, speed * Time.deltaTime));
     }
 

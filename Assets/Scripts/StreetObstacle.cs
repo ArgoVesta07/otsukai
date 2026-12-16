@@ -37,6 +37,10 @@ public class StreetObstacle : MonoBehaviour
 
     [Header("Along")]
     public float speed = 2f;
+    [Tooltip("Tiles ahead it checks for a ringing level crossing: it stops before stepping onto one.")]
+    public float crossingLookAhead = 1.6f;
+    [Tooltip("Same, while it walks straight at the player (chase).")]
+    public float chaseCrossingLookAhead = 1.2f;
     [Tooltip("Tiles it moves before it goes away (once out of view).")]
     public float travelTiles = 22f;
     [Tooltip("Walks straight at the player instead of along the street, until it touches them (lost tourist).")]
@@ -169,7 +173,7 @@ public class StreetObstacle : MonoBehaviour
         {
             Vector2 to = (Vector2)player.transform.position - body.position;
             if (to.sqrMagnitude > 0.01f) { dir = to.normalized; Face(); }
-            if (LevelCrossing.WaitBefore(body.position, body.position + dir * 1.2f)) return;   // not across a ringing crossing
+            if (LevelCrossing.WaitBefore(body.position, body.position + dir * chaseCrossingLookAhead)) return;   // not across a ringing crossing
             body.MovePosition(body.position + dir * step);
         }
         else if (!FollowStreets(step)) return;
@@ -209,7 +213,7 @@ public class StreetObstacle : MonoBehaviour
     bool FollowStreets(float step)
     {
         WanderNetwork net = WanderNetwork.Instance;
-        if (LevelCrossing.WaitBefore(body.position, body.position + dir * 1.6f)) return false;   // bell ringing ahead
+        if (LevelCrossing.WaitBefore(body.position, body.position + dir * crossingLookAhead)) return false;   // bell ringing ahead
         if (net == null || node < 0)
         {
             body.MovePosition(body.position + dir * step);

@@ -29,6 +29,8 @@ public class LevelCrossing : MonoBehaviour
 
     [Tooltip("How far past the track edge a player on the track is put when the barriers close (tiles).")]
     public float pushMargin = 0.7f;
+    [Tooltip("Tiles north and south of the track (the barriers) where walkers and vehicles wait while the bell rings.")]
+    public float barrierMargin = 0.7f;
 
     BoxCollider2D area;
     TrainSchedule.CrossingState state;
@@ -38,12 +40,13 @@ public class LevelCrossing : MonoBehaviour
 
     static readonly System.Collections.Generic.List<LevelCrossing> all = new System.Collections.Generic.List<LevelCrossing>();
 
-    /// <summary>True when p is on a crossing, or within margin tiles of its barriers, while the bell rings
-    /// (warning or closed): walkers and vehicles wait there.</summary>
-    public static bool ShutAt(Vector2 p, float margin = 0.7f)
+    /// <summary>True when p is on a crossing, or within its Barrier Margin of the barriers, while the bell rings
+    /// (warning or closed): walkers and vehicles wait there. trackOnly = the track itself, no margin.</summary>
+    public static bool ShutAt(Vector2 p, bool trackOnly = false)
     {
         foreach (LevelCrossing c in all)
-            if (c.state != TrainSchedule.CrossingState.Open && c.area != null && OnTrack(c.area.bounds, p, margin)) return true;
+            if (c.state != TrainSchedule.CrossingState.Open && c.area != null
+                && OnTrack(c.area.bounds, p, trackOnly ? 0f : c.barrierMargin)) return true;
         return false;
     }
 
@@ -58,7 +61,7 @@ public class LevelCrossing : MonoBehaviour
     /// track keeps going (it clears the track); one near the barriers may walk away but not onto the track; one
     /// further off stops before it reaches the barriers.</summary>
     public static bool WaitBefore(Vector2 pos, Vector2 ahead)
-        => !ShutAt(pos, 0f) && (ShutAt(ahead, 0f) || (ShutAt(ahead) && !ShutAt(pos)));
+        => !ShutAt(pos, true) && (ShutAt(ahead, true) || (ShutAt(ahead) && !ShutAt(pos)));
 
     void Awake()
     {
