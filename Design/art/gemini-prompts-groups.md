@@ -1027,3 +1027,24 @@ Each strip repeats seamlessly left-right. Seen in 3/4 view, so raised things sho
 
 Clean pixel art, crisp edges, no blur, 3-5 shades per colour, same scale as the G60 tiles.
 ```
+
+### G62 Level crossing parts (chat "Town", after G60/G61) → `Design/art/in/g62_crossing.png`
+Attach `Design/art/in/town_target_day.jpg` and the G60 ground sheet. Separate parts so the arm can turn in the game.
+Game sizes after pixelize: pole 32x96, gearbox 32x48, arm 148x16 (and 116x16), lamp glow 12x12.
+
+```
+Same pixel art style, shading and outline as the attached town pictures (top-down 3/4 view Japanese town, light from
+the top-left, textured, soft shading, dark brown-grey outlines, not flat cartoon colours).
+Plain flat white background, no ground, no road, no text, no shadows on the ground.
+
+A Japanese railway level crossing (fumikiri) drawn as SEPARATE PARTS, well spaced, each part alone:
+1. the warning pole, standing upright, seen from the front in 3/4 view: yellow and black crossbuck X sign on top,
+   a small speaker horn, two round red lamps side by side (lamps OFF, dark red), a small black box with two red arrows,
+   a grey control box, a black and yellow striped post, concrete foot. Tall and thin, about 1 : 3 width to height.
+2. the same pole again with BOTH lamps ON (bright red with a glow).
+3. the barrier mechanism box alone: a squat grey-and-yellow striped housing with the motor box on top, about 2 : 3.
+4. the barrier arm alone, lying perfectly HORIZONTAL: long thin pole with yellow and black diagonal stripes, a heavy
+   counterweight at the left end, a small red reflector at the right end, a small red tag hanging under it.
+   Very long and thin, about 9 : 1.
+5. a single round red lamp glow, seen from the front, alone.
+```
