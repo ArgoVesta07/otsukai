@@ -228,6 +228,7 @@ public static class RailwayPlacer
     static SpriteRenderer Put(GameObject go, Sprite sprite, Vector2 localPos, int order)
     {
         go.transform.localPosition = localPos;
+        go.transform.localRotation = Quaternion.identity;   // made under the turned arm pivot, it would keep a -90 turn
         go.transform.localScale = Vector3.one;
         SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
         if (sr == null) sr = Undo.AddComponent<SpriteRenderer>(go);
