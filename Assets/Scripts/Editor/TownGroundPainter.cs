@@ -177,27 +177,31 @@ public class TownGroundPainter : EditorWindow
         switch (kind)
         {
             case "road": case "lot": return "Road";
-            case "paved": case "plaza": return "Paved";
+            case "paved": return "Paved";
+            case "plaza": return "Stone";   // station square: stone paving, not the sidewalk slabs
             case "arcade": return "Arcade";
             case "path": return "Path";
             case "field": return "Field";
             case "river": return "Water";
             case "grave": return "Gravel";
-            case "bridge": return "Stone";
-            case "yard": case "park": case "hill": case "forest": case "garden": case "hedge": return null;
-            default: return "";   // farm, paddy, bamboo: no Gemini art yet
+            case "farm": return "Farm";
+            case "paddy": return "Paddy";
+            case "bamboo": return "Bamboo";
+            case "garden": return "Garden";
+            case "yard": case "park": case "hill": case "forest": case "hedge": return null;
+            default: return "";   // anything new keeps its older tile
         }
     }
 
     static bool RoadLike(string k) => k == "road" || k == "lot" || k == "bridge";
-    static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "garden" || k == "forest";
+    static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest";
 
     void PaintGeminiArt(Tilemap ground, Tilemap road, string[] csv)
     {
         var kind = new System.Collections.Generic.Dictionary<Vector2Int, string>();
         var roads = new System.Collections.Generic.List<RectInt>();
         var lots = new System.Collections.Generic.List<RectInt>();
-        RectInt map = default, rail = default;
+        RectInt map = default, rail = default, bridge = default;
         for (int i = 1; i < csv.Length; i++)
         {
             string[] v = csv[i].Split(',');
@@ -206,6 +210,7 @@ public class TownGroundPainter : EditorWindow
             RectInt r = new RectInt(Int(v[1]), Int(v[2]), Int(v[3]), Int(v[4]));
             if (k == "ground") { map = r; continue; }
             if (k == "rail") rail = r;
+            if (k == "bridge") bridge = r;
             if (k == "road") roads.Add(r);
             if (k == "lot") lots.Add(r);
             for (int x = r.xMin; x < r.xMax; x++) for (int y = r.yMin; y < r.yMax; y++) kind[new Vector2Int(x, y)] = k;
@@ -240,6 +245,8 @@ public class TownGroundPainter : EditorWindow
 
                 // base
                 if (k == "rail" && rail.height == 3) road.SetTile(cell, Piece("Track", Mod(x, 4), rail.yMax - 1 - y));
+                else if (k == "bridge" && bridge.width == 4 && bridge.height == 3)   // the bridge art is 4x3 tiles
+                    road.SetTile(cell, Piece("Bridge", x - bridge.xMin, bridge.yMax - 1 - y) ?? road.GetTile(cell));
                 else if (k != null)
                 {
                     string art = BaseArt(k);

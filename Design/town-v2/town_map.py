@@ -180,6 +180,9 @@ STREET_X = {x for x in range(-42,-39)} | {x for x in range(-2,2)} | {x for x in 
 SAKURA = [(x+0.5,-32.5) for x in range(-54,55,5) if x not in STREET_X]
 SAKURA += [(x+0.5,22.5) for x in range(-54,29,5) if x not in STREET_X]
 SAKURA += [(-21.5,-23.5),(-17.5,-23.5),(-7.5,-23.5),(-3.5,-23.5),(-21.5,-27.5),(-3.5,-27.5)]
+# Bamboo clumps on the bamboo groves (front row and back row, staggered) and bushes in the park corners (decoration)
+BAMBOO = [(x+0.5, y+0.5) for gx,gy,gw,gh in ((-56,33,34,3),(4,33,25,3)) for y in (gy, gy+2) for x in range(gx+(y-gy)//2, gx+gw, 3)]
+BUSHES = [(x, y) for px,py,pw,ph in ((-23,-28,21,6),(49,-28,7,6),(-55,-18,12,5)) for x,y in ((px+0.5,py+0.5),(px+pw-0.5,py+0.5),(px+0.5,py+ph-0.5),(px+pw-0.5,py+ph-0.5))]
 # Picnic sheets under the trees (decoration; the riverside park spot is where hanami errands go)
 PICNIC = [(-14.5,-25.5),(-10.5,-25.5)]
 props = [("Postbox",-30.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
@@ -410,6 +413,8 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
     for x,y in FOREST: w.writerow(["ForestTree",x,y])
+    for x,y in BAMBOO: w.writerow(["Bamboo",x,y])
+    for x,y in BUSHES: w.writerow(["Bush",x,y])
     for k,x,y in DECOR: w.writerow([k,x,y])
 # Level crossings (tile rects on the railway, x/y = bottom-left) for Otsukai > Town > Place Level Crossings
 with open(OUT+"/Town_Map_v2_festival.csv","w",newline="") as f:

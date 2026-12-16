@@ -359,6 +359,15 @@ Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gar
    centre line between its two lanes; the supermarket and home centre car parks have bay lines with a clear aisle.
 4. Ctrl+S, commit, push.
 
+## AF. Trees, fields, garden and the bridge from Gemini (G63)
+1. **Pull**, wait for the import (new tiles in `Assets/Art/Terrain/Ground`, new Temp_Bamboo / Temp_Bush, replaced
+   Temp_Sakura / Temp_Tree / Temp_ForestTree).
+2. Otsukai > Town > Rebuild Steps: **Paint Ground And Roads**, **Place Trees**, **Apply Temp Sprites** (the round trees at spots).
+3. Look: sakura, pines and round trees with a ground patch under them; bamboo clumps on the north groves, bushes in the
+   park corners; vegetable fields, rice paddies, bamboo floor and flower gardens; the river bridge with sidewalks,
+   parapets and lamps; the station square in stone.
+4. Ctrl+S, commit, push.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

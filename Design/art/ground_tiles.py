@@ -116,6 +116,11 @@ def tiles():
     for i, name in [(0, "Grass"), (1, "Road"), (3, "Paved"), (4, "Arcade"), (5, "Path"), (6, "Gravel"), (9, "Water"), (10, "Stone"), (11, "Field")]:
         t[name] = make(swatch(i, 40 if name == "Path" else 14), 128, 128)
     t["RoadLine"] = make(swatch(2), 128, 128)
+    G63 = Image.open(os.path.join(HERE, "in", "g63_nature.jpg")).convert("RGB")   # fields, garden, bamboo floor, bridge
+    for name, box in [("Farm", (78, 499, 344, 764)), ("Paddy", (396, 499, 661, 764)), ("Bamboo", (78, 816, 344, 1082)),
+                      ("Garden", (396, 816, 661, 1082))]:
+        t[name] = make(G63.crop(box), 128, 128)
+    t["Bridge"] = to_palette(G63.crop((800, 640, 1200, 940)).resize((128, 96), Image.LANCZOS), 16)   # 4x3: deck, walks, parapets
     tr = SRC.crop((XS[3] + 1, 594, XS[3] + 1 + 414, 906))                 # rails centred, 6 sleeper periods wide (wraps in x)
     t["Track"] = to_palette(tr.resize((128, 96), Image.LANCZOS))
     cr = SRC.crop((50 + 140, 1033 + 52, 50 + 140 + 240, 1033 + 364))       # two slabs wide, rails centred
