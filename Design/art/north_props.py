@@ -23,7 +23,7 @@ PIECES = [
     ("Grave3", "g68_north_props", (715, 936, 835, 1120), GRAVE), ("Grave4", "g68_north_props", (940, 934, 1060, 1126), GRAVE),
     ("TempleLantern", "g68_north_props", (1205, 934, 1276, 1120), None),
     ("KomainuL", "g68_north_props", (1398, 932, 1515, 1120), None), ("KomainuR", "g68_north_props", (1622, 932, 1740, 1120), None),
-    ("Matsu", "g68_north_props", (250, 1203, 494, 1464), None), ("RoundTree", "g68_north_props", (539, 1184, 743, 1464), None),
+    ("Matsu", "g68_north_props", (250, 1203, 494, 1464), None), ("RoundTree", "g68_north_props", (539, 1184, 743, 1464), 64),
     ("Cliff", "g69_north_ground", (250, 800, 1000, 1055), 192), ("CliffEndL", "g69_north_ground", (1050, 800, 1250, 1055), None),
     ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None),
     ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
@@ -86,6 +86,20 @@ if __name__ == "__main__":
     out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
     made = [(n, piece(s, b, w)) for n, s, b, w in PIECES] + [("Paddy", paddy())]
     for n, im in made: im.save(os.path.join(out, n + ".png"))
+    # stage: the same pictures under their game file names (render_town.py reads them with OTSUKAI_ART_STAGE)
+    stage = os.path.join(HERE, "out", "north_stage"); os.makedirs(stage, exist_ok=True)
+    m = dict(made)
+    files = {"Building_%s.png" % k: m["SamuraiHouse"] for k in ("2p", "2q", "2r", "2s", "2t", "2u", "2z")}
+    files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Temp_ForestTree.png": m["RoundTree"],
+                  "Temp_StoneWallCornerL.png": m["StoneWallCorner"].transpose(Image.FLIP_LEFT_RIGHT),
+                  "Temp_PlasterWallCornerL.png": m["PlasterWallCorner"].transpose(Image.FLIP_LEFT_RIGHT)})
+    for n in ("PlasterWall", "PlasterWallEndL", "PlasterWallEndR", "PlasterWallCorner", "SamuraiGate", "StoneWall",
+              "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
+              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR"):
+        files["Temp_%s.png" % n] = m[n]
+    for c in range(4):
+        for r in range(4): files["Paddy_%d_%d.png" % (c, r)] = m["Paddy"].crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32))
+    for n, im in files.items(): im.save(os.path.join(stage, n))
     # preview on grass, with a 1x2-tile person for scale, at 2x
     person = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_NPC_Dad.png")).convert("RGBA")
     rows, row, x = [], [], 0

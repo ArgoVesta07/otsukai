@@ -31,11 +31,14 @@ hedge,-56,-4,112,1,
 farm,-56,1,14,8,Vegetable fields
 field,29,1,27,8,High school ground (baseball)
 diamond,48,2,7,6,Baseball diamond (lines painted on the dirt)
-bamboo,-56,33,34,3,Bamboo grove
-grave,-22,33,15,3,Temple graveyard
-paddy,-1,27,5,9,Rice paddy
-bamboo,4,33,25,3,Bamboo grove
-paddy,25,27,5,6,Rice paddy
+forest,-56,33,34,3,Woods behind the samurai houses (solid)
+paved,-22,27,14,9,Temple yard (graveyard both sides)
+path,-16,27,2,4,Temple approach
+path,-1,27,2,9,Farm lane
+paddy,1,28,3,4,Rice paddy
+paddy,1,33,7,3,Rice paddy
+paddy,9,33,7,3,Rice paddy
+paddy,17,33,8,3,Rice paddy
 garden,-29,-23,3,2,Home garden
 road,-42,-31,3,58,
 road,-2,-33,4,60,
@@ -259,26 +262,32 @@ field,29,21,1,1,
 field,29,22,1,1,
 field,29,23,1,1,
 yard,-56,27,34,1,
-garden,-22,27,21,1,
-yard,4,27,21,1,
+yard,-8,27,7,1,
+yard,1,27,29,1,
 yard,-56,28,34,1,
-garden,-22,28,21,1,
-yard,4,28,21,1,
+yard,-8,28,7,1,
+yard,4,28,26,1,
 yard,-56,29,34,1,
-garden,-22,29,21,1,
-yard,4,29,21,1,
+yard,-8,29,7,1,
+yard,4,29,26,1,
 yard,-56,30,34,1,
-garden,-22,30,21,1,
-yard,4,30,21,1,
+yard,-8,30,7,1,
+yard,4,30,26,1,
 yard,-56,31,34,1,
-garden,-22,31,21,1,
-yard,4,31,21,1,
+yard,-8,31,7,1,
+yard,4,31,26,1,
 yard,-56,32,34,1,
-garden,-22,32,21,1,
-yard,4,32,21,1,
-garden,-7,33,6,1,
-yard,29,33,1,1,
-garden,-7,34,6,1,
-yard,29,34,1,1,
-garden,-7,35,6,1,
-yard,29,35,1,1,
+yard,-8,32,7,1,
+yard,1,32,29,1,
+yard,-8,33,7,1,
+yard,8,33,1,1,
+yard,16,33,1,1,
+yard,25,33,5,1,
+yard,-8,34,7,1,
+yard,8,34,1,1,
+yard,16,34,1,1,
+yard,25,34,5,1,
+yard,-8,35,7,1,
+yard,8,35,1,1,
+yard,16,35,1,1,
+yard,25,35,5,1,

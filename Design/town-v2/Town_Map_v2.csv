@@ -46,7 +46,7 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 2q,Samurai House,6x5,No,-45.0,27,-45.5,26.5,66,,No,
 2r,Samurai House,6x5,No,-34.0,27,-34.5,26.5,65,,No,
 2s,Samurai House,6x5,No,-27.0,27,-27.5,26.5,72,,No,
-29,Raikyu-ji Temple,12x6,No,-14.0,27,-14.5,26.5,85,Temple,Yes,Temple
+29,Raikyu-ji Temple,6x4,No,-15.0,31,-15.5,30.5,88,Temple,Yes,Temple
 2t,Samurai House,6x5,No,8.0,27,7.5,26.5,97,,No,
 2u,Samurai House,6x5,No,15.0,27,14.5,26.5,104,,No,
 28,Castle,8x6,No,49.0,30,48.5,29.5,141,Castle,Yes,Castle

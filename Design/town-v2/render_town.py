@@ -9,11 +9,16 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..
 GROUND = os.path.join(ROOT, "Assets", "Art", "Terrain", "Ground"); TEMP = os.path.join(ROOT, "Assets", "Art", "TempSprites")
 BUILD = os.path.join(ROOT, "Assets", "Art", "Buildings")
 T = 32
+# OTSUKAI_ART_STAGE=<dir>: files with the same name there are used instead of the game art (previews before export)
+STAGE = os.environ.get("OTSUKAI_ART_STAGE")
+def art(path):
+    staged = STAGE and os.path.join(STAGE, os.path.basename(path))
+    return staged if staged and os.path.exists(staged) else path
 _cache = {}
 def piece(name, c, r):
     k = (name, c, r)
     if k not in _cache:
-        p = os.path.join(GROUND, "%s_%d_%d.png" % k)
+        p = art(os.path.join(GROUND, "%s_%d_%d.png" % k))
         _cache[k] = Image.open(p).convert("RGBA") if os.path.exists(p) else None
     return _cache[k]
 def pattern(name, x, y): return piece(name, x % 4, 3 - y % 4)
@@ -126,6 +131,7 @@ def render(out):
     # standing sprites, back to front (higher y first), bottom-centre at their foot
     sprites = []
     def sprite(path, fx, fy):
+        path = art(path)
         if os.path.exists(path): sprites.append((fy, fx, Image.open(path).convert("RGBA")))
     for r in rows("Town_Map_v2.csv"):
         sprite(os.path.join(BUILD, "Building_%s.png" % r[0]), float(r[4]), float(r[5]))
