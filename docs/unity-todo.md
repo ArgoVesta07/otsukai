@@ -398,6 +398,12 @@ Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gar
    Walk up: the player slows down (StairZone on the `Stairs2` object). The temple on Raikyu-ji uses the new art.
 3. Ctrl+S, commit, push.
 
+## AJ. Hanami park like the Gemini town
+1. **Pull**, then Otsukai > Town > **Rebuild Town** (new dirt square in the park, decor moved).
+2. Riverside park (south of Route 180's west part): trees along the back, three benches facing a dirt square,
+   hedges along the front with the entrance in the middle (the Hanami Spot errand point). Benches and hedges are solid.
+3. Ctrl+S, commit, push.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

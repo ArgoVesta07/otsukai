@@ -13,6 +13,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("path",  (-56, -33, 112, 2), "Riverside path (pet walks)"),
     ("road",  (-56, -31, 112, 3), "Route 180"),
     ("park",  (-23, -28, 21, 6), "Riverside park (hanami)"),   # v5: swapped with the elementary school
+    ("field", (-20, -27, 15, 3), "Hanami park dirt square"),
     ("field", (43, -28, 8, 6), "School field (fenced, gate on Route 180)"),
     ("yard",  (51, -28, 5, 6), "School vegetable garden"),
     ("yard",  (17, -24, 4, 3), "Raised lawn behind the east trash point (stone wall, stairs up)"),
@@ -129,7 +130,7 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
-         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",-12.5,-27.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
+         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
 DECOR += [("Net",x+0.5,1.5) for x in range(29,56)]   # ball net along the railway side of the high school ground
 DECOR += [("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
 # Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
@@ -140,6 +141,11 @@ DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",49.0,-26.75),("FenceWood",53.0
           ("VegPlot",52.0,-25.0),("VegPlot",54.5,-25.0),("VegPlot",52.0,-23.2),("VegPlot",54.5,-23.2)]
 # Dagashiya / house / shrine block: the house and the shrine on lawn with small trees and conifers behind them,
 # a utility pole on the dagashiya's paving corner
+# Hanami park like the Gemini town: trees along the back, benches facing the dirt square, hedges along the front with the entrance in the middle
+DECOR += [(k,x,-22.6) for k,x in (("SmallTree",-19.3),("Conifer",-17.3),("SmallTree",-15.3),("SmallTree",-13.3),("Conifer",-11.3),("SmallTree",-5.8))]
+DECOR += [("BenchFront",x,-24.3) for x in (-17.0,-14.0,-11.0)]
+DECOR += [("HedgeEndL",-19.25,-27.6),("Hedge",-16.5,-27.6),("HedgeEndR",-13.75,-27.6),
+          ("HedgeEndL",-10.25,-27.6),("Hedge",-7.5,-27.6),("HedgeEndR",-4.75,-27.6)]
 DECOR += [("UtilityPole",4.6,-22.4),("TallBush",10.3,-23.6),("Conifer",12.2,-22.9),("SmallTree",14.6,-22.7),
           ("FlowerShrub",16.5,-26.6),("SmallTree",16.6,-23.4),("SmallTree",21.6,-22.7),("Conifer",23.6,-23.0),
           ("SmallTree",25.4,-22.6),
@@ -193,12 +199,12 @@ DOG_SPAWNS = [("WestPark",-50.5,-13.5),        # west park, by Grandpa Kimura's 
 STREET_X = {x for x in range(-42,-39)} | {x for x in range(-2,2)} | {x for x in range(26,29)}
 SAKURA = [(x+0.5,-32.5) for x in range(-54,55,5) if x not in STREET_X]
 SAKURA += [(x+0.5,22.5) for x in range(-54,29,5) if x not in STREET_X]
-SAKURA += [(-21.5,-23.5),(-17.5,-23.5),(-7.5,-23.5),(-3.5,-23.5),(-21.5,-27.5),(-3.5,-27.5)]
+SAKURA += [(-21.5,-24.0),(-8.0,-24.0),(-3.5,-24.0),(-21.5,-27.3),(-3.0,-27.3)]   # hanami park: corners and one in the back row
 # Bamboo clumps on the bamboo groves (front row and back row, staggered) and bushes in the park corners (decoration)
 BAMBOO = [(x+0.5, y+0.5) for gx,gy,gw,gh in ((-56,33,34,3),(4,33,25,3)) for y in (gy, gy+2) for x in range(gx+(y-gy)//2, gx+gw, 3)]
-BUSHES = [(x, y) for px,py,pw,ph in ((-23,-28,21,6),(-55,-18,12,5)) for x,y in ((px+0.5,py+0.5),(px+pw-0.5,py+0.5),(px+0.5,py+ph-0.5),(px+pw-0.5,py+ph-0.5))]
+BUSHES = [(x, y) for px,py,pw,ph in ((-55,-18,12,5),) for x,y in ((px+0.5,py+0.5),(px+pw-0.5,py+0.5),(px+0.5,py+ph-0.5),(px+pw-0.5,py+ph-0.5))]
 # Picnic sheets under the trees (decoration; the riverside park spot is where hanami errands go)
-PICNIC = [(-14.5,-25.5),(-10.5,-25.5)]
+PICNIC = [(-17.5,-26.0),(-7.0,-26.0)]
 props = [("Postbox",-30.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
          ("Bus Stop",3.5,-9.5),("Bus Stop",40.5,-9.5)]   # first bus stop: the bus centre in front of the station
 
@@ -647,7 +653,7 @@ for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
 for k,x,y in DECOR:
     assert (math.floor(x),math.floor(y)) not in occupied, ("decor inside a building", k, x, y)
-dc = {"WallTile":"#7a7a7a","Stairs2":"#b0b0b0","UtilityPole":"#8a8a8a","TallBush":"#4c8a55","Conifer":"#2f5f3a","SmallTree":"#4c8a55","FlowerShrub":"#c07090","Net":"#4c8a55","SchoolGate":"#3f7d4f","FenceMesh":"#4c8a55","FenceWood":"#9a6b3f","VegPlot":"#6b8f3a","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
+dc = {"BenchFront":"#a0703c","Hedge":"#3f6b35","HedgeEndL":"#3f6b35","HedgeEndR":"#3f6b35","WallTile":"#7a7a7a","Stairs2":"#b0b0b0","UtilityPole":"#8a8a8a","TallBush":"#4c8a55","Conifer":"#2f5f3a","SmallTree":"#4c8a55","FlowerShrub":"#c07090","Net":"#4c8a55","SchoolGate":"#3f7d4f","FenceMesh":"#4c8a55","FenceWood":"#9a6b3f","VegPlot":"#6b8f3a","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
       "Lantern":"#c9c3b5","ShrineGate":"#d9472b"}
 for k,x,y in DECOR:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,facecolor=dc[k],edgecolor="#222",lw=0.6,zorder=5.5))

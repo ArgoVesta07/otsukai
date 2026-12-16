@@ -5,6 +5,7 @@ bridge,-3,-36,6,3,
 path,-56,-33,112,2,Riverside path (pet walks)
 road,-56,-31,112,3,Route 180
 park,-23,-28,21,6,Riverside park (hanami)
+field,-20,-27,15,3,Hanami park dirt square
 field,43,-28,8,6,"School field (fenced, gate on Route 180)"
 yard,51,-28,5,6,School vegetable garden
 yard,17,-24,4,3,"Raised lawn behind the east trash point (stone wall, stairs up)"
