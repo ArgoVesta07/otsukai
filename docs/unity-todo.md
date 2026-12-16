@@ -322,6 +322,88 @@ lost tourist, crow. All show up on the street ahead of you (on the route to the 
    - Family members fade out and in at the house door; walkers step around benches and taxis instead of turning back.
    - Two people talking at once (e.g. the lost child crying while someone else speaks): both bubbles show.
 
+## AA. Final art: bakery (2026-12-16)
+Palette is 67 colours now (pixelize up to 32 per sprite). The bakery is the first building with final art (Gemini,
+pixelized), 5x5 tiles; flower, cake and bakery shops moved 1 tile west to make room.
+1. Pull. 2. Otsukai > Town > Rebuild Town. 3. Ctrl+S, commit + push.
+4. Check: the bakery art at the shotengai, its door still on the arcade lane, the wall collider stops where the roof starts.
+
+## AB. Fumikiri art (2026-12-16)
+Pole (crossbuck, two lamps, arrows, horn), gearbox and an arm that turns down while the bell rings and up after the
+train (`LevelCrossing` Arms, Arm Seconds). Art: `Assets/Art/Railway` (Design/sprites/crossing.js).
+1. Pull, wait for the import (sprites 32 px per unit). 2. Otsukai > Town > Rebuild Steps > Place Railway.
+3. Ctrl+S, commit + push (with the new .png.meta files).
+4. Check: DebugPanel > Train now: lamps blink, arms go down, train passes, arms go up; the player stops at the arm.
+
+## AC. Gemini ground art (G60 + G61)
+1. GitHub Desktop: Fetch, **Pull**. Wait for the import (210 new tiles in `Assets/Art/Terrain/Ground`).
+2. Otsukai > Town > Rebuild Steps > **Paint Ground And Roads** (or Rebuild Town). It makes three new tilemaps next to Road:
+   `Edges`, `Edges Side`, `Road Paint`, and the Tile assets in `Assets/Art/Terrain/Tiles/Ground`.
+3. Look: grass, roads in neutral grey with a dashed centre line (Chuo-dori: edge lines), sidewalks with curbs along every
+   block, hedges along the rail, the track over the whole railway, crossing slabs, river wall, arcade edge, park edges.
+4. Ctrl+S, commit (with the new .meta and Tile assets), push.
+Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gardens and parks are now plain grass.
+
+## AD. Fumikiri from Gemini (G62)
+1. **Pull**, wait for the import (Crossing_Pole, Crossing_Gearbox, Crossing_Arm_3/4 in `Assets/Art/Railway` are replaced).
+2. Otsukai > Town > Rebuild Steps > **Place Railway**.
+3. DebugPanel **Train now**: lamps blink on the two round lamps, the arm turns on the motor box and covers the road.
+   If a lamp glow or the arm's turning point is off, tell Claude how many pixels (LampPx / GearPivotPx in RailwayPlacer).
+4. Ctrl+S, commit, push.
+
+## AE. Road paint: crosswalks, Chuo-dori centre line, parking bays
+1. **Pull**, wait for the import (12 new tiles in `Assets/Art/Terrain/Ground`).
+2. Otsukai > Town > Rebuild Steps > **Paint Ground And Roads**, then **Place Railway** again (see AD: the arms only move
+   to their new turning point when Place Railway runs after the pull).
+3. Look: a zebra crossing on each side of every crossroads, the dashed centre line stops at it; Chuo-dori has a dashed
+   centre line between its two lanes; the supermarket and home centre car parks have bay lines with a clear aisle.
+4. Ctrl+S, commit, push.
+
+## AF. Trees, fields, garden and the bridge from Gemini (G63)
+1. **Pull**, wait for the import (new tiles in `Assets/Art/Terrain/Ground`, new Temp_Bamboo / Temp_Bush, replaced
+   Temp_Sakura / Temp_Tree / Temp_ForestTree).
+2. Otsukai > Town > Rebuild Steps: **Paint Ground And Roads**, **Place Trees**, **Apply Temp Sprites** (the round trees at spots).
+3. Look: sakura, pines and round trees with a ground patch under them; bamboo clumps on the north groves, bushes in the
+   park corners; vegetable fields, rice paddies, bamboo floor and flower gardens; the river bridge with sidewalks,
+   parapets and lamps; the station square in stone.
+4. Ctrl+S, commit, push.
+
+## AG. Street lamps, wider bridge, curb shadows, loose trees
+1. **Pull**, wait for the import (new Temp_StreetLamp, new Bridge_* and Drop_* tiles).
+2. Otsukai > Town > Rebuild Town (layout moved: the bridge is now 6 tiles wide, sakura and bamboo are nudged, street
+   lamps have their own CSV). Or the steps alone: Import Layout CSV, Paint Ground And Roads, Place Trees, Place Night Decor,
+   Place Railway (blocked water around the wider bridge), Place Wander Network.
+3. Look: lamp posts on the sidewalks (about every 8 tiles, alternating sides) whose light comes on at night at the lamp
+   head; a thin shadow on the road along every raised sidewalk / plaza side; the bridge deck is the same asphalt as
+   Chuo-dori with a walk each side; tree shadows sit right under the roots; the bamboo grove is a loose thicket.
+   Lots: each building's ground is a clean rectangle in its block (no more steps between lawn and paving), round trees
+   on the lawns, bushes in the gaps between buildings, a ring of trees and a chalk baseball diamond on the high school
+   ground, a denser castle forest, grass tufts on every lawn/paving edge. Whole-town preview without Unity:
+   `python3 Design/town-v2/render_town.py` -> `Design/town-v2/preview_town.png`.
+4. Ctrl+S, commit, push.
+
+## AH. Elementary school block (first block like the Gemini town picture)
+1. **Pull**, wait for the import (25 new Temp_* sprites from G64: fences, gate, hedges, small trees, benches, planters,
+   utility pole, vegetable plot, retaining wall, stairs).
+2. Otsukai > Town > **Rebuild Town** (the pocket park became the school vegetable garden, the field got wider).
+3. Look at the elementary school: green mesh fence round the sand field with the school gate on Route 180 (walk in
+   through the gate; the fence is solid), wooden fence and four vegetable plots on the right. The School Field request
+   spot is still inside the field.
+4. Ctrl+S, commit, push.
+
+## AI. Stairs to the raised lawn + new temple art (dagashiya / shrine block)
+1. **Pull**, wait for the import (new Building_29 temple art, Temp_Stairs2 / Stairs3 / StairsStepped), then
+   Otsukai > Town > **Rebuild Town**.
+2. Behind the east trash point (Route 180, between the house and the shrine): paved stone stairs up to the lawn.
+   Walk up: the player slows down (StairZone on the `Stairs2` object). The temple on Raikyu-ji uses the new art.
+3. Ctrl+S, commit, push.
+
+## AJ. Hanami park like the Gemini town
+1. **Pull**, then Otsukai > Town > **Rebuild Town** (new dirt square in the park, decor moved).
+2. Riverside park (south of Route 180's west part): trees along the back, three benches facing a dirt square,
+   hedges along the front with the entrance in the middle (the Hanami Spot errand point). Benches and hedges are solid.
+3. Ctrl+S, commit, push.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
