@@ -34,14 +34,21 @@ PIECES = [
 ]
 
 COLOURS = {"TeaHouse": 128}   # more colours where a small part (the bushes) would lose its green
-def piece(src, box, w, colours=24):
+def piece(src, box, w, colours=24, length=None):
     im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA").crop(box)
+    if length:   # shorten (tiles, north-south) by cutting a band out of the middle, so both ends keep their posts
+        keep = round(length * 32 * im.width / w); top = keep // 2
+        cut = Image.new("RGBA", (im.width, keep)); cut.paste(im.crop((0, 0, im.width, top)), (0, 0))
+        cut.paste(im.crop((0, im.height - (keep - top), im.width, im.height)), (0, top)); im = cut
     im = im.crop(im.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
     w = w or max(1, round(im.width * K)); h = max(1, round(im.height * w / im.width))
     small = im.resize((w, h), Image.BOX)
     if src == "g69_north_ground" and box[1] == 800: small = earth_rock(small)
     out = to_palette(small.convert("RGB"), colours, hue=True).convert("RGBA")
     out.putalpha(small.split()[3].point(lambda v: 255 if v > 140 else 0)); return out
+
+# G71 canal bridges (deck + railings, flat on the ground): street width in tiles, over the 2-tile canal and its walls
+BRIDGES = [("CanalBridge3", (250, 322, 800, 1151), 96), ("CanalBridge4", (1099, 322, 1749, 1151), 128)]
 
 def paddy():
     # flooded rice field, 4x4 tiles: the town's river water with one G69 rice shoot planted on a 16 px grid (rows
@@ -143,7 +150,8 @@ def earth_rock(im):
 
 if __name__ == "__main__":
     out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
-    made = [(n, piece(s, b, w, COLOURS.get(n, 24))) for n, s, b, w in PIECES] + [("Paddy", paddy())]
+    made = [(n, piece(s, b, w, COLOURS.get(n, 24))) for n, s, b, w in PIECES]
+    made += [(n, piece("g71_canal_bridge", b, w, length=2.6)) for n, b, w in BRIDGES] + [("Paddy", paddy())]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
     PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # = town_map.py
@@ -162,7 +170,7 @@ if __name__ == "__main__":
     for n in ("PlasterWall", "PlasterWallEndL", "PlasterWallEndR", "PlasterWallCorner", "SamuraiGate", "StoneWall",
               "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
               "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "TempleWallSide",
-              "TempleWallLow", "CliffSide", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
+              "TempleWallLow", "CliffSide", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
         files["Temp_%s.png" % n] = m[n]
     for n, im in files.items(): im.save(os.path.join(stage, n))
     # preview on grass, with a 1x2-tile person for scale, at 2x

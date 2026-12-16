@@ -177,6 +177,8 @@ DECOR += _wall_run(5, 25, 32.3) + [("SamuraiGate", 16.8, 32.2)]
 DECOR += [("SmallTree", 4.4, 32.4), ("SmallTree", 11.5, 32.2), ("SmallTree", 18.5, 32.2), ("Bush", 11.5, 30.0), ("Bush", 2.5, 32.0)]
 PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # w, h (tiles)
 DECOR += [("PaddyL", 10.0, 33.65), ("PaddyS", 6.5, 35.5), ("PaddyM", 12.75, 35.5), ("PaddyR", 23.25, 33.65), ("PaddyRT", 23.25, 35.5)]
+# canal bridges (G71, flat on the ground) where the west street and Chuo-dori cross the Koya canal (y 20-22)
+DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
 # castle hill: earthy cliff under the upper path, stepping up right of its end, a slope left of the castle, a stone
 # lantern at the turn of the path
 DECOR += [("CliffEndL", 39.2, 26.4), ("Cliff", 43.0, 26.4), ("Cliff", 47.0, 26.4), ("Cliff", 53.0, 28.5), ("TempleLantern", 38.6, 26.3)]
