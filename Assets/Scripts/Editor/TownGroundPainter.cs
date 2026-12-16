@@ -181,7 +181,7 @@ public class TownGroundPainter : EditorWindow
             case "plaza": return "Stone";   // station square: stone paving, not the sidewalk slabs
             case "arcade": return "Arcade";
             case "path": return "Path";
-            case "field": return "Field";
+            case "field": case "diamond": return "Field";
             case "river": return "Water";
             case "grave": return "Gravel";
             case "farm": return "Farm";
@@ -193,6 +193,7 @@ public class TownGroundPainter : EditorWindow
         }
     }
 
+    static bool Paved(string k) => k == "paved" || k == "plaza";
     static bool RoadLike(string k) => k == "road" || k == "lot" || k == "bridge";
     static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest";
 
@@ -201,7 +202,7 @@ public class TownGroundPainter : EditorWindow
         var kind = new System.Collections.Generic.Dictionary<Vector2Int, string>();
         var roads = new System.Collections.Generic.List<RectInt>();
         var lots = new System.Collections.Generic.List<RectInt>();
-        RectInt map = default, rail = default, bridge = default;
+        RectInt map = default, rail = default, bridge = default, diamond = default;
         for (int i = 1; i < csv.Length; i++)
         {
             string[] v = csv[i].Split(',');
@@ -211,6 +212,7 @@ public class TownGroundPainter : EditorWindow
             if (k == "ground") { map = r; continue; }
             if (k == "rail") rail = r;
             if (k == "bridge") bridge = r;
+            if (k == "diamond") diamond = r;
             if (k == "road") roads.Add(r);
             if (k == "lot") lots.Add(r);
             for (int x = r.xMin; x < r.xMax; x++) for (int y = r.yMin; y < r.yMax; y++) kind[new Vector2Int(x, y)] = k;
@@ -254,6 +256,7 @@ public class TownGroundPainter : EditorWindow
                     if (art == null) road.SetTile(cell, null);
                     else if (art != "") road.SetTile(cell, Pattern(art, x, y) ?? road.GetTile(cell));
                 }
+                if (k == "diamond") paint.SetTile(cell, Piece("Diamond", x - diamond.xMin, diamond.yMax - 1 - y));   // chalk lines
                 foreach (RectInt c in crossings)
                     if (c.Contains(new Vector2Int(x, y)) && c.height == 3)
                         road.SetTile(cell, Piece("Crossing", Mod(x - c.xMin, 2), c.yMax - 1 - y) ?? road.GetTile(cell));
@@ -280,7 +283,8 @@ public class TownGroundPainter : EditorWindow
                     edges.SetTile(new Vector3Int(x, y - 1, 0), Band("CurbShadow", x));
                 }
                 else if (RoadLike(above)) e = Band("SidewalkNorth", x);
-                else if (Grassy(k) && (below == "paved" || below == "plaza")) e = Band("GrassEdge", x);
+                else if (Grassy(k) && Paved(below)) e = Band("GrassEdge", x);
+                else if (Grassy(k) && Paved(above)) { Turned(edges, x, y, Band("GrassEdge", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180))); }
                 else if ((k == "path" || k == "field") && Grassy(below)) e = Band("ParkEdge", x);
                 if (e != null) edges.SetTile(cell, e);
 
@@ -288,6 +292,8 @@ public class TownGroundPainter : EditorWindow
                 if (k == "river" || k == "hedge" || k == "arcade") continue;
                 if (RoadLike(K(x - 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), left);
                 else if (RoadLike(K(x + 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), right);
+                else if (Grassy(k) && Paved(K(x + 1, y))) Turned(side, x, y, Band("GrassEdge", y), left);    // grass tufts over the paving
+                else if (Grassy(k) && Paved(K(x - 1, y))) Turned(side, x, y, Band("GrassEdge", y), right);
             }
 
         // "Road Paint": dashed centre line, a crosswalk on each side of every crossing of two roads, parking bays

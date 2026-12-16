@@ -92,13 +92,29 @@ def edge_set():
             "HedgeNorth": place(E["Hedge"].transpose(Image.FLIP_TOP_BOTTOM), 32 - 22), "ArcadeEdge": place(E["ArcadeEdge"], 32 - 13),
             "ParkEdge": place(park, 32 - 20), "LineCentre": line_tile([15, 16, 17]),
             "LineSouth": line_tile([27, 28, 29], 128, 128), "LineNorth": line_tile([2, 3, 4], 128, 128),
-            "Drop": drop(), "DashEdge": line_tile([0, 1]), "LineEdge": line_tile([0, 1], 128, 128), "Zebra": zebra()}
+            "Drop": drop(), "Diamond": diamond(), "DashEdge": line_tile([0, 1]), "LineEdge": line_tile([0, 1], 128, 128), "Zebra": zebra()}
 
 def drop():
     # soft shadow at the top of a road cell where a raised sidewalk / plaza / arcade meets it (turned for the other sides)
     im = Image.new("RGBA", (128, 32))
     for y, a in enumerate((95, 60, 32, 12)):
         for x in range(128): im.putpixel((x, y), (24, 26, 24, a))
+    return im
+
+def diamond():
+    # baseball diamond lines for a 7x6-tile area of school dirt: base paths, foul lines, bases, mound, batter's boxes
+    from PIL import ImageDraw
+    im = Image.new("RGBA", (224, 192)); d = ImageDraw.Draw(im)
+    chalk = min(PAL, key=lambda c: -sum(c)) + (235,)
+    home, first, second, third = (112, 176), (190, 108), (112, 40), (34, 108)
+    d.polygon([home, first, second, third], fill=(120, 84, 52, 70))         # infield dirt, a touch darker
+    d.ellipse((102, 102, 122, 120), fill=(120, 84, 52, 110))                  # pitcher's mound
+    d.rectangle((110, 109, 114, 111), fill=chalk)                             # pitcher's plate
+    for a, b in ((home, first), (first, second), (second, third), (third, home)): d.line([a, b], fill=chalk, width=2)
+    d.line([first, (223, 79)], fill=chalk, width=2); d.line([third, (0, 79)], fill=chalk, width=2)   # foul lines on
+    for bx, by in (first, second, third): d.rectangle((bx - 4, by - 4, bx + 4, by + 4), fill=chalk)
+    d.polygon([(107, 171), (117, 171), (117, 177), (112, 181), (107, 177)], fill=chalk)              # home plate
+    for bx in (96, 120): d.rectangle((bx, 166, bx + 7, 185), outline=chalk)                         # batter's boxes
     return im
 
 def street_lamp():

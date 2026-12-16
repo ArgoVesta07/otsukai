@@ -1,0 +1,137 @@
+# Whole-town preview with the real game art, to judge the look without Unity.
+# python3 Design/town-v2/render_town.py [out.png]   (default Design/town-v2/preview_town.png)
+# A Python copy of Otsukai > Town > Paint Ground And Roads (TownGroundPainter.cs) plus the building, tree, decor and
+# lamp sprites: keep the two in step when the paint rules change. Unity stays the real check.
+import csv, os, sys
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
+GROUND = os.path.join(ROOT, "Assets", "Art", "Terrain", "Ground"); TEMP = os.path.join(ROOT, "Assets", "Art", "TempSprites")
+BUILD = os.path.join(ROOT, "Assets", "Art", "Buildings")
+T = 32
+_cache = {}
+def piece(name, c, r):
+    k = (name, c, r)
+    if k not in _cache:
+        p = os.path.join(GROUND, "%s_%d_%d.png" % k)
+        _cache[k] = Image.open(p).convert("RGBA") if os.path.exists(p) else None
+    return _cache[k]
+def pattern(name, x, y): return piece(name, x % 4, 3 - y % 4)
+def band(name, along): return piece(name, along % 4, 0)
+BASE = {"road": "Road", "lot": "Road", "paved": "Paved", "plaza": "Stone", "arcade": "Arcade", "path": "Path", "field": "Field", "diamond": "Field",
+        "river": "Water", "grave": "Gravel", "farm": "Farm", "paddy": "Paddy", "bamboo": "Bamboo", "garden": "Garden"}
+def road_like(k): return k in ("road", "lot", "bridge")
+def grassy(k): return k in (None, "yard", "park", "hill", "forest")
+def paved(k): return k in ("paved", "plaza")
+def raised(k): return k is not None and not road_like(k) and k not in ("river", "rail")
+
+def rows(name):
+    with open(os.path.join(HERE, name), encoding="utf-8") as f: return list(csv.reader(f))[1:]
+
+def render(out):
+    g = rows("Town_Map_v2_ground.csv")
+    map_ = next(r for r in g if r[0] == "ground"); W0, H0, W, H = map(int, map_[1:5]); W1, H1 = W0 + W, H0 + H
+    kind, roads, lots = {}, [], []; rail = bridge = diamond = None
+    for r in g:
+        if r[0] == "ground": continue
+        k = r[0]; x0, y0, w, h = map(int, r[1:5])
+        if k == "rail": rail = (x0, y0, w, h)
+        if k == "bridge": bridge = (x0, y0, w, h)
+        if k == "diamond": diamond = (x0, y0, w, h)
+        if k == "road": roads.append((x0, y0, w, h))
+        if k == "lot": lots.append((x0, y0, w, h))
+        for x in range(x0, x0 + w):
+            for y in range(y0, y0 + h): kind[(x, y)] = k
+    crossings = [tuple(map(int, r[1:5])) for r in rows("Town_Map_v2_crossings.csv")]
+    def K(x, y): return kind.get((x, y))
+    def in_rect(r, x, y): return r[0] <= x < r[0] + r[2] and r[1] <= y < r[1] + r[3]
+    def in_crossing(x, y): return any(in_rect(c, x, y) for c in crossings)
+
+    layers = {n: Image.new("RGBA", (W * T, H * T)) for n in ("ground", "road", "edges", "side", "paint")}
+    def put(layer, x, y, im, turn=0):
+        if im is None: return
+        if turn: im = im.rotate(turn)
+        layers[layer].alpha_composite(im, ((x - W0) * T, (H1 - 1 - y) * T))
+    def setp(layer, x, y, im, turn=0):   # a tilemap cell holds one tile: clear it first
+        px, py = (x - W0) * T, (H1 - 1 - y) * T
+        layers[layer].paste((0, 0, 0, 0), (px, py, px + T, py + T)); put(layer, x, y, im, turn)
+
+    for x in range(W0, W1):
+        for y in range(H0, H1):
+            put("ground", x, y, pattern("Grass", x, y))
+            k = K(x, y)
+            if k == "rail" and rail[3] == 3: put("road", x, y, piece("Track", x % 4, rail[1] + rail[3] - 1 - y))
+            elif k == "bridge" and bridge[3] == 3: put("road", x, y, piece("Bridge", x - bridge[0], bridge[1] + bridge[3] - 1 - y))
+            elif k in BASE: put("road", x, y, pattern(BASE[k], x, y))
+            if k == "diamond": setp("paint", x, y, piece("Diamond", x - diamond[0], diamond[1] + diamond[3] - 1 - y))
+            for c in crossings:
+                if in_rect(c, x, y) and c[3] == 3: setp("road", x, y, piece("Crossing", (x - c[0]) % 2, c[1] + c[3] - 1 - y))
+            if road_like(k) and k != "bridge" and not in_crossing(x, y):
+                if raised(K(x, y - 1)): setp("edges", x, y, band("Drop", x), 180)
+                if raised(K(x - 1, y)): setp("side", x, y, band("Drop", y), 90)
+                elif raised(K(x + 1, y)): setp("side", x, y, band("Drop", y), -90)
+            if in_crossing(x, y) or k == "rail" or road_like(k): continue
+            below, above = K(x, y - 1), K(x, y + 1)
+            e = None
+            if k == "river":
+                if above != "river" and not road_like(above): e = band("Embankment", x)
+            elif k == "hedge": e = band("HedgeSouth", x) if above == "rail" else band("HedgeNorth", x) if below == "rail" else None
+            elif k == "arcade": e = band("ArcadeEdge", x) if road_like(below) else None
+            elif road_like(below) and not in_crossing(x, y - 1):
+                e = band("SidewalkSouth", x); setp("edges", x, y - 1, band("CurbShadow", x))
+            elif road_like(above): e = band("SidewalkNorth", x)
+            elif grassy(k) and paved(below): e = band("GrassEdge", x)
+            elif grassy(k) and paved(above): setp("edges", x, y, band("GrassEdge", x), 180)
+            elif k in ("path", "field") and grassy(below): e = band("ParkEdge", x)
+            if e is not None: setp("edges", x, y, e)
+            if k in ("river", "hedge", "arcade"): continue
+            if road_like(K(x - 1, y)): setp("side", x, y, band("SidewalkNorth", y), 90)
+            elif road_like(K(x + 1, y)): setp("side", x, y, band("SidewalkNorth", y), -90)
+            elif grassy(k) and paved(K(x + 1, y)): setp("side", x, y, band("GrassEdge", y), 90)
+            elif grassy(k) and paved(K(x - 1, y)): setp("side", x, y, band("GrassEdge", y), -90)
+
+    def shared(x, y): return sum(1 for o in roads if in_rect(o, x, y)) > 1
+    for r in roads:
+        horiz = r[2] > r[3]; width, length = (r[3], r[2]) if horiz else (r[2], r[3])
+        at = (lambda a, b: (r[0] + a, r[1] + b)) if horiz else (lambda a, b: (r[0] + b, r[1] + a))
+        def junction(a): return any(shared(*at(a, b)) for b in range(width))
+        along = 0 if horiz else 90
+        for a in range(length):
+            if junction(a): continue
+            cw = (a > 0 and junction(a - 1) and a + 1 < length and not junction(a + 1)) or \
+                 (a < length - 1 and junction(a + 1) and a - 1 >= 0 and not junction(a - 1))
+            for b in range(width):
+                x, y = at(a, b)
+                if in_crossing(x, y) or K(x, y) != "road": continue
+                step = x if horiz else y
+                if cw: setp("paint", x, y, band("Zebra", step), along); continue
+                if width == 3 and b == 1: setp("paint", x, y, band("LineCentre", step), along)
+                elif width == 4 and b == 1: setp("paint", x, y, band("DashEdge", step), 0 if horiz else -90)
+                elif width == 4 and b == 2: setp("paint", x, y, band("DashEdge", step), 180 if horiz else 90)
+    for r in lots:
+        for x in range(r[0] + 1, r[0] + r[2]):
+            for y in range(r[1], r[1] + r[3]):
+                row = y - r[1]
+                if row < 2 or row >= r[3] - 2: setp("paint", x, y, band("LineEdge", y), 90)
+
+    img = layers["ground"]
+    for n in ("road", "edges", "side", "paint"): img.alpha_composite(layers[n])
+
+    # standing sprites, back to front (higher y first), bottom-centre at their foot
+    sprites = []
+    def sprite(path, fx, fy):
+        if os.path.exists(path): sprites.append((fy, fx, Image.open(path).convert("RGBA")))
+    for r in rows("Town_Map_v2.csv"):
+        sprite(os.path.join(BUILD, "Building_%s.png" % r[0]), float(r[4]), float(r[5]))
+    for k, x, y in rows("Town_Map_v2_trees.csv"):
+        sprite(os.path.join(TEMP, "Temp_%s.png" % k), float(x), float(y) - 0.5)
+    if os.path.exists(os.path.join(HERE, "Town_Map_v2_lamps.csv")):
+        for x, y in rows("Town_Map_v2_lamps.csv"): sprite(os.path.join(TEMP, "Temp_StreetLamp.png"), float(x), float(y))
+    for fy, fx, im in sorted(sprites, key=lambda s: -s[0]):
+        img.alpha_composite(im, (round((fx - W0) * T - im.width / 2), round((H1 - fy) * T - im.height)))
+    img.save(out)
+    return img
+
+if __name__ == "__main__":
+    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "preview_town.png")
+    im = render(out); print("town preview", im.size, "->", out)

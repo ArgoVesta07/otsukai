@@ -376,6 +376,10 @@ Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gar
 3. Look: lamp posts on the sidewalks (about every 8 tiles, alternating sides) whose light comes on at night at the lamp
    head; a thin shadow on the road along every raised sidewalk / plaza side; the bridge deck is the same asphalt as
    Chuo-dori with a walk each side; tree shadows sit right under the roots; the bamboo grove is a loose thicket.
+   Lots: each building's ground is a clean rectangle in its block (no more steps between lawn and paving), round trees
+   on the lawns, bushes in the gaps between buildings, a ring of trees and a chalk baseball diamond on the high school
+   ground, a denser castle forest, grass tufts on every lawn/paving edge. Whole-town preview without Unity:
+   `python3 Design/town-v2/render_town.py` -> `Design/town-v2/preview_town.png`.
 4. Ctrl+S, commit, push.
 
 ## Not done yet (next steps)
