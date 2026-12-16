@@ -68,7 +68,7 @@ function gearbox() {
 
 // Barrier arm for a road `tiles` wide: counterweight at the pole end (left), yellow/black stripes, red tip lamp
 function arm(tiles) {
-  const L = Math.round((tiles + 0.2) * 32), b = new P.Buf(L, 15);
+  const L = 2 * Math.round((tiles + 0.6) * 16), b = new P.Buf(L, 16);   // even sizes: centre pivot on whole pixels
   R(b, 0, 0, L, 8, INK[0]);
   for (let x = 1; x < L - 1; x++) for (let y = 2; y < 6; y++) b.pset(x, y, Math.floor((x + y) / 8) % 2 ? INK[0] : Y[2]);
   R(b, 1, 2, L - 2, 1, Y[3]);                                // lit top edge

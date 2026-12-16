@@ -328,6 +328,13 @@ pixelized), 5x5 tiles; flower, cake and bakery shops moved 1 tile west to make r
 1. Pull. 2. Otsukai > Town > Rebuild Town. 3. Ctrl+S, commit + push.
 4. Check: the bakery art at the shotengai, its door still on the arcade lane, the wall collider stops where the roof starts.
 
+## AB. Fumikiri art (2026-12-16)
+Pole (crossbuck, two lamps, arrows, horn), gearbox and an arm that turns down while the bell rings and up after the
+train (`LevelCrossing` Arms, Arm Seconds). Art: `Assets/Art/Railway` (Design/sprites/crossing.js).
+1. Pull, wait for the import (sprites 32 px per unit). 2. Otsukai > Town > Rebuild Steps > Place Railway.
+3. Ctrl+S, commit + push (with the new .png.meta files).
+4. Check: DebugPanel > Train now: lamps blink, arms go down, train passes, arms go up; the player stops at the arm.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
