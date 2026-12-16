@@ -1158,7 +1158,7 @@ fills it edge to edge.
 | g67_2p.png | two-storey samurai house: wide dark blue-grey tiled roof, white plaster walls, dark wooden beams and lattice windows, wooden entrance in the middle | 6:5 |
 | g67_29.png | temple main hall: dark tiled roof with curved eaves, wooden front with a short stair and offering box in the middle | 6:5 |
 | g67_29g.png | temple front gate (small roofed gate building, dark tiled roof, open wooden doors in the middle) | 4:3 |
-| g67_28.png | castle keep on a tall grey stone base (white walls, dark layered roofs, small windows) | 8:7 |
+| g67_28.png | wide castle with lower wings on both sides, like in the picture, on a tall grey stone base (white walls, dark layered roofs, small windows) | 8:6 |
 
 ### G68 Walls, gates and small props of the north block (chat "Town") → `Design/art/in/g68_north_props.png`
 Attach `town_target_day.jpg`. One sheet, transparent background, every object separate with empty space around it.
