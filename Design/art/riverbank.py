@@ -68,12 +68,26 @@ def wet_line():
         if rnd.random() < 0.35: px[x, d] = FOAM
     return im
 
+def bench_back():
+    # BenchFront seen from behind (benches on the river path face the water): the far edge of the seat shows above the
+    # back of the backrest, which is in shadow, legs as before. 64x43, foot at the bottom like BenchFront.
+    sys.path.insert(0, HERE); from ground_tiles import to_palette
+    f = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_BenchFront.png")).convert("RGBA")
+    out = Image.new("RGBA", f.size)
+    out.alpha_composite(f.crop((0, 19, 64, 27)), (0, 7))                     # far half of the seat
+    back = f.crop((0, 0, 64, 18)); a = back.split()[3]
+    dark = to_palette(back.convert("RGB").point(lambda v: int(v * 0.72)), 12, hue=True).convert("RGBA"); dark.putalpha(a)
+    out.alpha_composite(dark, (0, 15))                                       # back of the backrest
+    out.alpha_composite(f.crop((0, 33, 64, 43)), (0, 33))                    # legs
+    return out
+
 BANDS = {"RiverCurb": path_curb, "RiverGrass": path_grass, "Embankment": embankment, "EmbankmentWet": wet_line}
 
 if __name__ == "__main__":
     out = os.path.join(HERE, "out", "riverbank"); os.makedirs(out, exist_ok=True)
     made = {k: f() for k, f in BANDS.items()}
     for k, im in made.items(): im.save(os.path.join(out, k + ".png"))
+    bench = bench_back(); bench.save(os.path.join(out, "BenchBack.png"))
     # preview: the real town renderer with these bands in front of the game tiles, cropped to the bottom block
     rt = runpy.run_path(os.path.join(ROOT, "Design", "town-v2", "render_town.py"))
     for k, im in made.items():
@@ -84,5 +98,6 @@ if __name__ == "__main__":
     if sys.argv[-1] == "export":
         for k, im in made.items():
             for c in range(4): im.crop((c * 32, 0, c * 32 + 32, 32)).save(os.path.join(GROUND, "%s_%d_0.png" % (k, c)))
-        print("exported", ", ".join(made), "to", GROUND)
+        bench.save(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_BenchBack.png"))
+        print("exported", ", ".join(made), "to", GROUND, "+ Temp_BenchBack.png")
     print("riverbank bands:", ", ".join(made), "-> Design/art/out/riverbank_preview.png")
