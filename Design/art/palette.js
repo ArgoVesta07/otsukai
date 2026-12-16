@@ -24,6 +24,7 @@ const RAMPS = [
   ["Cream",         ramp(5, 35, 0.45, [0.58, 0.92], 10)],  // plaster walls, paper, beige clothes
   ["Soft glass",    ramp(4, 205, 0.28, [0.36, 0.8], 12)],  // shop windows, glass doors, pale blue cloth
   ["Asphalt",       [[60, 61, 64], [80, 82, 86], [101, 104, 109], [124, 127, 132]]],  // roads in neutral grey (Ink leans blue)
+  ["Stone",         [[150, 150, 146], [176, 175, 170], [202, 201, 195]]],  // paved stairs, curbs, stone in neutral grey
 ];
 
 const ALL = RAMPS.flatMap(([, cols]) => cols);

@@ -143,7 +143,7 @@ DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",49.0,-26.75),("FenceWood",53.0
 DECOR += [("UtilityPole",4.6,-22.4),("TallBush",10.3,-23.6),("Conifer",12.2,-22.9),("SmallTree",14.6,-22.7),
           ("FlowerShrub",16.5,-26.6),("SmallTree",16.6,-23.4),("SmallTree",21.6,-22.7),("Conifer",23.6,-23.0),
           ("SmallTree",25.4,-22.6),
-          ("WallTile",17.5,-23.5),("WallTile",20.5,-23.5),("Stairs2",19.0,-23.9)]   # retaining wall + stairs (StairZone)
+          ("Stairs2",19.0,-24.1)]   # paved stairs up to the raised lawn (StairZone)
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
 IDS = {"4":"Station","17":"Koban","12c":"HighSchool","12b":"JuniorHigh","3":"Konbini","11":"Library",
