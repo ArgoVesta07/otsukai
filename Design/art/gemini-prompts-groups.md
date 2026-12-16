@@ -1077,3 +1077,65 @@ PART C - a concrete road bridge over a river, seen from above in 3/4 view, the r
 11. the same bridge seen where it meets the riverbank: the deck, the parapets ending, and the bridge's side face and
     one pillar going down into the blue water, about 500 x 500 px
 ```
+
+### G64 Lot props for the south blocks (chat "Town", after G60–G63) → `Design/art/in/g64_lot_props.png`
+Attach `town_target_day.jpg` (style). One sheet, **transparent background** (or plain flat #FFFFFF if transparency is
+not possible), every object separate with empty space around it, no text, no labels, no ground under the objects,
+no drop shadows on the background.
+
+```
+Pixel art sprite sheet, same style, palette and top-down 3/4 view as the attached town picture (cozy Japanese small
+town, soft shading, dark outlines). Transparent background. Every object separate, with clear empty space between
+them, no text, no labels, no ground tiles. Draw:
+Row 1 - low trimmed hedge: one straight segment that tiles left-right seamlessly (1 tile wide, about half a tile tall),
+        its left end cap, its right end cap, and a corner piece.
+Row 2 - small round tree (about 1 tile wide, 2 tiles tall), small dark conifer (same size), a flowering shrub with
+        pink flowers, a tall bush with leaves (1 tile).
+Row 3 - wooden park bench seen from the front-top, a wooden park bench seen from the side, a stone flower planter box
+        with red flowers, two clay flower pots with plants, a small stone garden lantern.
+Row 4 - green wire-mesh school fence: one straight segment that tiles left-right seamlessly, its end post, and a
+        double school gate with two square stone pillars.
+Row 5 - low wooden garden fence segment that tiles left-right, a small vegetable plot (2x2 tiles, rows of green
+        vegetables in brown soil with a wooden border), a concrete utility pole with a little crossbar (1 tile wide,
+        3 tiles tall), a green public trash/recycling box.
+Row 6 - raised ground: a low stone retaining wall face (front view, about half a tile tall, light grey cut stone with
+        a paved top edge) as one straight segment that tiles left-right seamlessly, its left end and right end; and
+        stone stairs going up into the raised ground (seen from the front, 2 tiles wide and 1.5 tiles deep, grey stone
+        steps with a thin metal handrail on each side), plus the same stairs 3 tiles wide.
+```
+
+### G65 Paved stairs and raised paving edges (chat "Town") → `Design/art/in/g65_stairs.png`
+Attach `town_target_day.jpg` and `ref_stairs_plaza.png` (the stairs in the town picture, zoomed). Transparent background.
+
+```
+Pixel art tile pieces, exactly the style of the stairs in the attached pictures: top-down 3/4 view, light grey stone
+paving, grey stone steps seen from above as horizontal step lines, thin raised stone side walls along the stairs,
+thin stone curb along the edge of the raised paving. Transparent background, every piece separate with empty space
+around it, no text, no grass, no props. Draw:
+1. a straight flight of steps going up (north), 2 tiles wide and 2 tiles long, with a thin side wall on both sides
+2. the same flight 3 tiles wide
+3. the stone curb edge of a raised paved area, as a straight horizontal strip 4 tiles long that tiles left-right
+   seamlessly (the raised side above, the lower side below)
+4. the same curb as a straight vertical strip 4 tiles long that tiles up-down seamlessly
+5. the four curb corners (outer top-left, top-right, bottom-left, bottom-right) and two inner corners
+6. a stepped stair like in the picture: three short flights going up diagonally to the left, each 1 tile wide
+```
+
+### G66 Buildings of the south blocks (one building per picture, chat "Buildings") → `Design/art/in/g66_<id>.png`
+Attach `town_target_day.jpg` each time and say which building in it to copy. Plain flat white background, the
+building alone, front view from slightly above (3/4 top-down), no ground, no shadow on the background, no text
+outside the building. At least 1000 px wide. Same prompt per building, only the name and size change:
+
+```
+Pixel art, same style as the attached town picture. Draw only the <BUILDING> from the picture, alone, centred, front
+view from slightly above. Plain white background, no ground tiles, no other objects. The picture must have the
+proportions <W>:<H> (width : height) and the building fills it edge to edge.
+```
+
+| File | Building | W:H (tiles) |
+|---|---|---|
+| g66_26.png | dagashiya (candy shop, red tiled roof, shop sign, sweets in front) | 5:5 |
+| g66_2g.png | two-storey Japanese house with dark tiled roof | 5:5 |
+| g66_19b.png | small garbage station hut with green roof | 3:2 |
+| g66_36.png | small Inari shrine with a red torii in front | 5:5 |
+| g66_12a.png | elementary school (cream building, clock in the middle) | 14:6 |

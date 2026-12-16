@@ -382,6 +382,28 @@ Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gar
    `python3 Design/town-v2/render_town.py` -> `Design/town-v2/preview_town.png`.
 4. Ctrl+S, commit, push.
 
+## AH. Elementary school block (first block like the Gemini town picture)
+1. **Pull**, wait for the import (25 new Temp_* sprites from G64: fences, gate, hedges, small trees, benches, planters,
+   utility pole, vegetable plot, retaining wall, stairs).
+2. Otsukai > Town > **Rebuild Town** (the pocket park became the school vegetable garden, the field got wider).
+3. Look at the elementary school: green mesh fence round the sand field with the school gate on Route 180 (walk in
+   through the gate; the fence is solid), wooden fence and four vegetable plots on the right. The School Field request
+   spot is still inside the field.
+4. Ctrl+S, commit, push.
+
+## AI. Stairs to the raised lawn + new temple art (dagashiya / shrine block)
+1. **Pull**, wait for the import (new Building_29 temple art, Temp_Stairs2 / Stairs3 / StairsStepped), then
+   Otsukai > Town > **Rebuild Town**.
+2. Behind the east trash point (Route 180, between the house and the shrine): paved stone stairs up to the lawn.
+   Walk up: the player slows down (StairZone on the `Stairs2` object). The temple on Raikyu-ji uses the new art.
+3. Ctrl+S, commit, push.
+
+## AJ. Hanami park like the Gemini town
+1. **Pull**, then Otsukai > Town > **Rebuild Town** (new dirt square in the park, decor moved).
+2. Riverside park (south of Route 180's west part): trees along the back, three benches facing a dirt square,
+   hedges along the front with the entrance in the middle (the Hanami Spot errand point). Benches and hedges are solid.
+3. Ctrl+S, commit, push.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.

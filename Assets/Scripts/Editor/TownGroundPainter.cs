@@ -328,6 +328,13 @@ public class TownGroundPainter : EditorWindow
                 }
             }
         }
+        // the bridge deck carries on Chuo-dori's lane lines (deck = the 4 middle columns of the 6-wide bridge)
+        if (bridge.height == 3 && bridge.width == 6)
+            for (int y = bridge.yMin; y < bridge.yMax; y++)
+            {
+                Turned(paint, bridge.xMin + 2, y, Band("DashEdge", y), right);
+                Turned(paint, bridge.xMin + 3, y, Band("DashEdge", y), left);
+            }
         // parking: a bay line on the left edge of each cell in the two rows along each long side (the aisle between stays clear)
         foreach (RectInt r in lots)
             for (int x = r.xMin + 1; x < r.xMax; x++)

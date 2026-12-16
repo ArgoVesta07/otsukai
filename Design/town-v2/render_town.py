@@ -108,6 +108,9 @@ def render(out):
                 if width == 3 and b == 1: setp("paint", x, y, band("LineCentre", step), along)
                 elif width == 4 and b == 1: setp("paint", x, y, band("DashEdge", step), 0 if horiz else -90)
                 elif width == 4 and b == 2: setp("paint", x, y, band("DashEdge", step), 180 if horiz else 90)
+    if bridge and bridge[2] == 6 and bridge[3] == 3:
+        for y in range(bridge[1], bridge[1] + 3):
+            setp("paint", bridge[0] + 2, y, band("DashEdge", y), -90); setp("paint", bridge[0] + 3, y, band("DashEdge", y), 90)
     for r in lots:
         for x in range(r[0] + 1, r[0] + r[2]):
             for y in range(r[1], r[1] + r[3]):

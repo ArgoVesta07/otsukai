@@ -38,7 +38,7 @@ const MAP = [
   ["g13_civic_large_2", 1, [B("12b"), B("12c")]],
   // old town
   ["g14_old_town_1", 1, [B("36")]], ["g14_old_town_1", 2, ["2p", "2q", "2r", "2s", "2t", "2u", "2z"].map(B)],
-  ["g14_old_town_1", 3, [B("37")]], ["g14_old_town_1", 4, [B("28")]], ["g15_old_town_large_1", 1, [B("29")]],
+  ["g14_old_town_1", 3, [B("37")]], ["g14_old_town_1", 4, [B("28")]], ["g66_29", 1, [B("29")]],
   // people and animals
   ["g16_people_1", 1, [T("Player")]], ["g16_people_1", 2, [T("NPC_Mom")]], ["g16_people_1", 3, [T("NPC_Dad")]],
   ["g16_people_1", 4, [T("NPC_GrandMother")]], ["g16_people_1", 5, [T("NPC_Sibling")]], ["g16_people_1", 6, [T("NPC_Neighbor")]],
