@@ -3,7 +3,7 @@
 # scale (32/125); buildings are sized by their width in tiles.
 # python3 Design/art/north_props.py          -> Design/art/out/north/<Name>.png + Design/art/out/north_preview.png
 # python3 Design/art/north_props.py export   -> also Assets/Art/... (after Oput approves)
-import os, sys
+import os, sys, json, math
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
 sys.path.insert(0, HERE)
@@ -27,7 +27,8 @@ PIECES = [
     ("Cliff", "g69_north_ground", (250, 800, 1000, 1055), 192), ("CliffEndL", "g69_north_ground", (1050, 800, 1250, 1055), None),
     ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None),
     ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
-    ("SamuraiHouse", "g67_2p", (105, 143, 1894, 1564), 192), ("TempleGate", "g67_29g", (209, 91, 1791, 1429), 128),
+    ("SamuraiHouse", "g67_2p", (105, 143, 1894, 1564), 192), ("TempleGate", "g67_29g", (209, 91, 1791, 1429), 96),   # 3 tiles like the picture
+    ("TempleShrine", "g67_29", (20, 46, 1980, 1491), 88),   # small hall at the back of the graveyard
     ("Castle", "g67_28", (50, 24, 1950, 1450), 256),
 ]
 
@@ -66,6 +67,62 @@ def paddy():
                 water.alpha_composite(shoot, (x + dx, y)) if 0 <= x + dx + 8 and x + dx < 128 else None
     return water
 
+def ramp_shift(im, step):
+    # every colour moved `step` places along its palette ramp (-1 = one shade darker); ramp ends stay
+    ramps = [[tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in r["colors"]] for r in json.load(open(os.path.join(HERE, "palette.json")))["ramps"]]
+    nxt = {}
+    for r in ramps:
+        for i, c in enumerate(r): nxt.setdefault(c, r[min(max(i + step, 0), len(r) - 1)])
+    out = im.copy(); px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            c = px[x, y]
+            if c[3]: px[x, y] = nxt.get(c[:3], c[:3]) + (c[3],)
+    return out
+
+def wall_side():
+    # a wall seen end-on from above: its tiled cap as a thin strip, 2 tiles long, tiles up-down (PlasterWall cap colours)
+    im = Image.new("RGBA", (12, 64)); px = im.load()
+    ink, dark, mid, light, hi = (47, 48, 57, 255), (60, 61, 64, 255), (75, 78, 92, 255), (101, 104, 109, 255), (124, 127, 132, 255)
+    for y in range(64):
+        seam = y % 4 == 3
+        for x in range(12):
+            if x in (0, 11): c = ink
+            elif x == 5: c = dark if seam else hi        # ridge, lit from the left
+            elif x == 6: c = ink if seam else dark
+            elif x < 5: c = dark if seam else (light if x == 1 else mid)
+            else: c = ink if seam else (mid if x == 7 else dark)
+            px[x, y] = c
+    return im
+
+def wall_low(wall):
+    # the back wall of the temple yard: the plaster wall squashed to about half its height (cap and face kept apart)
+    cap, face = wall.crop((0, 0, wall.width, 14)), wall.crop((0, 14, wall.width, wall.height))
+    out = Image.new("RGBA", (wall.width, 22))
+    out.alpha_composite(cap.resize((wall.width, 9), Image.NEAREST)); out.alpha_composite(face.resize((wall.width, 13), Image.NEAREST), (0, 9))
+    return out
+
+def cliff_side(cliff):
+    # the slope left of the castle: a narrow cliff with its grass top, one more rock course under it
+    top, rock = cliff.crop((0, 0, 56, cliff.height)), cliff.crop((60, 14, 116, cliff.height))
+    out = Image.new("RGBA", (56, top.height + rock.height)); out.alpha_composite(rock, (0, top.height)); out.alpha_composite(top)
+    return out
+
+def paddy_field(w, h, water):
+    # one flooded field: paddy water inside a grass bund with rounded corners and a dark outline, like the picture
+    im = Image.new("RGBA", (w, h))
+    for x in range(0, w, 128):
+        for y in range(0, h, 128): im.paste(water.crop((0, 0, min(128, w - x), min(128, h - y))), (x, y))
+    out, R = im.load(), 7
+    band = [(42, 84, 56), (145, 182, 110), (92, 165, 72), (92, 165, 72), (42, 84, 56)]
+    for y in range(h):
+        for x in range(w):
+            dx, dy = max(R - x, 0, x - (w - 1 - R)), max(R - y, 0, y - (h - 1 - R))
+            d = R - math.hypot(dx, dy) if dx and dy else min(x, y, w - 1 - x, h - 1 - y)
+            if d < 0: out[x, y] = (0, 0, 0, 0)
+            elif d < len(band): out[x, y] = band[int(d)] + (255,)
+    return im
+
 EARTH = [(46, 30, 25), (98, 76, 66), (151, 119, 87), (183, 165, 130), (206, 202, 182)]   # dark wood + the Earth ramp
 def earth_rock(im):
     # the castle hill cliff is earthy like the town picture: rock (not grass) goes to the Earth ramp by brightness rank
@@ -85,20 +142,26 @@ def earth_rock(im):
 if __name__ == "__main__":
     out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
     made = [(n, piece(s, b, w)) for n, s, b, w in PIECES] + [("Paddy", paddy())]
+    m = dict(made)
+    sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
+    PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # = town_map.py
+    made += [("ForestTreeDark", ramp_shift(m["RoundTree"], -1)), ("TempleWallSide", wall_side()), ("TempleWallLow", wall_low(m["PlasterWall"])),
+             ("CliffSide", cliff_side(m["Cliff"]))]
+    made += [(n, paddy_field(round(w * 32), round(h * 32), m["Paddy"])) for n, (w, h) in PADDIES.items()]
     for n, im in made: im.save(os.path.join(out, n + ".png"))
     # stage: the same pictures under their game file names (render_town.py reads them with OTSUKAI_ART_STAGE)
     stage = os.path.join(HERE, "out", "north_stage"); os.makedirs(stage, exist_ok=True)
     m = dict(made)
     files = {"Building_%s.png" % k: m["SamuraiHouse"] for k in ("2p", "2q", "2r", "2s", "2t", "2u", "2z")}
-    files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Temp_ForestTree.png": m["RoundTree"],
+    files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Temp_ForestTree.png": m["ForestTreeDark"],
+                  "Temp_ForestTree2.png": m["RoundTree"].transpose(Image.FLIP_LEFT_RIGHT),
                   "Temp_StoneWallCornerL.png": m["StoneWallCorner"].transpose(Image.FLIP_LEFT_RIGHT),
                   "Temp_PlasterWallCornerL.png": m["PlasterWallCorner"].transpose(Image.FLIP_LEFT_RIGHT)})
     for n in ("PlasterWall", "PlasterWallEndL", "PlasterWallEndR", "PlasterWallCorner", "SamuraiGate", "StoneWall",
               "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
-              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR"):
+              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "TempleWallSide",
+              "TempleWallLow", "CliffSide", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
         files["Temp_%s.png" % n] = m[n]
-    for c in range(4):
-        for r in range(4): files["Paddy_%d_%d.png" % (c, r)] = m["Paddy"].crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32))
     for n, im in files.items(): im.save(os.path.join(stage, n))
     # preview on grass, with a 1x2-tile person for scale, at 2x
     person = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_NPC_Dad.png")).convert("RGBA")

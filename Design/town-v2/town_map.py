@@ -42,14 +42,19 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("diamond",(48, 2, 7, 6), "Baseball diamond (lines painted on the dirt)"),
     # north block like the Gemini town (2026-12-16): woods behind the samurai houses, a walled temple yard with its
     # graveyard, a farm lane north from Chuo-dori and rice paddies behind the east samurai houses
-    ("forest",(-56, 33, 34, 3), "Woods behind the samurai houses (solid)"),
-    ("paved", (-22, 27, 14, 9), "Temple yard (graveyard both sides)"),
-    ("path",  (-16, 27, 2, 4), "Temple approach"),
-    ("path",  (-1, 27, 2, 9), "Farm lane"),
-    ("paddy", (1, 28, 3, 4), "Rice paddy"),
-    ("paddy", (1, 33, 7, 3), "Rice paddy"),
-    ("paddy", (9, 33, 7, 3), "Rice paddy"),
-    ("paddy", (17, 33, 8, 3), "Rice paddy"),
+    # Measured on the picture (Design/art/in/town_target_day.jpg is the whole 112x72 map, ~17.9 x 18.5 px a tile;
+    # near the street picture y + 0.8 = map y, the map top stays the top).
+    ("forest",(-56, 32, 34, 4), "Woods behind the samurai houses (solid)"),
+    ("path",  (-42, 27, 5, 4), "Samurai courtyard (sand, gates front and back)"),
+    ("yard",  (-22, 27, 2, 6), "Temple garden strip"),
+    ("paved", (-20, 27, 12, 6), "Temple yard"),
+    ("paved", (-22, 33, 15, 2), "Temple graveyard"),
+    ("forest",(-22, 35, 15, 1), "Woods behind the temple"),
+    ("forest",(-7, 33, 6, 3), "Bamboo grove behind the tea house (solid)"),
+    ("path",  (-1, 27, 3, 9), "Farm lane"),
+    ("bamboo",(3, 27, 1, 9), "Bamboo along the farm lane"),
+    ("path",  (16, 32, 2, 4), "Paddy lane"),
+    ("forest",(25, 27, 5, 6), "Bamboo grove (solid)"),
     ("garden",(-29, -23, 3, 2), "Home garden"),
     ("road",  (-42, -31, 3, 58), ""),         # west street, Route 180 -> samurai street (crosses the railway)
     ("road",  (-2, -33, 4, 60), ""),          # Chuo-dori, bridge -> samurai street (crosses the railway)
@@ -111,7 +116,7 @@ B = [
  ("2q","Samurai House",6,5,-48,27,False,"house"),
  ("2r","Samurai House",6,5,-37,27,False,"house"),
  ("2s","Samurai House",6,5,-30,27,False,"house"),
- ("29","Raikyu-ji Temple",6,4,-18,31,False,"civic"),   # main hall at the back of its walled yard
+ ("29","Raikyu-ji Temple",6,4,-17,29,False,"civic"),   # main hall behind the gate, graveyard behind and beside it
  ("2t","Samurai House",6,5,5,27,False,"house"),
  ("2u","Samurai House",6,5,12,27,False,"house"),
  ("28","Castle",8,6,45,30,False,"civic"),       # Bitchu-Matsuyama style castle on the hill: errand goal
@@ -137,27 +142,44 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
          ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
 DECOR += [("Net",x+0.5,1.5) for x in range(29,56)]   # ball net along the railway side of the high school ground
-# Temple yard (like the Gemini town): stone wall round it with the gate on the street, komainu and lanterns along the
-# approach, graves left and right of the hall. Corner pieces: L = left end, plain = right end.
-DECOR += [("TempleGate",-15.0,27.5),("StoneWallCornerL",-21.4,27.5),("StoneWall",-19.0,27.5),
-          ("StoneWall",-11.0,27.5),("StoneWallCorner",-8.6,27.5),
-          ("KomainuL",-16.9,29.0),("KomainuR",-13.1,29.0),("TempleLantern",-17.1,30.6),("TempleLantern",-12.9,30.6)]
-DECOR += [(k,x,y) for x in (-21.5,-8.5) for k,y in (("StoneWallSide",30.3),("StoneWallSide",32.7),("StoneWallSide",35.1))]
-DECOR += [("Grave%d" % (1 + (i * 3 + j) % 4), x, y) for i, x in enumerate((-20.3, -19.0, -11.0, -9.7))
-          for j, y in enumerate((30.2, 31.7, 33.2, 34.7))]
-# Samurai houses: a white plaster wall with a tiled cap behind each row, a roofed gate in it, garden pines in the gaps
-def _plaster_wall(x0, x1, y):
-    run = [("PlasterWallEndL", x0 + 0.5, y)]
-    x = x0 + 1
-    while x < x1 - 1:
-        x = min(x, x1 - 5); run.append(("PlasterWall", x + 2.0, y)); x += 4
-    return run + [("PlasterWallEndR", x1 - 0.5, y)]
-DECOR += _plaster_wall(-56, -42, 32.5) + _plaster_wall(-39, -23, 32.5) + _plaster_wall(5, 25, 32.5)
-DECOR += [("SamuraiGate",-48.5,32.4),("SamuraiGate",-30.5,32.4),("SamuraiGate",11.5,32.4)]
-DECOR += [("Matsu",x,28.0) for x in (-48.5,-30.5,11.5,18.5)]
-# Castle hill: an earthy cliff under the last stretch of the castle path (the path ramps up past its left end)
-CLIFF = [("CliffEndL",38.8,26.5),("Cliff",42.0,26.5),("Cliff",47.0,26.5),("CliffEndR",50.8,26.5)]
-DECOR += CLIFF
+# ---- North block, positions measured on the town picture (see the ground list). y = tile centre = root + 0.5.
+def _steps(a, b, n):
+    # roots from a, n apart, the last one pulled back so the piece ends at b
+    out, v = [], a
+    while v < b - 0.01: v = min(v, b - n); out.append(round(v, 2)); v += n
+    return out
+def _wall_run(x0, x1, y, seg="PlasterWall", ends=True):
+    # horizontal wall from x0 to x1: 4-tile segments, end posts on both sides
+    e = 1 if ends else 0
+    run = [(seg, x + 2.0, y) for x in _steps(x0 + e, x1 - e, 4)]
+    return ([(seg + "EndL", x0 + 0.5, y), ] if ends else []) + run + ([(seg + "EndR", x1 - 0.5, y)] if ends else [])
+def _wall_side(x, y0, y1):
+    # thin wall seen from above (its tiled cap), 2-tile pieces
+    return [("TempleWallSide", x, r + 0.5) for r in _steps(y0, y1, 2)]
+_GR = lambda i: "Grave%d" % (1 + (i * 3) % 4)
+# west samurai houses: one plaster wall right behind the roofs, a sand courtyard with a gate on the street and one in
+# the wall, garden pines in the 1-tile gaps
+DECOR += _wall_run(-56, -22, 32.3) + [("SamuraiGate", -40.0, 32.2), ("SamuraiGate", -40.0, 27.45)]
+DECOR += [("Matsu", x, 31.9) for x in (-55.4, -48.5, -30.5)] + [("Bush", -38.2, 30.9)]
+# temple: walled yard, gate on the street with komainu on the sidewalk, hall behind the gate, graves behind and
+# beside the hall, a small shrine at the back, a garden strip with two trees on the west side
+DECOR += _wall_run(-22, -15.6, 27.5) + _wall_run(-12.6, -8, 27.5) + _wall_run(-22, -7, 35.1, "TempleWallLow", False)
+DECOR += _wall_side(-21.8, 27.3, 35.1) + _wall_side(-20.0, 27.3, 33.0) + _wall_side(-8.0, 27.3, 33.0) + _wall_side(-7.2, 33.0, 35.1)
+DECOR += [("TempleGate", -14.1, 27.45), ("KomainuL", -17.5, 27.0), ("KomainuR", -11.6, 27.0), ("TempleShrine", -18.6, 33.5)]
+DECOR += [(_GR(i), round(-16.8 + 0.95 * i, 2), 34.35) for i in range(10)] + [(_GR(3), -21.2, 34.35)]
+DECOR += [(_GR(i + 2), round(-16.3 + 0.95 * i, 2), 33.45) for i in range(9)] + [(_GR(1), -21.0, 33.45)]
+DECOR += [(_GR(i + j), x, y) for i, x in enumerate((-19.4, -18.5)) for j, y in enumerate((31.9, 30.9, 29.7))]
+DECOR += [(_GR(i + j + 1), x, y) for i, x in enumerate((-10.3, -9.3)) for j, y in enumerate((32.1, 30.6, 29.3))]
+DECOR += [("SmallTree", -21.0, 32.3), ("SmallTree", -21.0, 29.8), ("Bush", -7.45, 31.9), ("Bush", -7.45, 29.2)]
+# east samurai houses: plaster wall with a gate where the paddy lane meets it, round trees in the gaps, paddies
+# (flat, drawn on the ground) behind the wall: two rows split by the lane
+DECOR += _wall_run(5, 25, 32.3) + [("SamuraiGate", 16.8, 32.2)]
+DECOR += [("SmallTree", 4.4, 32.4), ("SmallTree", 11.5, 32.2), ("SmallTree", 18.5, 32.2), ("Bush", 11.5, 30.0), ("Bush", 2.5, 32.0)]
+PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # w, h (tiles)
+DECOR += [("PaddyL", 10.0, 33.65), ("PaddyS", 6.5, 35.5), ("PaddyM", 12.75, 35.5), ("PaddyR", 23.25, 33.65), ("PaddyRT", 23.25, 35.5)]
+# castle hill: earthy cliff under the upper path, stepping up right of its end, a slope left of the castle, a stone
+# lantern at the turn of the path
+DECOR += [("CliffEndL", 39.2, 26.4), ("Cliff", 43.0, 26.4), ("Cliff", 47.0, 26.4), ("Cliff", 53.0, 28.5), ("TempleLantern", 38.6, 26.3)]
 # Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
 # Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
 # edge of the sidewalk (front: just above it, back: just below the north sidewalk).
@@ -304,7 +326,7 @@ def door(b):
     return (math.floor(cx - 0.01), b[5]-1)
 for b in B:
     d = door(b)
-    assert kind_at.get(d) in ("road","arcade","plaza","path"), ("door not on a street", b[0], d, kind_at.get(d))
+    assert kind_at.get(d) in ("road","arcade","plaza","path","paved"), ("door not on a street", b[0], d, kind_at.get(d))
 for n,x,y in props:
     assert (math.floor(x),math.floor(y)) not in occupied, ("prop inside building", n)
 
@@ -378,35 +400,42 @@ assert len(CROSSINGS) >= 2, ("the railway needs at least two crossings", CROSSIN
 # Nudge the sakura (fixed seed) so the rows don't look planted on a ruler; the tile stays the same.
 _sk = random.Random(11)
 SAKURA = [(round(math.floor(x) + _sk.uniform(0.15, 0.85), 2), round(y + _sk.uniform(-0.15, 0.15), 2)) for x, y in SAKURA]
-# Bamboo grove: clumps on a loose 2-tile grid with jitter, three staggered rows, instead of two straight rows.
+# Bamboo: dense groves (clumps 1.3 tiles apart, rows staggered, jittered) and one row along the farm lane
 _bb = random.Random(5)
-BAMBOO = [(round(x + 0.5 + _bb.uniform(-0.4, 0.4), 2), round(y + 0.5 + _bb.uniform(-0.3, 0.3), 2))
-          for gx, gy, gw, gh in ((-7, 32, 6, 4), (25, 27, 5, 9)) for y in range(gy, gy + gh, 2)
-          for x in range(gx + (y - gy) // 2 % 2, gx + gw, 2)]   # clumps behind the tea house and east of the paddies
+def _grove(x0, y0, w, h, step=1.3):
+    pts = []
+    for j in range(int(h / (step * 0.8)) + 1):
+        for i in range(int(w / step) + 1):
+            x = x0 + 0.5 + i * step + (j % 2) * step / 2
+            if x < x0 + w: pts.append((round(x + _bb.uniform(-0.25, 0.25), 2), round(y0 + 0.4 + j * step * 0.8 + _bb.uniform(-0.2, 0.2), 2)))
+    return pts
+BAMBOO = _grove(-7, 33, 6, 3) + _grove(25.5, 27, 4.5, 3.0) + [(round(3.4 + _bb.uniform(-0.15, 0.15), 2), r + 0.5) for r in _steps(27, 36, 0.9)]
 for x,y in SAKURA + PICNIC:
     t=(math.floor(x),math.floor(y))
     assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
     assert t not in doors, ("tree on a door", x, y)
 
-# Hill forest trees (decoration on the solid castle-hill forest): a staggered grid, only where the tree and the
-# 3x3 tiles its sprite covers are all forest, so the stairs and the castle stay clear. Kind ForestTree in the CSV.
-FOREST = [(x+0.5, y+0.5) for y in range(H0, H1-2, 2) for x in range(W0+1+(y//2)%2, W1-1, 2)
-          if all(kind_at.get((x+dx, y+dy)) == "forest" and (x+dx, y+dy) not in occupied
-                 for dx in (-1, 0, 1) for dy in (0, 1, 2))]
-# Nudge each tree a little (fixed seed, same result every run) so the forest doesn't look planted in rows.
-# x +-0.5 keeps the 2-wide sprite inside the 3 columns checked above; y only down, so the top stays in the forest.
+# Castle hill forest (decoration on the solid forest): staggered rows 1.9 x 1.45 tiles apart, jittered (fixed seed),
+# where the trunk stands on forest and no path or building is under the trunk or the tile above it. Kind ForestTree.
 _jitter = random.Random(7)
-FOREST = [(round(x + _jitter.uniform(-0.5, 0.5), 2), round(y - _jitter.uniform(0, 0.5), 2)) for x, y in FOREST]
-# castle hill: a second grid between the first one (offset by one tile), so the hill is as dense as in the town picture
-_dense = [(x+1.5, y+1.5) for y in range(H0, H1-3, 2) for x in range(W0+1+(y//2)%2, W1-2, 2)
-          if all(kind_at.get((x+1+dx, y+1+dy)) == "forest" and (x+1+dx, y+1+dy) not in occupied
-                 for dx in (-1, 0, 1) for dy in (0, 1, 2))]
-FOREST += [(round(x + _jitter.uniform(-0.4, 0.4), 2), round(y - _jitter.uniform(0, 0.4), 2)) for x, y in _dense]
-# the 3-row woods behind the west samurai houses: two staggered rows (the grid above only starts on even rows)
-FOREST += [(round(x + 0.5 + _jitter.uniform(-0.3, 0.3), 2), y) for y, off in ((33.6, 0), (35.2, 1))
-           for x in range(-56 + off, -23, 2) if kind_at.get((x, 33)) == "forest" and kind_at.get((x + 1, 33)) == "forest"]
-# no tree right behind the cliff (its crown would cover the castle path)
-FOREST = [(x, y) for x, y in FOREST if not (37 <= x <= 52.5 and 25.5 <= y <= 29.5)]
+FOREST = []
+for _j in range(12):
+    for _i in range(15):
+        x, y = 30.6 + (_j % 2) * 0.95 + _i * 1.9 + _jitter.uniform(-0.3, 0.3), 20.3 + _j * 1.45 + _jitter.uniform(-0.2, 0.2)
+        if kind_at.get((math.floor(x), math.floor(y))) != "forest": continue
+        if any(kind_at.get((math.floor(x + dx), math.floor(y) + dy)) == "path" or (math.floor(x + dx), math.floor(y) + dy) in occupied
+               for dx in (-0.8, 0, 0.8) for dy in (0, 1)): continue
+        FOREST.append((round(x, 2), round(y, 2)))
+# the north block (west of the castle hill) is laid out by hand: staggered rows right behind the walls
+FOREST = [(x, y) for x, y in FOREST if not (x < 30 and y >= 26.5)]
+FOREST += [(round(x + _jitter.uniform(-0.3, 0.3), 2), round(y + _jitter.uniform(-0.15, 0.15), 2))
+           for x0, x1, rows_ in ((-56, -22, (33.0, 34.6)), (-22, -7, (35.1,))) for j, y in enumerate(rows_)
+           for x in range(x0 + 1 + j % 2, x1, 2)]
+# castle hill: no tree on the cliff face and the path above it (trees below the cliff cover only its foot), right of
+# the path end, or on the slope left of the castle
+def _hill_clear(x, y):
+    return not ((37.5 <= x <= 51 and 24.0 <= y <= 30.5) or (49 <= x <= 56 and 27.5 <= y <= 31) or (42.8 <= x <= 45.5 and 29.5 <= y <= 34))
+FOREST = [(x, y) for x, y in FOREST if _hill_clear(x, y)]
 
 # Trees: round trees (kind Tree, walk-through) on a loose grid over lawns and yards, and a ring along the edges of
 # the school grounds. A tree stands where its 3x3-tile sprite covers no building (so it never hides a front), its
@@ -418,6 +447,7 @@ def _tree_ok(x, y, lawn=True):
     t = (math.floor(x), math.floor(y))
     k = kind_at.get(t)
     if lawn and k not in ("yard", "park", "hill"): return False
+    if x < 30 and y >= 26.5: return False   # north block: trees placed by hand
     if t in occupied or any((t[0]+dx, t[1]+dy) in occupied for dx in (-1, 0, 1) for dy in (0, 1, 2)): return False
     if any(kind_at.get((t[0]+dx, t[1]+dy)) in ("road", "lot", "bridge", "rail", "river") for dx, dy in ((0,-1),(-1,0),(1,0))): return False
     # the crown (two tiles above the trunk) must not hang over a road or the railway (over the canal is fine)
@@ -440,7 +470,7 @@ for k, (x0, y0, w_, h_), _ in list(ground):
 # Bushes in the 1-tile gaps between neighbouring buildings: one per gap, in its lowest lawn/paving tile that is not
 # the sidewalk row
 for x, y in sorted((t for t, k in kind_at.items() if k in ("yard", "paved")), key=lambda t: (t[0], t[1])):
-    if (x, y) in occupied or (x-1, y) not in occupied or (x+1, y) not in occupied: continue
+    if (x, y) in occupied or (x-1, y) not in occupied or (x+1, y) not in occupied or (x < 30 and y >= 27): continue
     if kind_at.get((x, y-1)) in ("road", "lot", "arcade", "plaza") or any(bx == x and 0 < y - by < 8 for bx, by in GAP_BUSH): continue
     if all(math.hypot(px - x - 0.5, py - y - 0.5) > 1.5 for px, py in _spots + _clear): GAP_BUSH.append((x, y))
 
@@ -452,6 +482,7 @@ _busy = [(x, y) for x, y in SAKURA + BUSHES + PICNIC + TREES] + [(x + 0.5, y + 0
 def _lamp_ok(t):
     k = kind_at.get(t)
     if not (W0 <= t[0] < W1 and H0 <= t[1] < H1) or t in occupied or t in _crossing_tiles: return False
+    if t[0] < 30 and t[1] >= 27: return False   # north block: lamps on the canal side only, like the picture
     if k in ("road", "lot", "rail", "river", "bridge", "hedge", "arcade", "forest", None): return False
     if any(abs(d[0] - t[0]) <= 1 and abs(d[1] - t[1]) <= 1 for d in doors): return False
     # fences and gates are 4 tiles wide: keep the post off their whole length
@@ -571,7 +602,8 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     w.writerow(["Kind","X","Y"])
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
-    for x,y in FOREST: w.writerow(["ForestTree",x,y])
+    _fk = random.Random(13)
+    for x,y in FOREST: w.writerow([_fk.choices(("ForestTree", "ForestTree2", "Conifer"), (45, 40, 15))[0], x, y])
     for x,y in BAMBOO: w.writerow(["Bamboo",x,y])
     for x,y in BUSHES: w.writerow(["Bush",x,y])
     for x,y in TREES: w.writerow(["Tree",x,y])
@@ -631,8 +663,8 @@ def wadd(p, tag=""):
     for i,q in enumerate(wnodes):
         if abs(q[0]-p[0])<0.6 and abs(q[1]-p[1])<0.6: return i
     wnodes.append(p); wtag.append(tag); return len(wnodes)-1
-for k,(x0,y0,w_,h_),_ in ground:
-    if k not in WANDER_STREETS: continue
+for k,(x0,y0,w_,h_),lab in ground:
+    if k not in WANDER_STREETS or lab in ("Samurai courtyard (sand, gates front and back)", "Paddy lane"): continue   # yards, not streets
     if w_ >= h_: line = [(x0+0.5+i, y0+h_/2) for i in range(0, w_, 4)] + [(x0+w_-0.5, y0+h_/2)]
     else:        line = [(x0+w_/2, y0+0.5+i) for i in range(0, h_, 4)] + [(x0+w_/2, y0+h_-0.5)]
     ids = [wadd(p) for p in line if walkable(_tile(p))]
