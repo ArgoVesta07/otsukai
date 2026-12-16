@@ -69,17 +69,15 @@ def wet_line():
     return im
 
 def bench_back():
-    # BenchFront seen from behind (benches on the river path face the water): the far edge of the seat shows above the
-    # back of the backrest, which is in shadow, legs as before. 64x43, foot at the bottom like BenchFront.
+    # Oput's back-view bench (Design/art/in/bench_back.png, transparent, soft shadow dropped), 64 px wide like BenchFront,
+    # foot at the bottom; benches on the river path face the water
     sys.path.insert(0, HERE); from ground_tiles import to_palette
-    f = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_BenchFront.png")).convert("RGBA")
-    out = Image.new("RGBA", f.size)
-    out.alpha_composite(f.crop((0, 19, 64, 27)), (0, 7))                     # far half of the seat
-    back = f.crop((0, 0, 64, 18)); a = back.split()[3]
-    dark = to_palette(back.convert("RGB").point(lambda v: int(v * 0.72)), 12, hue=True).convert("RGBA"); dark.putalpha(a)
-    out.alpha_composite(dark, (0, 15))                                       # back of the backrest
-    out.alpha_composite(f.crop((0, 33, 64, 43)), (0, 33))                    # legs
-    return out
+    src = Image.open(os.path.join(HERE, "in", "bench_back.png")).convert("RGBA")
+    solid = src.split()[3].point(lambda v: 255 if v > 128 else 0)
+    src = src.crop(solid.getbbox()); w = 64; h = round(src.height * w / src.width)
+    im = src.resize((w, h), Image.BOX)
+    out = to_palette(im.convert("RGB"), 20, hue=True)   # 20: fewer and the iron turns brown.convert("RGBA")
+    out.putalpha(im.split()[3].point(lambda v: 255 if v > 160 else 0)); return out
 
 BANDS = {"RiverCurb": path_curb, "RiverGrass": path_grass, "Embankment": embankment, "EmbankmentWet": wet_line}
 

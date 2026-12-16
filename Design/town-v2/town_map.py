@@ -145,7 +145,7 @@ DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",49.0,-26.75),("FenceWood",53.0
 DECOR += [(k,x,-22.6) for k,x in (("SmallTree",-19.3),("Conifer",-17.3),("SmallTree",-15.3),("SmallTree",-13.3),("Conifer",-11.3),("SmallTree",-5.8))]
 DECOR += [("BenchFront",x,-24.3) for x in (-17.0,-14.0,-11.0)]
 # Riverside path: benches between the sakura and clear of the lamps, facing the river (the first one is the River Bench request spot)
-DECOR += [("BenchBack",x,-31.95) for x in (-50.8,-41.1,-31.1,-15.8,-6.1,8.9,34.0,49.3)]
+DECOR += [("BenchBack",x,-31.95) for x in (-50.8,-41.1,-26.3,-10.8, 8.9,24.0,39.0,49.3)]   # 4 west of the bridge, 4 east
 DECOR += [("HedgeEndL",-19.25,-27.6),("Hedge",-16.5,-27.6),("HedgeEndR",-13.75,-27.6),
           ("HedgeEndL",-10.25,-27.6),("Hedge",-7.5,-27.6),("HedgeEndR",-4.75,-27.6)]
 DECOR += [("UtilityPole",4.6,-22.4),("TallBush",10.3,-23.6),("Conifer",12.2,-22.9),("SmallTree",14.6,-22.7),
