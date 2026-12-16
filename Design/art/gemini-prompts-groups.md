@@ -1098,4 +1098,8 @@ Row 4 - green wire-mesh school fence: one straight segment that tiles left-right
 Row 5 - low wooden garden fence segment that tiles left-right, a small vegetable plot (2x2 tiles, rows of green
         vegetables in brown soil with a wooden border), a concrete utility pole with a little crossbar (1 tile wide,
         3 tiles tall), a green public trash/recycling box.
+Row 6 - raised ground: a low stone retaining wall face (front view, about half a tile tall, light grey cut stone with
+        a paved top edge) as one straight segment that tiles left-right seamlessly, its left end and right end; and
+        stone stairs going up into the raised ground (seen from the front, 2 tiles wide and 1.5 tiles deep, grey stone
+        steps with a thin metal handrail on each side), plus the same stairs 3 tiles wide.
 ```
