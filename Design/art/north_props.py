@@ -11,6 +11,7 @@ from ground_tiles import to_palette
 IN = os.path.join(HERE, "in")
 K = 32 / 125   # sheet px -> game px
 
+GRAVE = 24   # px wide (~40 tall): a family grave a little lower than a person, small like the graveyard in the town picture
 # name, source, box (x0, y0, x1, y1) in the source, width in game px (None = K scale)
 PIECES = [
     ("PlasterWall", "g68_north_props", (250, 79, 750, 242), 128), ("PlasterWallEndL", "g68_north_props", (873, 74, 1000, 242), None),
@@ -18,13 +19,13 @@ PIECES = [
     ("SamuraiGate", "g68_north_props", (250, 292, 653, 628), None),
     ("StoneWall", "g68_north_props", (250, 697, 750, 873), 128), ("StoneWallSide", "g68_north_props", (873, 567, 965, 873), None),
     ("StoneWallCorner", "g68_north_props", (1100, 645, 1249, 873), None),
-    ("Grave1", "g68_north_props", (267, 912, 386, 1128), None), ("Grave2", "g68_north_props", (491, 921, 610, 1128), None),
-    ("Grave3", "g68_north_props", (715, 936, 835, 1120), None), ("Grave4", "g68_north_props", (940, 934, 1060, 1126), None),
+    ("Grave1", "g68_north_props", (267, 912, 386, 1128), GRAVE), ("Grave2", "g68_north_props", (491, 921, 610, 1128), GRAVE),
+    ("Grave3", "g68_north_props", (715, 936, 835, 1120), GRAVE), ("Grave4", "g68_north_props", (940, 934, 1060, 1126), GRAVE),
     ("TempleLantern", "g68_north_props", (1205, 934, 1276, 1120), None),
     ("KomainuL", "g68_north_props", (1398, 932, 1515, 1120), None), ("KomainuR", "g68_north_props", (1622, 932, 1740, 1120), None),
     ("Matsu", "g68_north_props", (250, 1203, 494, 1464), None), ("RoundTree", "g68_north_props", (539, 1184, 743, 1464), None),
     ("Cliff", "g69_north_ground", (250, 800, 1000, 1055), 192), ("CliffEndL", "g69_north_ground", (1050, 800, 1250, 1055), None),
-    ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None), ("CliffStairs", "g69_north_ground", (250, 1106, 750, 1494), None),
+    ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None),
     ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
 ]
 
@@ -33,7 +34,7 @@ def piece(src, box, w):
     im = im.crop(im.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
     w = w or max(1, round(im.width * K)); h = max(1, round(im.height * w / im.width))
     small = im.resize((w, h), Image.BOX)
-    if src == "g69_north_ground" and box[1] == 800: small = grey_rock(small)
+    if src == "g69_north_ground" and box[1] == 800: small = earth_rock(small)
     out = to_palette(small.convert("RGB"), 24, hue=True).convert("RGBA")
     out.putalpha(small.split()[3].point(lambda v: 255 if v > 140 else 0)); return out
 
@@ -63,13 +64,20 @@ def paddy():
                 water.alpha_composite(shoot, (x + dx, y)) if 0 <= x + dx + 8 and x + dx < 128 else None
     return water
 
-def grey_rock(im):
-    # the palette has no grey-brown: rock (not grass) goes to grey by brightness, grass keeps its colour
-    px = im.load()
+EARTH = [(46, 30, 25), (98, 76, 66), (151, 119, 87), (183, 165, 130), (206, 202, 182)]   # dark wood + the Earth ramp
+def earth_rock(im):
+    # the castle hill cliff is earthy like the town picture: rock (not grass) goes to the Earth ramp by brightness rank
+    # (fixed shares per colour, so cracks and lit faces stay apart); grass keeps its colour. The palette has no
+    # grey-brown, and a plain hue match turns it orange.
+    px = im.load(); rock = []
     for y in range(im.height):
         for x in range(im.width):
             r, g, b, a = px[x, y]
-            if a and not (g > r + 10 and g > b + 10): v = int(r * 0.3 + g * 0.59 + b * 0.11); px[x, y] = (v, v, v, a)
+            if a and not (g > r + 10 and g > b + 10): rock.append((r * 0.3 + g * 0.59 + b * 0.11, x, y))
+    rock.sort()
+    share = (0.15, 0.45, 0.78, 0.93, 1.0)   # cumulative: mostly mid brown, few pale highlights, like the picture
+    for i, (_, x, y) in enumerate(rock):
+        px[x, y] = EARTH[next(k for k, c in enumerate(share) if i < c * len(rock))] + (px[x, y][3],)
     return im
 
 if __name__ == "__main__":
