@@ -404,6 +404,17 @@ Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gar
    hedges along the front with the entrance in the middle (the Hanami Spot errand point). Benches and hedges are solid.
 3. Ctrl+S, commit, push.
 
+## AK. Font error fix + art pass back (2026-12-16, branch `claude/vigilant-fermat-kauwdl`)
+Error was `IndexOutOfRangeException ... TMP_MaterialManager.GetFallbackMaterial` (text shows "dddd"): the DotGothic
+font asset had saved an empty 4th atlas slot. The font is back to the clean version; the art pass (AA–AJ) is back too.
+1. **Close Unity.** GitHub Desktop: Fetch → switch to branch `claude/vigilant-fermat-kauwdl` → Pull.
+2. Open Unity. Console: Clear → no red errors; the HUD text reads normally in Play.
+3. Otsukai > Town > **Rebuild Town** (27 temp sprites got new `.meta` files, this re-links hedges, fences, stairs...).
+4. Commit the new `.png.meta` files in `Assets/Art/TempSprites` + the scene, push.
+5. From now on: if GitHub Desktop shows `DotGothic16-Regular SDF.asset` changed, **don't commit it** (right-click →
+   Discard changes). It only holds letters cached while playing. If the error comes back: select the font asset →
+   Inspector ⋮ menu → **Clear Dynamic Data**.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
