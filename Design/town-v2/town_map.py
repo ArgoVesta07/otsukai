@@ -32,9 +32,12 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("road",  (-56, 24, 86, 3), "Samurai street (Ishibiya-cho)"),
     ("sidewalk",(-56, 27, 86, 1), "Samurai street north sidewalk"),   # a full tile of the sidewalk slabs: buildings stand behind it, like the town picture
     ("forest",(30, 20, 26, 16), "Castle hill forest (steep, not walkable)"),
-    ("path",  (30, 24, 8, 2), "Castle path (stairs)"),   # zigzag up the hill: east, north, east to the castle gate
-    ("path",  (36, 26, 2, 2), ""),
-    ("path",  (36, 28, 14, 2), ""),
+    # castle path as painted in G73 (Design/art/in/g73_castle_hill.jpg, cells read off the picture's sand): east from
+    # the street end, up by the stone lantern, east along the foot of the plateau, up to the castle gate
+    ("path",  (30, 24, 8, 2), "Castle path (stairs)"),
+    ("path",  (36, 26, 2, 1), ""),
+    ("path",  (36, 27, 14, 2), ""),
+    ("path",  (48, 29, 2, 1), ""),
     # ---- v4: no plain grass left
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
@@ -202,9 +205,9 @@ PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "P
 DECOR += [("PaddyL", 10.0, 34.25), ("PaddyS", 6.5, 36.0), ("PaddyM", 12.75, 36.0), ("PaddyR", 23.25, 34.25), ("PaddyRT", 23.25, 36.0)]   # placeholder until G76
 # canal bridges (G71, flat on the ground) where the west street and Chuo-dori cross the Koya canal (y 20-22)
 DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
-# castle hill: earthy cliff under the upper path, stepping up right of its end, a slope left of the castle, a stone
-# lantern at the turn of the path
-DECOR += [("CliffEndL", 39.2, 26.4), ("Cliff", 43.0, 26.4), ("Cliff", 47.0, 26.4), ("Cliff", 53.0, 28.5), ("TempleLantern", 38.6, 26.3)]
+# castle hill: one painted piece (G73: woods, cliffs, path, stone lantern) lying on the ground over x 30..56, y 20..36;
+# the castle stands on its plateau
+DECOR += [("CastleHill", 43.0, 20.5)]
 # Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
 # Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
 # edge of the sidewalk (front: just above it, back: just below the north sidewalk).
@@ -440,27 +443,12 @@ for x,y in SAKURA + PICNIC:
     assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
     assert t not in doors, ("tree on a door", x, y)
 
-# Castle hill forest (decoration on the solid forest): staggered rows 1.9 x 1.45 tiles apart, jittered (fixed seed),
-# where the trunk stands on forest and no path or building is under the trunk or the tile above it. Kind ForestTree.
 _jitter = random.Random(7)
-FOREST = []
-for _j in range(12):
-    for _i in range(15):
-        x, y = 30.6 + (_j % 2) * 0.95 + _i * 1.9 + _jitter.uniform(-0.3, 0.3), 20.3 + _j * 1.45 + _jitter.uniform(-0.2, 0.2)
-        if kind_at.get((math.floor(x), math.floor(y))) != "forest": continue
-        if any(kind_at.get((math.floor(x + dx), math.floor(y) + dy)) == "path" or (math.floor(x + dx), math.floor(y) + dy) in occupied
-               for dx in (-0.8, 0, 0.8) for dy in (0, 1)): continue
-        FOREST.append((round(x, 2), round(y, 2)))
+FOREST = []   # the castle hill's trees are painted (G73 CastleHill)
 # the north block (west of the castle hill) is laid out by hand: staggered rows right behind the walls
-FOREST = [(x, y) for x, y in FOREST if not (x < 30 and y >= 26.5)]
 FOREST += [(round(x + _jitter.uniform(-0.3, 0.3), 2), round(y + _jitter.uniform(-0.15, 0.15), 2))
            for x0, x1, rows_ in ((-56, -22, (33.9, 35.3)), (-22, -7, (35.1,))) for j, y in enumerate(rows_)
            for x in range(x0 + 1 + j % 2, x1, 2)]
-# castle hill: no tree on the cliff face and the path above it (trees below the cliff cover only its foot), right of
-# the path end, or on the slope left of the castle
-def _hill_clear(x, y):
-    return not ((37.5 <= x <= 51 and 24.0 <= y <= 30.5) or (49 <= x <= 56 and 27.5 <= y <= 31) or (42.8 <= x <= 45.5 and 29.5 <= y <= 34))
-FOREST = [(x, y) for x, y in FOREST if _hill_clear(x, y)]
 
 # Trees: round trees (kind Tree, walk-through) on a loose grid over lawns and yards, and a ring along the edges of
 # the school grounds. A tree stands where its 3x3-tile sprite covers no building (so it never hides a front), its

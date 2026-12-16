@@ -128,18 +128,20 @@ def render(out):
     img = layers["ground"]
     for n in ("road", "edges", "side", "paint"): img.alpha_composite(layers[n])
 
-    # standing sprites, back to front (higher y first), bottom-centre at their foot
+    # standing sprites, back to front (higher y first), bottom-centre at their foot; pieces lying on the ground first
+    FLAT = ("CastleHill", "Paddy", "CanalBridge", "PicnicSheet", "Stairs")
     sprites = []
     def sprite(path, fx, fy):
         path = art(path)
-        if os.path.exists(path): sprites.append((fy, fx, Image.open(path).convert("RGBA")))
+        flat = os.path.basename(path).startswith(tuple("Temp_" + k for k in FLAT))
+        if os.path.exists(path): sprites.append((fy, fx, Image.open(path).convert("RGBA"), flat))
     for r in rows("Town_Map_v2.csv"):
         sprite(os.path.join(BUILD, "Building_%s.png" % r[0]), float(r[4]), float(r[5]))
     for k, x, y in rows("Town_Map_v2_trees.csv"):
         sprite(os.path.join(TEMP, "Temp_%s.png" % k), float(x), float(y) - 0.5)
     if os.path.exists(os.path.join(HERE, "Town_Map_v2_lamps.csv")):
         for x, y in rows("Town_Map_v2_lamps.csv"): sprite(os.path.join(TEMP, "Temp_StreetLamp.png"), float(x), float(y))
-    for fy, fx, im in sorted(sprites, key=lambda s: -s[0]):
+    for fy, fx, im, _ in sorted(sprites, key=lambda s: (not s[3], -s[0])):
         img.alpha_composite(im, (round((fx - W0) * T - im.width / 2), round((H1 - fy) * T - im.height)))
     img.save(out)
     return img

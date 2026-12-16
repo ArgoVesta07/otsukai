@@ -164,6 +164,18 @@ def paddy_field(w, h, water):
             elif d < len(band): out[x, y] = band[int(d)] + (255,)
     return im
 
+def sand_to_path(src, out):
+    # the painted dirt path in the town's own Path colours (a plain palette match splits it into yellow and pink)
+    PATH = [(186, 165, 130), (201, 170, 138), (220, 196, 163)]
+    a, o = src.load(), out.load()
+    for y in range(src.height):
+        for x in range(src.width):
+            r, g, b = a[x, y]
+            if r > 185 and g > 150 and b < 160 and r - b > 55:
+                l = r * 0.3 + g * 0.59 + b * 0.11
+                o[x, y] = PATH[0] if l < 176 else PATH[2] if l > 200 else PATH[1]
+    return out
+
 EARTH = [(46, 30, 25), (98, 76, 66), (151, 119, 87), (183, 165, 130), (206, 202, 182)]   # dark wood + the Earth ramp
 def earth_rock(im):
     # the castle hill cliff is earthy like the town picture: rock (not grass) goes to the Earth ramp by brightness rank
@@ -184,6 +196,10 @@ if __name__ == "__main__":
     out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
     made = [(n, piece(s, b, w, COLOURS.get(n, 24))) for n, s, b, w in PIECES]
     made += [(n, piece("g71_canal_bridge", b, w, length=2.6)) for n, b, w in BRIDGES] + [("Paddy", paddy())]
+    # G73 castle hill, painted as one piece lying on the ground: map x 30..56, y 20..36 (the picture's street end on
+    # the left and school fence at the bottom are left out; the castle stands on its plateau as its own sprite)
+    hill = Image.open(os.path.join(IN, "g73_castle_hill.jpg")).convert("RGB").crop((74, 0, 2000, 1265)).resize((832, 512), Image.BOX)
+    made += [("CastleHill", sand_to_path(hill, to_palette(hill, 64, hue=True)).convert("RGBA"))]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
     PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # = town_map.py
@@ -200,7 +216,7 @@ if __name__ == "__main__":
                   "Temp_PlasterWallCornerL.png": m["PlasterWallCorner"].transpose(Image.FLIP_LEFT_RIGHT)})
     for n in ("PlasterWall", "PlasterWallEndL", "PlasterWallEndR", "PlasterWallCorner", "SamuraiGate", "StoneWall",
               "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
-              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
+              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CastleHill", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
         files["Temp_%s.png" % n] = m[n]
     files.update({"Temp_%s.png" % n: im for n, im in made if n.startswith(("TempleWall", "PlasterWallS", "PlasterWallCornerFR", "PlasterWallCornerBR"))})
     if os.path.exists(os.path.join(stage, "Temp_TempleWallLow.png")): os.remove(os.path.join(stage, "Temp_TempleWallLow.png"))   # replaced by G72
