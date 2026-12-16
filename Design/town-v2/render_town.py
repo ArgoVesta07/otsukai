@@ -75,6 +75,9 @@ def render(out):
             e = None
             if k == "river":
                 if above != "river" and not road_like(above): e = band("Embankment", x)
+                elif above == "river" and K(x, y + 2) != "river" and not road_like(K(x, y + 2)): e = band("EmbankmentWet", x)
+            elif k == "path" and "river" in (below, K(x, y - 2)):   # riverside path: sand with a curb to the road, grass by the wall
+                e = band("RiverCurb", x) if road_like(above) else band("RiverGrass", x) if below == "river" else None
             elif k == "hedge": e = band("HedgeSouth", x) if above == "rail" else band("HedgeNorth", x) if below == "rail" else None
             elif k == "arcade": e = band("ArcadeEdge", x) if road_like(below) else None
             elif road_like(below) and not in_crossing(x, y - 1):
