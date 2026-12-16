@@ -24,7 +24,7 @@ const MAP = [
   ["g02_neighbour_houses", 3, [B("2d"), B("2h"), B("2l")]], ["g02_neighbour_houses", 4, [B("2e"), B("2i"), B("2m")]],
   ["g02_neighbour_houses", 5, [B("2w"), B("2y")]], ["g02_neighbour_houses", 6, [B("2x")]], ["g03_apartment", 1, [B("2v")]],
   // shotengai
-  ["g04_shotengai_1", 1, [B("13")]], ["g04_shotengai_1", 2, [B("20")]], ["g04_shotengai_1", 3, [B("21")]],
+  ["g04_shotengai_1", 1, [B("13")]], ["bakery_v2", 1, [B("20")]], ["g04_shotengai_1", 3, [B("21")]],
   ["g04_shotengai_1", 4, [B("22")]], ["g04_shotengai_1", 5, [B("24")]], ["g04_shotengai_1", 6, [B("25")]],
   ["g05_shotengai_2", 1, [B("31")]], ["g05_shotengai_2", 2, [B("32")]], ["g05_shotengai_2", 3, [B("33")]], ["g05_shotengai_2", 4, [B("34")]],
   ["g06_shotengai_big", 1, [B("30")]], ["g06_shotengai_big", 2, [B("14")]],

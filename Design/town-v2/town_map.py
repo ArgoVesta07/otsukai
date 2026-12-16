@@ -82,9 +82,9 @@ B = [
  ("6","Hospital",10,6,41,-9,True,"civic"),
  ("10","Pharmacy",4,4,52,-9,True,"shop"),
  # Sakaemachi shotengai (doors on the arcade lane)
- ("13","Flower Shop",4,5,-37,4,True,"shotengai"),
- ("24","Cake Shop",4,5,-33,4,True,"shotengai"),
- ("20","Bakery",4,5,-29,4,True,"shotengai"),
+ ("13","Flower Shop",4,5,-38,4,True,"shotengai"),
+ ("24","Cake Shop",4,5,-34,4,True,"shotengai"),
+ ("20","Bakery",5,5,-30,4,True,"shotengai"),   # 5x5 since 2026-12-16 (Gemini art)
  ("25","Coffee Shop",4,5,-25,4,True,"shotengai"),
  ("14","Restaurant",6,5,-21,4,True,"shotengai"),
  ("21","Butcher",4,5,4,4,True,"shotengai"),

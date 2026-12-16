@@ -195,7 +195,7 @@ Layout concept (north → south):
 | 17 | Koban | 4×4 | no | 12, 19 | Koban | 86 |
 | 18 | Juntendo | 12×7 | yes | 38, -11 | HomeCenter | 82 |
 | 19 / 19b | Gomi station | 3×2 | — | -23.5, -27 / 18.5, -27 | TrashArea / TrashAreaEast | 5 / 47 |
-| 20 | Bakery | 4×5 | yes | -14, 11 | Bakery | 52 |
+| 20 | Bakery | 5×5 | yes | -14, 11 | Bakery | 52 |
 | 21 | Butcher | 4×5 | yes | 4, 11 | Butcher | 70 |
 | 22 | Yaoya | 4×5 | yes | 8, 11 | Greengrocer | 74 |
 | 23 | Shiyakusho | 12×7 | yes | -41, 19 | CityHall | 59 |
