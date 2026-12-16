@@ -33,7 +33,7 @@ Repo: https://github.com/ArgoVesta07/otsukai — Oput commits with GitHub Deskto
   `BuildingSpriteImporter` PPU 32, blockout and temp sprites saved at 32 px (still drawn on the 16 px grid, 2×2 per
   pixel), Pixel Perfect Camera Assets PPU 32 + Reference 768×432. Terrain tiles (`Assets/Art/Terrain`) too; the old tiles in `Assets/Art/Placeholders` stay 16 px.
 - **Pixel Perfect Camera** (URP): Assets PPU 32, Reference 768×432 (same view as 384×216 at 16), Upscale Render Texture on.
-- Palette: 67 colours (since 2026-12-16, was 43), `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these; `pixelize.js` allows up to 32 per sprite by default.
+- Palette: 71 colours (since 2026-12-16, was 43; 4 neutral road greys added for the ground tiles), `Design/art/palette.js` (`otsukai.gpl` / `.hex` for Aseprite, GIMP, Krita). Final art uses only these; `pixelize.js` allows up to 32 per sprite by default.
 - Renderer2D: Transparency Sort Mode = **Custom Axis (0, 1, 0)** (Y-sort).
 - Object structure: **root** (scale 1, Sorting Group, colliders, scripts) + child **Visual** (SpriteRenderer, Y offset = half height). Swapping final art = only replace the sprite in Visual.
 - Buildings: root at **bottom-centre**; wall collider covers only the lower (wall) part, not the roof.

@@ -8,8 +8,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, "..", "..")
 SRC = Image.open(os.path.join(HERE, "in", "g60_ground.jpg")).convert("RGB")
 XS, YS, SW = [50, 544, 1038, 1533], [50, 541, 1033], 417          # swatch left / top edges and size (measured)
-ASPHALT = ["3c3d40", "505256", "65686d", "7c7f84"]   # neutral greys for roads (palette 67 greys lean blue)
-PAL = [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in ASPHALT] + [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for r in json.load(open(os.path.join(HERE, "palette.json")))["ramps"] for c in r["colors"]]
+PAL = [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for r in json.load(open(os.path.join(HERE, "palette.json")))["ramps"] for c in r["colors"]]
 
 def swatch(i, inset=14):
     x, y = XS[i % 4], YS[i // 4]
@@ -63,6 +62,42 @@ def edges():
             "Hedge": strip(645, 716, 22),             # rail edge: concrete kerb and hedge
             "ArcadeEdge": strip(770, 812, 13)}        # arcade bricks, granite edge, onto the road
 
+def line_tile(rows, length=38, period=64, w=128):
+    # white road paint, rows = tile rows it covers; dashed when length < period
+    im = Image.new("RGBA", (w, 32), (0, 0, 0, 0)); px = im.load()
+    for x in range(w):
+        if x % period >= length: continue
+        for i, y in enumerate(rows):
+            c = (241, 242, 243) if i == 0 else (207, 210, 215)
+            if (x * 7 + y * 13) % 23 == 0: c = (171, 177, 187)          # worn paint
+            px[x, y] = c + (255,)
+    return im
+
+def place(strip_img, top, h=32):
+    # a strip (RGB, 128 wide) on a transparent 128x32 band at row `top`
+    im = Image.new("RGBA", (128, h), (0, 0, 0, 0)); im.paste(strip_img.convert("RGBA"), (0, top)); return im
+
+def edge_set():
+    # transparent 128x32 bands; the painter cuts each into 4 tiles (x mod 4), vertical ones are turned 90 degrees
+    E = edges()
+    park = strip(895, 960, 20)
+    return {"SidewalkSouth": place(E["SidewalkSouth"], 32 - 23), "CurbShadow": place(E["CurbShadow"], 0),
+            "SidewalkNorth": place(E["SidewalkNorth"], 0), "GrassEdge": place(E["GrassEdge"], 32 - 9),
+            "Embankment": place(E["Embankment"], 0), "HedgeSouth": place(E["Hedge"], 0),
+            "HedgeNorth": place(E["Hedge"].transpose(Image.FLIP_TOP_BOTTOM), 32 - 22), "ArcadeEdge": place(E["ArcadeEdge"], 32 - 13),
+            "ParkEdge": place(park, 32 - 20), "LineCentre": line_tile([15, 16, 17]),
+            "LineSouth": line_tile([27, 28, 29], 128, 128), "LineNorth": line_tile([2, 3, 4], 128, 128)}
+
+def export(T, E):
+    # Assets/Art/Terrain/Ground/<Name>_<col>_<row>.png, one 32x32 sprite each; col = x mod 4, row from the top
+    dst = os.path.join(ROOT, "Assets", "Art", "Terrain", "Ground"); os.makedirs(dst, exist_ok=True)
+    n = 0
+    for name, im in [(k, v) for k, v in T.items() if k != "RoadLine"] + list(E.items()):   # RoadLine: dashes are drawn as LineCentre
+        for r in range(im.height // 32):
+            for c in range(im.width // 32):
+                im.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32)).save(os.path.join(dst, "%s_%d_%d.png" % (name, c, r))); n += 1
+    print("exported", n, "tiles to", dst)
+
 def tiles():
     t = {}
     for i, name in [(0, "Grass"), (1, "Road"), (3, "Paved"), (4, "Arcade"), (5, "Path"), (6, "Gravel"), (9, "Water"), (10, "Stone"), (11, "Field")]:
@@ -75,6 +110,7 @@ def tiles():
     return t
 
 if __name__ == "__main__":
+    EXPORT = sys.argv[-1] == "export"
     T = tiles(); out = os.path.join(HERE, "out", "ground"); os.makedirs(out, exist_ok=True)
     for k, im in list(T.items()) + list(edges().items()): im.save(os.path.join(out, k + ".png"))
     # mock: a real part of the town (rail, shotengai arcade, river) painted with the new tiles
@@ -120,5 +156,5 @@ if __name__ == "__main__":
     for i, (k, im) in enumerate(T.items()):
         sheet.paste(im, (mock.width + 24 + (i % 4) * 140, (i // 4) * 140))
     sheet.save(os.path.join(ROOT, "Design", "sprites", "preview_ground.png"))
-    if len(sys.argv) > 1 and sys.argv[-1] == "export": pass   # wired once approved
+    if EXPORT: export(T, edge_set())
     print("tiles:", ", ".join(T), "-> preview_ground.png")

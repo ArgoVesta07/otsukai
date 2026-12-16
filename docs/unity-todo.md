@@ -335,6 +335,15 @@ train (`LevelCrossing` Arms, Arm Seconds). Art: `Assets/Art/Railway` (Design/spr
 3. Ctrl+S, commit + push (with the new .png.meta files).
 4. Check: DebugPanel > Train now: lamps blink, arms go down, train passes, arms go up; the player stops at the arm.
 
+## AC. Gemini ground art (G60 + G61)
+1. GitHub Desktop: Fetch, **Pull**. Wait for the import (210 new tiles in `Assets/Art/Terrain/Ground`).
+2. Otsukai > Town > Rebuild Steps > **Paint Ground And Roads** (or Rebuild Town). It makes three new tilemaps next to Road:
+   `Edges`, `Edges Side`, `Road Paint`, and the Tile assets in `Assets/Art/Terrain/Tiles/Ground`.
+3. Look: grass, roads in neutral grey with a dashed centre line (Chuo-dori: edge lines), sidewalks with curbs along every
+   block, hedges along the rail, the track over the whole railway, crossing slabs, river wall, arcade edge, park edges.
+4. Ctrl+S, commit (with the new .meta and Tile assets), push.
+Kept from before: farm, paddy and bamboo (no Gemini art yet). Forest, yards, gardens and parks are now plain grass.
+
 ## Not done yet (next steps)
 - Icons for the last 7 items (Gemini prompts G54, G58 in `Design/art/gemini-prompts-groups.md`).
 - Temple spot errands.
