@@ -1077,3 +1077,25 @@ PART C - a concrete road bridge over a river, seen from above in 3/4 view, the r
 11. the same bridge seen where it meets the riverbank: the deck, the parapets ending, and the bridge's side face and
     one pillar going down into the blue water, about 500 x 500 px
 ```
+
+### G64 Lot props for the south blocks (chat "Town", after G60–G63) → `Design/art/in/g64_lot_props.png`
+Attach `town_target_day.jpg` (style). One sheet, **transparent background** (or plain flat #FFFFFF if transparency is
+not possible), every object separate with empty space around it, no text, no labels, no ground under the objects,
+no drop shadows on the background.
+
+```
+Pixel art sprite sheet, same style, palette and top-down 3/4 view as the attached town picture (cozy Japanese small
+town, soft shading, dark outlines). Transparent background. Every object separate, with clear empty space between
+them, no text, no labels, no ground tiles. Draw:
+Row 1 - low trimmed hedge: one straight segment that tiles left-right seamlessly (1 tile wide, about half a tile tall),
+        its left end cap, its right end cap, and a corner piece.
+Row 2 - small round tree (about 1 tile wide, 2 tiles tall), small dark conifer (same size), a flowering shrub with
+        pink flowers, a tall bush with leaves (1 tile).
+Row 3 - wooden park bench seen from the front-top, a wooden park bench seen from the side, a stone flower planter box
+        with red flowers, two clay flower pots with plants, a small stone garden lantern.
+Row 4 - green wire-mesh school fence: one straight segment that tiles left-right seamlessly, its end post, and a
+        double school gate with two square stone pillars.
+Row 5 - low wooden garden fence segment that tiles left-right, a small vegetable plot (2x2 tiles, rows of green
+        vegetables in brown soil with a wooden border), a concrete utility pole with a little crossbar (1 tile wide,
+        3 tiles tall), a green public trash/recycling box.
+```
