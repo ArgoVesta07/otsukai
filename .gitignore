@@ -28,3 +28,4 @@ Desktop.ini
 
 # Claude Code Game Studios session logs (rewritten every session, local only)
 production/session-logs/
+__pycache__/
