@@ -178,6 +178,44 @@ def sand_to_path(src, out):
                 o[x, y] = PATH[0] if l < 176 else PATH[2] if l > 200 else PATH[1]
     return out
 
+# G77 castle hill kit (Oput's Gemini sheet, 88 px per tile on white): the hill is laid out from these pieces on a
+# 2-tile grid (one sheet tile = 2 game tiles, so the path is 2 tiles wide like the walkable path in town_map.py)
+KIT = {"Grass": (28, 28, 116, 116), "EW": (259, 28, 433, 116), "NS": (489, 28, 577, 116), "ES": (604, 28, 692, 116),
+       "WS": (719, 28, 807, 116), "NE": (604, 143, 692, 231), "NW": (719, 143, 807, 231), "S": (1036, 28, 1124, 116),
+       "Cliff": (28, 259, 317, 425), "CliffEndL": (462, 259, 548, 433), "CliffEndR": (575, 259, 677, 433),
+       "Tree1": (44, 462, 158, 595), "Tree2": (202, 464, 313, 592), "Tree3": (346, 464, 457, 592), "Bush": (491, 528, 545, 593),
+       "Lantern": (42, 741, 81, 834), "Rocks": (144, 782, 204, 829), "Tuft": (261, 785, 314, 829), "Flowers": (377, 782, 430, 832)}
+# = town_map.py: path cells (x, y of the cell's bottom-left, piece), cliffs (x, top y, piece), small things on the grass
+HILL_PATH = [(30, 24, "EW0"), (32, 24, "EW1"), (34, 24, "EW0"), (36, 24, "NW"), (36, 26, "ES"), (38, 26, "EW1"), (40, 26, "EW0"),
+             (42, 26, "EW1"), (44, 26, "EW0"), (46, 26, "EW1"), (48, 26, "NW"), (48, 28, "S")]
+HILL_CLIFF = [(30, 24, "Cliff", 6), (36, 24, "CliffEndR", 0), (40, 26, "CliffEndL", 0), (42, 26, "Cliff", 6.5), (48.5, 26, "Cliff", 2.5),
+              (51, 26, "CliffEndR", 0)]   # last value: length in tiles of a straight piece
+HILL_SMALL = [("Rocks", 34.6, 26.3), ("Tuft", 31.4, 26.6), ("Tuft", 44.2, 28.4), ("Flowers", 41.0, 28.5), ("Tuft", 53.8, 28.2)]
+def kit(name, sprite=True):
+    im = Image.open(os.path.join(IN, "g77_castle_kit.png")).convert("RGBA").crop(KIT["EW" if name.startswith("EW") else name])
+    if name.startswith("EW"): im = im.crop((87 * int(name[2]), 0, 87 * int(name[2]) + 88, 88))
+    if sprite: return im.crop(im.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
+    return im.crop((2, 2, im.width - 2, im.height - 2)).resize(im.size, Image.BOX)   # ground tile: drop the soft rim
+def kit_sprite(name, w):
+    im = kit(name); h = round(im.height * w / im.width); small = im.resize((w, h), Image.BOX)
+    out = to_palette(small.convert("RGB"), 24, hue=True).convert("RGBA")
+    out.putalpha(small.split()[3].point(lambda v: 255 if v > 140 else 0)); return out
+def castle_hill():
+    # ground of the castle hill, map x 30..56, y 20..36, laid out at the sheet's scale (44 px per game tile) and shrunk
+    # once: grass, the dirt path, the earthy cliffs (G77). Trees are separate sprites (town_map.py places them).
+    T = 44; W, H = 26 * T, 16 * T
+    c = Image.new("RGBA", (W, H)); g = kit("Grass", False)
+    for x in range(0, W, 88):
+        for y in range(0, H, 88): c.paste(g, (x, y))
+    for x, y, n in HILL_PATH: c.paste(kit(n, False), (round((x - 30) * T), round((36 - y - 2) * T)))
+    for x, top, n, w in HILL_CLIFF:
+        im = kit(n); im = im.crop((0, 0, round(w * T), im.height)) if w else im
+        c.alpha_composite(im, (round((x - 30) * T), round((36 - top) * T) - 4))
+    for n, x, y in HILL_SMALL:
+        im = kit(n); c.alpha_composite(im, (round((x - 30) * T - im.width / 2), round((36 - y) * T - im.height)))
+    small = c.convert("RGB").resize((26 * 32, 16 * 32), Image.BOX)
+    return sand_to_path(small, to_palette(small, 64, hue=True)).convert("RGBA")
+
 EARTH = [(46, 30, 25), (98, 76, 66), (151, 119, 87), (183, 165, 130), (206, 202, 182)]   # dark wood + the Earth ramp
 def earth_rock(im):
     # the castle hill cliff is earthy like the town picture: rock (not grass) goes to the Earth ramp by brightness rank
@@ -198,10 +236,9 @@ if __name__ == "__main__":
     out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
     made = [(n, piece(s, b, w, COLOURS.get(n, 24))) for n, s, b, w in PIECES]
     made += [(n, piece("g71_canal_bridge", b, w, length=2.6)) for n, b, w in BRIDGES] + [("Paddy", paddy())]
-    # G73 castle hill, painted as one piece lying on the ground: map x 30..56, y 20..36 (the picture's street end on
-    # the left and school fence at the bottom are left out; the castle stands on its plateau as its own sprite)
-    hill = Image.open(os.path.join(IN, "g73_castle_hill.jpg")).convert("RGB").crop((74, 0, 2000, 1265)).resize((832, 512), Image.BOX)
-    made += [("CastleHill", sand_to_path(hill, to_palette(hill, 64, hue=True)).convert("RGBA"))]
+    # castle hill ground built from the G77 kit (the G73 painting is no longer used), plus its tree and lantern sprites
+    made += [("CastleHill", castle_hill()), ("HillTree1", kit_sprite("Tree1", 64)), ("HillTree2", kit_sprite("Tree2", 62)),
+             ("HillTree3", kit_sprite("Tree3", 62)), ("HillLantern", kit_sprite("Lantern", 28))]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
     PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # = town_map.py
@@ -212,8 +249,8 @@ if __name__ == "__main__":
     stage = os.path.join(HERE, "out", "north_stage"); os.makedirs(stage, exist_ok=True)
     m = dict(made)
     files = {"Building_%s.png" % k: m["SamuraiHouse"] for k in ("2p", "2q", "2r", "2s", "2t", "2u", "2z")}
-    files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Building_37.png": m["TeaHouse"], "Temp_ForestTree.png": m["ForestTreeDark"],
-                  "Temp_ForestTree2.png": m["RoundTree"].transpose(Image.FLIP_LEFT_RIGHT),
+    files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Building_37.png": m["TeaHouse"], "Temp_ForestTree.png": m["HillTree1"],
+                  "Temp_ForestTree2.png": m["HillTree2"], "Temp_ForestTree3.png": m["HillTree3"], "Temp_HillLantern.png": m["HillLantern"],
                   "Temp_StoneWallCornerL.png": m["StoneWallCorner"].transpose(Image.FLIP_LEFT_RIGHT),
                   "Temp_PlasterWallCornerL.png": m["PlasterWallCorner"].transpose(Image.FLIP_LEFT_RIGHT)})
     for n in ("PlasterWall", "PlasterWallEndL", "PlasterWallEndR", "PlasterWallCorner", "SamuraiGate", "StoneWall",

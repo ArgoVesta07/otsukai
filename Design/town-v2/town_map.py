@@ -32,12 +32,11 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("road",  (-56, 24, 86, 3), "Samurai street (Ishibiya-cho)"),
     ("sidewalk",(-56, 27, 86, 1), "Samurai street north sidewalk"),   # a full tile of the sidewalk slabs: buildings stand behind it, like the town picture
     ("forest",(30, 20, 26, 16), "Castle hill forest (steep, not walkable)"),
-    # castle path as painted in G73 (Design/art/in/g73_castle_hill.jpg, cells read off the picture's sand): east from
-    # the street end, up by the stone lantern, east along the foot of the plateau, up to the castle gate
+    # castle path = the G77 kit path cells (HILL_PATH in Design/art/north_props.py): east from the street end, up by
+    # the stone lantern, east along the top of the cliff, up to the castle gate
     ("path",  (30, 24, 8, 2), "Castle path (stairs)"),
-    ("path",  (36, 26, 2, 1), ""),
-    ("path",  (36, 27, 14, 2), ""),
-    ("path",  (48, 29, 2, 1), ""),
+    ("path",  (36, 26, 14, 2), ""),
+    ("path",  (48, 28, 2, 2), ""),
     # ---- v4: no plain grass left
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
@@ -209,9 +208,9 @@ PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "P
 DECOR += [("PaddyL", 10.0, 34.25), ("PaddyS", 6.5, 36.0), ("PaddyM", 12.75, 36.0), ("PaddyR", 23.25, 34.25), ("PaddyRT", 23.25, 36.0)]   # placeholder until G76
 # canal bridges (G71, flat on the ground) where the west street and Chuo-dori cross the Koya canal (y 20-22)
 DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
-# castle hill: one painted piece (G73: woods, cliffs, path, stone lantern) lying on the ground over x 30..56, y 20..36;
-# the castle stands on its plateau
-DECOR += [("CastleHill", 43.0, 20.5)]
+# castle hill: its ground (grass, path, cliffs; G77 kit) as one piece lying over x 30..56, y 20..36, the stone lantern
+# by the bend; the castle stands on top, the trees are FOREST
+DECOR += [("CastleHill", 43.0, 20.5), ("HillLantern", 38.9, 24.6)]
 # Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
 # Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
 # edge of the sidewalk (front: just above it, back: just below the north sidewalk).
@@ -448,7 +447,15 @@ for x,y in SAKURA + PICNIC:
     assert t not in doors, ("tree on a door", x, y)
 
 _jitter = random.Random(7)
-FOREST = []   # the castle hill's trees are painted (G73 CastleHill)
+FOREST = []
+# castle hill: staggered rows of round trees over the forest, kept off the path, the cliff faces, the castle and the lantern
+_KEEP_OUT = [(29.5, 23.0, 38.6, 26.4), (35.4, 25.0, 50.6, 28.4), (47.4, 27.0, 50.6, 30.4),   # path (+ crown clearance below)
+             (30, 21.6, 38.3, 24), (40, 22.4, 53.2, 26),                                  # cliff faces
+             (43.5, 28.4, 54.5, 36), (38.2, 23.6, 39.8, 25.4)]                            # castle plateau, lantern
+for j, y in enumerate([20.5 + 1.45 * k for k in range(11)]):
+    for i in range(13):
+        x, yy = 30.9 + i * 2.1 + (j % 2) * 1.05 + _jitter.uniform(-0.3, 0.3), y + _jitter.uniform(-0.2, 0.2)
+        if x < 55.6 and not any(a <= x <= c and b <= yy <= d for a, b, c, d in _KEEP_OUT): FOREST.append((round(x, 2), round(yy, 2)))
 # the north block (west of the castle hill) is laid out by hand: staggered rows right behind the walls
 FOREST += [(round(x + _jitter.uniform(-0.3, 0.3), 2), round(y + _jitter.uniform(-0.15, 0.15), 2))
            for x0, x1, rows_ in ((-56, -22, (33.9, 35.3)), (-22, -7, (35.1,))) for j, y in enumerate(rows_)
@@ -620,7 +627,7 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
     _fk = random.Random(13)
-    for x,y in FOREST: w.writerow([_fk.choices(("ForestTree", "ForestTree2", "Conifer"), (45, 40, 15))[0], x, y])
+    for x,y in FOREST: w.writerow([_fk.choices(("ForestTree", "ForestTree2", "ForestTree3", "Conifer"), (30, 30, 30, 10))[0], x, y])
     for x,y in BAMBOO: w.writerow(["Bamboo",x,y])
     for x,y in BUSHES: w.writerow(["Bush",x,y])
     for x,y in TREES: w.writerow(["Tree",x,y])
