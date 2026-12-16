@@ -137,6 +137,11 @@ DECOR += [("Lantern",-17.5,26.5),("Lantern",-11.5,26.5)]
 DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",49.0,-26.75),("FenceWood",53.0,-26.75),
           ("FenceMesh",45.0,-21.2),("FenceMesh",49.0,-21.2),("FenceWood",53.0,-21.2),
           ("VegPlot",52.0,-25.0),("VegPlot",54.5,-25.0),("VegPlot",52.0,-23.2),("VegPlot",54.5,-23.2)]
+# Dagashiya / house / shrine block: the house and the shrine on lawn with small trees and conifers behind them,
+# a utility pole on the dagashiya's paving corner
+DECOR += [("UtilityPole",4.6,-22.4),("TallBush",10.3,-23.6),("Conifer",12.2,-22.9),("SmallTree",14.6,-22.7),
+          ("FlowerShrub",16.5,-26.6),("SmallTree",16.6,-23.4),("SmallTree",21.6,-22.7),("Conifer",23.6,-23.0),
+          ("SmallTree",25.4,-22.6)]
 # NavTarget / ErrandSpot id per building (the ids errand steps use). Buildings with an interior scene
 # (a Door) only get a NavTarget, so E isn't shared between the door and an errand spot.
 IDS = {"4":"Station","17":"Koban","12c":"HighSchool","12b":"JuniorHigh","3":"Konbini","11":"Library",
@@ -245,8 +250,13 @@ for x in range(W0, W1):
         if not mine: k = "yard"
         else:
             b = min(mine, key=lambda b: _gap(t, b))
-            k = "field" if b[0] in SCHOOLS else ("garden" if b[0] in ("29","36","37","28") else FILL[b[7]])
+            k = "field" if b[0] in SCHOOLS else ("garden" if b[0] in ("29","37","28") else "yard" if b[0] == "36" else FILL[b[7]])
         kind_at[t] = k; fill.append((k, x, y))
+# under each building: its own lot ground (no lawn edge drawn round a shop standing on paving)
+for b in B:
+    k = "field" if b[0] in SCHOOLS else ("garden" if b[0] in ("29","37","28") else "yard" if b[0] == "36" else FILL[b[7]])
+    for t in tiles((b[4], b[5], b[2], b[3])):
+        if kind_at.get(t) in (None, "hill"): kind_at[t] = k; fill.append((k,) + t)
 # merge horizontal runs into rects for the ground CSV
 runs = []
 for k, x, y in sorted(fill, key=lambda f: (f[2], f[1])):
@@ -635,7 +645,7 @@ for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
 for k,x,y in DECOR:
     assert (math.floor(x),math.floor(y)) not in occupied, ("decor inside a building", k, x, y)
-dc = {"Net":"#4c8a55","SchoolGate":"#3f7d4f","FenceMesh":"#4c8a55","FenceWood":"#9a6b3f","VegPlot":"#6b8f3a","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
+dc = {"UtilityPole":"#8a8a8a","TallBush":"#4c8a55","Conifer":"#2f5f3a","SmallTree":"#4c8a55","FlowerShrub":"#c07090","Net":"#4c8a55","SchoolGate":"#3f7d4f","FenceMesh":"#4c8a55","FenceWood":"#9a6b3f","VegPlot":"#6b8f3a","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
       "Lantern":"#c9c3b5","ShrineGate":"#d9472b"}
 for k,x,y in DECOR:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,facecolor=dc[k],edgecolor="#222",lw=0.6,zorder=5.5))
