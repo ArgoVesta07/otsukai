@@ -98,6 +98,8 @@ public class Follower : MonoBehaviour
 
         // Walk the leader's path; without one (yet), straight at them
         Vector2 target = trail.Next(pos, 0.05f, out Vector2 next) ? next : leaderPos;
+        Vector2 way = target - pos;
+        if (way.sqrMagnitude > 0.0001f && LevelCrossing.WaitBefore(pos, pos + way.normalized * 0.7f)) return;   // wait for the train
         MoveTo(Vector2.MoveTowards(pos, target, speed * Time.deltaTime));
     }
 
