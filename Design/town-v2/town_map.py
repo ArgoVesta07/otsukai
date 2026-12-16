@@ -197,8 +197,8 @@ DOG_SPAWNS = [("WestPark",-50.5,-13.5),        # west park, by Grandpa Kimura's 
 # Cherry trees (sakura, decoration only: no collider, the player walks under them), written to Town_Map_v2_trees.csv.
 # Along the river bank, along the Koya canal path, and a grove in the riverside park (hanami / picnic spot).
 STREET_X = {x for x in range(-42,-39)} | {x for x in range(-2,2)} | {x for x in range(26,29)}
-SAKURA = [(x+0.5,-32.5) for x in range(-54,55,5) if x not in STREET_X]
-SAKURA += [(x+0.5,22.5) for x in range(-54,29,5) if x not in STREET_X]
+SAKURA = [(x+0.5,-31.9) for x in range(-54,55,5) if x not in STREET_X]   # foot mid-path, not on the river wall
+SAKURA += [(x+0.5,23.4) for x in range(-54,29,5) if x not in STREET_X]
 SAKURA += [(-21.5,-24.0),(-8.0,-24.0),(-3.5,-24.0),(-21.5,-27.3),(-3.0,-27.3)]   # hanami park: corners and one in the back row
 # Bamboo clumps on the bamboo groves (front row and back row, staggered) and bushes in the park corners (decoration)
 BAMBOO = [(x+0.5, y+0.5) for gx,gy,gw,gh in ((-56,33,34,3),(4,33,25,3)) for y in (gy, gy+2) for x in range(gx+(y-gy)//2, gx+gw, 3)]
@@ -350,7 +350,7 @@ assert len(CROSSINGS) >= 2, ("the railway needs at least two crossings", CROSSIN
 
 # Nudge the sakura (fixed seed) so the rows don't look planted on a ruler; the tile stays the same.
 _sk = random.Random(11)
-SAKURA = [(round(math.floor(x) + _sk.uniform(0.15, 0.85), 2), round(math.floor(y) + _sk.uniform(0.2, 0.7), 2)) for x, y in SAKURA]
+SAKURA = [(round(math.floor(x) + _sk.uniform(0.15, 0.85), 2), round(y + _sk.uniform(-0.15, 0.15), 2)) for x, y in SAKURA]
 # Bamboo grove: clumps on a loose 2-tile grid with jitter, three staggered rows, instead of two straight rows.
 _bb = random.Random(5)
 BAMBOO = [(round(x + 0.5 + _bb.uniform(-0.6, 0.6), 2), round(y + 0.5 + _bb.uniform(-0.3, 0.3), 2))
