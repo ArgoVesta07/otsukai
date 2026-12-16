@@ -83,12 +83,13 @@ def place(strip_img, top, h=32):
     im = Image.new("RGBA", (128, h), (0, 0, 0, 0)); im.paste(strip_img.convert("RGBA"), (0, top)); return im
 
 def edge_set():
+    # (the river wall bands come from riverbank.py, not from here)
     # transparent 128x32 bands; the painter cuts each into 4 tiles (x mod 4), vertical ones are turned 90 degrees
     E = edges()
     park = strip(895, 960, 20)
     return {"SidewalkSouth": place(E["SidewalkSouth"], 32 - 23), "CurbShadow": place(E["CurbShadow"], 0),
             "SidewalkNorth": place(E["SidewalkNorth"], 0), "GrassEdge": place(E["GrassEdge"], 32 - 9),
-            "Embankment": place(E["Embankment"], 0), "HedgeSouth": place(E["Hedge"], 0),
+            "HedgeSouth": place(E["Hedge"], 0),
             "HedgeNorth": place(E["Hedge"].transpose(Image.FLIP_TOP_BOTTOM), 32 - 22), "ArcadeEdge": place(E["ArcadeEdge"], 32 - 13),
             "ParkEdge": place(park, 32 - 20), "LineCentre": line_tile([15, 16, 17]),
             "LineSouth": line_tile([27, 28, 29], 128, 128), "LineNorth": line_tile([2, 3, 4], 128, 128),
@@ -118,20 +119,16 @@ def diamond():
     return im
 
 def street_lamp():
-    # the lamp post on the Gemini bridge sheet, cut out (dark iron + the glass between its frame), 16x64, foot at the bottom
-    src = BR_SRC.crop((248, 282, 296, 540)).convert("RGB")
-    w, h = src.size; px = src.load()
-    mask = Image.new("L", (w, h))
-    for y in range(h):
-        dark = [x for x in range(w) if sum(px[x, y]) < 230]   # the iron; paving grout and the post's shadow are lighter
-        if dark: 
-            for x in range(min(dark), max(dark) + 1): mask.putpixel((x, y), 255)
-    box = mask.getbbox(); src = src.crop(box); mask = mask.crop(box)
-    H = 62; W = max(1, round(src.width * H / src.height))
-    rgb = to_palette(src.resize((W, H), Image.LANCZOS), 10)
-    out = Image.new("RGBA", (16, 64)); spr = rgb.convert("RGBA")
-    spr.putalpha(mask.resize((W, H), Image.LANCZOS).point(lambda v: 255 if v > 110 else 0))
-    out.alpha_composite(spr, ((16 - W) // 2, 64 - H)); return out
+    # Oput's lamp picture (Design/art/in/street_lamp.png, transparent), 62 px tall in a 16x64 sprite, foot at the bottom
+    src = Image.open(os.path.join(HERE, "in", "street_lamp.png")).convert("RGBA")
+    src = src.crop(src.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
+    H = 62; W = min(16, max(1, round(src.width * H / src.height)))
+    im = src.resize((W, H), Image.BOX)
+    spr = to_palette(im.convert("RGB"), 12, hue=True)
+    # the glass lands on cream / skin tones: any warm colour becomes the warm light ramp (lit glass), the iron stays grey
+    spr.putdata([((239, 239, 209) if sum(c) > 560 else (232, 222, 158)) if c[0] - c[2] > 30 else c for c in spr.getdata()])
+    spr = spr.convert("RGBA"); spr.putalpha(im.split()[3].point(lambda v: 255 if v > 140 else 0))
+    out = Image.new("RGBA", (16, 64)); out.alpha_composite(spr, ((16 - W) // 2, 64 - H)); return out
 
 def zebra():
     # crosswalk bars (along the road), two per tile; the painter turns it for roads running up-down
