@@ -50,6 +50,14 @@ public class LevelCrossing : MonoBehaviour
         return false;
     }
 
+    /// <summary>Is p on the track of any crossing, whatever its state (nobody stops there for a photo)?</summary>
+    public static bool OnAnyTrack(Vector2 p)
+    {
+        foreach (LevelCrossing c in all)
+            if (c.area != null && OnTrack(c.area.bounds, p, 0f)) return true;
+        return false;
+    }
+
     /// <summary>Is p on the track area, or within margin tiles beyond it to the north or south (the barriers)?</summary>
     public static bool OnTrack(Bounds track, Vector2 p, float margin)
     {
@@ -157,6 +165,7 @@ public class LevelCrossing : MonoBehaviour
             pos.y = pos.y >= b.center.y ? b.max.y + pushMargin : b.min.y - pushMargin;
             p.transform.position = pos;
         }
+        StreetObstacle.ClearTrack(b, pushMargin);
     }
 
     void MovePlayerOffTrack()

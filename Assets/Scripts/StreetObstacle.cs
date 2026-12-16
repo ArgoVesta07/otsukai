@@ -90,6 +90,9 @@ public class StreetObstacle : MonoBehaviour
     [Tooltip("Shortest time a line of the talk stays up; the hold is made long enough for the whole talk.")]
     public float talkSecondsPerLine = 1.6f;
 
+    [Tooltip("Parked (truck): stop backing up when a level crossing is this many tiles behind it.")]
+    public float crossingKeepTiles = 4f;
+
     static readonly List<StreetObstacle> outNow = new List<StreetObstacle>();
     const float spawnSpacing = 6f, blockedGiveUpSeconds = 3f;
 
@@ -160,7 +163,7 @@ public class StreetObstacle : MonoBehaviour
         if (kind == Kind.Parked) { MoveTruck(); return; }
         if (kind != Kind.Along) return;
 
-        if (pauseEvery > 0f)
+        if (pauseEvery > 0f && !LevelCrossing.OnAnyTrack(body.position))   // no photo stop on the rails
         {
             if (Time.time < pausedUntil) return;
             pauseLeft -= Time.fixedDeltaTime;
@@ -187,6 +190,10 @@ public class StreetObstacle : MonoBehaviour
     void MoveTruck()
     {
         float dt = Time.fixedDeltaTime;
+        // a truck never backs toward a level crossing: it parks where it is
+        if (!drivingOff && travelled < reverseTiles)
+            for (float d = 0.5f; d <= crossingKeepTiles; d += 0.5f)
+                if (LevelCrossing.OnAnyTrack(body.position + dir * d)) { travelled = reverseTiles; break; }
         if (!drivingOff && travelled < reverseTiles)
         {
             if (FollowStreets(reverseSpeed * dt)) travelled += reverseSpeed * dt;
@@ -269,6 +276,22 @@ public class StreetObstacle : MonoBehaviour
         node = queue[0];
         queue.RemoveAt(0);
         visited.Clear();
+    }
+
+    /// <summary>Barriers coming down: an obstacle still on the track (a group, a bike) is put on the nearer side,
+    /// the way the player is.</summary>
+    public static void ClearTrack(Bounds track, float margin)
+    {
+        foreach (StreetObstacle o in outNow)
+        {
+            if (o.body == null || o.kind == Kind.Zone) continue;
+            Vector2 p = o.body.position;
+            if (!track.Contains(new Vector3(p.x, p.y, track.center.z))) continue;
+            float half = 0f;
+            foreach (Collider2D c in o.body.GetComponentsInChildren<Collider2D>()) half = Mathf.Max(half, c.bounds.extents.y);
+            p.y = p.y >= track.center.y ? track.max.y + margin + half : track.min.y - margin - half;
+            o.body.position = p;
+        }
     }
 
     // Another moving or parked obstacle right in front: wait, but not forever (two facing each other pass through)
