@@ -1192,3 +1192,96 @@ background, every piece separate with empty space around it, no text, no props. 
    2 tiles tall that tiles left-right seamlessly, its left end and its right end
 4. dirt stairs going up the cliff (seen from the front, 2 tiles wide, 2 tiles tall, earth steps with wooden edges)
 ```
+
+### G70-G76 North block, second pass (2026-12-16, after Oput's review: nothing guessed, natural ground and woods)
+Oput's review of the north layout: tea house still old, temple wall wrong, walls missing between the samurai houses,
+the canal crossings need bridges, and the woods, bamboo, paddies, dirt paths and castle hill look placed by hand. So
+the woods, bamboo and castle hill become painted pieces (ground layer, the player never walks inside them) instead of
+single trees, and every missing piece is drawn by Gemini. Each prompt: attach the crop from `Design/art/in/ref_crops/`
+named in the table (cut from `town_target_day.jpg`, 4x) **and** `town_target_day.jpg` itself for the style.
+
+| File (`Design/art/in/`) | Attach | Chat | What |
+|---|---|---|---|
+| g70_teahouse.png | ref_crops/teahouse.png | Buildings | tea house as in the picture |
+| g71_canal_bridge.png | ref_crops/canal_bridge.png | Town | the short bridges where the streets cross the canal |
+| g72_walls.png | ref_crops/temple.png, ref_crops/samurai_front.png, g68_north_props.png | Town | temple wall and samurai wall pieces |
+| g73_castle_hill.png | ref_crops/castle_hill.png | Town | the castle hill painted as one piece, without the castle |
+| g74_woods.png | ref_crops/woods.png | Town | the woods behind the samurai houses, seamless left-right |
+| g75_bamboo.png | ref_crops/bamboo.png, ref_crops/bamboo_east.png | Town | bamboo grove, seamless left-right |
+| g76_paddies.png | ref_crops/paddies.png, ref_crops/farm_lane.png, ref_crops/samurai_front.png | Town | paddy, dirt lanes, sand courtyard |
+
+**G70 tea house** (proportions 4:3)
+```
+Pixel art, same style as the attached town picture. Draw only the tea house shown in the attached close-up (dark
+blue-grey tiled roof, wooden front with sliding doors and two small paper signs, a red paper umbrella over a red
+bench on its right side, two small round bushes in front), alone, centred, front view from slightly above (3/4
+top-down view, orthographic, no perspective). Light from the top left. Transparent background, no ground tiles, no
+shadow, no text. The picture must have the proportions 4:3 (width : height) and the tea house with its umbrella
+fills it edge to edge.
+```
+
+**G71 canal bridges** (proportions 16:9)
+```
+Pixel art, same style and top-down 3/4 view as the attached town picture. Draw the short road bridge shown in the
+attached close-up, where a street crosses the narrow canal: a flat light grey concrete deck with a low light grey
+railing (posts and a rail) along its left and right edges, seen from above. Draw two of them side by side with empty
+space between: one 3 tiles wide, one 4 tiles wide, both 3 tiles long (north-south). Only the deck and the railings:
+transparent background, no water, no road, no grass, no shadow, no text. 1 tile = the width of a person.
+```
+
+**G72 walls** (proportions 4:3)
+```
+Pixel art sprite sheet, same style, palette and top-down 3/4 view as the attached town picture. Transparent
+background, every piece separate with empty space around it, no text, no ground, no shadow. Light from the top left.
+Row 1 - the temple yard wall from the attached temple close-up (white plaster under a dark blue-grey tiled cap, as
+        high as half a person): a straight front segment 4 tiles long that tiles left-right seamlessly; the same wall
+        running away from the viewer, seen from above (only its tiled cap with a thin white edge, a third of a tile
+        wide), 2 tiles long, tiling up-down seamlessly; its four corners (front-left, front-right, back-left,
+        back-right).
+Row 2 - the samurai wall from the attached sheet (white plaster panels, wooden posts, dark tiled cap): the same wall
+        running away from the viewer, seen from above, 2 tiles long, tiling up-down seamlessly; its four corners; a
+        short front piece 1 tile long and one 2 tiles long that closes the gap between two houses (as between the
+        samurai houses in the attached close-up).
+```
+
+**G73 castle hill** (proportions 3:2)
+```
+Pixel art, same style as the attached town picture. Redraw the attached close-up of the castle hill at much higher
+resolution, keeping the composition exactly: the same forest of round trees, the same winding dirt path from the
+street on the left up to the plateau, the same earthy cliffs round the plateau, the stone lantern. Remove the castle:
+where it stands, draw plain grass on the plateau, a little wider than the castle. No buildings, no people, no text.
+Top-down 3/4 view, orthographic, light from the top left. The picture must have the proportions 3:2 and show
+exactly the area of the close-up, edge to edge.
+```
+
+**G74 woods** (proportions 16:9)
+```
+Pixel art, same style as the attached town picture. Dense woods like the attached close-up of the woods behind the
+samurai houses: round and slightly conical trees of two or three greens, packed so no ground shows between the
+crowns, the bottom edge showing the trunks standing on grass. Top-down 3/4 view, light from the top left. It must
+tile left-right seamlessly (the left edge continues the right edge). Only woods: no wall, no buildings, no text.
+The picture has the proportions 16:9; the trees are the size of the trees in the picture (a crown about 2 tiles
+wide, a tile is the width of a person).
+```
+
+**G75 bamboo** (proportions 16:9)
+```
+Pixel art, same style as the attached town picture. A dense bamboo grove like the attached close-ups: tall green
+stalks packed tightly, leaves at the top, the stalk bases standing on grass along the bottom edge, soft leafy top
+edge. Top-down 3/4 view, light from the top left. It must tile left-right seamlessly. Transparent background above
+the leaf tops, no other objects, no text. The picture has the proportions 16:9, the grove fills its width.
+```
+
+**G76 paddies and dirt** (proportions 4:3)
+```
+Pixel art sprite sheet, same style, palette and top-down 3/4 view as the attached town picture. Transparent
+background, every piece separate with empty space around it, no text, no shadow. Light from the top left.
+1 - one flooded rice paddy like in the attached close-up: water with rows of young rice inside a raised grass bund
+    with rounded corners, 6 tiles wide and 2 tiles tall.
+2 - the dirt farm lane from the attached close-up: 3 tiles wide, 4 tiles long, running up-down, natural uneven
+    grass edges, tiling up-down seamlessly.
+3 - the narrow dirt lane between the paddies: 1.5 tiles wide, 3 tiles long, running up-down, tiling up-down
+    seamlessly.
+4 - the sandy courtyard patch between the samurai houses in the attached close-up: an irregular rounded patch about
+    4 tiles wide and 3 tiles tall, grass tufts on its edges.
+```
