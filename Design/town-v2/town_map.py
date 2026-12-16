@@ -153,18 +153,40 @@ def _wall_run(x0, x1, y, seg="PlasterWall", ends=True):
     e = 1 if ends else 0
     run = [(seg, x + 2.0, y) for x in _steps(x0 + e, x1 - e, 4)]
     return ([(seg + "EndL", x0 + 0.5, y), ] if ends else []) + run + ([(seg + "EndR", x1 - 0.5, y)] if ends else [])
-def _wall_side(x, y0, y1):
-    # thin wall seen from above (its tiled cap), 2-tile pieces
-    return [("TempleWallSide", x, r + 0.5) for r in _steps(y0, y1, 2)]
+def _run(seg, x0, x1, root):
+    # G72 wall from x0 to x1 (side cap lines, whole tiles): 4-tile pieces, then a shorter cut of the same piece
+    out, x = [], x0
+    while x1 - x >= 4: out.append((seg, x + 2.0, root + 0.5)); x += 4
+    if x1 - x > 0.01: r = math.ceil(x1 - x - 0.01); out.append(("%s%d" % (seg, r), x + r / 2, root + 0.5))
+    return out
+def _side(seg, x, y0, y1):
+    # side wall seen from above (its tiled cap) between root y0 and y1: 2-tile pieces, then 1-tile ones, the last one
+    # pulled back to end at y1 (roots on a 1/8 tile grid so the tile rows line up)
+    out, v = [], y0
+    while v < y1 - 0.01:
+        n = 2 if y1 - v >= 2 else 1; v = min(v, y1 - n)
+        out.append((seg if n == 2 else seg + "1", x, round(v, 3) + 0.5)); v += n
+    return out
+_C = lambda k, x, root: (k, x, root - 0.02 + 0.5)   # wall corner on the cap line, just in front of the straight pieces
 _GR = lambda i: "Grave%d" % (1 + (i * 3) % 4)
 # west samurai houses: one plaster wall right behind the roofs, a sand courtyard with a gate on the street and one in
 # the wall, garden pines in the 1-tile gaps
-DECOR += _wall_run(-56, -22, 32.3) + [("SamuraiGate", -40.0, 32.2), ("SamuraiGate", -40.0, 27.45)]
+DECOR += _wall_run(-56, -22, 32.25)[:-1] + [("SamuraiGate", -40.0, 32.2), ("SamuraiGate", -40.0, 27.45)]
 DECOR += [("Matsu", x, 31.9) for x in (-55.4, -48.5, -30.5)] + [("Bush", -38.2, 30.9)]
+# short front walls (G72) close the gaps between the houses and beside the courtyard gate (roots just behind the
+# houses, so the house corners cover their ends); a walled garden right of the last house with three small trees
+DECOR += [("PlasterWallShort", x, 27.55) for x in (-48.5, -41.6, -37.7, -30.5, -23.5)]
+DECOR += [_C("PlasterWallCornerBR", -22, 31.75), _C("PlasterWallCornerFR", -22, 27)] + _side("PlasterWallSide", -22, 28.25, 31.75)
+DECOR += [("SmallTree", -23.15, y) for y in (28.4, 29.7, 31.0)]
 # temple: walled yard, gate on the street with komainu on the sidewalk, hall behind the gate, graves behind and
 # beside the hall, a small shrine at the back, a garden strip with two trees on the west side
-DECOR += _wall_run(-22, -15.6, 27.5) + _wall_run(-12.6, -8, 27.5) + _wall_run(-22, -7, 35.1, "TempleWallLow", False)
-DECOR += _wall_side(-21.8, 27.3, 35.1) + _wall_side(-20.0, 27.3, 33.0) + _wall_side(-8.0, 27.3, 33.0) + _wall_side(-7.2, 33.0, 35.1)
+# G72 wall: lower yard x -20..-8 from the street (gate gap) to y 33, graveyard x -22..-7 from 33 to the back at 35;
+# the strip x -22..-20 lies outside, between the yard and the samurai garden
+DECOR += [_C("TempleWallCornerBL", -22, 35), _C("TempleWallCornerBR", -7, 35), _C("TempleWallCornerFL", -22, 33),
+          _C("TempleWallCornerBR", -20, 33), _C("TempleWallCornerFL", -20, 27), _C("TempleWallCornerFR", -8, 27),
+          _C("TempleWallCornerBL", -8, 33), _C("TempleWallCornerFR", -7, 33)]
+DECOR += _run("TempleWall", -22, -7, 35) + _run("TempleWall", -20, -15, 27) + _run("TempleWall", -13, -8, 27)
+DECOR += _side("TempleWallSide", -22, 34, 35) + _side("TempleWallSide", -20, 28, 33) + _side("TempleWallSide", -8, 28, 33) + _side("TempleWallSide", -7, 34, 35)
 DECOR += [("TempleGate", -14.1, 27.45), ("KomainuL", -17.5, 27.0), ("KomainuR", -11.6, 27.0), ("TempleShrine", -18.6, 33.5)]
 DECOR += [(_GR(i), round(-16.8 + 0.95 * i, 2), 34.35) for i in range(10)] + [(_GR(3), -21.2, 34.35)]
 DECOR += [(_GR(i + 2), round(-16.3 + 0.95 * i, 2), 33.45) for i in range(9)] + [(_GR(1), -21.0, 33.45)]

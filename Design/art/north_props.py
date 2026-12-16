@@ -89,27 +89,59 @@ def ramp_shift(im, step):
             if c[3]: px[x, y] = nxt.get(c[:3], c[:3]) + (c[3],)
     return out
 
-def wall_side():
-    # a wall seen end-on from above: its tiled cap as a thin strip, 2 tiles long, tiles up-down (PlasterWall cap colours)
-    im = Image.new("RGBA", (12, 64)); px = im.load()
-    ink, dark, mid, light, hi = (47, 48, 57, 255), (60, 61, 64, 255), (75, 78, 92, 255), (101, 104, 109, 255), (124, 127, 132, 255)
-    for y in range(64):
-        seam = y % 4 == 3
-        for x in range(12):
-            if x in (0, 11): c = ink
-            elif x == 5: c = dark if seam else hi        # ridge, lit from the left
-            elif x == 6: c = ink if seam else dark
-            elif x < 5: c = dark if seam else (light if x == 1 else mid)
-            else: c = ink if seam else (mid if x == 7 else dark)
-            px[x, y] = c
-    return im
-
-def wall_low(wall):
-    # the back wall of the temple yard: the plaster wall squashed to about half its height (cap and face kept apart)
-    cap, face = wall.crop((0, 0, wall.width, 14)), wall.crop((0, 14, wall.width, wall.height))
-    out = Image.new("RGBA", (wall.width, 22))
-    out.alpha_composite(cap.resize((wall.width, 9), Image.NEAREST)); out.alpha_composite(face.resize((wall.width, 13), Image.NEAREST), (0, 9))
-    return out
+# G72 wall pieces (Oput's sheet), one palette pass so corners, straights and side caps match. Temple wall: the
+# sheet's 4-tile segment = 128 px. Samurai wall: scaled to the G68 plaster wall's height (42 px), they meet at the
+# garden corner. Corners are cut where their side cap leaves the front wall (front corners lose the cap above, back
+# corners the cap and end face below) and padded so the side cap is the sprite's centre: town_map.py puts them on the
+# cap line. Side pieces: 4 tile rows of the cap (74 source px) repeated to 2 tiles, so they tile up-down.
+KT, KS = 32 / 156.25, 42 / 191
+FIT = {"PlasterWallCornerFR": 42, "PlasterWallCornerBR": 42}   # px tall: Gemini drew these corners a bit lower than the
+SIDE_W = {"PlasterWallSide": 22}                                # straight pieces, so they are fitted (and the cap widened)
+G72 = [   # name, box in g72_walls.png, scale, kind
+    ("TempleWall", (125, 327, 750, 492), KT, "straight"), ("TempleWallSide", (910, 250, 1002, 324), KT, "side"),
+    ("TempleWallCornerFR", (1200, 87, 1428, 367), KT, "front"), ("TempleWallCornerFL", (1563, 87, 1792, 367), KT, "front"),
+    ("TempleWallCornerBR", (1200, 444, 1427, 715), KT, "back"), ("TempleWallCornerBL", (1563, 443, 1792, 715), KT, "back"),
+    ("PlasterWallSide", (175, 990, 268, 1064), KS, "side"), ("PlasterWallShort", (1200, 1012, 1375, 1203), KS, "straight"),
+    ("PlasterWallCornerFR", (445, 811, 691, 1116), KS, "front"), ("PlasterWallCornerBR", (444, 1192, 691, 1469), KS, "back"),
+]
+def g72_pieces():
+    import numpy as np
+    src = Image.open(os.path.join(IN, "g72_walls.png")).convert("RGBA"); small = []
+    for name, box, k, kind in G72:
+        im = src.crop(box)
+        if kind == "side":
+            tall = Image.new("RGBA", (im.width, im.height * 4))
+            for i in range(4): tall.paste(im, (0, i * im.height))
+            small.append((name, tall.resize((SIDE_W.get(name, round(im.width * k)), 64), Image.BOX))); continue
+        a = np.array(im)[:, :, 3] > 128; wid = a.sum(1); wide = wid > 1.5 * 93
+        rows = np.nonzero(wide)[0]
+        if kind == "front": cut, cap = rows[0], a[:rows[0] - 10]          # keep from the wall's cap down
+        elif kind == "back":
+            end = rows[0] + np.argmin(wide[rows[0]:]); cut, cap = end, a[end + 10:]   # keep down to the wall's foot
+        if kind != "straight":
+            xs = np.nonzero(cap.any(0))[0]; cx = (xs[0] + xs[-1] + 1) / 2   # side cap centre
+            im = im.crop((0, cut, im.width, im.height)) if kind == "front" else im.crop((0, 0, im.width, cut))
+            half = max(cx, im.width - cx); pad = Image.new("RGBA", (round(2 * half), im.height))
+            pad.paste(im, (round(half - cx), 0)); im = pad
+        k = FIT[name] / im.height if name in FIT else k
+        small.append((name, im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.BOX)))
+    # one palette pass over all pieces (on the cap colour, so the background adds no colour)
+    W = sum(i.width + 4 for _, i in small); H = max(i.height for _, i in small)
+    atlas = Image.new("RGBA", (W, H), (54, 60, 69, 255)); x = 0; at = []
+    for n, i in small: atlas.alpha_composite(i, (x, 0)); at.append((n, x, i)); x += i.width + 4
+    pal = to_palette(atlas.convert("RGB"), 32, hue=True).convert("RGBA")
+    out = {}
+    for n, x, i in at:
+        o = pal.crop((x, 0, x + i.width, i.height)); o.putalpha(i.split()[3].point(lambda v: 255 if v > 140 else 0)); out[n] = o
+    # back corners: the bottom of the side cap still shows the top of its end face, so the cap strip goes over it
+    for n in out:
+        if "CornerB" in n:
+            side = out[n.split("Corner")[0] + "Side"]; o = out[n]
+            o.alpha_composite(side.crop((0, 54, side.width, 64)), ((o.width - side.width) // 2, o.height - 10))
+    # shorter cuts of the straight temple wall and the side caps (a cut of a seamless piece goes last in a run)
+    for r in (1, 2, 3): out["TempleWall%d" % r] = out["TempleWall"].crop((0, 0, 32 * r, out["TempleWall"].height))
+    for n in ("TempleWallSide", "PlasterWallSide"): out[n + "1"] = out[n].crop((0, 32, out[n].width, 64))
+    return list(out.items())
 
 def cliff_side(cliff):
     # the slope left of the castle: a narrow cliff with its grass top, one more rock course under it
@@ -155,8 +187,7 @@ if __name__ == "__main__":
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
     PADDIES = {"PaddyL": (12.0, 1.7), "PaddyS": (5.0, 1.5), "PaddyM": (6.5, 1.5), "PaddyR": (10.9, 1.7), "PaddyRT": (10.9, 1.5)}   # = town_map.py
-    made += [("ForestTreeDark", ramp_shift(m["RoundTree"], -1)), ("TempleWallSide", wall_side()), ("TempleWallLow", wall_low(m["PlasterWall"])),
-             ("CliffSide", cliff_side(m["Cliff"]))]
+    made += [("ForestTreeDark", ramp_shift(m["RoundTree"], -1)), ("CliffSide", cliff_side(m["Cliff"]))] + g72_pieces()
     made += [(n, paddy_field(round(w * 32), round(h * 32), m["Paddy"])) for n, (w, h) in PADDIES.items()]
     for n, im in made: im.save(os.path.join(out, n + ".png"))
     # stage: the same pictures under their game file names (render_town.py reads them with OTSUKAI_ART_STAGE)
@@ -169,9 +200,10 @@ if __name__ == "__main__":
                   "Temp_PlasterWallCornerL.png": m["PlasterWallCorner"].transpose(Image.FLIP_LEFT_RIGHT)})
     for n in ("PlasterWall", "PlasterWallEndL", "PlasterWallEndR", "PlasterWallCorner", "SamuraiGate", "StoneWall",
               "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
-              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "TempleWallSide",
-              "TempleWallLow", "CliffSide", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
+              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
         files["Temp_%s.png" % n] = m[n]
+    files.update({"Temp_%s.png" % n: im for n, im in made if n.startswith(("TempleWall", "PlasterWallS", "PlasterWallCornerFR", "PlasterWallCornerBR"))})
+    if os.path.exists(os.path.join(stage, "Temp_TempleWallLow.png")): os.remove(os.path.join(stage, "Temp_TempleWallLow.png"))   # replaced by G72
     for n, im in files.items(): im.save(os.path.join(stage, n))
     # preview on grass, with a 1x2-tile person for scale, at 2x
     person = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_NPC_Dad.png")).convert("RGBA")
