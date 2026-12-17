@@ -159,7 +159,7 @@ DECOR += [("SmallTree", 43.0, 18.1), ("TallBush", 30.7, 5.2), ("Bush", 31.9, 4.9
 # School kits G83/G84 (Oput's sheets): main gate in the west wall where Kita-dori ends, guard booth inside it, the
 # diamond on the east half with its backstop behind home plate (inside the railway fence) and the team bench on the
 # third-base side, a tool shed by the fence, a drinking fountain by the high school, a picnic table under the west trees.
-DECOR += [("SchoolWallSideS", 29.4, 1.5), ("SchoolGateS", 29.62, 8.8), ("SchoolGateN", 29.62, 12.1), ("SchoolWallSideN", 29.4, 14.5),
+DECOR += [("SchoolWallSideS", 29.4, 1.5), ("SchoolGateS", 29.62, 8.8), ("SchoolGateN", 29.62, 12.1), ("SchoolWallSideN", 29.4, 12.5),
           ("GuardBooth", 31.6, 7.9), ("SchoolDiamond", 50.0, 4.8), ("Backstop", 50.0, 1.9), ("BallCart", 44.4, 4.4),
           ("ScoreBench", 45.7, 4.5), ("BatRack", 46.9, 4.4), ("SchoolShed", 41.5, 2.7), ("DrinkFountain", 33.0, 10.9),
           ("PicnicTable", 36.0, 6.6)]

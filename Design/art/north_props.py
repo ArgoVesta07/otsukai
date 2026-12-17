@@ -331,7 +331,7 @@ if __name__ == "__main__":
         if cap: im.alpha_composite(end, (0, y))
         while y > 0: y -= unit.height; im.alpha_composite(unit, (0, max(y, 0)) if y >= 0 else (0, 0), (0, -y) if y < 0 else (0, 0))
         return im
-    made += [("SchoolWallSideS", school_wall(7.3, True)), ("SchoolWallSideN", school_wall(5.3, False))]
+    made += [("SchoolWallSideS", school_wall(7.3, True)), ("SchoolWallSideN", school_wall(7.3, False))   # from the north gate post (its collider ends there) to the top fence]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
     PADDIES = {"PaddyL": (11.4, 1.8), "PaddyS": (4.7, 1.8), "PaddyM": (6.3, 1.8), "PaddyR": (10.5, 1.8), "PaddyRT": (10.5, 1.8)}   # = town_map.py
