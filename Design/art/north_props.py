@@ -46,7 +46,15 @@ def piece(src, box, w, colours=24, length=None):
     small = im.resize((w, h), Image.BOX)
     if src == "g69_north_ground" and box[1] == 800: small = earth_rock(small)
     out = to_palette(small.convert("RGB"), colours, hue=True).convert("RGBA")
+    if src in LEAF_FIX:   # bushes: the palette match turns their soft green grey-teal; the Leaf ramp by brightness keeps them green
+        sp, op = small.load(), out.load()
+        for y in range(small.height):
+            for x in range(small.width):
+                r, g, b, _ = sp[x, y]
+                if g > r + 12 and g > b + 4: op[x, y] = LEAF[min(3, int((r * 0.3 + g * 0.59 + b * 0.11) / 48))]
     out.putalpha(small.split()[3].point(lambda v: 255 if v > 140 else 0)); return out
+LEAF_FIX = {"g81_high_school", "g82_junior_high"}
+LEAF = [(42, 84, 56), (55, 126, 59), (92, 165, 72), (145, 182, 110)]
 
 # G71 canal bridges (deck + railings, flat on the ground): street width in tiles, over the 2-tile canal and its walls
 BRIDGES = [("CanalBridge3", (250, 322, 800, 1151), 96), ("CanalBridge4", (1099, 322, 1749, 1151), 128)]
