@@ -27,13 +27,14 @@ PIECES = [
     ("Cliff", "g69_north_ground", (250, 800, 1000, 1055), 192), ("CliffEndL", "g69_north_ground", (1050, 800, 1250, 1055), None),
     ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None),
     ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
+    ("HighSchool", "g81_high_school", (0, 0, 1257, 800), 352), ("JuniorHigh", "g82_junior_high", (0, 0, 1257, 800), 352),   # 11 tiles like 12c / 12b
     ("SamuraiHouse", "g67_2p", (105, 143, 1894, 1564), 192), ("TempleGate", "g67_29g", (209, 91, 1791, 1429), 96),   # 3 tiles like the picture
     ("TempleShrine", "g79_temple_shrine", (59, 38, 1061, 867), 104),   # G79: small hall at the back of the graveyard (3.25 tiles like the picture)
     ("Castle", "g67_28", (50, 24, 1950, 1450), 256),
     ("TeaHouse", "g70_teahouse", (0, 0, 2000, 1500), 192),   # G70, replaces the old tea house (Building_37)
 ]
 
-COLOURS = {"TeaHouse": 128}   # more colours where a small part (the bushes) would lose its green
+COLOURS = {"TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128}   # more colours where a small part (the bushes) would lose its green
 def piece(src, box, w, colours=24, length=None):
     im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA").crop(box)
     if length:   # shorten (tiles, north-south) by cutting a band out of the middle, so both ends keep their posts
@@ -304,6 +305,7 @@ if __name__ == "__main__":
     stage = os.path.join(HERE, "out", "north_stage"); os.makedirs(stage, exist_ok=True)
     m = dict(made)
     files = {"Building_%s.png" % k: m["SamuraiHouse"] for k in ("2p", "2q", "2r", "2s", "2t", "2u", "2z")}
+    files.update({"Building_12c.png": m["HighSchool"], "Building_12b.png": m["JuniorHigh"]})
     files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Building_37.png": m["TeaHouse"], "Temp_ForestTree.png": m["HillTree1"],
                   "Temp_ForestTree2.png": m["HillTree2"], "Temp_ForestTree3.png": m["HillTree3"], "Temp_HillLantern.png": m["HillLantern"],
                   "Temp_StoneWallCornerL.png": m["StoneWallCorner"].transpose(Image.FLIP_LEFT_RIGHT),

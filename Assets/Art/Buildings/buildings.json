@@ -242,15 +242,15 @@
    "key": "12b",
    "name": "Junior High",
    "w": 11,
-   "h": 7,
-   "wall": 5.06
+   "h": 6.5,
+   "wall": 4
   },
   {
    "key": "12c",
    "name": "High School",
    "w": 11,
-   "h": 7,
-   "wall": 5.06
+   "h": 5.75,
+   "wall": 3.5
   },
   {
    "key": "2p",
