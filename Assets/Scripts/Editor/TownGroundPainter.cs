@@ -239,6 +239,12 @@ public class TownGroundPainter : EditorWindow
             return m;
         }
         bool InCrossing(int x, int y) { foreach (RectInt c in crossings) if (c.Contains(new Vector2Int(x, y))) return true; return false; }
+        // roads round a sidewalk cell: N 1, E 2, S 4, W 8 (Design/art/sidewalk_tiles.py drew Walk_<mask>_0.png)
+        int WalkMask(int x, int y)
+        {
+            bool R(int a, int b) => RoadLike(K(a, b)) && !InCrossing(a, b);
+            return (R(x, y + 1) ? 1 : 0) | (R(x + 1, y) ? 2 : 0) | (R(x, y - 1) ? 4 : 0) | (R(x - 1, y) ? 8 : 0);
+        }
 
         Tilemap edges = OverlayMap(road, "Edges", -88), side = OverlayMap(road, "Edges Side", -87), paint = OverlayMap(road, "Road Paint", -86);
         Undo.RegisterCompleteObjectUndo(new Object[] { edges, side, paint }, "Paint town");
@@ -295,12 +301,12 @@ public class TownGroundPainter : EditorWindow
                     e = RoadLike(above) ? Band("RiverCurb", x) : below == "river" ? Band("RiverGrass", x) : null;   // riverside path: curb to the road, grass by the wall
                 else if (k == "hedge") e = above == "rail" ? Band("HedgeSouth", x) : below == "rail" ? Band("HedgeNorth", x) : null;
                 else if (k == "arcade") e = RoadLike(below) ? Band("ArcadeEdge", x) : null;
-                else if (RoadLike(below) && !InCrossing(x, y - 1))
+                else if (WalkMask(x, y) != 0)   // sidewalk slabs with a curb on every road side, rounded at block corners
                 {
-                    e = k == "sidewalk" ? null : Band("SidewalkSouth", x);   // a sidewalk row has its curb in the tile
-                    edges.SetTile(new Vector3Int(x, y - 1, 0), Band("CurbShadow", x));
+                    road.SetTile(cell, Pattern("Road", x, y));   // asphalt outside the curb
+                    e = Piece("Walk", WalkMask(x, y), 0);
+                    if ((WalkMask(x, y) & 4) != 0) edges.SetTile(new Vector3Int(x, y - 1, 0), Band("CurbShadow", x));
                 }
-                else if (RoadLike(above)) e = Band("SidewalkNorth", x);
                 else if (Grassy(k) && Paved(below)) e = Band("GrassEdge", x);
                 else if (Grassy(k) && Paved(above)) { Turned(edges, x, y, Band("GrassEdge", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180))); }
                 else if (k == "field" && FieldGrassMask(x, y) != 0) e = Piece("FieldGrass", FieldGrassMask(x, y), 0);   // G85 grass fringe on every grassy side
@@ -309,8 +315,7 @@ public class TownGroundPainter : EditorWindow
 
                 // "Edges Side": sidewalk along a road on the left or right
                 if (k == "river" || k == "hedge" || k == "arcade") continue;
-                if (RoadLike(K(x - 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), left);
-                else if (RoadLike(K(x + 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), right);
+                if (WalkMask(x, y) != 0) { }   // its curbs are in the Walk tile
                 else if (k == "field" && K(x - 1, y) == "schoolpave") side.SetTile(cell, Band("PaveSideL", y));   // paving edge line beside the dirt
                 else if (k == "field" && K(x + 1, y) == "schoolpave") side.SetTile(cell, Band("PaveSideR", y));
                 else if (Grassy(k) && Paved(K(x + 1, y))) Turned(side, x, y, Band("GrassEdge", y), left);    // grass tufts over the paving

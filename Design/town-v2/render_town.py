@@ -51,6 +51,9 @@ def render(out):
     def K(x, y): return kind.get((x, y))
     def in_rect(r, x, y): return r[0] <= x < r[0] + r[2] and r[1] <= y < r[1] + r[3]
     def in_crossing(x, y): return any(in_rect(c, x, y) for c in crossings)
+    def walk_mask(x, y):   # = TownGroundPainter.WalkMask
+        r = lambda a, b: road_like(K(a, b)) and not in_crossing(a, b)
+        return r(x, y + 1) * 1 | r(x + 1, y) * 2 | r(x, y - 1) * 4 | r(x - 1, y) * 8
     def field_grass(x, y):   # = TownGroundPainter.FieldGrassMask
         g = lambda dx, dy: grassy(K(x + dx, y + dy))
         m = g(0, 1) * 1 | g(1, 0) * 2 | g(0, -1) * 4 | g(-1, 0) * 8
@@ -94,17 +97,16 @@ def render(out):
                 e = band("RiverCurb", x) if road_like(above) else band("RiverGrass", x) if below == "river" else None
             elif k == "hedge": e = band("HedgeSouth", x) if above == "rail" else band("HedgeNorth", x) if below == "rail" else None
             elif k == "arcade": e = band("ArcadeEdge", x) if road_like(below) else None
-            elif road_like(below) and not in_crossing(x, y - 1):
-                e = band("SidewalkSouth", x) if k != "sidewalk" else None; setp("edges", x, y - 1, band("CurbShadow", x))   # a sidewalk row has its curb in the tile
-            elif road_like(above): e = band("SidewalkNorth", x)
+            elif walk_mask(x, y):   # sidewalk slabs, curb on every road side, rounded at block corners; asphalt outside
+                setp("road", x, y, pattern("Road", x, y)); e = piece("Walk", walk_mask(x, y), 0)
+                if walk_mask(x, y) & 4: setp("edges", x, y - 1, band("CurbShadow", x))
             elif grassy(k) and paved(below): e = band("GrassEdge", x)
             elif grassy(k) and paved(above): setp("edges", x, y, band("GrassEdge", x), 180)
             elif k == "field" and field_grass(x, y): e = piece("FieldGrass", field_grass(x, y), 0)   # G85 grass fringe on every grassy side
             elif k == "path" and grassy(below): e = band("ParkEdge", x)
             if e is not None: setp("edges", x, y, e)
             if k in ("river", "hedge", "arcade"): continue
-            if road_like(K(x - 1, y)): setp("side", x, y, band("SidewalkNorth", y), 90)
-            elif road_like(K(x + 1, y)): setp("side", x, y, band("SidewalkNorth", y), -90)
+            if walk_mask(x, y): pass   # its curbs are in the Walk tile
             elif k == "field" and K(x - 1, y) == "schoolpave": setp("side", x, y, band("PaveSideL", y))   # paving edge line beside the dirt
             elif k == "field" and K(x + 1, y) == "schoolpave": setp("side", x, y, band("PaveSideR", y))
             elif grassy(k) and paved(K(x + 1, y)): setp("side", x, y, band("GrassEdge", y), 90)
