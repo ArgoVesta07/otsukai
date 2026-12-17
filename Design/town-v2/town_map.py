@@ -24,7 +24,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("road",  (-56, -12, 112, 3), "Naka-dori"),
     ("rail",  (-56, -3, 112, 3), "JR line"),
     ("arcade",(-39, 1, 65, 3), "Sakaemachi shotengai (pedestrians)"),
-    ("road",  (-56, 9, 112, 3), "Kita-dori"),
+    ("road",  (-56, 9, 85, 3), "Kita-dori"),   # ends at the east street: east of it the school block is one piece like the town picture
     ("plaza", (-30, 12, 14, 8), "Kita plaza"),
     ("hill",  (30, 12, 26, 24), "Castle hill (Gagyu-san)"),
     ("river", (-56, 20, 82, 2), "Koya canal (cherry trees)"),   # ends at the east street, below the castle hill
@@ -41,7 +41,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
-    ("field", (29, 1, 27, 8), "High school ground (baseball)"),   # all dirt, like a Japanese school ground
+    ("field", (29, 1, 27, 11), "High school ground (baseball), up to the school buildings"),   # all dirt, like a Japanese school ground
     ("diamond",(48, 2, 7, 6), "Baseball diamond (lines painted on the dirt)"),
     # north block like the Gemini town (2026-12-16): woods behind the samurai houses, a walled temple yard with its
     # graveyard, a farm lane north from Chuo-dori and rice paddies behind the east samurai houses
@@ -386,7 +386,7 @@ def door(b):
     return (math.floor(cx - 0.01), b[5]-1)
 for b in B:
     d = door(b)
-    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved"), ("door not on a street", b[0], d, kind_at.get(d))
+    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved","field"), ("door not on a street", b[0], d, kind_at.get(d))
 for n,x,y in props:
     assert (math.floor(x),math.floor(y)) not in occupied, ("prop inside building", n)
 
@@ -770,7 +770,7 @@ for b in B:
     if b[6] and IDS.get(b[0]):
         d = door(b); wlink_nearest((d[0]+0.5, d[1]+0.5), "Door:"+IDS[b[0]], 5)
 for k,x,y in DECOR:
-    if k == "Bench": wlink_nearest((x, y-1), "Rest", 9)
+    if k == "Bench" and kind_at.get(_tile((x, y-1))) != "field": wlink_nearest((x, y-1), "Rest", 9)   # school ground benches: not for passers-by
     if k == "Fountain": wlink_nearest((x, y-1.5), "Rest", 9)
 wadj = {i:set() for i in range(len(wnodes))}
 for a,b in wlinks: wadj[a].add(b); wadj[b].add(a)
