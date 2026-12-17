@@ -292,7 +292,7 @@ if __name__ == "__main__":
     made += [(n, (lambda im: im.resize((round(im.width * {"CanalBridge3": 1.305, "CanalBridge4": 1.236}[n]), im.height), Image.NEAREST))(
         piece("g71_canal_bridge", b, w, length=2.6))) for n, b, w in BRIDGES] + [("Paddy", paddy())]
     # castle hill ground built from the G77 kit (the G73 painting is no longer used), plus its tree and lantern sprites
-    made += [("CastleHill", castle_ground()), ("HillTree1", kit_sprite("Tree1", 64)), ("HillTree2", kit_sprite("Tree2", 62)),
+    made += [("CastleGround", castle_ground()), ("HillTree1", kit_sprite("Tree1", 64)), ("HillTree2", kit_sprite("Tree2", 62)),
              ("HillTree3", kit_sprite("Tree3", 62)), ("HillLantern", kit_sprite("Lantern", 28))]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
@@ -310,7 +310,7 @@ if __name__ == "__main__":
                   "Temp_PlasterWallCornerL.png": m["PlasterWallCorner"].transpose(Image.FLIP_LEFT_RIGHT)})
     for n in ("PlasterWall", "PlasterWallEndL", "PlasterWallEndR", "PlasterWallCorner", "SamuraiGate", "StoneWall",
               "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
-              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CastleHill", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
+              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CastleGround", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
         files["Temp_%s.png" % n] = m[n]
     files.update({"Temp_%s.png" % n: im for n, im in made if n.startswith(("TempleWall", "PlasterWallS", "PlasterWallCornerFR", "PlasterWallCornerBR"))})
     if os.path.exists(os.path.join(stage, "Temp_TempleWallLow.png")): os.remove(os.path.join(stage, "Temp_TempleWallLow.png"))   # replaced by G72

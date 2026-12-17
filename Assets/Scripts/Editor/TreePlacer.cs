@@ -51,15 +51,32 @@ public static class TreePlacer
     }
 
     // Pictures that lie on the ground (the castle hill, paddies, canal bridges): drawn under people
-    static bool IsFlat(string kind) => kind == "CastleHill" || kind.StartsWith("Paddy") || kind.StartsWith("CanalBridge");
+    static bool IsFlat(string kind) => kind == "CastleHill" || kind == "CastleGround" || kind.StartsWith("Paddy") || kind.StartsWith("CanalBridge");
 
     class Edit { public float x, y; public int order; public bool hasOrder, removed; }
     static string Key(string kind, string x, string y) => kind.Trim() + "|" + x.Trim() + "|" + y.Trim();
     static string F(float f) => f.ToString("0.###", CultureInfo.InvariantCulture);
 
-    // The CSV key an object carries in its name ("Kind 12 @ x y"); legacy names ("Kind 12") by their CSV line
+    // The trees CSV the scene's older names ("Kind 12", no "@") were placed from (2026-12-17): their line numbers
+    // point into this file, not into the current CSV
+    const string LegacyCsvPath = "Design/town-v2/Town_Map_v2_trees_legacy.csv";
+    static System.Collections.Generic.List<string> legacyRows;
+    static System.Collections.Generic.List<string> LegacyRows()
+    {
+        if (legacyRows != null) return legacyRows;
+        legacyRows = new System.Collections.Generic.List<string>();
+        if (File.Exists(LegacyCsvPath))
+        {
+            string[] lines = File.ReadAllLines(LegacyCsvPath);
+            for (int i = 1; i < lines.Length; i++) { string[] v = lines[i].Split(','); legacyRows.Add(v.Length >= 3 ? Key(v[0], v[1], v[2]) : ""); }
+        }
+        return legacyRows;
+    }
+
+    // The CSV key an object carries in its name ("Kind 12 @ x y"); legacy names ("Kind 12") by their line in the legacy CSV
     static string KeyOf(Transform t, System.Collections.Generic.List<string> rows)
     {
+        if (LegacyRows().Count > 0) rows = LegacyRows();
         int at = t.name.IndexOf(" @ ");
         if (at >= 0)
         {
@@ -192,7 +209,8 @@ public static class TreePlacer
         var placedBefore = new System.Collections.Generic.HashSet<string>();
         if (fresh) { }   // "Town Trees" deleted: everything is placed again (with Town_Map_v2_tree_edits.csv)
         else if (File.Exists(PlacedPath)) placedBefore.UnionWith(File.ReadAllLines(PlacedPath));
-        else if (!fresh) placedBefore.UnionWith(rows);   // first run of this version: the scene already has every row
+        else placedBefore.UnionWith(rows);   // first run of this version: the scene already has every row
+        if (!fresh) placedBefore.UnionWith(LegacyRows());   // every row of the legacy CSV was placed once
 
         // what is in the scene now, by key; objects whose row left the CSV go only while untouched
         var inScene = new System.Collections.Generic.HashSet<string>();

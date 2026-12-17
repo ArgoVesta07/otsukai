@@ -214,7 +214,7 @@ DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
 DECOR += [("BenchFront", x, 23.15) for x in (-51.1, -46.0, -31.0, -26.0, -16.0, -11.05, 9.0, 13.7)]
 # castle hill: its ground (grass, path, cliffs; G77 kit) as one piece lying over x 30..56, y 20..36, the stone lantern
 # by the bend; the castle stands on top, the trees are FOREST
-DECOR += [("CastleHill", 43.0, 20.5)]   # the stone lantern is painted in the G80 ground
+DECOR += [("CastleGround", 43.0, 20.5)]   # new kind: the old CastleHill object had its Visual removed by hand   # the stone lantern is painted in the G80 ground
 # Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
 # Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
 # edge of the sidewalk (front: just above it, back: just below the north sidewalk).
