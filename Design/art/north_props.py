@@ -27,7 +27,18 @@ PIECES = [
     ("Cliff", "g69_north_ground", (250, 800, 1000, 1055), 192), ("CliffEndL", "g69_north_ground", (1050, 800, 1250, 1055), None),
     ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None),
     ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
-    ("HighSchool", "g81_high_school", (0, 0, 1257, 800), 352), ("JuniorHigh", "g82_junior_high", (0, 0, 1257, 800), 352),   # 11 tiles like 12c / 12b
+    # schools: one window bay cut out of each wing (BAY_CUTS) and both at the same scale (0.4), so a storey is 1.3
+    # tiles - taller than the player like the houses - and the two still fit side by side on the block
+    ("HighSchool", "g81_high_school", (0, 0, 1257, 800), 362), ("JuniorHigh", "g82_junior_high", (0, 0, 1257, 800), 346),
+    # G83 school kit (Oput's sheet), at 0.65 of the sheet like its trees match the hill trees (a bench 2 tiles wide)
+    ("SchoolDiamond", "g83_school_kit", (4, 27, 287, 281), 184), ("Backstop", "g83_school_kit", (840, 296, 1119, 426), 181),
+    ("ScoreBench", "g83_school_kit", (1016, 178, 1097, 256), 53), ("BatRack", "g83_school_kit", (614, 767, 674, 834), 39),
+    ("BallCart", "g83_school_kit", (542, 766, 589, 834), 31), ("SchoolShed", "g83_school_kit", (178, 755, 253, 834), 49),
+    ("DrinkFountain", "g83_school_kit", (35, 758, 109, 834), 48), ("PicnicTable", "g83_school_kit", (308, 759, 412, 834), 68),
+    # G84 school gate kit, same 0.65: the main gate on the west wall (side view: posts with the leaves open inwards), guard booth
+    ("SchoolGateN", "g84_school_gate_kit", (115, 604, 203, 724), 57), ("SchoolGateS", "g84_school_gate_kit", (115, 748, 203, 861), 57),
+    ("GuardBooth", "g84_school_gate_kit", (529, 57, 634, 174), 68),
+    ("SchoolWallUnit", "g84_school_gate_kit", (139, 263, 156, 375), 11), ("SchoolWallCap", "g84_school_gate_kit", (139, 375, 156, 433), 11),
     ("SamuraiHouse", "g67_2p", (105, 143, 1894, 1564), 192), ("TempleGate", "g67_29g", (209, 91, 1791, 1429), 96),   # 3 tiles like the picture
     ("TempleShrine", "g79_temple_shrine", (59, 38, 1061, 867), 104),   # G79: small hall at the back of the graveyard (3.25 tiles like the picture)
     ("Castle", "g67_28", (50, 24, 1950, 1450), 256),
@@ -37,6 +48,9 @@ PIECES = [
 COLOURS = {"TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128}   # more colours where a small part (the bushes) would lose its green
 def piece(src, box, w, colours=24, length=None):
     im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA").crop(box)
+    for a, b in sorted(BAY_CUTS.get(src, ()), reverse=True):   # cut vertical bands out (right one first, so x stays valid)
+        cut = Image.new("RGBA", (im.width - (b - a), im.height)); cut.paste(im.crop((0, 0, a, im.height)), (0, 0))
+        cut.paste(im.crop((b, 0, im.width, im.height)), (a, 0)); im = cut
     if length:   # shorten (tiles, north-south) by cutting a band out of the middle, so both ends keep their posts
         keep = round(length * 32 * im.width / w); top = keep // 2
         cut = Image.new("RGBA", (im.width, keep)); cut.paste(im.crop((0, 0, im.width, top)), (0, 0))
@@ -53,6 +67,8 @@ def piece(src, box, w, colours=24, length=None):
                 r, g, b, _ = sp[x, y]
                 if g > r + 12 and g > b + 4: op[x, y] = LEAF[min(3, int((r * 0.3 + g * 0.59 + b * 0.11) / 48))]
     out.putalpha(small.split()[3].point(lambda v: 255 if v > 140 else 0)); return out
+# one window bay per wing, cut pillar-middle to pillar-middle (one window period: 176 / 168 px), so the wing stays seamless
+BAY_CUTS = {"g81_high_school": [(200, 376), (884, 1060)], "g82_junior_high": [(216, 384), (873, 1041)]}
 LEAF_FIX = {"g81_high_school", "g82_junior_high"}
 LEAF = [(42, 84, 56), (55, 126, 59), (92, 165, 72), (145, 182, 110)]
 
@@ -297,12 +313,25 @@ def earth_rock(im):
 if __name__ == "__main__":
     out = os.path.join(HERE, "out", "north"); os.makedirs(out, exist_ok=True)
     made = [(n, piece(s, b, w, COLOURS.get(n, 24))) for n, s, b, w in PIECES]
+    # the diamond's clay matched the palette's orange: give it the darker colour of the town's Field tile, so it sits on the ground
+    FIELD = {(205, 142, 106): (201, 170, 138), (197, 138, 109): (201, 170, 138), (177, 137, 90): (186, 165, 130)}
+    for n, im in made:
+        if n == "SchoolDiamond": im.putdata([FIELD.get(p[:3], p[:3]) + (p[3],) for p in im.getdata()])
     # Oput widened the bridges in Unity (x scale 1.31 / 1.24): stretched across, same length
     made += [(n, (lambda im: im.resize((round(im.width * {"CanalBridge3": 1.305, "CanalBridge4": 1.236}[n]), im.height), Image.NEAREST))(
         piece("g71_canal_bridge", b, w, length=2.6))) for n, b, w in BRIDGES] + [("Paddy", paddy())]
     # castle hill ground built from the G77 kit (the G73 painting is no longer used), plus its tree and lantern sprites
     made += [("CastleGround", castle_ground()), ("HillTree1", kit_sprite("Tree1", 64)), ("HillTree2", kit_sprite("Tree2", 62)),
              ("HillTree3", kit_sprite("Tree3", 62)), ("HillLantern", kit_sprite("Lantern", 28))]
+    m = dict(made)
+    # the west wall of the school block, seen side on: its unit repeated north-south (tiles long), the end cap at the fence
+    def school_wall(tiles, cap):
+        unit, end = m["SchoolWallUnit"], m["SchoolWallCap"]; h = round(tiles * 32)
+        im = Image.new("RGBA", (unit.width, h)); y = h - (end.height if cap else 0)
+        if cap: im.alpha_composite(end, (0, y))
+        while y > 0: y -= unit.height; im.alpha_composite(unit, (0, max(y, 0)) if y >= 0 else (0, 0), (0, -y) if y < 0 else (0, 0))
+        return im
+    made += [("SchoolWallSideS", school_wall(7.3, True)), ("SchoolWallSideN", school_wall(5.3, False))]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))
     PADDIES = {"PaddyL": (11.4, 1.8), "PaddyS": (4.7, 1.8), "PaddyM": (6.3, 1.8), "PaddyR": (10.5, 1.8), "PaddyRT": (10.5, 1.8)}   # = town_map.py
@@ -320,7 +349,9 @@ if __name__ == "__main__":
                   "Temp_PlasterWallCornerL.png": m["PlasterWallCorner"].transpose(Image.FLIP_LEFT_RIGHT)})
     for n in ("PlasterWall", "PlasterWallEndL", "PlasterWallEndR", "PlasterWallCorner", "SamuraiGate", "StoneWall",
               "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
-              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CastleGround", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT"):
+              "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CastleGround", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT",
+              "SchoolDiamond", "Backstop", "ScoreBench", "BatRack", "BallCart", "SchoolShed", "DrinkFountain", "PicnicTable",
+              "SchoolGateN", "SchoolGateS", "GuardBooth", "SchoolWallSideS", "SchoolWallSideN"):
         files["Temp_%s.png" % n] = m[n]
     files.update({"Temp_%s.png" % n: im for n, im in made if n.startswith(("TempleWall", "PlasterWallS", "PlasterWallCornerFR", "PlasterWallCornerBR"))})
     if os.path.exists(os.path.join(stage, "Temp_TempleWallLow.png")): os.remove(os.path.join(stage, "Temp_TempleWallLow.png"))   # replaced by G72

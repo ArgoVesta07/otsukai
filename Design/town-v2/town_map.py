@@ -42,7 +42,6 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("hedge", (-56, -4, 112, 1), ""),
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
     ("field", (29, 1, 27, 11), "High school ground (baseball), up to the school buildings"),   # all dirt, like a Japanese school ground
-    ("diamond",(48, 2, 7, 6), "Baseball diamond (lines painted on the dirt)"),
     # north block like the Gemini town (2026-12-16): woods behind the samurai houses, a walled temple yard with its
     # graveyard, a farm lane north from Chuo-dori and rice paddies behind the east samurai houses
     # Measured on the picture (Design/art/in/town_target_day.jpg is the whole 112x72 map, ~17.9 x 18.5 px a tile;
@@ -146,17 +145,24 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
-         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
+         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",30.5,3.5)]
 DECOR += [("FenceMesh", x, 1.5) for x in range(31, 57, 4)]   # low mesh fence along the railway side of the high school ground, like the town picture (was a tall ball net)
 # High school block, measured from the town picture (Design/art/in/ref_crops/east_column.jpg): mesh fence along the
 # top under the castle hill woods (the last piece runs past the map edge like in the picture), a column of round trees
 # on the west side, round trees along the railway net and up the east side, a small tree between the two buildings.
 DECOR += [("FenceMesh", x, 19.75) for x in range(32, 57, 4)]
-_SCHOOL_TREES = [(30.0, 17.7), (30.0, 15.9), (30.0, 14.1), (30.0, 12.3), (31.3, 6.5),
-                 (33.0, 2.8), (34.9, 2.8), (36.8, 2.8), (38.7, 2.8), (51.3, 2.8), (53.1, 2.8), (55.0, 2.8),
+_SCHOOL_TREES = [(30.0, 17.7), (30.0, 15.9), (30.0, 14.1), (33.2, 6.2),
+                 (33.0, 2.8), (34.9, 2.8), (36.8, 2.8), (38.7, 2.8), (53.4, 2.8), (55.0, 2.8),
                  (55.2, 5.2), (55.2, 7.0), (55.2, 8.8), (55.2, 10.7), (55.5, 13.4), (55.6, 18.1)]
 DECOR += [(("ForestTree", "ForestTree2", "ForestTree3")[i % 3], x, y) for i, (x, y) in enumerate(_SCHOOL_TREES)]
 DECOR += [("SmallTree", 43.0, 18.1), ("TallBush", 30.7, 5.2), ("Bush", 31.9, 4.9)]
+# School kits G83/G84 (Oput's sheets): main gate in the west wall where Kita-dori ends, guard booth inside it, the
+# diamond on the east half with its backstop behind home plate (inside the railway fence) and the team bench on the
+# third-base side, a tool shed by the fence, a drinking fountain by the high school, a picnic table under the west trees.
+DECOR += [("SchoolWallSideS", 29.4, 1.5), ("SchoolGateS", 29.62, 8.8), ("SchoolGateN", 29.62, 12.1), ("SchoolWallSideN", 29.4, 14.5),
+          ("GuardBooth", 31.6, 7.9), ("SchoolDiamond", 50.0, 4.8), ("Backstop", 50.0, 1.9), ("BallCart", 44.4, 4.4),
+          ("ScoreBench", 45.7, 4.5), ("BatRack", 46.9, 4.4), ("SchoolShed", 41.5, 2.7), ("DrinkFountain", 33.0, 10.9),
+          ("PicnicTable", 36.0, 6.6)]
 # ---- North block, positions measured on the town picture (see the ground list). y = tile centre = root + 0.5.
 def _steps(a, b, n):
     # roots from a, n apart, the last one pulled back so the piece ends at b

@@ -130,7 +130,7 @@ def render(out):
     for n in ("road", "edges", "side", "paint"): img.alpha_composite(layers[n])
 
     # standing sprites, back to front (higher y first), bottom-centre at their foot; pieces lying on the ground first
-    FLAT = ("CastleHill", "CastleGround", "Paddy", "CanalBridge", "PicnicSheet", "Stairs")
+    FLAT = ("CastleHill", "CastleGround", "SchoolDiamond", "Paddy", "CanalBridge", "PicnicSheet", "Stairs")
     sprites = []
     def sprite(path, fx, fy):
         path = art(path)
