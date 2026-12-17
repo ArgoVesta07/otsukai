@@ -226,6 +226,14 @@ def castle_ground():
     box = (X0, round(src.height - (36 - Y0) * SY), round(X0 + 26 * SX), round(src.height - (20 - Y0) * SY))
     small = src.crop(box).resize((26 * 32, 16 * 32), Image.BOX)
     out = sand_to_path(small, to_palette(small, 64, hue=True)).convert("RGBA")
+    # grass one step lighter on the Leaf ramp: the picture's grass is darker than the town's Grass tile (91b66e)
+    LIGHTER = {(92, 165, 72): (145, 182, 110), (55, 126, 59): (92, 165, 72), (42, 84, 56): (55, 126, 59), (72, 119, 95): (92, 165, 72)}
+    out = Image.eval(out, lambda v: v)   # copy
+    px = out.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            c = px[x, y][:3]
+            if c in LIGHTER: px[x, y] = LIGHTER[c] + (255,)
     out.paste((0, 0, 0, 0), (0, (36 - 28) * 32, 32, (36 - 24) * 32))   # the street end's sidewalk shows through
     return out
 
