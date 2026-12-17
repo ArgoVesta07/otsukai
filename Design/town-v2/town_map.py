@@ -148,6 +148,15 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
          ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("Bench",30.5,3.5),("Bench",46.5,3.5)]
 DECOR += [("Net",x+0.5,1.5) for x in range(29,56)]   # ball net along the railway side of the high school ground
+# High school block, measured from the town picture (Design/art/in/ref_crops/east_column.jpg): mesh fence along the
+# top under the castle hill woods (the last piece runs past the map edge like in the picture), a column of round trees
+# on the west side, round trees along the railway net and up the east side, a small tree between the two buildings.
+DECOR += [("FenceMesh", x, 19.75) for x in range(32, 57, 4)]
+_SCHOOL_TREES = [(30.0, 17.7), (30.0, 15.9), (30.0, 14.1), (30.0, 12.3), (31.3, 6.5),
+                 (33.0, 2.8), (34.9, 2.8), (36.8, 2.8), (38.7, 2.8), (51.3, 2.8), (53.1, 2.8), (55.0, 2.8),
+                 (55.2, 5.2), (55.2, 7.0), (55.2, 8.8), (55.2, 10.7), (55.5, 13.4), (55.6, 18.1)]
+DECOR += [(("ForestTree", "ForestTree2", "ForestTree3")[i % 3], x, y) for i, (x, y) in enumerate(_SCHOOL_TREES)]
+DECOR += [("SmallTree", 43.0, 18.1), ("TallBush", 30.7, 5.2), ("Bush", 31.9, 4.9)]
 # ---- North block, positions measured on the town picture (see the ground list). y = tile centre = root + 0.5.
 def _steps(a, b, n):
     # roots from a, n apart, the last one pulled back so the piece ends at b
@@ -549,7 +558,7 @@ for gy in range(H0 + 1, H1 - 2, 3):
         x, y = gx + 0.5 + _tr.uniform(-0.6, 0.6), gy + 0.5 + _tr.uniform(-0.4, 0.4)
         if _tree_ok(x, y): TREES.append((round(x, 2), round(y, 2)))
 for k, (x0, y0, w_, h_), _ in list(ground):
-    if k != "field": continue
+    if k != "field" or (x0 >= 29 and y0 >= 0): continue   # the high school block has its trees measured from the town picture (DECOR)
     ring = [(x0 + 0.5, y) for y in range(y0 + 1, y0 + h_)] + [(x0 + w_ - 0.5, y) for y in range(y0 + 1, y0 + h_)] + \
            [(x, y0 + h_ - 2.5) for x in range(x0 + 2, x0 + w_ - 1)]   # crowns end at the ground's top edge
     for x, y in ring[::1]:
