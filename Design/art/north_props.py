@@ -39,6 +39,13 @@ PIECES = [
     # G84 school gate kit, same 0.65: the main gate on the west wall (side view: posts with the leaves open inwards), guard booth
     ("SchoolGateN", "g84_school_gate_kit", (115, 604, 203, 724), 57), ("SchoolGateS", "g84_school_gate_kit", (115, 748, 203, 861), 57),
     ("GuardBooth", "g84_school_gate_kit", (529, 57, 634, 174), 68),
+    # G88 school kit 2 (Oput's sheet): bikes, planters, benches, the curved backstop; sizes in tiles chosen for the town
+    # (a bench 2 tiles, the bike shelter 2 tiles wide), G87 cypress for the narrow trees by the west wall
+    ("BikeShelter", "g88_school_kit2", (641, 49, 802, 381), 64), ("BikeRackBikes", "g88_school_kit2", (939, 227, 1082, 381), 60),
+    ("PlanterTree", "g88_school_kit2", (339, 651, 650, 847), 128), ("PlanterBush", "g88_school_kit2", (750, 703, 900, 847), 64),
+    ("FlowerBox", "g88_school_kit2", (1000, 736, 1150, 841), 64), ("BenchSchool", "g88_school_kit2", (1249, 736, 1405, 840), 64),
+    ("BenchFlat", "g88_school_kit2", (1508, 759, 1662, 835), 64), ("BackstopCurve", "g88_school_kit2", (1194, 1206, 1518, 1437), 144),
+    ("Cypress", "g87_trees_b", (1731, 879, 1870, 1210), 36),
     ("SchoolWallUnit", "g84_school_gate_kit", (139, 263, 156, 375), 11), ("SchoolWallCap", "g84_school_gate_kit", (139, 375, 156, 433), 11),
     ("SamuraiHouse", "g67_2p", (105, 143, 1894, 1564), 192), ("TempleGate", "g67_29g", (209, 91, 1791, 1429), 96),   # 3 tiles like the picture
     ("TempleShrine", "g79_temple_shrine", (59, 38, 1061, 867), 104),   # G79: small hall at the back of the graveyard (3.25 tiles like the picture)
@@ -352,7 +359,8 @@ if __name__ == "__main__":
               "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
               "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CastleGround", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT",
               "SchoolDiamond", "Backstop", "ScoreBench", "BatRack", "BallCart", "SchoolShed", "DrinkFountain", "PicnicTable",
-              "SchoolGateN", "SchoolGateS", "GuardBooth", "SchoolBenchSide", "SchoolWallSideS", "SchoolWallSideN"):
+              "SchoolGateN", "SchoolGateS", "GuardBooth", "SchoolBenchSide", "BikeShelter", "BikeRackBikes",
+              "PlanterTree", "PlanterBush", "FlowerBox", "BenchSchool", "BenchFlat", "BackstopCurve", "Cypress", "SchoolWallSideS", "SchoolWallSideN"):
         files["Temp_%s.png" % n] = m[n]
     files.update({"Temp_%s.png" % n: im for n, im in made if n.startswith(("TempleWall", "PlasterWallS", "PlasterWallCornerFR", "PlasterWallCornerBR"))})
     if os.path.exists(os.path.join(stage, "Temp_TempleWallLow.png")): os.remove(os.path.join(stage, "Temp_TempleWallLow.png"))   # replaced by G72
@@ -363,6 +371,12 @@ if __name__ == "__main__":
         band = Image.open(os.path.join(G, "SidewalkSouth_%d_0.png" % c)).convert("RGBA"); t = band.copy()
         for i, r in enumerate(list(range(10, 19)) + [19]): t.paste(band.crop((0, r, 32, r + 1)), (0, i))
         for r in range(4): files["Sidewalk_%d_%d.png" % (c, r)] = t
+    # school paving (G88 slab tile): one picture = 2x2 tiles, repeated into the 4x4 ground pattern SchoolPave_<c>_<r>
+    slab = to_palette(Image.open(os.path.join(IN, "g88_school_kit2.png")).convert("RGB").crop((549, 449, 701, 601)).resize((64, 64), Image.BOX), 8).convert("RGBA")
+    pave = Image.new("RGBA", (128, 128))
+    for i in range(4): pave.paste(slab, ((i % 2) * 64, (i // 2) * 64))
+    for c in range(4):
+        for r in range(4): files["SchoolPave_%d_%d.png" % (c, r)] = pave.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32))
     for n, im in files.items(): im.save(os.path.join(stage, n))
     # preview on grass, with a 1x2-tile person for scale, at 2x
     person = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_NPC_Dad.png")).convert("RGBA")

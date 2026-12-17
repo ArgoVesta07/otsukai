@@ -183,6 +183,7 @@ public class TownGroundPainter : EditorWindow
             case "arcade": return "Arcade";
             case "path": return "Path";
             case "field": case "diamond": return "Field";
+            case "schoolpave": return "SchoolPave";   // G88 slab paving of the high school
             case "river": return "Water";
             case "grave": return "Gravel";
             case "farm": return "Farm";
@@ -193,7 +194,7 @@ public class TownGroundPainter : EditorWindow
         }
     }
 
-    static bool Paved(string k) => k == "paved" || k == "plaza" || k == "sidewalk";
+    static bool Paved(string k) => k == "paved" || k == "plaza" || k == "sidewalk" || k == "schoolpave";
     static bool RoadLike(string k) => k == "road" || k == "lot" || k == "bridge";
     static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest" || k == "bamboo";   // bamboo stands on plain grass
 

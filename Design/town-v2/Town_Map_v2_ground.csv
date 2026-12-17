@@ -31,8 +31,10 @@ hedge,-56,0,112,1,
 hedge,-56,-4,112,1,
 farm,-56,1,14,8,Vegetable fields
 field,29,1,27,11,"High school ground (baseball), up to the school buildings"
+schoolpave,29,3,4,9,"High school paving by the west wall (gate, booth, bikes)"
+schoolpave,33,10,21,3,High school paving along the building fronts
 yard,29,1,27,2,High school grass by the railway fence
-yard,29,3,3,5,High school grass by the west wall
+yard,34,4,8,5,High school garden island
 yard,29,12,2,8,High school grass by the west wall (north)
 yard,54,3,2,9,High school grass by the east trees
 yard,29,19,27,1,High school grass behind the buildings
@@ -217,7 +219,8 @@ yard,-16,12,7,1,
 paved,-9,12,7,1,
 yard,2,12,16,1,
 paved,18,12,8,1,
-field,31,12,25,1,
+field,31,12,2,1,
+field,54,12,2,1,
 paved,-56,13,14,1,
 yard,-39,13,9,1,
 yard,-16,13,7,1,

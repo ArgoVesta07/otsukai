@@ -42,10 +42,14 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("hedge", (-56, -4, 112, 1), ""),
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
     ("field", (29, 1, 27, 11), "High school ground (baseball), up to the school buildings"),   # all dirt, like a Japanese school ground
-    # grass round the school ground like the town picture (G85 grass edge where it meets the dirt): under the railway
-    # fence and its trees, along the west wall south of the gate and north of it, the east tree column, behind the buildings
+    # High school block, laid out for the game's tiles (Oput's v2 sketch, Design/art/in/ref_crops/school_ref_v2.jpg, as
+    # the idea): slab paving from the gate along the west wall (bike parking, guard booth) and along the building
+    # fronts; grass (G85 edge where it meets the dirt) under the railway fence and its trees, round a garden island,
+    # by the west wall north of the gate, under the east trees and behind the buildings
+    ("schoolpave", (29, 3, 4, 9), "High school paving by the west wall (gate, booth, bikes)"),
+    ("schoolpave", (33, 10, 21, 3), "High school paving along the building fronts"),   # up under the fronts: no dirt between paving and doors
     ("yard",  (29, 1, 27, 2), "High school grass by the railway fence"),
-    ("yard",  (29, 3, 3, 5), "High school grass by the west wall"),
+    ("yard",  (34, 4, 8, 5), "High school garden island"),
     ("yard",  (29, 12, 2, 8), "High school grass by the west wall (north)"),
     ("yard",  (54, 3, 2, 9), "High school grass by the east trees"),
     ("yard",  (29, 19, 27, 1), "High school grass behind the buildings"),
@@ -152,24 +156,26 @@ DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Ben
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
-         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5),("SchoolBenchSide",30.4,3.9)]   # school: side bench by the west wall, facing the ground
-DECOR += [("FenceMesh", x, 1.5) for x in range(31, 57, 4) if x not in (47, 51)]   # 45..53: the backstop is that piece of fence   # low mesh fence along the railway side of the high school ground, like the town picture (was a tall ball net)
+         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5)]
+DECOR += [("FenceMesh", x, 1.5) for x in range(31, 57, 4)]   # low mesh fence along the railway side of the high school ground, like the town picture (was a tall ball net)
 # High school block, measured from the town picture (Design/art/in/ref_crops/east_column.jpg): mesh fence along the
 # top under the castle hill woods (the last piece runs past the map edge like in the picture), a column of round trees
 # on the west side, round trees along the railway net and up the east side, a small tree between the two buildings.
 DECOR += [("FenceMesh", x, 19.75) for x in range(32, 57, 4)]
-_SCHOOL_TREES = [(34.2, 6.2),   # no trees by the west wall: the bigger high school leaves no room
-                 (33.0, 2.8), (34.9, 2.8), (36.8, 2.8), (38.7, 2.8), (55.0, 2.8),
+_SCHOOL_TREES = [(35.0, 7.5), (41.0, 7.5),   # the two ends of the garden island
+                 (34.9, 2.8), (36.8, 2.8), (38.7, 2.8), (55.0, 2.8),
                  (55.2, 5.2), (55.2, 7.0), (55.2, 8.8), (55.2, 10.7), (55.5, 13.4), (55.6, 18.1)]
 DECOR += [(("ForestTree", "ForestTree2", "ForestTree3")[i % 3], x, y) for i, (x, y) in enumerate(_SCHOOL_TREES)]
-DECOR += [("SmallTree", 43.0, 18.1)]
-# School kits G83/G84 (Oput's sheets): main gate in the west wall where Kita-dori ends, guard booth inside it south of
-# the gate, the diamond on the east half with home plate at the backstop (the backstop is that stretch of the railway
-# fence), dugout benches on the third-base side, a tool shed by the fence, the drinking tap where the two buildings part.
+DECOR += [("SmallTree", 43.0, 18.1)] + [("Cypress", 30.15, y) for y in (13.0, 15.0, 17.0)]   # narrow trees between the west wall and the high school
+# School kits G83/G84/G88 (Oput's sheets): main gate in the west wall where Kita-dori ends, guard booth inside it and
+# the bike parking in the corner, a garden island (planter, flower boxes, bench) south of the front paving, the diamond
+# on the east half with the curved backstop behind home plate, a spectator bench, dugout on the third-base side, a tool shed.
 DECOR += [("SchoolWallSideS", 29.4, 1.5), ("SchoolGateS", 29.62, 8.8), ("SchoolGateN", 29.62, 12.1), ("SchoolWallSideN", 29.4, 12.5),
-          ("GuardBooth", 31.3, 6.7), ("SchoolDiamond", 49.0, 4.7), ("Backstop", 49.0, 1.5),
+          ("GuardBooth", 32.0, 7.7), ("BikeShelter", 30.4, 3.6), ("BikeRackBikes", 32.3, 3.6),
+          ("PlanterTree", 38.0, 7.3), ("FlowerBox", 35.3, 5.5), ("FlowerBox", 40.7, 5.5), ("BenchSchool", 38.0, 5.1),
+          ("SchoolDiamond", 49.0, 4.7), ("BackstopCurve", 49.0, 2.9), ("BenchFlat", 44.2, 2.9),
           ("SchoolBenchSide", 44.3, 6.4), ("SchoolBenchSide", 44.3, 7.6), ("BatRack", 44.3, 8.9), ("BallCart", 43.4, 6.2),
-          ("SchoolShed", 41.5, 2.7), ("DrinkFountain", 42.9, 12.2)]   # dugout benches on the third-base side; tap at the gap between the buildings
+          ("SchoolShed", 41.5, 2.7), ("DrinkFountain", 42.9, 12.2)]   # dugout on the third-base side; tap where the two buildings part
 # ---- North block, positions measured on the town picture (see the ground list). y = tile centre = root + 0.5.
 def _steps(a, b, n):
     # roots from a, n apart, the last one pulled back so the piece ends at b
@@ -402,13 +408,13 @@ for k, x, y in sorted(fill, key=lambda f: (f[2], f[1])):
     if runs and runs[-1][0] == k and runs[-1][2] == y and runs[-1][1] + runs[-1][3] == x: runs[-1][3] += 1
     else: runs.append([k, x, y, 1])
 ground += [(k, (x, y, w_, 1), "") for k, x, y, w_ in runs]
-WALK = ("road","arcade","plaza","sidewalk","path","bridge","lot","park","field","diamond","hill","yard","paved","garden","grave","farm","paddy",None)
+WALK = ("road","arcade","plaza","sidewalk","path","bridge","lot","park","field","diamond","hill","yard","paved","schoolpave","garden","grave","farm","paddy",None)
 def door(b):
     cx = b[4] + b[2]/2
     return (math.floor(cx - 0.01), b[5]-1)
 for b in B:
     d = door(b)
-    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved","field"), ("door not on a street", b[0], d, kind_at.get(d))
+    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved","schoolpave","field"), ("door not on a street", b[0], d, kind_at.get(d))
 for n,x,y in props:
     assert (math.floor(x),math.floor(y)) not in occupied, ("prop inside building", n)
 
@@ -810,7 +816,7 @@ with open(OUT+"/Town_Map_v2_wander.csv","w",newline="") as f:
 # ---- picture
 col = {"hedge":"#3f6b35","farm":"#b8935a","bamboo":"#5f8f3a","grave":"#a9a9a0","paddy":"#9fcf9a","garden":"#7fb069",
        "yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3","sidewalk":"#c4c8cf",
-       "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","diamond":"#e8d4a8","hill":"#9cc583","forest":"#4f7a45"}
+       "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","diamond":"#e8d4a8","schoolpave":"#c8c8c8","hill":"#9cc583","forest":"#4f7a45"}
 bc = {"house":"#f1c46d","shop":"#e8896a","shotengai":"#e7a1c4","civic":"#91aee0","trash":"#4f7d4f"}
 fig, ax = plt.subplots(figsize=(21,12.6), dpi=100)
 ax.add_patch(Rectangle((W0,H0),W1-W0,H1-H0,color="#97c46d",zorder=0))

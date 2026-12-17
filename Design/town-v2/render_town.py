@@ -23,11 +23,11 @@ def piece(name, c, r):
     return _cache[k]
 def pattern(name, x, y): return piece(name, x % 4, 3 - y % 4)
 def band(name, along): return piece(name, along % 4, 0)
-BASE = {"road": "Road", "lot": "Road", "paved": "Paved", "plaza": "Stone", "sidewalk": "Sidewalk", "arcade": "Arcade", "path": "Path", "field": "Field", "diamond": "Field",
+BASE = {"road": "Road", "lot": "Road", "paved": "Paved", "schoolpave": "SchoolPave", "plaza": "Stone", "sidewalk": "Sidewalk", "arcade": "Arcade", "path": "Path", "field": "Field", "diamond": "Field",
         "river": "Water", "grave": "Gravel", "farm": "Farm", "paddy": "Paddy", "garden": "Garden"}   # bamboo stands on plain grass like the town picture
 def road_like(k): return k in ("road", "lot", "bridge")
 def grassy(k): return k in (None, "yard", "park", "hill", "forest", "bamboo")   # bamboo stands on plain grass
-def paved(k): return k in ("paved", "plaza", "sidewalk")
+def paved(k): return k in ("paved", "plaza", "sidewalk", "schoolpave")
 def raised(k): return k is not None and not road_like(k) and k not in ("river", "rail")
 
 def rows(name):
