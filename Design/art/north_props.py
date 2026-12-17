@@ -29,6 +29,8 @@ PIECES = [
     ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
     # schools: one window bay cut out of each wing (BAY_CUTS) and both at the same scale (0.4), so a storey is 1.3
     # tiles - taller than the player like the houses - and the two still fit side by side on the block
+    ("ShopPink", "g89_konbini_east", (0, 0, 2000, 1500), 256), ("HospitalEast", "g92_hospital", (0, 0, 2000, 1500), 352),   # east block (G89, G92, G90)
+    ("PharmacyEast", "g90_pharmacy", (0, 0, 2000, 1500), 160),
     ("HighSchool", "g81_high_school", (0, 0, 1257, 800), 362), ("JuniorHigh", "g82_junior_high", (0, 0, 1257, 800), 346),
     # G83 school kit (Oput's sheet), at 0.65 of the sheet like its trees match the hill trees (a bench 2 tiles wide)
     ("SchoolDiamond", "g83_school_kit", (4, 27, 287, 281), 198), ("Backstop", "g83_school_kit", (840, 296, 1119, 426), 256),   # diamond 0.8, backstop 8 tiles: a piece of the railway fence
@@ -53,7 +55,7 @@ PIECES = [
     ("TeaHouse", "g70_teahouse", (0, 0, 2000, 1500), 192),   # G70, replaces the old tea house (Building_37)
 ]
 
-COLOURS = {"TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128}   # more colours where a small part (the bushes) would lose its green
+COLOURS = {"TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128, "ShopPink": 48, "HospitalEast": 48, "PharmacyEast": 64}   # more colours where a small part (the bushes) would lose its green
 def piece(src, box, w, colours=24, length=None):
     im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA").crop(box)
     for a, b in sorted(BAY_CUTS.get(src, ()), reverse=True):   # cut vertical bands out (right one first, so x stays valid)
@@ -351,6 +353,7 @@ if __name__ == "__main__":
     m = dict(made)
     files = {"Building_%s.png" % k: m["SamuraiHouse"] for k in ("2p", "2q", "2r", "2s", "2t", "2u", "2z")}
     files.update({"Building_12c.png": m["HighSchool"], "Building_12b.png": m["JuniorHigh"]})
+    files.update({"Building_5.png": m["ShopPink"], "Building_6.png": m["HospitalEast"], "Building_10.png": m["PharmacyEast"]})
     files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Building_37.png": m["TeaHouse"], "Temp_ForestTree.png": m["HillTree1"],
                   "Temp_ForestTree2.png": m["HillTree2"], "Temp_ForestTree3.png": m["HillTree3"], "Temp_HillLantern.png": m["HillLantern"],
                   "Temp_StoneWallCornerL.png": m["StoneWallCorner"].transpose(Image.FLIP_LEFT_RIGHT),

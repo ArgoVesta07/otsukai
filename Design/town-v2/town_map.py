@@ -108,9 +108,9 @@ B = [
  ("27b","Mode Board",2,2,-6,-9,True,"civic"),   # second ModeSelectPoint board, by the Chuo-dori crossing
  ("4","Station",10,6,4,-9,False,"civic"),       # station + library complex on the railway (like Bitchu-Takahashi)
  ("11","Library",8,6,14,-9,True,"civic"),
- ("5","Daiso",8,5,31,-9,True,"shop"),
- ("6","Hospital",10,6,41,-9,True,"civic"),
- ("10","Pharmacy",4,4,52,-9,True,"shop"),
+ ("5","Daiso",8,4,30,-8,True,"shop"),   # behind the sidewalk row, like the north block
+ ("6","Hospital",11,4,39,-8,True,"civic"),
+ ("10","Pharmacy",5,4,51,-8,True,"shop"),   # the pharmacy by the hospital door side, as in Japan
  # Sakaemachi shotengai (doors on the arcade lane)
  ("13","Flower Shop",4,5,-38,4,True,"shotengai"),
  ("24","Cake Shop",4,5,-34,4,True,"shotengai"),

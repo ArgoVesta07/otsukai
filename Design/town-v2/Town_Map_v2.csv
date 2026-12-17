@@ -24,9 +24,9 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 27b,Mode Board,2x2,Yes,-5.0,-9,-5.5,-9.5,48,ModeBoard,No,
 4,Station,10x6,No,9.0,-9,8.5,-9.5,62,Station,Yes,Station
 11,Library,8x6,Yes,18.0,-9,17.5,-9.5,71,Library,Yes,Library
-5,Daiso,8x5,Yes,35.0,-9,34.5,-9.5,88,Daiso,Yes,100-Yen Shop
-6,Hospital,10x6,Yes,46.0,-9,45.5,-9.5,99,Hospital,Yes,Hospital
-10,Pharmacy,4x4,Yes,54.0,-9,53.5,-9.5,107,Pharmacy,Yes,Pharmacy
+5,Daiso,8x4,Yes,34.0,-8,33.5,-8.5,88,Daiso,Yes,100-Yen Shop
+6,Hospital,11x4,Yes,44.5,-8,44.5,-8.5,99,Hospital,Yes,Hospital
+10,Pharmacy,5x4,Yes,53.5,-8,53.5,-8.5,108,Pharmacy,Yes,Pharmacy
 13,Flower Shop,4x5,Yes,-36.0,4,-36.5,3.5,40,FlowerShop,Yes,Flower Shop
 24,Cake Shop,4x5,Yes,-32.0,4,-32.5,3.5,44,CakeShop,Yes,Cake Shop
 20,Bakery,5x5,Yes,-27.5,4,-27.5,3.5,49,Bakery,Yes,Bakery
