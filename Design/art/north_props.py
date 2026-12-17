@@ -31,7 +31,7 @@ PIECES = [
     # tiles - taller than the player like the houses - and the two still fit side by side on the block
     ("HighSchool", "g81_high_school", (0, 0, 1257, 800), 362), ("JuniorHigh", "g82_junior_high", (0, 0, 1257, 800), 346),
     # G83 school kit (Oput's sheet), at 0.65 of the sheet like its trees match the hill trees (a bench 2 tiles wide)
-    ("SchoolDiamond", "g83_school_kit", (4, 27, 287, 281), 226), ("Backstop", "g83_school_kit", (840, 296, 1119, 426), 256),   # diamond 0.8, backstop 8 tiles: a piece of the railway fence
+    ("SchoolDiamond", "g83_school_kit", (4, 27, 287, 281), 198), ("Backstop", "g83_school_kit", (840, 296, 1119, 426), 256),   # diamond 0.8, backstop 8 tiles: a piece of the railway fence
     ("SchoolBenchSide", "g83_school_kit", (188, 461, 237, 547), 32),
     ("ScoreBench", "g83_school_kit", (1016, 178, 1097, 256), 53), ("BatRack", "g83_school_kit", (614, 767, 674, 834), 39),
     ("BallCart", "g83_school_kit", (542, 766, 589, 834), 31), ("SchoolShed", "g83_school_kit", (178, 755, 253, 834), 49),
@@ -377,6 +377,17 @@ if __name__ == "__main__":
     for i in range(4): pave.paste(slab, ((i % 2) * 64, (i // 2) * 64))
     for c in range(4):
         for r in range(4): files["SchoolPave_%d_%d.png" % (c, r)] = pave.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32))
+    # the paving's raised edge (G88 edge tile, its curb rows at the same scale): the front face hangs over the top of the
+    # dirt cell below the paving; a thin edge line where the dirt is beside it
+    curb = to_palette(Image.open(os.path.join(IN, "g88_school_kit2.png")).convert("RGB").crop((799, 538, 951, 560)).resize((64, 9), Image.BOX), 6).convert("RGBA")
+    for c in range(4):
+        t = Image.new("RGBA", (32, 32)); t.paste(curb.crop(((c % 2) * 32, 0, (c % 2) * 32 + 32, 9)), (0, 0))
+        files["PaveCurb_%d_0.png" % c] = t
+        for side, x in (("PaveSideL", 0), ("PaveSideR", 31)):
+            t = Image.new("RGBA", (32, 32))
+            cols = sorted({p for p in curb.getdata() if p[3]}, key=lambda p: sum(p[:3]))   # the curb's own (palette) greys
+            for y in range(32): t.putpixel((x, y), cols[0]); t.putpixel((x + (1 if x == 0 else -1), y), cols[len(cols) // 2])
+            files["%s_%d_0.png" % (side, c)] = t
     for n, im in files.items(): im.save(os.path.join(stage, n))
     # preview on grass, with a 1x2-tile person for scale, at 2x
     person = Image.open(os.path.join(ROOT, "Assets", "Art", "TempSprites", "Temp_NPC_Dad.png")).convert("RGBA")

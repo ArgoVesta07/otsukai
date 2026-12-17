@@ -98,12 +98,15 @@ def render(out):
             elif road_like(above): e = band("SidewalkNorth", x)
             elif grassy(k) and paved(below): e = band("GrassEdge", x)
             elif grassy(k) and paved(above): setp("edges", x, y, band("GrassEdge", x), 180)
+            elif k == "field" and above == "schoolpave": e = band("PaveCurb", x)   # the raised paving's front face over the dirt
             elif k == "field" and field_grass(x, y): e = piece("FieldGrass", field_grass(x, y), 0)   # G85 grass fringe on every grassy side
             elif k == "path" and grassy(below): e = band("ParkEdge", x)
             if e is not None: setp("edges", x, y, e)
             if k in ("river", "hedge", "arcade"): continue
             if road_like(K(x - 1, y)): setp("side", x, y, band("SidewalkNorth", y), 90)
             elif road_like(K(x + 1, y)): setp("side", x, y, band("SidewalkNorth", y), -90)
+            elif k == "field" and K(x - 1, y) == "schoolpave": setp("side", x, y, band("PaveSideL", y))   # paving edge line beside the dirt
+            elif k == "field" and K(x + 1, y) == "schoolpave": setp("side", x, y, band("PaveSideR", y))
             elif grassy(k) and paved(K(x + 1, y)): setp("side", x, y, band("GrassEdge", y), 90)
             elif grassy(k) and paved(K(x - 1, y)): setp("side", x, y, band("GrassEdge", y), -90)
 

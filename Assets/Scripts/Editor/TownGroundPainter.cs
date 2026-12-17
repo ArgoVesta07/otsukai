@@ -302,6 +302,7 @@ public class TownGroundPainter : EditorWindow
                 else if (RoadLike(above)) e = Band("SidewalkNorth", x);
                 else if (Grassy(k) && Paved(below)) e = Band("GrassEdge", x);
                 else if (Grassy(k) && Paved(above)) { Turned(edges, x, y, Band("GrassEdge", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180))); }
+                else if (k == "field" && above == "schoolpave") e = Band("PaveCurb", x);   // the raised paving's front face over the dirt
                 else if (k == "field" && FieldGrassMask(x, y) != 0) e = Piece("FieldGrass", FieldGrassMask(x, y), 0);   // G85 grass fringe on every grassy side
                 else if (k == "path" && Grassy(below)) e = Band("ParkEdge", x);
                 if (e != null) edges.SetTile(cell, e);
@@ -310,6 +311,8 @@ public class TownGroundPainter : EditorWindow
                 if (k == "river" || k == "hedge" || k == "arcade") continue;
                 if (RoadLike(K(x - 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), left);
                 else if (RoadLike(K(x + 1, y))) Turned(side, x, y, Band("SidewalkNorth", y), right);
+                else if (k == "field" && K(x - 1, y) == "schoolpave") side.SetTile(cell, Band("PaveSideL", y));   // paving edge line beside the dirt
+                else if (k == "field" && K(x + 1, y) == "schoolpave") side.SetTile(cell, Band("PaveSideR", y));
                 else if (Grassy(k) && Paved(K(x + 1, y))) Turned(side, x, y, Band("GrassEdge", y), left);    // grass tufts over the paving
                 else if (Grassy(k) && Paved(K(x - 1, y))) Turned(side, x, y, Band("GrassEdge", y), right);
             }
