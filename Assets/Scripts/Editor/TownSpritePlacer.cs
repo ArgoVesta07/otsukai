@@ -93,19 +93,6 @@ public static class TownSpritePlacer
             }
         }
 
-        // Standing props (root + Visual) sort with the player by their feet: order 0. A higher order (left by
-        // Convert To Root + Visual from the old sprite) drew boards and shelves over the player. Flat ones (< 0) stay.
-        int resorted = 0;
-        foreach (GameObject sceneRoot in root.scene.GetRootGameObjects())
-            foreach (SortingGroup g in sceneRoot.GetComponentsInChildren<SortingGroup>(true))
-            {
-                if (g.sortingOrder <= 0 || g.transform.Find(VisualName) == null) continue;
-                Undo.RecordObject(g, "Place building sprites");
-                g.sortingOrder = 0;
-                resorted++;
-            }
-        if (resorted > 0) Debug.Log("Town sprites: " + resorted + " props now sort with the player (order 0).");
-
         EditorSceneManager.MarkSceneDirty(root.scene);
         Debug.Log("Town sprites: " + placed + " placed" + (missing > 0 ? ", " + missing + " missing (see warnings)." : "."));
     }
@@ -122,17 +109,27 @@ public static class TownSpritePlacer
     {
         float baseY = isSpot ? -0.5f : 0f;
 
+        TownBuilding tb = go.GetComponent<TownBuilding>();
         Transform visual = go.transform.Find(VisualName);
-        if (visual == null)
+        bool newVisual = visual == null;
+        if (newVisual)
         {
             GameObject v = new GameObject(VisualName);
             Undo.RegisterCreatedObjectUndo(v, "Place building sprites");
             Undo.SetTransformParent(v.transform, go.transform, "Place building sprites");
             visual = v.transform;
         }
-        Undo.RecordObject(visual, "Place building sprites");
-        visual.localPosition = new Vector3(0f, baseY + item.h / 2f, 0f);
-        visual.localScale = Vector3.one;
+        // position and scale only while nobody changed them by hand (a new sprite size still moves an untouched Visual)
+        Vector3 visualPos = new Vector3(0f, baseY + item.h / 2f, 0f);
+        if (HandEdit.MayChange(visual.localPosition, tb != null ? tb.toolVisual : HandEdit.Unset, visualPos, newVisual) &&
+            (newVisual || visual.localScale == Vector3.one))
+        {
+            Undo.RecordObject(visual, "Place building sprites");
+            visual.localPosition = visualPos;
+            visual.localScale = Vector3.one;
+            if (tb != null) { Undo.RecordObject(tb, "Place building sprites"); tb.toolVisual = visualPos; }
+        }
+        else Debug.Log("Town sprites: '" + go.name + "' Visual was moved or scaled by hand, kept.", go);
 
         SpriteRenderer sr = visual.GetComponent<SpriteRenderer>();
         if (sr == null) sr = Undo.AddComponent<SpriteRenderer>(visual.gameObject);
@@ -145,12 +142,21 @@ public static class TownSpritePlacer
         BoxCollider2D wall = null;
         foreach (BoxCollider2D c in go.GetComponents<BoxCollider2D>())
             if (!c.isTrigger) { wall = c; break; }
-        if (wall == null) wall = Undo.AddComponent<BoxCollider2D>(go);
-        Undo.RecordObject(wall, "Place building sprites");
+        bool newWall = wall == null;
+        if (newWall) wall = Undo.AddComponent<BoxCollider2D>(go);
         float width = isSpot ? item.w * 0.75f : item.w;
         float height = isSpot ? Mathf.Min(item.wall, 0.5f) : item.wall;
+        Vector4 target = new Vector4(width, height, 0f, baseY + height / 2f);
+        Vector4 now = new Vector4(wall.size.x, wall.size.y, wall.offset.x, wall.offset.y);
+        if (!HandEdit.MayChange(now, tb != null ? tb.toolWall : (Vector4)HandEdit.Unset, target, newWall))
+        {
+            Debug.Log("Town sprites: '" + go.name + "' wall collider was changed by hand, kept.", go);
+            return;
+        }
+        Undo.RecordObject(wall, "Place building sprites");
         wall.size = new Vector2(width, height);
         wall.offset = new Vector2(0f, baseY + height / 2f);
+        if (tb != null) { Undo.RecordObject(tb, "Place building sprites"); tb.toolWall = target; }
     }
 
     // Root stays where it is (bottom centre); Visual gets the sprite at scale 1. Only the solid collider is resized:

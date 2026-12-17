@@ -11,7 +11,8 @@ using UnityEngine;
 //   - a NavTarget (HUD arrow) at each door that has a Target Id,
 //   - an ErrandSpot with a trigger there when "Errand Spot" = Ya (not for buildings with a Door to an interior),
 //     with the "Label" column as its Idle Label (the name shown when the player stands there; kept if already set).
-// Running it again moves the existing objects instead of making new ones, so art placed under them stays.
+// Running it again updates the existing objects instead of making new ones, so art placed under them stays; a building
+// or door moved by hand (no longer where this tool put it, TownBuilding.toolRoot / toolDoor) is left where it is.
 public static class TownLayoutImporter
 {
     const string DefaultCsv = "Design/town-v2/Town_Map_v2.csv";
@@ -76,15 +77,22 @@ public static class TownLayoutImporter
 
             rootByNumber[no] = rootPos;
             doorByNumber[no] = doorPos;
+            bool isNew = !Exists(root.transform, no, objName);
             GameObject building = Numbered(root.transform, no, objName);
-            Undo.RecordObject(building.transform, "Import town layout");
-            building.transform.position = rootPos;
+            TownBuilding tb = building.GetComponent<TownBuilding>();
+            // moved only while it still stands where this tool put it (moved by hand: kept)
+            if (HandEdit.MayChange(building.transform.position, tb != null ? tb.toolRoot : HandEdit.Unset, rootPos, isNew))
+            {
+                Undo.RecordObject(building.transform, "Import town layout");
+                building.transform.position = rootPos;
+                if (tb != null) { Undo.RecordObject(tb, "Import town layout"); tb.toolRoot = rootPos; }
+            }
+            else Debug.Log("Town layout: '" + objName + "' was moved by hand, kept where it is.", building);
 
             string[] size = v[col["Size (tiles)"]].Split('x');
             if (size.Length == 2 && Num(size[0]) > 0f)
             {
-                TownBuilding tb = building.GetComponent<TownBuilding>();
-                if (tb == null) tb = Undo.AddComponent<TownBuilding>(building);
+                if (tb == null) { tb = Undo.AddComponent<TownBuilding>(building); tb.toolRoot = rootPos; }
                 Undo.RecordObject(tb, "Import town layout");
                 tb.number = no;
                 tb.size = new Vector2(Num(size[0]), Num(size[1]));
@@ -93,7 +101,7 @@ public static class TownLayoutImporter
 
             RemoveOtherDoors(building.transform, targetId);
             if (!string.IsNullOrEmpty(targetId))
-                PlaceDoor(building.transform, doorPos, targetId, spot, label);
+                PlaceDoor(building.transform, doorPos, targetId, spot, label, tb);
 
             count++;
         }
@@ -183,11 +191,17 @@ public static class TownLayoutImporter
         }
     }
 
-    static void PlaceDoor(Transform building, Vector3 pos, string targetId, bool spot, string label)
+    static void PlaceDoor(Transform building, Vector3 pos, string targetId, bool spot, string label, TownBuilding tb)
     {
+        bool isNew = building.Find("Door " + targetId) == null;
         GameObject door = Child(building, "Door " + targetId);
-        Undo.RecordObject(door.transform, "Import town layout");
-        door.transform.position = pos;
+        if (HandEdit.MayChange(door.transform.position, tb != null ? tb.toolDoor : HandEdit.Unset, pos, isNew))
+        {
+            Undo.RecordObject(door.transform, "Import town layout");
+            door.transform.position = pos;
+            if (tb != null) { Undo.RecordObject(tb, "Import town layout"); tb.toolDoor = pos; }
+        }
+        else Debug.Log("Town layout: '" + building.name + "/" + door.name + "' was moved by hand, kept where it is.", door);
 
         NavTarget nav = door.GetComponent<NavTarget>();
         if (nav == null) nav = Undo.AddComponent<NavTarget>(door);
@@ -226,6 +240,12 @@ public static class TownLayoutImporter
             return t.gameObject;
         }
         return Child(parent, childName);
+    }
+
+    static bool Exists(Transform parent, string no, string childName)
+    {
+        foreach (Transform t in parent) if (t.name.StartsWith(no + " ")) return true;
+        return parent.Find(childName) != null;
     }
 
     static GameObject Child(Transform parent, string childName)

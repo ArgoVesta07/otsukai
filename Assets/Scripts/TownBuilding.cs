@@ -8,6 +8,12 @@ public class TownBuilding : MonoBehaviour
     public Vector2 size = new Vector2(5f, 5f);   // tiles
     public bool enterable;
 
+    // What the town tools set last (NaN = never). A value that differs from it was changed by hand and is kept.
+    [HideInInspector] public Vector3 toolRoot = new Vector3(float.NaN, 0f, 0f);
+    [HideInInspector] public Vector3 toolDoor = new Vector3(float.NaN, 0f, 0f);
+    [HideInInspector] public Vector3 toolVisual = new Vector3(float.NaN, 0f, 0f);
+    [HideInInspector] public Vector4 toolWall = new Vector4(float.NaN, 0f, 0f, 0f);   // collider size x, y, offset x, y
+
     void OnDrawGizmos()
     {
         Vector3 centre = transform.position + new Vector3(0f, size.y / 2f, 0f);

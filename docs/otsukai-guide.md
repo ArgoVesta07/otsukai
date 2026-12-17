@@ -271,3 +271,4 @@ All of these exist as ErrandData assets (17). Escorts use `ErrandData.companionI
 - New PNGs: commit the import rule (`BuildingSpriteImporter`) before the images, or they import at 100 PPU / Multiple.
 - Only one action per E press (`InteractionState.TryUseInteract`): take it only when the object really does something.
 - Template deny rules block `rm -rf`; use `git rm` or plain `rm` on single files.
+- Rebuild Town keeps hand edits (2026-12-17): Place Trees only adds rows never placed before (`Town_Map_v2_tree_placed.txt`), Import Layout / Place Building Sprites leave a building, door, Visual or wall collider alone once it differs from what they last set. Other placers (incidents, interiors, people, night decor, railway) still rebuild their objects: hand edits there go into their data.

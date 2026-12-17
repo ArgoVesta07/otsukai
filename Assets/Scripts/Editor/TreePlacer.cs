@@ -11,15 +11,17 @@ using UnityEngine.Rendering;
 // Trees have no collider (the player walks under the sakura; the forest is already solid via Place Railway, Blocked
 // Ground); street decor (fountain, benches, vending machines, bike racks, taxis, lanterns, the ball net) gets a solid
 // box at its foot, sizes in FootSize.
-// Picnic sheets lie on the ground (sorting order below people). The "Town Trees" object is rebuilt on every run.
-// Hand edits in the scene survive it: before rebuilding, the placer saves every object that was moved (by its root or
-// its Visual), given another Sorting Group order, deleted or left without its Visual to
-// Design/town-v2/Town_Map_v2_tree_edits.csv (keyed by kind and the CSV position, which each object's name carries
-// after "@"), and applies that file when placing. Undo works.
+// Picnic sheets lie on the ground (sorting order below people).
+// Hand edits in the scene are never undone: a run only ADDS objects for CSV rows that were never placed
+// (Design/town-v2/Town_Map_v2_tree_placed.txt lists the rows placed so far, by kind and CSV position, which each
+// object's name carries after "@"). Existing objects, copies, moves, orders and deletions made by hand stay as they
+// are. An object whose row left the CSV (moved or dropped in town_map.py) goes only while it is untouched; edited,
+// it stays and is reported. Undo works.
 public static class TreePlacer
 {
     const string CsvPath = "Design/town-v2/Town_Map_v2_trees.csv";
     const string EditsPath = "Design/town-v2/Town_Map_v2_tree_edits.csv";
+    const string PlacedPath = "Design/town-v2/Town_Map_v2_tree_placed.txt";
     const string SpriteFolder = "Assets/Art/TempSprites/";
     const string RootName = "Town Trees";
     const string UndoName = "Place trees";
@@ -54,6 +56,38 @@ public static class TreePlacer
     class Edit { public float x, y; public int order; public bool hasOrder, removed; }
     static string Key(string kind, string x, string y) => kind.Trim() + "|" + x.Trim() + "|" + y.Trim();
     static string F(float f) => f.ToString("0.###", CultureInfo.InvariantCulture);
+
+    // The CSV key an object carries in its name ("Kind 12 @ x y"); legacy names ("Kind 12") by their CSV line
+    static string KeyOf(Transform t, System.Collections.Generic.List<string> rows)
+    {
+        int at = t.name.IndexOf(" @ ");
+        if (at >= 0)
+        {
+            string kindPart = t.name.Substring(0, t.name.LastIndexOf(' ', at - 1));
+            string[] xy = t.name.Substring(at + 3).Split(' ');
+            return xy.Length == 2 ? Key(kindPart, xy[0], xy[1]) : null;   // a copy ("... (1)") has no key
+        }
+        int sp = t.name.LastIndexOf(' ');
+        return sp > 0 && int.TryParse(t.name.Substring(sp + 1), out int line) && line >= 1 && line <= rows.Count ? rows[line - 1] : null;
+    }
+
+    static int DefaultOrder(string kind, string orderColumn) =>
+        int.TryParse(orderColumn, out int o) ? o : IsFlat(kind) || kind.StartsWith("Stairs") || kind == "PicnicSheet" ? GroundSortingOrder : 0;
+
+    // Still exactly as placed: switched on, Visual and sprite there, at the key's position, default order, no extra children
+    static bool Untouched(Transform t, string key, int expectedOrder)
+    {
+        string[] k = key.Split('|');
+        Transform visual = t.Find("Visual");
+        SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        if (!t.gameObject.activeSelf || sr == null || sr.sprite == null || t.childCount > 1) return false;
+        float x = t.position.x + visual.localPosition.x;
+        float y = t.position.y + 0.5f + visual.localPosition.y - sr.sprite.bounds.size.y / 2f;
+        SortingGroup g = t.GetComponent<SortingGroup>();
+        return Mathf.Abs(x - float.Parse(k[1], CultureInfo.InvariantCulture)) < 0.005f &&
+               Mathf.Abs(y - float.Parse(k[2], CultureInfo.InvariantCulture)) < 0.005f &&
+               (g != null ? g.sortingOrder : 0) == expectedOrder && visual.localScale == Vector3.one;
+    }
 
     static System.Collections.Generic.Dictionary<string, Edit> LoadEdits()
     {
@@ -93,19 +127,7 @@ public static class TreePlacer
         int moved = 0, removed = 0, ordered = 0;
         foreach (Transform t in root.transform)
         {
-            string key = null;
-            int at = t.name.IndexOf(" @ ");
-            if (at >= 0)
-            {
-                string kindPart = t.name.Substring(0, t.name.LastIndexOf(' ', at - 1));
-                string[] xy = t.name.Substring(at + 3).Split(' ');
-                if (xy.Length == 2) key = Key(kindPart, xy[0], xy[1]);
-            }
-            else
-            {
-                int sp = t.name.LastIndexOf(' ');
-                if (sp > 0 && int.TryParse(t.name.Substring(sp + 1), out int line) && line >= 1 && line <= rows.Count) key = rows[line - 1];
-            }
+            string key = KeyOf(t, rows);
             if (key == null) { Debug.LogWarning("Trees: '" + t.name + "' is not from the trees CSV, its edits are not saved.", t); continue; }
             found.Add(key);
             string[] k = key.Split('|');
@@ -151,30 +173,62 @@ public static class TreePlacer
             Debug.LogWarning("Trees: " + CsvPath + " not found. Run 'python3 Design/town-v2/town_map.py Design/town-v2'.");
             return;
         }
-        SaveEdits();   // keep what was changed by hand in the scene
-        var edits = LoadEdits();
-
-        GameObject old = GameObject.Find(RootName);
-        if (old != null) Undo.DestroyObjectImmediate(old);
-        GameObject root = new GameObject(RootName);
-        Undo.RegisterCreatedObjectUndo(root, UndoName);
-
-        int placed = 0;
-        NavTarget[] targets = Object.FindObjectsByType<NavTarget>(FindObjectsInactive.Include);   // doors and errand spots stay reachable
+        var edits = LoadEdits();   // only used for rows placed for the first time (a fresh "Town Trees")
         string[] lines = File.ReadAllLines(CsvPath);
+        var rows = new System.Collections.Generic.List<string>();
+        for (int i = 1; i < lines.Length; i++)
+        {
+            string[] v = lines[i].Split(',');
+            rows.Add(v.Length >= 3 ? Key(v[0], v[1], v[2]) : "");
+        }
+
+        GameObject root = GameObject.Find(RootName);
+        bool fresh = root == null;
+        if (fresh)
+        {
+            root = new GameObject(RootName);
+            Undo.RegisterCreatedObjectUndo(root, UndoName);
+        }
+        var placedBefore = new System.Collections.Generic.HashSet<string>();
+        if (fresh) { }   // "Town Trees" deleted: everything is placed again (with Town_Map_v2_tree_edits.csv)
+        else if (File.Exists(PlacedPath)) placedBefore.UnionWith(File.ReadAllLines(PlacedPath));
+        else if (!fresh) placedBefore.UnionWith(rows);   // first run of this version: the scene already has every row
+
+        // what is in the scene now, by key; objects whose row left the CSV go only while untouched
+        var inScene = new System.Collections.Generic.HashSet<string>();
+        var csvKeys = new System.Collections.Generic.HashSet<string>(rows);
+        int dropped = 0;
+        for (int c = root.transform.childCount - 1; c >= 0; c--)
+        {
+            Transform t = root.transform.GetChild(c);
+            string key = KeyOf(t, rows);
+            if (key == null) continue;   // a copy or something added by hand: kept
+            inScene.Add(key);
+            if (csvKeys.Contains(key)) continue;
+            if (Untouched(t, key, DefaultOrder(key.Split('|')[0], ""))) { Undo.DestroyObjectImmediate(t.gameObject); dropped++; }
+            else Debug.LogWarning("Trees: '" + t.name + "' is no longer in the CSV but was edited by hand, so it stays. Delete it yourself if it should go.", t);
+        }
+
+        int placed = 0, kept = 0, skipped = 0;
+        NavTarget[] targets = Object.FindObjectsByType<NavTarget>(FindObjectsInactive.Include);   // doors and errand spots stay reachable
         for (int i = 1; i < lines.Length; i++)
         {
             string[] v = lines[i].Split(',');
             if (v.Length < 3 || string.IsNullOrWhiteSpace(v[0])) continue;
             string kind = v[0].Trim();
+            string rowKey = rows[i - 1];
+            if (inScene.Contains(rowKey)) { kept++; continue; }        // there already: left exactly as it is
+            if (placedBefore.Contains(rowKey)) { skipped++; continue; }   // placed before and deleted by hand
             Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(SpriteFolder + "Temp_" + kind + ".png");
             if (sprite == null) { Debug.LogWarning("Trees: " + SpriteFolder + "Temp_" + kind + ".png missing, '" + kind + "' skipped."); continue; }
+            placedBefore.Add(rowKey);
 
             float x = float.Parse(v[1], CultureInfo.InvariantCulture), y = float.Parse(v[2], CultureInfo.InvariantCulture);
             edits.TryGetValue(Key(kind, v[1], v[2]), out Edit edit);
             if (edit != null && edit.removed) continue;
             if (edit != null) { x = edit.x; y = edit.y; }
             GameObject go = new GameObject(kind + " " + i + " @ " + v[1].Trim() + " " + v[2].Trim());
+            if (!fresh) Undo.RegisterCreatedObjectUndo(go, UndoName);
             go.transform.SetParent(root.transform, false);
             go.transform.position = new Vector3(x, y - 0.5f, 0f);   // CSV = tile centre; root = bottom of the tile
 
@@ -216,7 +270,10 @@ public static class TreePlacer
             placed++;
         }
 
+        placedBefore.IntersectWith(csvKeys);
+        File.WriteAllLines(PlacedPath, placedBefore);
         EditorSceneManager.MarkSceneDirty(root.scene);
-        Debug.Log("Trees: " + placed + " placed under '" + RootName + "' from " + CsvPath + ".");
+        Debug.Log("Trees: " + placed + " new placed under '" + RootName + "', " + kept + " left as they are, " + skipped +
+                  " deleted by hand stay deleted, " + dropped + " untouched ones whose row left the CSV removed.");
     }
 }
