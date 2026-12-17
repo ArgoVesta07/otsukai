@@ -29,7 +29,9 @@ def kit():
     g = Image.open(os.path.join(HERE, "in", "g91_sidewalk_kit.png")).convert("RGBA")
     v = k.crop((415, 197, 484, 499))                     # straight curb, running north-south (top only)
     h = k.crop((208, 65, 519, 125))                      # straight curb seen from the road below (top + face)
-    arcs = {c: k.crop(b) for c, b in ARCS.items()}
+    # the kit's arcs are drawn with a 48 px curb against 69 px on the straights: scale them up to match (and round more)
+    arcs = {c: (lambda im: im.resize((round(im.width * 69 / 48), round(im.height * 69 / 48)), Image.LANCZOS))(k.crop(b))
+            for c, b in ARCS.items()}
     slab = g.crop((61, 48, 300, 280)).resize((B, B), Image.LANCZOS)
     return v, h, arcs, slab
 
