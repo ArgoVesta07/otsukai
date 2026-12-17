@@ -28,7 +28,7 @@ PIECES = [
     ("CliffEndR", "g69_north_ground", (1300, 800, 1500, 1055), None),
     ("Temple", "g67_29", (20, 46, 1980, 1491), 192),
     ("SamuraiHouse", "g67_2p", (105, 143, 1894, 1564), 192), ("TempleGate", "g67_29g", (209, 91, 1791, 1429), 96),   # 3 tiles like the picture
-    ("TempleShrine", "g67_29", (20, 46, 1980, 1491), 104),   # small hall at the back of the graveyard (3.25 tiles like the picture)
+    ("TempleShrine", "g79_temple_shrine", (59, 38, 1061, 867), 104),   # G79: small hall at the back of the graveyard (3.25 tiles like the picture)
     ("Castle", "g67_28", (50, 24, 1950, 1450), 256),
     ("TeaHouse", "g70_teahouse", (0, 0, 2000, 1500), 192),   # G70, replaces the old tea house (Building_37)
 ]

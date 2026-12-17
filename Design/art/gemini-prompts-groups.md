@@ -1285,3 +1285,17 @@ background, every piece separate with empty space around it, no text, no shadow.
 4 - the sandy courtyard patch between the samurai houses in the attached close-up: an irregular rounded patch about
     4 tiles wide and 3 tiles tall, grass tufts on its edges.
 ```
+
+### G79 Small hall in the temple graveyard (replaces TempleShrine, which was only the big hall shrunk)
+
+Attach `Design/art/in/ref_crops/temple_shrine.png` (close-up) and `Design/art/in/town_target_day.jpg`. Save as `g79_temple_shrine.png`.
+
+```
+Pixel art, same style as the attached town picture. Draw only the small hall shown in the attached close-up (the
+little building at the back of the temple graveyard): one storey, a single wide dark blue-grey tiled roof with a
+plain ridge (no second roof, no curved front gable), a dark wooden front with open slatted doors and a small altar
+inside, a low grey stone base with one step. Alone, centred, front view from slightly above (3/4 top-down view,
+orthographic, no perspective), the roof seen a little from above. Light from the top left. Transparent background,
+no ground, no shadow, no graves, no text. The picture must have the proportions 5:4 (width : height) and the
+building fills it edge to edge.
+```

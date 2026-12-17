@@ -187,9 +187,8 @@ public class TownGroundPainter : EditorWindow
             case "grave": return "Gravel";
             case "farm": return "Farm";
             case "paddy": return "Paddy";
-            case "bamboo": return "Bamboo";
             case "garden": return "Garden";
-            case "yard": case "park": case "hill": case "forest": case "hedge": return null;
+            case "yard": case "park": case "hill": case "forest": case "hedge": case "bamboo": return null;   // bamboo on plain grass, like the town picture
             default: return "";   // anything new keeps its older tile
         }
     }
