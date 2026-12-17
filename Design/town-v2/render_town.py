@@ -58,6 +58,7 @@ def render(out):
         if not m & 6 and g(1, -1): m |= 32
         if not m & 12 and g(-1, -1): m |= 64
         if not m & 9 and g(-1, 1): m |= 128
+        if K(x, y + 1) == "schoolpave": m |= 256
         return m
 
     layers = {n: Image.new("RGBA", (W * T, H * T)) for n in ("ground", "road", "edges", "side", "paint")}
@@ -98,7 +99,6 @@ def render(out):
             elif road_like(above): e = band("SidewalkNorth", x)
             elif grassy(k) and paved(below): e = band("GrassEdge", x)
             elif grassy(k) and paved(above): setp("edges", x, y, band("GrassEdge", x), 180)
-            elif k == "field" and above == "schoolpave": e = band("PaveCurb", x)   # the raised paving's front face over the dirt
             elif k == "field" and field_grass(x, y): e = piece("FieldGrass", field_grass(x, y), 0)   # G85 grass fringe on every grassy side
             elif k == "path" and grassy(below): e = band("ParkEdge", x)
             if e is not None: setp("edges", x, y, e)

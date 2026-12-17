@@ -235,6 +235,7 @@ public class TownGroundPainter : EditorWindow
             if (Grassy(K(x, y + 1))) m |= 1; if (Grassy(K(x + 1, y))) m |= 2; if (Grassy(K(x, y - 1))) m |= 4; if (Grassy(K(x - 1, y))) m |= 8;
             if ((m & 3) == 0 && Grassy(K(x + 1, y + 1))) m |= 16; if ((m & 6) == 0 && Grassy(K(x + 1, y - 1))) m |= 32;
             if ((m & 12) == 0 && Grassy(K(x - 1, y - 1))) m |= 64; if ((m & 9) == 0 && Grassy(K(x - 1, y + 1))) m |= 128;
+            if (K(x, y + 1) == "schoolpave") m |= 256;   // paving above: the tile carries its curb face (and rounded corners)
             return m;
         }
         bool InCrossing(int x, int y) { foreach (RectInt c in crossings) if (c.Contains(new Vector2Int(x, y))) return true; return false; }
@@ -302,7 +303,6 @@ public class TownGroundPainter : EditorWindow
                 else if (RoadLike(above)) e = Band("SidewalkNorth", x);
                 else if (Grassy(k) && Paved(below)) e = Band("GrassEdge", x);
                 else if (Grassy(k) && Paved(above)) { Turned(edges, x, y, Band("GrassEdge", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180))); }
-                else if (k == "field" && above == "schoolpave") e = Band("PaveCurb", x);   // the raised paving's front face over the dirt
                 else if (k == "field" && FieldGrassMask(x, y) != 0) e = Piece("FieldGrass", FieldGrassMask(x, y), 0);   // G85 grass fringe on every grassy side
                 else if (k == "path" && Grassy(below)) e = Band("ParkEdge", x);
                 if (e != null) edges.SetTile(cell, e);

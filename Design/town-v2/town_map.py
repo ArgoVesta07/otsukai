@@ -49,7 +49,8 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("schoolpave", (29, 3, 4, 9), "High school paving by the west wall (gate, booth, bikes)"),
     ("schoolpave", (33, 10, 21, 3), "High school paving along the building fronts"),   # up under the fronts: no dirt between paving and doors
     ("yard",  (29, 1, 27, 2), "High school grass by the railway fence"),
-    ("yard",  (34, 4, 8, 5), "High school garden island"),
+    ("yard",  (33, 3, 9, 7), "High school lawn: garden, booth side and the paving's south side down to the railway grass"),
+    ("yard",  (55, 12, 1, 8), "High school grass strip east of the junior high"),
     ("yard",  (29, 12, 2, 8), "High school grass by the west wall (north)"),
     ("yard",  (54, 3, 2, 9), "High school grass by the east trees"),
     ("yard",  (29, 19, 27, 1), "High school grass behind the buildings"),
