@@ -216,6 +216,19 @@ def castle_hill():
     small = c.convert("RGB").resize((26 * 32, 16 * 32), Image.BOX)
     return sand_to_path(small, to_palette(small, 64, hue=True)).convert("RGBA")
 
+# G80: Oput's painted castle hill ground (grass, dirt path, cliffs, lantern; no trees). The picture covers map
+# x 29..56, y 19.2..36.8 at ~74 x 75.7 px a tile (measured on its path: the street end at px 75 = x 30, the lower path
+# px 830..965 = y 26..24). Cut to x 30..56, y 20..36 like the old hill: the street end with its sidewalk (cell x 30,
+# y 24..27) stays the town's own ground, and the school fence below y 20 is left out.
+def castle_ground():
+    src = Image.open(os.path.join(IN, "g80_castle_ground.jpg")).convert("RGB")
+    X0, SX, Y0, SY = 75, 74.0, 19.2, 75.7
+    box = (X0, round(src.height - (36 - Y0) * SY), round(X0 + 26 * SX), round(src.height - (20 - Y0) * SY))
+    small = src.crop(box).resize((26 * 32, 16 * 32), Image.BOX)
+    out = sand_to_path(small, to_palette(small, 64, hue=True)).convert("RGBA")
+    out.paste((0, 0, 0, 0), (0, (36 - 28) * 32, 32, (36 - 24) * 32))   # the street end's sidewalk shows through
+    return out
+
 # G78 paddy kit (Oput's Gemini sheet, transparent): a paddy of any size is 9-sliced from its complete paddy (rounded
 # grass bund round the water) with the planted field tiled inside, drawn at the sheet's scale and shrunk once
 PADDY_KIT_SCALE = 0.25   # sheet px -> game px: a rice row every ~12 px, the bund ~12 px like the town picture
@@ -264,7 +277,7 @@ if __name__ == "__main__":
     made += [(n, (lambda im: im.resize((round(im.width * {"CanalBridge3": 1.305, "CanalBridge4": 1.236}[n]), im.height), Image.NEAREST))(
         piece("g71_canal_bridge", b, w, length=2.6))) for n, b, w in BRIDGES] + [("Paddy", paddy())]
     # castle hill ground built from the G77 kit (the G73 painting is no longer used), plus its tree and lantern sprites
-    made += [("CastleHill", castle_hill()), ("HillTree1", kit_sprite("Tree1", 64)), ("HillTree2", kit_sprite("Tree2", 62)),
+    made += [("CastleHill", castle_ground()), ("HillTree1", kit_sprite("Tree1", 64)), ("HillTree2", kit_sprite("Tree2", 62)),
              ("HillTree3", kit_sprite("Tree3", 62)), ("HillLantern", kit_sprite("Lantern", 28))]
     m = dict(made)
     sys.path.insert(0, os.path.join(ROOT, "Design", "town-v2"))

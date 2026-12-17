@@ -34,9 +34,9 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("forest",(30, 20, 26, 16), "Castle hill forest (steep, not walkable)"),
     # castle path = the G77 kit path cells (HILL_PATH in Design/art/north_props.py): east from the street end, up by
     # the stone lantern, east along the top of the cliff, up to the castle gate
-    ("path",  (30, 24, 8, 2), "Castle path (stairs)"),
-    ("path",  (36, 26, 14, 2), ""),
-    ("path",  (48, 28, 2, 2), ""),
+    ("path",  (30, 24, 8, 2), "Castle path (stairs)"),   # = the dirt path of Oput's G80 ground picture
+    ("path",  (36, 26, 2, 2), ""),
+    ("path",  (36, 28, 14, 2), ""),
     # ---- v4: no plain grass left
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
@@ -214,7 +214,7 @@ DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
 DECOR += [("BenchFront", x, 23.15) for x in (-51.1, -46.0, -31.0, -26.0, -16.0, -11.05, 9.0, 13.7)]
 # castle hill: its ground (grass, path, cliffs; G77 kit) as one piece lying over x 30..56, y 20..36, the stone lantern
 # by the bend; the castle stands on top, the trees are FOREST
-DECOR += [("CastleHill", 43.0, 20.5), ("HillLantern", 38.9, 24.6)]
+DECOR += [("CastleHill", 43.0, 20.5)]   # the stone lantern is painted in the G80 ground
 # Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
 # Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
 # edge of the sidewalk (front: just above it, back: just below the north sidewalk).
@@ -486,9 +486,9 @@ for x,y in SAKURA + PICNIC:
 _jitter = random.Random(7)
 FOREST = []
 # castle hill: staggered rows of round trees over the forest, kept off the path, the cliff faces, the castle and the lantern
-_KEEP_OUT = [(29.5, 23.0, 38.6, 26.4), (35.4, 25.0, 50.6, 28.4), (47.4, 27.0, 50.6, 30.4),   # path (+ crown clearance below)
-             (30, 21.6, 38.3, 24), (40, 22.4, 53.2, 26),                                  # cliff faces
-             (43.5, 28.4, 54.5, 36), (38.2, 23.6, 39.8, 25.4)]                            # castle plateau, lantern
+_KEEP_OUT = [(29.5, 22.0, 38.6, 26.4), (35.4, 24.0, 38.6, 28.4), (35.4, 26.0, 50.6, 30.4),   # path (+ crown clearance below)
+             (30, 21.4, 38.3, 24), (38.5, 24.4, 50.6, 28), (50, 24, 56, 34), (40.5, 28, 43.5, 31.5),   # G80 cliff faces
+             (43, 28.4, 55, 36), (37.6, 24.8, 39.2, 28)]                                  # castle plateau, lantern
 for j, y in enumerate([20.5 + 1.45 * k for k in range(11)]):
     for i in range(13):
         x, yy = 30.9 + i * 2.1 + (j % 2) * 1.05 + _jitter.uniform(-0.3, 0.3), y + _jitter.uniform(-0.2, 0.2)
