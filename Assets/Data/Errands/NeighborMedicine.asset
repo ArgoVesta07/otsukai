@@ -64,5 +64,5 @@ MonoBehaviour:
   allowInChallenge: 1
   weight: 1
   minDay: 1
-  challengeDeadlineMinutes: 210
+  challengeDeadlineMinutes: 170
   challengeScore: 150
