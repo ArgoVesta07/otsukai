@@ -42,6 +42,13 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("hedge", (-56, -4, 112, 1), ""),
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
     ("field", (29, 1, 27, 11), "High school ground (baseball), up to the school buildings"),   # all dirt, like a Japanese school ground
+    # grass round the school ground like the town picture (G85 grass edge where it meets the dirt): under the railway
+    # fence and its trees, along the west wall south of the gate and north of it, the east tree column, behind the buildings
+    ("yard",  (29, 1, 27, 2), "High school grass by the railway fence"),
+    ("yard",  (29, 3, 3, 5), "High school grass by the west wall"),
+    ("yard",  (29, 12, 2, 8), "High school grass by the west wall (north)"),
+    ("yard",  (54, 3, 2, 9), "High school grass by the east trees"),
+    ("yard",  (29, 19, 27, 1), "High school grass behind the buildings"),
     # north block like the Gemini town (2026-12-16): woods behind the samurai houses, a walled temple yard with its
     # graveyard, a farm lane north from Chuo-dori and rice paddies behind the east samurai houses
     # Measured on the picture (Design/art/in/town_target_day.jpg is the whole 112x72 map, ~17.9 x 18.5 px a tile;
@@ -552,6 +559,7 @@ def _tree_ok(x, y, lawn=True):
     k = kind_at.get(t)
     if lawn and k not in ("yard", "park", "hill"): return False
     if x < 30 and y >= 26.5: return False   # north block: trees placed by hand
+    if x >= 29 and 0 <= y <= 20: return False   # high school block: trees placed by hand (DECOR)
     if t in occupied or any((t[0]+dx, t[1]+dy) in occupied for dx in (-1, 0, 1) for dy in (0, 1, 2)): return False
     if any(kind_at.get((t[0]+dx, t[1]+dy)) in ("road", "lot", "bridge", "rail", "river") for dx, dy in ((0,-1),(-1,0),(1,0))): return False
     # the crown (two tiles above the trunk) must not hang over a road or the railway (over the canal is fine)

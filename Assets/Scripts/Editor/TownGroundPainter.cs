@@ -226,6 +226,16 @@ public class TownGroundPainter : EditorWindow
             }
         bool Raised(string n) => n != null && !RoadLike(n) && n != "river" && n != "rail" && n != "bridge";
         string K(int x, int y) => kind.TryGetValue(new Vector2Int(x, y), out string k) ? k : null;
+        // grass touching a school-ground cell: N 1, E 2, S 4, W 8, NE 16, SE 32, SW 64, NW 128; a diagonal only when
+        // both its sides are bare (same rule as Design/art/grass_edges.py, which drew FieldGrass_<mask>_0.png)
+        int FieldGrassMask(int x, int y)
+        {
+            int m = 0;
+            if (Grassy(K(x, y + 1))) m |= 1; if (Grassy(K(x + 1, y))) m |= 2; if (Grassy(K(x, y - 1))) m |= 4; if (Grassy(K(x - 1, y))) m |= 8;
+            if ((m & 3) == 0 && Grassy(K(x + 1, y + 1))) m |= 16; if ((m & 6) == 0 && Grassy(K(x + 1, y - 1))) m |= 32;
+            if ((m & 12) == 0 && Grassy(K(x - 1, y - 1))) m |= 64; if ((m & 9) == 0 && Grassy(K(x - 1, y + 1))) m |= 128;
+            return m;
+        }
         bool InCrossing(int x, int y) { foreach (RectInt c in crossings) if (c.Contains(new Vector2Int(x, y))) return true; return false; }
 
         Tilemap edges = OverlayMap(road, "Edges", -88), side = OverlayMap(road, "Edges Side", -87), paint = OverlayMap(road, "Road Paint", -86);
@@ -291,7 +301,8 @@ public class TownGroundPainter : EditorWindow
                 else if (RoadLike(above)) e = Band("SidewalkNorth", x);
                 else if (Grassy(k) && Paved(below)) e = Band("GrassEdge", x);
                 else if (Grassy(k) && Paved(above)) { Turned(edges, x, y, Band("GrassEdge", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180))); }
-                else if ((k == "path" || k == "field") && Grassy(below)) e = Band("ParkEdge", x);
+                else if (k == "field" && FieldGrassMask(x, y) != 0) e = Piece("FieldGrass", FieldGrassMask(x, y), 0);   // G85 grass fringe on every grassy side
+                else if (k == "path" && Grassy(below)) e = Band("ParkEdge", x);
                 if (e != null) edges.SetTile(cell, e);
 
                 // "Edges Side": sidewalk along a road on the left or right

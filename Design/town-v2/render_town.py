@@ -51,6 +51,14 @@ def render(out):
     def K(x, y): return kind.get((x, y))
     def in_rect(r, x, y): return r[0] <= x < r[0] + r[2] and r[1] <= y < r[1] + r[3]
     def in_crossing(x, y): return any(in_rect(c, x, y) for c in crossings)
+    def field_grass(x, y):   # = TownGroundPainter.FieldGrassMask
+        g = lambda dx, dy: grassy(K(x + dx, y + dy))
+        m = g(0, 1) * 1 | g(1, 0) * 2 | g(0, -1) * 4 | g(-1, 0) * 8
+        if not m & 3 and g(1, 1): m |= 16
+        if not m & 6 and g(1, -1): m |= 32
+        if not m & 12 and g(-1, -1): m |= 64
+        if not m & 9 and g(-1, 1): m |= 128
+        return m
 
     layers = {n: Image.new("RGBA", (W * T, H * T)) for n in ("ground", "road", "edges", "side", "paint")}
     def put(layer, x, y, im, turn=0):
@@ -90,7 +98,8 @@ def render(out):
             elif road_like(above): e = band("SidewalkNorth", x)
             elif grassy(k) and paved(below): e = band("GrassEdge", x)
             elif grassy(k) and paved(above): setp("edges", x, y, band("GrassEdge", x), 180)
-            elif k in ("path", "field") and grassy(below): e = band("ParkEdge", x)
+            elif k == "field" and field_grass(x, y): e = piece("FieldGrass", field_grass(x, y), 0)   # G85 grass fringe on every grassy side
+            elif k == "path" and grassy(below): e = band("ParkEdge", x)
             if e is not None: setp("edges", x, y, e)
             if k in ("river", "hedge", "arcade"): continue
             if road_like(K(x - 1, y)): setp("side", x, y, band("SidewalkNorth", y), 90)
