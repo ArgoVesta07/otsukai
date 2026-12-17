@@ -113,6 +113,7 @@ def render(out):
                 if in_crossing(x, y) or K(x, y) != "road": continue
                 step = x if horiz else y
                 if cw: setp("paint", x, y, band("Zebra", step), along); continue
+                if (a == length - 1 and a > 0 and junction(a - 1)) or (a == 0 and length > 1 and junction(1)): continue   # one-tile stub: no lone dash
                 if width == 3 and b == 1: setp("paint", x, y, band("LineCentre", step), along)
                 elif width == 4 and b == 1: setp("paint", x, y, band("DashEdge", step), 0 if horiz else -90)
                 elif width == 4 and b == 2: setp("paint", x, y, band("DashEdge", step), 180 if horiz else 90)

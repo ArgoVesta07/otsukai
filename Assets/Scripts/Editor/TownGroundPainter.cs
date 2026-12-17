@@ -328,6 +328,7 @@ public class TownGroundPainter : EditorWindow
                     if (InCrossing(c.x, c.y) || K(c.x, c.y) != "road") continue;
                     int step = horizontal ? c.x : c.y;
                     if (crosswalk) { Turned(paint, c.x, c.y, Band("Zebra", horizontal ? c.x : c.y), horizontal ? Matrix4x4.identity : left); continue; }
+                    if ((a == length - 1 && a > 0 && Junction(a - 1)) || (a == 0 && length > 1 && Junction(1))) continue;   // one-tile stub past a crossroads: no lone dash
                     if (width == 3 && b == 1) Turned(paint, c.x, c.y, Band("LineCentre", step), along);
                     else if (width == 4 && b == 1) Turned(paint, c.x, c.y, Band("DashEdge", step), horizontal ? Matrix4x4.identity : right);
                     else if (width == 4 && b == 2) Turned(paint, c.x, c.y, Band("DashEdge", step), horizontal ? Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180)) : left);
