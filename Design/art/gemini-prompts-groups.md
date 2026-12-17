@@ -1325,3 +1325,21 @@ view, orthographic, no perspective), the roof seen a little from above. Light fr
 background, no ground, no shadow, no trees, no text. The picture must have the proportions 11:7 (width : height) and
 the building fills it edge to edge.
 ```
+
+### G85 Grass edge overlay (reusable on any ground: field dirt, path, sand)
+Attach: `Design/art/in/town_target_day.jpg` and `Design/art/in/g83_school_kit.png` (for the style). Save as `g85_grass_edges.png`.
+The grass is drawn on a transparent background, so the same pieces lie over the school ground, the dirt paths and the
+sand: the ground under them shows through where there is no grass.
+```
+Pixel art tile set, same style and palette as the attached town picture, top-down view, 32 px per tile drawn large
+(one tile = one square of a strict grid). A grass patch edge set ("autotile") for laying grass over bare ground: only
+the grass is drawn, the outside of the grass is fully transparent (no dirt, no sand, no ground colour). The grass edge is
+a soft natural border with small tufts and a few single blades poking out, a slightly darker rim, no hard outline.
+Draw these 13 tiles on a strict grid with no gaps and no frames, every tile the same square size:
+Row 1-3, a 3x3 block that forms one grass patch with rounded corners: top-left outer corner, top edge, top-right outer
+corner / left edge, full grass (no edge), right edge / bottom-left outer corner, bottom edge, bottom-right outer corner.
+Row 4, four inner corners (grass on three quarters, bare in one corner): bare top-left, bare top-right, bare
+bottom-left, bare bottom-right.
+The full grass tile and every edge must tile seamlessly with its neighbours (edges repeat left-right or up-down).
+Transparent background outside the grass. No text, no labels, no shadow, no props.
+```

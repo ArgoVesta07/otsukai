@@ -35,7 +35,7 @@ public static class TreePlacer
             { "VendingMachine", new Vector2(0.9f, 0.6f) }, { "BikeRack", new Vector2(1.8f, 0.5f) },
             { "Taxi", new Vector2(2.3f, 0.9f) }, { "Lantern", new Vector2(0.5f, 0.4f) }, { "Net", new Vector2(1f, 0.3f) },
             { "WallTile", new Vector2(1f, 0.4f) }, { "FenceMesh", new Vector2(4f, 0.3f) }, { "FenceWood", new Vector2(4f, 0.3f) }, { "FenceEnd", new Vector2(0.4f, 0.3f) },
-            { "Backstop", new Vector2(5.5f, 0.3f) }, { "ScoreBench", new Vector2(1.6f, 0.4f) }, { "BatRack", new Vector2(1f, 0.3f) },
+            { "Backstop", new Vector2(8f, 0.3f) }, { "SchoolBenchSide", new Vector2(0.8f, 1f) }, { "ScoreBench", new Vector2(1.6f, 0.4f) }, { "BatRack", new Vector2(1f, 0.3f) },
             { "SchoolShed", new Vector2(1.5f, 0.8f) }, { "DrinkFountain", new Vector2(1.2f, 0.5f) }, { "PicnicTable", new Vector2(2f, 0.8f) },
             { "GuardBooth", new Vector2(2f, 0.8f) }, { "SchoolGateN", new Vector2(0.6f, 0.4f) }, { "SchoolGateS", new Vector2(0.6f, 0.4f) },
             { "BenchFront", new Vector2(1.8f, 0.4f) }, { "BenchBack", new Vector2(1.8f, 0.4f) }, { "Hedge", new Vector2(4f, 0.4f) }, { "HedgeEndL", new Vector2(1.5f, 0.4f) }, { "HedgeEndR", new Vector2(1.5f, 0.4f) },

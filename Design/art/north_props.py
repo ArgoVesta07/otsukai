@@ -31,7 +31,8 @@ PIECES = [
     # tiles - taller than the player like the houses - and the two still fit side by side on the block
     ("HighSchool", "g81_high_school", (0, 0, 1257, 800), 362), ("JuniorHigh", "g82_junior_high", (0, 0, 1257, 800), 346),
     # G83 school kit (Oput's sheet), at 0.65 of the sheet like its trees match the hill trees (a bench 2 tiles wide)
-    ("SchoolDiamond", "g83_school_kit", (4, 27, 287, 281), 184), ("Backstop", "g83_school_kit", (840, 296, 1119, 426), 181),
+    ("SchoolDiamond", "g83_school_kit", (4, 27, 287, 281), 226), ("Backstop", "g83_school_kit", (840, 296, 1119, 426), 256),   # diamond 0.8, backstop 8 tiles: a piece of the railway fence
+    ("SchoolBenchSide", "g83_school_kit", (188, 461, 237, 547), 32),
     ("ScoreBench", "g83_school_kit", (1016, 178, 1097, 256), 53), ("BatRack", "g83_school_kit", (614, 767, 674, 834), 39),
     ("BallCart", "g83_school_kit", (542, 766, 589, 834), 31), ("SchoolShed", "g83_school_kit", (178, 755, 253, 834), 49),
     ("DrinkFountain", "g83_school_kit", (35, 758, 109, 834), 48), ("PicnicTable", "g83_school_kit", (308, 759, 412, 834), 68),
@@ -351,7 +352,7 @@ if __name__ == "__main__":
               "StoneWallSide", "StoneWallCorner", "Grave1", "Grave2", "Grave3", "Grave4", "TempleLantern", "KomainuL",
               "KomainuR", "Matsu", "TempleGate", "Cliff", "CliffEndL", "CliffEndR", "TempleShrine", "CliffSide", "CastleGround", "CanalBridge3", "CanalBridge4", "PaddyL", "PaddyS", "PaddyM", "PaddyR", "PaddyRT",
               "SchoolDiamond", "Backstop", "ScoreBench", "BatRack", "BallCart", "SchoolShed", "DrinkFountain", "PicnicTable",
-              "SchoolGateN", "SchoolGateS", "GuardBooth", "SchoolWallSideS", "SchoolWallSideN"):
+              "SchoolGateN", "SchoolGateS", "GuardBooth", "SchoolBenchSide", "SchoolWallSideS", "SchoolWallSideN"):
         files["Temp_%s.png" % n] = m[n]
     files.update({"Temp_%s.png" % n: im for n, im in made if n.startswith(("TempleWall", "PlasterWallS", "PlasterWallCornerFR", "PlasterWallCornerBR"))})
     if os.path.exists(os.path.join(stage, "Temp_TempleWallLow.png")): os.remove(os.path.join(stage, "Temp_TempleWallLow.png"))   # replaced by G72
