@@ -1,4 +1,4 @@
-Kind,X,Y
+Kind,X,Y,Order
 Sakura,-53.53,-32.33
 Sakura,-48.2,-32.36
 Sakura,-43.49,-32.32
@@ -302,8 +302,8 @@ TempleWall1,-8.5,28.5
 TempleWallSide1,-22,34.5
 TempleWallSide,-20,29.5
 TempleWallSide,-20,31.5
-TempleWallSide,-8,29.5
-TempleWallSide,-8,31.5
+TempleWallSide,-8,29.5,1
+TempleWallSide,-8,31.5,1
 TempleWallSide1,-7.01,33.5
 TempleWallSide1,-7,34.5
 TempleGate,-14.1,28.45
@@ -343,7 +343,7 @@ Grave2,-10.3,29.3
 Grave3,-9.3,32.1
 Grave2,-9.3,30.6
 Grave1,-9.3,29.3
-SmallTree,-21.0,29.8
+SmallTree,-21.0,29.8,1
 Bush,-7.45,31.9
 Bush,-7.45,29.2
 PlasterWallEndL,4.67,33.3

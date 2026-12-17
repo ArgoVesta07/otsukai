@@ -81,10 +81,12 @@ public static class TreePlacer
         if (root == null || !File.Exists(CsvPath)) return;
         string[] lines = File.ReadAllLines(CsvPath);
         var rows = new System.Collections.Generic.List<string>();   // keys of the CSV, in order
+        var csvOrder = new System.Collections.Generic.Dictionary<string, int>();   // the CSV's own Order column
         for (int i = 1; i < lines.Length; i++)
         {
             string[] v = lines[i].Split(',');
             rows.Add(v.Length >= 3 ? Key(v[0], v[1], v[2]) : "");
+            if (v.Length >= 4 && int.TryParse(v[3], out int o)) csvOrder[rows[rows.Count - 1]] = o;
         }
         var found = new System.Collections.Generic.HashSet<string>();
         var output = new System.Collections.Generic.List<string> { "Kind,X,Y,NewX,NewY,Order,Removed" };
@@ -121,7 +123,7 @@ public static class TreePlacer
             }
             SortingGroup group = t.GetComponent<SortingGroup>();
             int order = group != null ? group.sortingOrder : 0;
-            int expected = IsFlat(k[0]) || k[0].StartsWith("Stairs") || k[0] == "PicnicSheet" ? GroundSortingOrder : 0;
+            int expected = csvOrder.TryGetValue(key, out int co) ? co : IsFlat(k[0]) || k[0].StartsWith("Stairs") || k[0] == "PicnicSheet" ? GroundSortingOrder : 0;
             bool isMoved = Mathf.Abs(nx - x) > 0.005f || Mathf.Abs(ny - y) > 0.005f, isOrdered = order != expected;
             if (t.childCount > 1) Debug.LogWarning("Trees: '" + t.name + "' has extra children; only its Visual is saved. Put copies in town_map.py.", t);
             if (!gone && !isMoved && !isOrdered) continue;
@@ -209,6 +211,7 @@ public static class TreePlacer
                 group.sortingOrder = GroundSortingOrder;
                 go.AddComponent<HourVisibility>().hours = new[] { new Vector2(10f, 17f) };   // hanami by day only
             }
+            if (v.Length >= 4 && int.TryParse(v[3], out int csvOrder)) group.sortingOrder = csvOrder;   // Order column (town_map.py HAND_ORDER)
             if (edit != null && edit.hasOrder) group.sortingOrder = edit.order;
             placed++;
         }

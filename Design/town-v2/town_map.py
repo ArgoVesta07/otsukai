@@ -250,6 +250,8 @@ HAND_MOVES = [("PlasterWall", -53.0, 33.25, -55.42, 33.25), ("PlasterWall", -49.
     ("TempleWallSide1", -8.0, 33.5, -7.01, 33.5)]
 HAND_ADD = [("PlasterWall", 20.14, 33.3)]   # he copied a wall piece into the gap the moved east wall left
 HAND_MOVES += [("Bush", 2.5, 33.0, 2.33, 28.74)]   # 2026-12-17
+# Sorting Group Order in Layer Oput set by hand (draw above the Y-sorted rest): kind, x, y -> order (CSV column Order)
+HAND_ORDER = {("TempleWallSide", -8, 29.5): 1, ("TempleWallSide", -8, 31.5): 1, ("SmallTree", -21.0, 29.8): 1}
 HAND_REMOVE = [("SmallTree", 4.4, 33.4), ("SmallTree", 11.5, 33.2), ("SmallTree", 18.5, 33.2), ("TempleWallSide1", -20, 33.5)]   # 2026-12-17
 for k, x0, y0 in HAND_REMOVE:
     DECOR.remove(next(d for d in DECOR if d[0] == k and abs(d[1] - x0) < 0.01 and abs(d[2] - y0) < 0.01))
@@ -661,7 +663,7 @@ with open(OUT+"/Town_Map_v2_dogspawns.csv","w",newline="") as f:
     for r in DOG_SPAWNS: w.writerow(r)
 with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     w = csv.writer(f)
-    w.writerow(["Kind","X","Y"])
+    w.writerow(["Kind","X","Y","Order"])
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
     _fk = random.Random(13)
@@ -672,7 +674,7 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in BUSHES: w.writerow(["Bush",x,y])
     for x,y in TREES: w.writerow(["Tree",x,y])
     for x,y in GAP_BUSH: w.writerow(["Bush",x+0.5,y+0.5])
-    for k,x,y in DECOR: w.writerow([k,x,y])
+    for k,x,y in DECOR: w.writerow([k,x,y] + [o for (hk, hx, hy), o in HAND_ORDER.items() if hk == k and abs(hx - x) < 0.01 and abs(hy - y) < 0.01][:1])
 with open(OUT+"/Town_Map_v2_lamps.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["X","Y"])
