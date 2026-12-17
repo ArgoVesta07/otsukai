@@ -211,7 +211,7 @@ DECOR += [("PaddyL", 10.1, 34.2), ("PaddyS", 6.75, 36.2), ("PaddyM", 12.65, 36.2
 DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
 # benches on the canal path, in the gaps between the cherry trees and clear of the lamps, facing the canal (south, so
 # their front shows)
-DECOR += [("BenchFront", x, 22.6) for x in (-51.1, -46.0, -31.0, -26.0, -16.0, -11.05, 9.0, 13.7)]
+DECOR += [("BenchFront", x, 23.15) for x in (-51.1, -46.0, -31.0, -26.0, -16.0, -11.05, 9.0, 13.7)]
 # castle hill: its ground (grass, path, cliffs; G77 kit) as one piece lying over x 30..56, y 20..36, the stone lantern
 # by the bend; the castle stands on top, the trees are FOREST
 DECOR += [("CastleHill", 43.0, 20.5), ("HillLantern", 38.9, 24.6)]
@@ -249,6 +249,10 @@ HAND_MOVES = [("PlasterWall", -53.0, 33.25, -55.42, 33.25), ("PlasterWall", -49.
     ("Matsu", -30.5, 32.9, -30.5, 32.4), ("TempleWallCap1", -7.5, 34.0, -7.75, 33.32), ("TempleWallCap2", -21.0, 34.0, -20.72, 33.28),
     ("TempleWallSide1", -8.0, 33.5, -7.01, 33.5)]
 HAND_ADD = [("PlasterWall", 20.14, 33.3)]   # he copied a wall piece into the gap the moved east wall left
+HAND_MOVES += [("Bush", 2.5, 33.0, 2.33, 28.74)]   # 2026-12-17
+HAND_REMOVE = [("SmallTree", 4.4, 33.4), ("SmallTree", 11.5, 33.2), ("SmallTree", 18.5, 33.2), ("TempleWallSide1", -20, 33.5)]   # 2026-12-17
+for k, x0, y0 in HAND_REMOVE:
+    DECOR.remove(next(d for d in DECOR if d[0] == k and abs(d[1] - x0) < 0.01 and abs(d[2] - y0) < 0.01))
 for k, x0, y0, x1, y1 in HAND_MOVES:
     i = next(i for i, (kk, x, y) in enumerate(DECOR) if kk == k and abs(x - x0) < 0.01 and abs(y - y0) < 0.01)
     DECOR[i] = (k, x1, y1)
@@ -466,6 +470,12 @@ def _grove(x0, y0, w, h, step=1.3):
 BAMBOO = _grove(-7, 33, 6, 3) + _grove(25.5, 28, 4.5, 3.0) + [(round(3.4 + _bb.uniform(-0.15, 0.15), 2), r + 0.5) for r in _steps(28, 36, 0.9)]
 for x0, y0, x1, y1 in ((27.54, 28.55, 26.21, 28.9), (28.49, 28.58, 27.94, 28.86), (29.92, 28.47, 29.33, 28.87)):   # Oput, in Unity
     i = next(i for i, (x, y) in enumerate(BAMBOO) if abs(x - x0) < 0.01 and abs(y - y0) < 0.01); BAMBOO[i] = (x1, y1)
+for x0, y0, x1, y1 in ((25.85, 28.29, 28.51, 31.09), (27.12, 30.31, 25.71, 30.72), (28.05, 29.63, 27.51, 30.9), (27.94, 28.86, 28.06, 28.78),
+                       (29.65, 30.55, 29.43, 34.42), (29.45, 29.36, 29.41, 31.82), (26.5, 29.62, 26.82, 29.41), (28.5, 30.52, 29.34, 33.18),
+                       (25.93, 30.35, 25.61, 28.81), (29.33, 28.87, 29.22, 29.21)):   # Oput, in Unity 2026-12-17
+    i = next(i for i, (x, y) in enumerate(BAMBOO) if abs(x - x0) < 0.01 and abs(y - y0) < 0.01); BAMBOO[i] = (x1, y1)
+for x0, y0 in ((-1.08, 33.46), (26.21, 28.9)):   # Oput removed these
+    BAMBOO.remove(next(b for b in BAMBOO if abs(b[0] - x0) < 0.01 and abs(b[1] - y0) < 0.01))
 for x,y in SAKURA + PICNIC:
     t=(math.floor(x),math.floor(y))
     assert t not in occupied and walkable(t), ("tree or picnic sheet not on open ground", x, y)
@@ -485,6 +495,9 @@ for j, y in enumerate([20.5 + 1.45 * k for k in range(11)]):
 FOREST += [(round(x + _jitter.uniform(-0.3, 0.3), 2), round(y + _jitter.uniform(-0.15, 0.15), 2))
            for x0, x1, rows_ in ((-56, -22, (33.9, 35.3)), (-22, -7, (35.1,))) for j, y in enumerate(rows_)
            for x in range(x0 + 1 + j % 2, x1, 2)]
+# Oput removed the woods row behind the temple (2026-12-17)
+_gone = ((-21.25, 35.21), (-19.26, 35.21), (-17.03, 35.05), (-14.97, 35.23), (-13.14, 34.99), (-10.98, 35.02), (-9.23, 35.0))
+def _kept(x, y): return not any(abs(x - a) < 0.01 and abs(y - b) < 0.01 for a, b in _gone)   # applied when writing, so the other trees keep their kinds
 
 # Trees: round trees (kind Tree, walk-through) on a loose grid over lawns and yards, and a ring along the edges of
 # the school grounds. A tree stands where its 3x3-tile sprite covers no building (so it never hides a front), its
@@ -652,7 +665,9 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
     _fk = random.Random(13)
-    for x,y in FOREST: w.writerow([_fk.choices(("ForestTree", "ForestTree2", "ForestTree3", "Conifer"), (30, 30, 30, 10))[0], x, y])
+    for x,y in FOREST:
+        k = _fk.choices(("ForestTree", "ForestTree2", "ForestTree3", "Conifer"), (30, 30, 30, 10))[0]
+        if _kept(x, y): w.writerow([k, x, y])
     for x,y in BAMBOO: w.writerow(["Bamboo",x,y])
     for x,y in BUSHES: w.writerow(["Bush",x,y])
     for x,y in TREES: w.writerow(["Tree",x,y])
