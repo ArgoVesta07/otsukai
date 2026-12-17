@@ -396,11 +396,11 @@ for x in range(W0, W1):
         if not mine: k = "yard"
         else:
             b = min(mine, key=lambda b: _gap(t, b))
-            k = "field" if b[0] in SCHOOLS else ("garden" if b[0] == "29" else "yard" if b[0] in ("36","37","28") else FILL[b[7]])
+            k = "yard" if b[0] in ("12b", "12c") else "field" if b[0] in SCHOOLS else ("garden" if b[0] == "29" else "yard" if b[0] in ("36","37","28") else FILL[b[7]])
         kind_at[t] = k; fill.append((k, x, y))
 # under each building: its own lot ground (no lawn edge drawn round a shop standing on paving)
 for b in B:
-    k = "field" if b[0] in SCHOOLS else ("garden" if b[0] == "29" else "yard" if b[0] in ("36","37","28") else FILL[b[7]])
+    k = "yard" if b[0] in ("12b", "12c") else "field" if b[0] in SCHOOLS else ("garden" if b[0] == "29" else "yard" if b[0] in ("36","37","28") else FILL[b[7]])
     for t in tiles((b[4], b[5], b[2], b[3])):
         if kind_at.get(t) in (None, "hill"): kind_at[t] = k; fill.append((k,) + t)
 # merge horizontal runs into rects for the ground CSV
