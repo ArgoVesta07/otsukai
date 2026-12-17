@@ -195,7 +195,7 @@ public class TownGroundPainter : EditorWindow
 
     static bool Paved(string k) => k == "paved" || k == "plaza" || k == "sidewalk";
     static bool RoadLike(string k) => k == "road" || k == "lot" || k == "bridge";
-    static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest";
+    static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest" || k == "bamboo";   // bamboo stands on plain grass
 
     void PaintGeminiArt(Tilemap ground, Tilemap road, string[] csv)
     {
