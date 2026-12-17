@@ -196,6 +196,7 @@ public class TownGroundPainter : EditorWindow
 
     static bool Paved(string k) => k == "paved" || k == "plaza" || k == "sidewalk" || k == "schoolpave";
     static bool RoadLike(string k) => k == "road" || k == "lot" || k == "bridge";
+    static bool Water(string k) => k == "river" || k == "bridge";   // the bridge ends the riverside path like the river
     static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest" || k == "bamboo";   // bamboo stands on plain grass
 
     void PaintGeminiArt(Tilemap ground, Tilemap road, string[] csv)
@@ -225,7 +226,7 @@ public class TownGroundPainter : EditorWindow
                 string[] v = line.Split(',');
                 if (v.Length >= 5 && v[0] != "Id") crossings.Add(new RectInt(Int(v[1]), Int(v[2]), Int(v[3]), Int(v[4])));
             }
-        bool Raised(string n) => n != null && !RoadLike(n) && n != "river" && n != "rail" && n != "bridge";
+        bool Raised(string n) => n == "arcade" || n == "hedge";   // road shadow (Drop) only by these: a sidewalk or path edge has its shadow in its own tile
         string K(int x, int y) => kind.TryGetValue(new Vector2Int(x, y), out string k) ? k : null;
         // grass touching a school-ground cell: N 1, E 2, S 4, W 8, NE 16, SE 32, SW 64, NW 128; a diagonal only when
         // both its sides are bare (same rule as Design/art/grass_edges.py, which drew FieldGrass_<mask>_0.png)
@@ -297,15 +298,14 @@ public class TownGroundPainter : EditorWindow
                     if (above != "river" && !RoadLike(above)) e = Band("Embankment", x);
                     else if (above == "river" && K(x, y + 2) != "river" && !RoadLike(K(x, y + 2))) e = Band("EmbankmentWet", x);   // wet line under the wall
                 }
-                else if (k == "path" && (below == "river" || K(x, y - 2) == "river"))
-                    e = RoadLike(above) ? Band("RiverCurb", x) : below == "river" ? Band("RiverGrass", x) : null;   // riverside path: curb to the road, grass by the wall
+                else if (k == "path" && (Water(below) || Water(K(x, y - 2))))   // riverside path: curb to the road, grass by the wall
+                    e = RoadLike(above) ? Piece("Curb", WalkMask(x, y), 0) : Water(below) ? Band("RiverGrass", x) : null;
                 else if (k == "hedge") e = above == "rail" ? Band("HedgeSouth", x) : below == "rail" ? Band("HedgeNorth", x) : null;
                 else if (k == "arcade") e = RoadLike(below) ? Band("ArcadeEdge", x) : null;
                 else if (WalkMask(x, y) != 0)   // sidewalk slabs with a curb on every road side, rounded at block corners
                 {
                     road.SetTile(cell, Pattern("Road", x, y));   // asphalt outside the curb
                     e = Piece("Walk", WalkMask(x, y), 0);
-                    if ((WalkMask(x, y) & 4) != 0) edges.SetTile(new Vector3Int(x, y - 1, 0), Band("CurbShadow", x));
                 }
                 else if (Grassy(k) && Paved(below)) e = Band("GrassEdge", x);
                 else if (Grassy(k) && Paved(above)) { Turned(edges, x, y, Band("GrassEdge", x), Matrix4x4.Rotate(Quaternion.Euler(0, 0, 180))); }
@@ -315,7 +315,9 @@ public class TownGroundPainter : EditorWindow
 
                 // "Edges Side": sidewalk along a road on the left or right
                 if (k == "river" || k == "hedge" || k == "arcade") continue;
-                if (WalkMask(x, y) != 0) { }   // its curbs are in the Walk tile
+                if (k == "path" && (Water(below) || Water(K(x, y - 2))))   // riverside path below its top row: curb where it ends at a road
+                { if (!RoadLike(above) && (WalkMask(x, y) & 10) != 0) side.SetTile(cell, Piece("Curb", WalkMask(x, y) & 10, 0)); }
+                else if (WalkMask(x, y) != 0) { }   // its curbs are in the Walk tile
                 else if (k == "field" && K(x - 1, y) == "schoolpave") side.SetTile(cell, Band("PaveSideL", y));   // paving edge line beside the dirt
                 else if (k == "field" && K(x + 1, y) == "schoolpave") side.SetTile(cell, Band("PaveSideR", y));
                 else if (Grassy(k) && Paved(K(x + 1, y))) Turned(side, x, y, Band("GrassEdge", y), left);    // grass tufts over the paving

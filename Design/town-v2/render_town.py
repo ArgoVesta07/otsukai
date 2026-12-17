@@ -26,6 +26,7 @@ def band(name, along): return piece(name, along % 4, 0)
 BASE = {"road": "Road", "lot": "Road", "paved": "Paved", "schoolpave": "SchoolPave", "plaza": "Stone", "sidewalk": "Sidewalk", "arcade": "Arcade", "path": "Path", "field": "Field", "diamond": "Field",
         "river": "Water", "grave": "Gravel", "farm": "Farm", "paddy": "Paddy", "garden": "Garden"}   # bamboo stands on plain grass like the town picture
 def road_like(k): return k in ("road", "lot", "bridge")
+def water(k): return k in ("river", "bridge")   # the bridge ends the riverside path like the river
 def grassy(k): return k in (None, "yard", "park", "hill", "forest", "bamboo")   # bamboo stands on plain grass
 def paved(k): return k in ("paved", "plaza", "sidewalk", "schoolpave")
 def raised(k): return k is not None and not road_like(k) and k not in ("river", "rail")
@@ -84,29 +85,31 @@ def render(out):
             for c in crossings:
                 if in_rect(c, x, y) and c[3] == 3: setp("road", x, y, piece("Crossing", (x - c[0]) % 2, c[1] + c[3] - 1 - y))
             if road_like(k) and k != "bridge" and not in_crossing(x, y):
-                if raised(K(x, y - 1)): setp("edges", x, y, band("Drop", x), 180)
-                if raised(K(x - 1, y)): setp("side", x, y, band("Drop", y), 90)
-                elif raised(K(x + 1, y)): setp("side", x, y, band("Drop", y), -90)
+                drop = lambda n: n in ("arcade", "hedge")   # a sidewalk or path edge has its shadow in its own tile
+                if drop(K(x, y - 1)): setp("edges", x, y, band("Drop", x), 180)
+                if drop(K(x - 1, y)): setp("side", x, y, band("Drop", y), 90)
+                elif drop(K(x + 1, y)): setp("side", x, y, band("Drop", y), -90)
             if in_crossing(x, y) or k == "rail" or road_like(k): continue
             below, above = K(x, y - 1), K(x, y + 1)
             e = None
             if k == "river":
                 if above != "river" and not road_like(above): e = band("Embankment", x)
                 elif above == "river" and K(x, y + 2) != "river" and not road_like(K(x, y + 2)): e = band("EmbankmentWet", x)
-            elif k == "path" and "river" in (below, K(x, y - 2)):   # riverside path: sand with a curb to the road, grass by the wall
-                e = band("RiverCurb", x) if road_like(above) else band("RiverGrass", x) if below == "river" else None
+            elif k == "path" and (water(below) or water(K(x, y - 2))):   # riverside path: sand with a curb to the road, grass by the wall
+                e = piece("Curb", walk_mask(x, y), 0) if road_like(above) else band("RiverGrass", x) if water(below) else None
             elif k == "hedge": e = band("HedgeSouth", x) if above == "rail" else band("HedgeNorth", x) if below == "rail" else None
             elif k == "arcade": e = band("ArcadeEdge", x) if road_like(below) else None
             elif walk_mask(x, y):   # sidewalk slabs, curb on every road side, rounded at block corners; asphalt outside
                 setp("road", x, y, pattern("Road", x, y)); e = piece("Walk", walk_mask(x, y), 0)
-                if walk_mask(x, y) & 4: setp("edges", x, y - 1, band("CurbShadow", x))
             elif grassy(k) and paved(below): e = band("GrassEdge", x)
             elif grassy(k) and paved(above): setp("edges", x, y, band("GrassEdge", x), 180)
             elif k == "field" and field_grass(x, y): e = piece("FieldGrass", field_grass(x, y), 0)   # G85 grass fringe on every grassy side
             elif k == "path" and grassy(below): e = band("ParkEdge", x)
             if e is not None: setp("edges", x, y, e)
             if k in ("river", "hedge", "arcade"): continue
-            if walk_mask(x, y): pass   # its curbs are in the Walk tile
+            if k == "path" and (water(below) or water(K(x, y - 2))):   # riverside path below its top row: curb where it meets a road
+                if not road_like(above) and walk_mask(x, y) & 10: setp("side", x, y, piece("Curb", walk_mask(x, y) & 10, 0))
+            elif walk_mask(x, y): pass   # its curbs are in the Walk tile
             elif k == "field" and K(x - 1, y) == "schoolpave": setp("side", x, y, band("PaveSideL", y))   # paving edge line beside the dirt
             elif k == "field" and K(x + 1, y) == "schoolpave": setp("side", x, y, band("PaveSideR", y))
             elif grassy(k) and paved(K(x + 1, y)): setp("side", x, y, band("GrassEdge", y), 90)
