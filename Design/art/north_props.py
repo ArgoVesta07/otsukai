@@ -226,14 +226,21 @@ def castle_ground():
     box = (X0, round(src.height - (36 - Y0) * SY), round(X0 + 26 * SX), round(src.height - (20 - Y0) * SY))
     small = src.crop(box).resize((26 * 32, 16 * 32), Image.BOX)
     out = sand_to_path(small, to_palette(small, 64, hue=True)).convert("RGBA")
-    # grass one step lighter on the Leaf ramp: the picture's grass is darker than the town's Grass tile (91b66e)
-    LIGHTER = {(92, 165, 72): (145, 182, 110), (55, 126, 59): (92, 165, 72), (42, 84, 56): (55, 126, 59), (72, 119, 95): (92, 165, 72)}
-    out = Image.eval(out, lambda v: v)   # copy
-    px = out.load()
+    # blend with the town: the grass IS the town's Grass tile pattern (same cells as the Ground tilemap, so it lines
+    # up), the cliff rock goes to the Earth ramp by brightness rank like the G77 cliffs; path and lantern stay
+    G = os.path.join(ROOT, "Assets", "Art", "Terrain", "Ground")
+    grass = {(c, r): Image.open(os.path.join(G, "Grass_%d_%d.png" % (c, r))).convert("RGBA").load() for c in range(4) for r in range(4)}
+    a, o = small.load(), out.load(); rock = []
     for y in range(out.height):
         for x in range(out.width):
-            c = px[x, y][:3]
-            if c in LIGHTER: px[x, y] = LIGHTER[c] + (255,)
+            r, g, b = a[x, y]
+            if g > r + 10 and g > b + 10:
+                tx, ty = 30 + x // 32, 35 - y // 32
+                o[x, y] = grass[(tx % 4, 3 - ty % 4)][x % 32, y % 32]
+            elif o[x, y][:3] not in ((186, 165, 130), (201, 170, 138), (220, 196, 163)) and r > b + 15:
+                rock.append((r * 0.3 + g * 0.59 + b * 0.11, x, y))
+    rock.sort(); share = (0.15, 0.45, 0.78, 0.93, 1.0)
+    for i, (_, x, y) in enumerate(rock): o[x, y] = EARTH[next(k for k, c in enumerate(share) if i < c * len(rock))] + (255,)
     out.paste((0, 0, 0, 0), (0, (36 - 28) * 32, 32, (36 - 24) * 32))   # the street end's sidewalk shows through
     return out
 
