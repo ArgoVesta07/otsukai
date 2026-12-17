@@ -505,10 +505,10 @@ FOREST_FIXED = [
     ("ForestTree", 41.14, 20.34), ("ForestTree", 43.45, 20.63), ("ForestTree", 45.37, 20.39), ("ForestTree3", 47.78, 20.68), ("ForestTree", 49.85, 20.46),
     ("ForestTree2", 52.19, 20.32), ("ForestTree", 54.22, 20.42), ("ForestTree", 40.09, 21.83), ("ForestTree2", 42.56, 21.92), ("ForestTree3", 44.44, 21.98),
     ("ForestTree3", 46.62, 21.87), ("ForestTree", 48.93, 22.03), ("ForestTree", 50.7, 21.98), ("ForestTree", 52.97, 22.1), ("ForestTree3", 55.19, 21.87),
-    ("ForestTree3", 39.53, 23.33), ("ForestTree3", 41.52, 23.44), ("ForestTree3", 43.55, 23.38), ("ForestTree3", 45.8, 23.58), ("Conifer", 47.68, 23.47),
+    ("ForestTree3", 39.53, 23.33), ("ForestTree3", 41.52, 23.44), ("ForestTree3", 43.55, 23.38), ("ForestTree3", 45.8, 23.58), 
     ("ForestTree3", 49.54, 23.48), ("ForestTree", 51.99, 23.6), ("ForestTree3", 54.19, 23.31), ("ForestTree2", 31.65, 27.61), ("ForestTree3", 33.81, 27.7),
     ("ForestTree2", 30.93, 29.01), ("ForestTree2", 33.02, 29.39), ("ForestTree2", 35.32, 29.28), ("ForestTree2", 31.81, 30.73), ("ForestTree2", 34.32, 30.63),
-    ("ForestTree", 36.41, 30.85), ("ForestTree3", 38.52, 30.6), ("ForestTree3", 40.18, 30.54), ("Conifer", 30.8, 32.22), ("ForestTree3", 33.28, 32.06),
+    ("ForestTree", 36.41, 30.85), ("ForestTree3", 38.52, 30.6), ("ForestTree3", 40.18, 30.54), ("ForestTree3", 33.28, 32.06),
     ("ForestTree2", 35.04, 32.28), ("ForestTree3", 37.33, 31.97), ("ForestTree", 39.08, 31.96), ("ForestTree3", 41.64, 32.22), ("ForestTree2", 32.15, 33.43),
     ("ForestTree", 33.9, 33.47), ("ForestTree", 35.99, 33.58), ("ForestTree2", 38.11, 33.52), ("ForestTree", 40.13, 33.71), ("ForestTree2", 42.36, 33.53),
     ("ForestTree3", 31.04, 35.02), ("ForestTree2", 32.9, 35.01), ("ForestTree", 35.13, 35.11), ("ForestTree2", 36.96, 35.02), ("ForestTree", 39.15, 34.91),
@@ -521,7 +521,7 @@ FOREST_FIXED = [
     ("ForestTree2", -30.25, 35.17), ("ForestTree2", -27.89, 35.28), ("ForestTree3", -26.26, 35.43), ("ForestTree2", -23.92, 35.39), 
     
 ]
-FOREST = [(x, y) for _, x, y in FOREST_FIXED]
+FOREST = [(x, y) for _, x, y in FOREST_FIXED]   # Oput deleted two hill conifers (30.8, 32.22 / 47.68, 23.47), 2026-12-17
 # Oput removed the woods row behind the temple (2026-12-17)
 _gone = ((-21.25, 35.21), (-19.26, 35.21), (-17.03, 35.05), (-14.97, 35.23), (-13.14, 34.99), (-10.98, 35.02), (-9.23, 35.0))
 def _kept(x, y): return not any(abs(x - a) < 0.01 and abs(y - b) < 0.01 for a, b in _gone)   # applied when writing, so the other trees keep their kinds
