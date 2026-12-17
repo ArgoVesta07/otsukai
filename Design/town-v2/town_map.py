@@ -497,6 +497,31 @@ for j, y in enumerate([20.5 + 1.45 * k for k in range(11)]):
 FOREST += [(round(x + _jitter.uniform(-0.3, 0.3), 2), round(y + _jitter.uniform(-0.15, 0.15), 2))
            for x0, x1, rows_ in ((-56, -22, (33.9, 35.3)), (-22, -7, (35.1,))) for j, y in enumerate(rows_)
            for x in range(x0 + 1 + j % 2, x1, 2)]
+# Frozen 2026-12-17: the woods as placed in Unity (kind, x, y). Place Trees knows each tree by kind + position, so a
+# regenerated list would move and re-add trees Oput deleted by hand. Edit this list directly; FOREST above is only
+# how it was first made.
+FOREST_FIXED = [
+    ("ForestTree", 30.79, 20.36), ("ForestTree3", 33.09, 20.33), ("ForestTree3", 35.12, 20.45), ("ForestTree3", 36.93, 20.5), ("ForestTree", 39.02, 20.47),
+    ("ForestTree", 41.14, 20.34), ("ForestTree", 43.45, 20.63), ("ForestTree", 45.37, 20.39), ("ForestTree3", 47.78, 20.68), ("ForestTree", 49.85, 20.46),
+    ("ForestTree2", 52.19, 20.32), ("ForestTree", 54.22, 20.42), ("ForestTree", 40.09, 21.83), ("ForestTree2", 42.56, 21.92), ("ForestTree3", 44.44, 21.98),
+    ("ForestTree3", 46.62, 21.87), ("ForestTree", 48.93, 22.03), ("ForestTree", 50.7, 21.98), ("ForestTree", 52.97, 22.1), ("ForestTree3", 55.19, 21.87),
+    ("ForestTree3", 39.53, 23.33), ("ForestTree3", 41.52, 23.44), ("ForestTree3", 43.55, 23.38), ("ForestTree3", 45.8, 23.58), ("Conifer", 47.68, 23.47),
+    ("ForestTree3", 49.54, 23.48), ("ForestTree", 51.99, 23.6), ("ForestTree3", 54.19, 23.31), ("ForestTree2", 31.65, 27.61), ("ForestTree3", 33.81, 27.7),
+    ("ForestTree2", 30.93, 29.01), ("ForestTree2", 33.02, 29.39), ("ForestTree2", 35.32, 29.28), ("ForestTree2", 31.81, 30.73), ("ForestTree2", 34.32, 30.63),
+    ("ForestTree", 36.41, 30.85), ("ForestTree3", 38.52, 30.6), ("ForestTree3", 40.18, 30.54), ("Conifer", 30.8, 32.22), ("ForestTree3", 33.28, 32.06),
+    ("ForestTree2", 35.04, 32.28), ("ForestTree3", 37.33, 31.97), ("ForestTree", 39.08, 31.96), ("ForestTree3", 41.64, 32.22), ("ForestTree2", 32.15, 33.43),
+    ("ForestTree", 33.9, 33.47), ("ForestTree", 35.99, 33.58), ("ForestTree2", 38.11, 33.52), ("ForestTree", 40.13, 33.71), ("ForestTree2", 42.36, 33.53),
+    ("ForestTree3", 31.04, 35.02), ("ForestTree2", 32.9, 35.01), ("ForestTree", 35.13, 35.11), ("ForestTree2", 36.96, 35.02), ("ForestTree", 39.15, 34.91),
+    ("ForestTree", 41.56, 35.0), ("ForestTree", -54.73, 33.83), ("ForestTree2", -52.96, 34.03), ("ForestTree", -50.8, 33.79), ("ForestTree3", -49.23, 33.88),
+    ("Conifer", -47.26, 33.82), ("ForestTree2", -45.26, 33.95), ("ForestTree3", -42.83, 34.02), ("Conifer", -41.21, 33.96), ("ForestTree", -38.9, 33.79),
+    ("ForestTree", -36.77, 34.04), ("ForestTree3", -35.17, 34.04), ("ForestTree3", -33.06, 33.9), ("ForestTree3", -30.71, 34.0), ("ForestTree", -29.2, 33.88),
+    ("ForestTree2", -26.99, 33.85), ("ForestTree3", -25.18, 33.85), ("ForestTree3", -22.87, 33.76), ("ForestTree3", -53.97, 35.28), ("ForestTree", -52.29, 35.25),
+    ("ForestTree3", -49.93, 35.3), ("ForestTree2", -48.26, 35.45), ("ForestTree3", -45.83, 35.44), ("ForestTree", -44.24, 35.23), ("Conifer", -42.28, 35.38),
+    ("ForestTree3", -40.14, 35.19), ("ForestTree3", -38.05, 35.42), ("ForestTree", -35.81, 35.23), ("ForestTree3", -34.21, 35.43), ("ForestTree2", -31.96, 35.36),
+    ("ForestTree2", -30.25, 35.17), ("ForestTree2", -27.89, 35.28), ("ForestTree3", -26.26, 35.43), ("ForestTree2", -23.92, 35.39), 
+    
+]
+FOREST = [(x, y) for _, x, y in FOREST_FIXED]
 # Oput removed the woods row behind the temple (2026-12-17)
 _gone = ((-21.25, 35.21), (-19.26, 35.21), (-17.03, 35.05), (-14.97, 35.23), (-13.14, 34.99), (-10.98, 35.02), (-9.23, 35.0))
 def _kept(x, y): return not any(abs(x - a) < 0.01 and abs(y - b) < 0.01 for a, b in _gone)   # applied when writing, so the other trees keep their kinds
@@ -666,10 +691,7 @@ with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     w.writerow(["Kind","X","Y","Order"])
     for x,y in SAKURA: w.writerow(["Sakura",x,y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
-    _fk = random.Random(13)
-    for x,y in FOREST:
-        k = _fk.choices(("ForestTree", "ForestTree2", "ForestTree3", "Conifer"), (30, 30, 30, 10))[0]
-        if _kept(x, y): w.writerow([k, x, y])
+    for k, x, y in FOREST_FIXED: w.writerow([k, x, y])
     for x,y in BAMBOO: w.writerow(["Bamboo",x,y])
     for x,y in BUSHES: w.writerow(["Bush",x,y])
     for x,y in TREES: w.writerow(["Tree",x,y])
