@@ -138,7 +138,8 @@ def render(out):
         if os.path.exists(path): sprites.append((fy, fx, Image.open(path).convert("RGBA"), flat))
     for r in rows("Town_Map_v2.csv"):
         sprite(os.path.join(BUILD, "Building_%s.png" % r[0]), float(r[4]), float(r[5]))
-    for k, x, y, *_ in rows("Town_Map_v2_trees.csv"):
+    trees = os.environ.get("OTSUKAI_TREES")   # scene_trees.py output: the decor as it stands in Unity
+    for k, x, y, *_ in (list(csv.reader(open(trees)))[1:] if trees else rows("Town_Map_v2_trees.csv")):
         sprite(os.path.join(TEMP, "Temp_%s.png" % k), float(x), float(y) - 0.5)
     if os.path.exists(os.path.join(HERE, "Town_Map_v2_lamps.csv")):
         for x, y in rows("Town_Map_v2_lamps.csv"): sprite(os.path.join(TEMP, "Temp_StreetLamp.png"), float(x), float(y))
