@@ -1299,3 +1299,29 @@ orthographic, no perspective), the roof seen a little from above. Light from the
 no ground, no shadow, no graves, no text. The picture must have the proportions 5:4 (width : height) and the
 building fills it edge to edge.
 ```
+
+### G81-G82 School buildings of the north-east block (2026-12-17; one building per picture, chat "Buildings")
+
+Attach the close-up and `Design/art/in/town_target_day.jpg` to each.
+
+**G81 high school** → `g81_high_school.png` (attach `ref_crops/school_high.png`)
+```
+Pixel art, same style as the attached town picture. Draw only the school building shown in the attached close-up
+(Japanese high school: long four-storey beige concrete building, flat roof with a low parapet, rows of blue windows,
+a taller centre tower with a round clock, glass entrance doors at the bottom of the tower, small round bushes in
+planters along the front), alone, centred, front view from slightly above (3/4 top-down view, orthographic, no
+perspective), the roof seen a little from above. Light from the top left. Transparent background, no ground, no
+shadow, no trees, no text. The picture must have the proportions 11:7 (width : height) and the building fills it
+edge to edge.
+```
+
+**G82 junior high school** → `g82_junior_high.png` (attach `ref_crops/school_junior.png`)
+```
+Pixel art, same style as the attached town picture. Draw only the school building shown in the attached close-up
+(Japanese junior high school: long four-storey beige concrete building, flat roof with a low parapet, rows of blue
+windows, a taller centre tower with a school emblem instead of a clock, glass entrance doors at the bottom of the
+tower, small round bushes in planters along the front), alone, centred, front view from slightly above (3/4 top-down
+view, orthographic, no perspective), the roof seen a little from above. Light from the top left. Transparent
+background, no ground, no shadow, no trees, no text. The picture must have the proportions 11:7 (width : height) and
+the building fills it edge to edge.
+```
