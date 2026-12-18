@@ -1404,3 +1404,55 @@ long, tiling up-down seamlessly; its four corners (front-left, front-right, back
 Row 2 - a small square wooden park table seen from above (about 1 tile), and a wooden park bench seen from the front
 (about 2 tiles wide) like the two in the close-up.
 ```
+
+### G105 Office building by the canal (replaces the apartment, building 2v)
+Attach `Design/art/in/ref_crops/canal_office_koban.png` and `Design/art/in/town_target_day.jpg`. Save as `g105_office.png`.
+```
+Pixel art, same style as the attached town picture. Draw only the left building of the attached close-up: a plain
+three-storey office building with beige walls, horizontal cream bands between the floors, rows of blue windows, a
+flat light-brown roof seen from above with a thin rim, a glass double entrance with two steps in the middle of the
+ground floor. Alone, centred, front view from slightly above (3/4 top-down view, orthographic, no perspective), the
+roof seen a little from above. Light from the top left. Transparent background, no ground, no trees, no shadow, no
+text. The picture must have the proportions 6:5 and the building fills it edge to edge.
+```
+
+### G106 Koban (police box, building 17)
+Attach `Design/art/in/ref_crops/canal_office_koban.png` and `Design/art/in/town_target_day.jpg`. Save as `g106_koban.png`.
+```
+Pixel art, same style as the attached town picture. Draw only the small police box on the right of the attached
+close-up: a one-storey Japanese koban with light grey walls, a flat dark slate roof seen from above, a round gold
+police emblem over the door, a blue sign band above a dark glass door with a small canopy, one blue window on each
+side of the door, a small red lamp by the door. Alone, centred, front view from slightly above (3/4 top-down view,
+orthographic, no perspective). Light from the top left. Transparent background, no ground, no shadow, no readable
+text. The picture must have the proportions 1:1 and the building fills it edge to edge.
+```
+
+### G107 Izakaya (building 30)
+Attach `Design/art/in/ref_crops/canal_shop.png` and `Design/art/in/town_target_day.jpg`. Save as `g107_izakaya.png`.
+```
+Pixel art, same style as the attached town picture. Draw only the shop in the attached close-up: a one-and-a-half
+storey traditional Japanese izakaya with a dark blue tiled roof, dark wooden walls, an orange sign board under the
+roof, a short dark blue tiled awning over the front, sliding wooden doors in the middle, a red menu board on the left,
+a small wooden bench in front, a drinks vending machine on the right side. Alone, centred, front view from slightly
+above (3/4 top-down view, orthographic, no perspective), the roof seen a little from above. Light from the top left.
+Transparent background, no ground, no shadow, no readable text. The picture must have the proportions 1:1 and the
+shop fills it edge to edge.
+```
+
+### G108 Canal plaza kit (fountain plaza, low stone edge, canal railing)
+Attach `Design/art/in/ref_crops/canal_plaza.png`, `Design/art/in/ref_crops/canal_stairs.png` and
+`Design/art/in/town_target_day.jpg`. Save as `g108_plaza_kit.png`.
+```
+Pixel art sprite sheet, same style and palette as the attached town picture, top-down 3/4 view, 32 px per tile drawn
+large. Transparent background, every piece separate with empty space around it, no text, no ground, no shadow. Light
+from the top left. Draw, like the attached close-ups:
+Row 1 - an octagonal stone fountain with a small water jet (about 3 tiles wide); a wooden park bench seen from the
+side, facing left, and the same facing right (1 tile wide, 2 tiles long); a square raised stone planter with grass and
+one round tree (2x2 tiles); a slim grey plaza lamp post (1 tile wide, 2.5 tiles tall); a small red notice board on a
+post.
+Row 2 - a low grey stone edge (curb wall, a third of a tile high) between a lawn and paving: a straight front piece 2
+tiles long that tiles left-right seamlessly; the same running away from the viewer, tiling up-down; an inner corner, an
+outer corner, and a step piece where the edge goes up one tile like a staircase (as in the close-up).
+Row 3 - a grey metal railing with posts along the canal wall: a straight front piece 2 tiles long that tiles
+left-right seamlessly, an end post.
+```
