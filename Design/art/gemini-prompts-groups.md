@@ -1528,3 +1528,43 @@ a tea shop (green gable roof, dark green awning, tea jars in front). Front view 
 orthographic, no perspective), the roofs seen a little from above. Light from the top left. Transparent background,
 no ground, no shadow, no readable text. Proportions 3:1; the shops 4, 4, 8 and 4 tiles wide.
 ```
+
+### Street props, whole town (2026-12-18): new vending machines and shotengai furniture in the house style
+Attach `Design/art/in/town_target_day.jpg` and one finished sheet for the style (`g110_old_quarter_kit.png`).
+Every sheet: pixel art sprite sheet, top-down 3/4 view (front seen from slightly above), 32 px per tile drawn large,
+transparent background, every piece separate with empty space around it, no shadow, no ground, no readable text.
+
+### G114 Vending machines and street corner - save as `g114_vending_kit.png`
+```
+Pixel art sprite sheet, same style and palette as the attached pictures, top-down 3/4 view (front seen from slightly
+above, orthographic), 32 px per tile drawn large. Transparent background, every piece separate with empty space around
+it, no shadow, no ground, no readable text (labels are blank or simple shapes). Light from the top left.
+Row 1 - three Japanese drink vending machines (jihanki), each 1 tile wide and 2 tiles tall, rows of small cans and
+bottles behind glass, round buttons, a coin slot and the pick-up slot at the bottom: a red one, a blue one, a white one
+with green trim (tea).
+Row 2 - two recycling bins for cans and bottles side by side (1 tile wide); a row of three capsule-toy machines
+(gachapon, colourful, 2 tiles wide); a small wooden A-frame menu board; a tall cylindrical cigarette-butt stand.
+```
+
+### G115 Shotengai furniture - save as `g115_shotengai_kit.png`
+```
+Pixel art sprite sheet, same style and palette as the attached pictures, top-down 3/4 view (front seen from slightly
+above, orthographic), 32 px per tile drawn large. Transparent background, every piece separate with empty space around
+it, no shadow, no ground, no readable text. Light from the top left. Pieces for a cosy Japanese shopping street:
+Row 1 - a shopping-street lamp post (dark green, 1 tile wide, 3 tiles tall) with a small hanging cloth banner on one
+side, in two variants (pink banner, light blue banner, plain shapes only); three nobori standing flags on poles (red,
+green, indigo, a simple white circle on each, 1 tile wide, 2.5 tiles tall).
+Row 2 - a parked mamachari bicycle seen from the side with a front basket (2 tiles long), in red and in silver; a long
+wooden flower planter box with small colourful flowers (2 tiles wide); a round stone planter with a small tree (1 tile).
+Row 3 - a wooden utility pole with a crossbar and a transformer can (1 tile wide, 4 tiles tall); a short stretch of the
+same pole's wires is NOT needed.
+```
+
+### G116 Shotengai gate - save as `g116_shotengai_gate.png`
+```
+Pixel art, same style and palette as the attached pictures. A Japanese shopping-street entrance gate standing over a
+pedestrian lane: two slim dark green posts and a wide arched sign board across the top with a row of small round
+lights and a simple flower emblem in the middle (no letters), a few paper lanterns hanging under it. Front view from
+slightly above (3/4 top-down view, orthographic). Light from the top left. Transparent background, no ground, no
+shadow, no readable text. Proportions 3:2; the gate is 4 tiles wide (the lane passes under it).
+```
