@@ -1343,3 +1343,17 @@ bottom-left, bare bottom-right.
 The full grass tile and every edge must tile seamlessly with its neighbours (edges repeat left-right or up-down).
 Transparent background outside the grass. No text, no labels, no shadow, no props.
 ```
+
+### G95 Farm house right of the elementary school (east, x 51..56; replaces the bare vegetable garden corner)
+
+Attach: `Design/art/in/ref_crops/farm_house.png` + `Design/art/in/town_target_day.jpg`. Save as `g95_farm_house.png`.
+
+```
+Pixel art, same style as the attached town picture. Draw only the small farm house shown in the attached close-up:
+a one-storey Japanese country house with a dark blue tiled gable roof (ridge running front to back, as in the
+close-up), cream plaster walls with dark wooden posts, a wooden double door on the left of the front, one window with
+a wooden frame on the right, a small sign under the roof, a stone step at the door. Alone, centred, front view from
+slightly above (3/4 top-down view, orthographic, no perspective), the roof seen a little from above. Light from the
+top left. Transparent background, no ground, no garden, no fence, no trees, no shadow, no text. The picture must have
+the proportions 1:1 and the house fills it edge to edge.
+```
