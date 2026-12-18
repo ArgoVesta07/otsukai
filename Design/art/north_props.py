@@ -87,7 +87,7 @@ PIECES = [
 ]
 
 COLOURS = {"MachiyaHouse": 48, "MachiyaShop": 48, "KuraGable": 48, "KuraLong": 48, "Koban": 48, "Kissaten": 48, "Willow": 32, "Willow2": 32, "CityHall": 48, "TownHouse": 48, "HomeCenterEast": 48, "SchoolEast": 48, "HouseRed": 48, "FarmHouse": 48, "TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128, "ShopPink": 48, "HospitalEast": 48, "PharmacyEast": 64}   # more colours where a small part (the bushes) would lose its green
-def piece(src, box, w, colours=24, length=None):
+def piece(src, box, w, colours=24, length=None, hmax=None):
     im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA")
     for a, b in sorted(ROW_CUTS.get(src, ()), reverse=True):   # cut horizontal bands out (image coordinates), lower one first
         cut = Image.new("RGBA", (im.width, im.height - (b - a))); cut.paste(im.crop((0, 0, im.width, a)), (0, 0))
@@ -102,6 +102,7 @@ def piece(src, box, w, colours=24, length=None):
         cut.paste(im.crop((0, im.height - (keep - top), im.width, im.height)), (0, top)); im = cut
     im = im.crop(im.split()[3].point(lambda v: 255 if v > 128 else 0).getbbox())
     w = w or max(1, round(im.width * K)); h = max(1, round(im.height * w / im.width))
+    if hmax: h = min(h, hmax)   # a little squat rather than taller than the lot (the street behind must stay visible)
     small = im.resize((w, h), Image.BOX)
     if src == "g69_north_ground" and box[1] == 800: small = earth_rock(small)
     out = to_palette(small.convert("RGB"), colours, hue=True).convert("RGBA")
@@ -406,6 +407,15 @@ if __name__ == "__main__":
     # old quarter paving (G110): one 4x4-tile pattern, OldStone_<col>_<row from top>
     old = to_palette(Image.open(os.path.join(IN, "g110_old_quarter_kit.png")).convert("RGB").crop((86, 86, 490, 490)).resize((128, 128), Image.BOX).point(lambda v: min(255, int(v * 1.12))), 12).convert("RGBA")
     files.update({"OldStone_%d_%d.png" % (c, r): old.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32)) for c in range(4) for r in range(4)})
+    # shotengai shops (G111-G113): a little narrower than their lot (a gap between the gables, like the town picture)
+    # and at most 5.2 tiles tall, so the roofs end at Kita-dori behind them
+    SHOPS = [("13", "g111_shops_west1", (64, 41, 367, 543), 3.5), ("24", "g111_shops_west1", (497, 41, 799, 537), 3.5),
+             ("20", "g111_shops_west1", (896, 91, 1262, 540), 4.5), ("25", "g111_shops_west1", (1361, 41, 1663, 550), 3.5),
+             ("14", "g112_shops_west2", (33, 41, 399, 545), 4.8), ("31", "g112_shops_west2", (497, 41, 799, 541), 3.5),
+             ("32", "g112_shops_west2", (897, 42, 1262, 549), 3.5), ("33", "g112_shops_west2", (1361, 41, 1663, 539), 3.5),
+             ("21", "g113_shops_east", (55, 73, 320, 563), 3.3), ("22", "g113_shops_east", (404, 73, 669, 564), 3.3),
+             ("16", "g113_shops_east", (733, 217, 1109, 563), 5.6), ("34", "g113_shops_east", (1173, 73, 1438, 563), 3.3)]
+    for no, src, box, tiles_w in SHOPS: files["Building_%s.png" % no] = piece(src, box, round(tiles_w * 32), 48, hmax=166)
     files.update({"Temp_%s.png" % n: m[n] for n in ("ParkFence", "ParkFenceSide", "ParkFencePost", "ParkTable", "ParkBench")})
     # ploughed field ground (G103): one 4x4-tile pattern, Farm_<col>_<row from top> like the other ground patterns
     # half the picture per pattern so the furrows are ~11 px apart; coloured by brightness on the Earth browns

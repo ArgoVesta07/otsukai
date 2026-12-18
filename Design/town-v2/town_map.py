@@ -125,7 +125,7 @@ B = [
  ("14","Restaurant",6,5,-21,4,True,"shotengai"),
  ("21","Butcher",4,5,4,4,True,"shotengai"),
  ("22","Greengrocer",4,5,8,4,True,"shotengai"),
- ("16","Drugstore",8,5,12,4,True,"shop"),
+ ("16","Drugstore",6,5,12,4,True,"shop"),   # 6 wide since the G113 art (2026-12-18)
  # Kita-dori, north side
  ("23","City Hall",11,6,-55,13,True,"civic"),   # behind the sidewalk row
  ("2i","Machiya",5,3,-39,13,False,"house"),
@@ -162,7 +162,7 @@ B = [
  ("42","Kura",5,3,-13,13,False,"house"),
 ]
 # Decoration (placed like the trees by Place Trees, with a solid foot): kind, x, y (tile centre)
-DECOR = [("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
+DECOR = [("VendingMachine",18.5,4.5),("VendingMachine",2.5,-5.5),   # first: the gap left by the narrower drugstore("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5)]   # taxis taken out for now (Oput, 2026-12-18)
 # West park (G104 kit): picket fence round it with a gap at the front, a tree in each corner, two benches at the back

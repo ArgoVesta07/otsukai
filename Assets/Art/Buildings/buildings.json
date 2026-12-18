@@ -67,15 +67,15 @@
    "key": "13",
    "name": "Flower Shop",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "14",
    "name": "Restaurant",
    "w": 6,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "15",
@@ -87,9 +87,9 @@
   {
    "key": "16",
    "name": "Drugstore",
-   "w": 8,
-   "h": 5,
-   "wall": 3.5
+   "w": 6,
+   "h": 5.16,
+   "wall": 2.0
   },
   {
    "key": "17",
@@ -116,22 +116,22 @@
    "key": "20",
    "name": "Bakery",
    "w": 5,
-   "h": 5,
-   "wall": 2.75
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "21",
    "name": "Butcher",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "22",
    "name": "Greengrocer",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "23",
@@ -144,15 +144,15 @@
    "key": "24",
    "name": "Cake Shop",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "25",
    "name": "Coffee Shop",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "26",
@@ -186,29 +186,29 @@
    "key": "31",
    "name": "Bookstore",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "32",
    "name": "Ramen Shop",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 4.88,
+   "wall": 2.0
   },
   {
    "key": "33",
    "name": "Barber",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "34",
    "name": "Tea Shop",
    "w": 4,
-   "h": 5,
-   "wall": 3.31
+   "h": 5.19,
+   "wall": 2.0
   },
   {
    "key": "35",

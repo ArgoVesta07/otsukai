@@ -35,7 +35,7 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 14,Restaurant,6x5,Yes,-18.0,4,-18.5,3.5,58,Restaurant,Yes,Restaurant
 21,Butcher,4x5,Yes,6.0,4,5.5,3.5,72,Butcher,Yes,Butcher
 22,Greengrocer,4x5,Yes,10.0,4,9.5,3.5,76,Greengrocer,Yes,Greengrocer
-16,Drugstore,8x5,Yes,16.0,4,15.5,3.5,82,Drugstore,Yes,Drugstore
+16,Drugstore,6x5,Yes,15.0,4,14.5,3.5,81,Drugstore,Yes,Drugstore
 23,City Hall,11x6,Yes,-49.5,13,-49.5,12.5,56,CityHall,Yes,City Hall
 2i,Machiya,5x3,No,-36.5,13,-36.5,12.5,49,,No,
 17,Koban,4x3,No,-5.0,13,-5.5,12.5,78,Koban,Yes,Koban
