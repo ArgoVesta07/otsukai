@@ -1556,8 +1556,7 @@ side, in two variants (pink banner, light blue banner, plain shapes only); three
 green, indigo, a simple white circle on each, 1 tile wide, 2.5 tiles tall).
 Row 2 - a parked mamachari bicycle seen from the side with a front basket (2 tiles long), in red and in silver; a long
 wooden flower planter box with small colourful flowers (2 tiles wide); a round stone planter with a small tree (1 tile).
-Row 3 - a wooden utility pole with a crossbar and a transformer can (1 tile wide, 4 tiles tall); a short stretch of the
-same pole's wires is NOT needed.
+Row 3 - a wooden utility pole with a crossbar and a transformer can, no wires (1 tile wide, 4 tiles tall).
 ```
 
 ### G116 Shotengai gate - save as `g116_shotengai_gate.png`
