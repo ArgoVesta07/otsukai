@@ -708,6 +708,7 @@ FESTIVAL_STREETS = [("NakaDori","Naka-dori",(-56,-12,112,3),True), ("MinamiDori"
 # no stall on a level crossing or within 2 tiles of it (barriers, signals, the train)
 near_rail = lambda t: any(cx - 2 <= t[0] < cx + cw + 2 and cy - 2 <= t[1] < cy + ch + 2 for _, cx, cy, cw, ch in CROSSINGS)
 FESTIVAL = []
+YATAI_KINDS = ("Takoyaki", "Yakisoba", "CottonCandy", "RingoAme", "Goldfish", "Masks")   # 4 sell (festival items), 2 for the look
 for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
     street = {(x, y) for x in range(x0, x0 + w_) for y in range(y0, y0 + h_) if kind_at.get((x, y)) == "road"}
     FESTIVAL.append((site, "Area", x0, y0, w_, h_, label))
@@ -743,7 +744,12 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
             pair = [(a, lane), (a + 1, lane)] if horiz else [(lane, a), (lane, a + 1)]
             outside = [(t[0], t[1] + out) if horiz else (t[0] + out, t[1]) for t in pair]
             if all(t in street and t not in poles and t not in doors and o not in doors and kind_at.get(o) != "road" and not near_rail(t) for t, o in zip(pair, outside)):
-                FESTIVAL.append((site, "Yatai", a + 1.0, float(lane), 2, 1, "") if horiz else (site, "Yatai", lane + 0.5, float(a), 1, 2, ""))
+                # Label = kind:view - the counter faces the street: north lane front (F), south lane back (B),
+                # west lane counter right (R), east lane counter left (L)
+                n = sum(1 for r in FESTIVAL if r[0] == site and r[1] == "Yatai")
+                view = ("B" if out < 0 else "F") if horiz else ("R" if out < 0 else "L")
+                tag = YATAI_KINDS[n % len(YATAI_KINDS)] + ":" + view
+                FESTIVAL.append((site, "Yatai", a + 1.0, float(lane), 2, 1, tag) if horiz else (site, "Yatai", lane + 0.5, float(a), 1, 2, tag))
     mid_line = y0 + h_ / 2 if horiz else x0 + w_ / 2
     for a in range(along.start + 1, along.stop, 4):
         t = (a, math.floor(mid_line)) if horiz else (math.floor(mid_line), a)

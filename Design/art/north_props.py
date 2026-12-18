@@ -448,6 +448,14 @@ if __name__ == "__main__":
                 r, g, b, _ = px[x, y]
                 px[x, y] = (r, g, b, 70 if r + g + b > 450 else 255)   # light blue-grey glass (faint, shops show through), dark green steel
         return out
+    # festival stalls (G118-G120): six kinds x front / back / counter-left / counter-right, same order in every sheet
+    YATAI = ("Takoyaki", "Yakisoba", "CottonCandy", "RingoAme", "Goldfish", "Masks")
+    for src, view, xs, (y0, y1), w in (("g118_yatai_front", "F", (22, 356, 689, 1022, 1356, 1689), (80, 430), 64),
+                                       ("g119_yatai_back", "B", (22, 356, 689, 1022, 1356, 1689), (80, 460), 64),
+                                       ("g120_yatai_side_left", "L", (22, 310, 598, 886, 1174, 1462), (64, 515), 48),
+                                       ("g120b_yatai_side_right", "R", (26, 314, 602, 890, 1178, 1466), (64, 515), 48)):
+        for k, x in zip(YATAI, xs):
+            files["Temp_Yatai%s%s.png" % (k, view)] = piece(src, (x - 4, y0, x + (293 if view in "FB" else 245), y1), w, 32)
     files.update({"Temp_ArcadeRoofWest.png": roof(34 * 32), "Temp_ArcadeRoofEast.png": roof(21 * 32),
                   "Temp_ArcadeRoofLink.png": roof(211)})   # link over Chuo-dori, between the west roof's end and the east roof
     # roof post: the roof's own rib (its colours across one rib, G117) stood up from the lane to the roof edge,
