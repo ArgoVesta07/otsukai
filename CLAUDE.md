@@ -20,7 +20,7 @@ take priority for this game:
 - Build: `"C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Unity.exe" -batchmode -quit -projectPath . -buildTarget StandaloneWindows64 -buildWindows64Player Builds/Win64/otsukai.exe`
 - EditMode tests: same exe with `-batchmode -runTests -projectPath . -testPlatform EditMode -testResults test-results/editmode.xml` (add `-testFilter <Name>` for one test). Tests live in `Assets/Tests/EditMode/Editor/` (no asmdef: the Editor folder puts them in Assembly-CSharp-Editor, which can see the game scripts). Pure logic only (e.g. `ErrandAssigner`, `ErrandData`, `NpcRegistry`); the same files also run outside Unity with `dotnet test` and small UnityEngine stubs.
 - Compile check without Unity: copy `Assets/Scripts/**/*.cs` into a scratch `net8.0` class library, `dotnet build`, and diff the errors against the same build of `HEAD`, ignoring CS0246/CS0234 (no UnityEngine). It catches syntax slips, not everything; Oput's Unity Console is the real check.
-- Town layout: `python3 Design/town-v2/town_map.py Design/town-v2` (matplotlib) rewrites `Town_Map_v2.csv`, `_ground.csv` and the PNG, and fails on overlaps or doors off the road.
+- Town layout: `python3 Design/town-v2/town_map.py Design/town-v2` (matplotlib) rewrites `Town_Map_v2.csv`, `_ground.csv` and the PNG, and fails on overlaps or doors off the road; it then runs `render_town.py`, which owns every ground-tile rule and writes `Town_Map_v2_tiles.csv` (what Paint Ground And Roads paints) plus `preview_town.png`.
 - Blockout sprites: `node Design/sprites/buildings.js` (preview sheet), `... export` (writes `Assets/Art/Buildings`, `Assets/Art/Interior` + json), `... interior` / `... signpost` (previews).
 
 **Architecture (the parts that span files).**

@@ -1,7 +1,8 @@
 # Whole-town preview with the real game art, to judge the look without Unity.
 # python3 Design/town-v2/render_town.py [out.png]   (default Design/town-v2/preview_town.png)
-# A Python copy of Otsukai > Town > Paint Ground And Roads (TownGroundPainter.cs) plus the building, tree, decor and
-# lamp sprites: keep the two in step when the paint rules change. Unity stays the real check.
+# The ground rules live only here: every tile it paints goes into Town_Map_v2_tiles.csv (Layer,X,Y,Tile,Turn), which
+# Otsukai > Town > Paint Ground And Roads (TownGroundPainter.cs) paints as it is. Then the building, tree, decor and
+# lamp sprites on top, for the preview. Unity stays the real check.
 import csv, os, sys
 from PIL import Image
 
@@ -20,6 +21,7 @@ def piece(name, c, r):
     if k not in _cache:
         p = art(os.path.join(GROUND, "%s_%d_%d.png" % k))
         _cache[k] = Image.open(p).convert("RGBA") if os.path.exists(p) else None
+        if _cache[k] is not None: _cache[k].info["tile"] = "%s_%d_%d" % k   # the name the Unity painter loads
     return _cache[k]
 def pattern(name, x, y): return piece(name, x % 4, 3 - y % 4)
 def band(name, along): return piece(name, along % 4, 0)
@@ -66,13 +68,15 @@ def render(out):
         return m
 
     layers = {n: Image.new("RGBA", (W * T, H * T)) for n in ("ground", "road", "edges", "side", "paint")}
+    cells = {n: {} for n in layers}   # (x, y) -> (tile, turn): one tile per tilemap cell, the last one painted wins
     def put(layer, x, y, im, turn=0):
         if im is None: return
+        cells[layer][(x, y)] = (im.info["tile"], turn)
         if turn: im = im.rotate(turn)
         layers[layer].alpha_composite(im, ((x - W0) * T, (H1 - 1 - y) * T))
     def setp(layer, x, y, im, turn=0):   # a tilemap cell holds one tile: clear it first
         px, py = (x - W0) * T, (H1 - 1 - y) * T
-        layers[layer].paste((0, 0, 0, 0), (px, py, px + T, py + T)); put(layer, x, y, im, turn)
+        layers[layer].paste((0, 0, 0, 0), (px, py, px + T, py + T)); cells[layer].pop((x, y), None); put(layer, x, y, im, turn)
 
     for x in range(W0, W1):
         for y in range(H0, H1):
@@ -81,6 +85,7 @@ def render(out):
             if k == "rail" and rail[3] == 3: put("road", x, y, piece("Track", x % 4, rail[1] + rail[3] - 1 - y))
             elif k == "bridge" and bridge[3] == 3: put("road", x, y, piece("Bridge", x - bridge[0], bridge[1] + bridge[3] - 1 - y))
             elif k in BASE: put("road", x, y, pattern(BASE[k], x, y))
+            elif k in ("yard", "park", "hill", "forest", "hedge", "bamboo"): cells["road"][(x, y)] = ("", 0)   # grass shows: clears the placeholder road tile
             if k == "diamond": setp("paint", x, y, piece("Diamond", x - diamond[0], diamond[1] + diamond[3] - 1 - y))
             for c in crossings:
                 if in_rect(c, x, y) and c[3] == 3: setp("road", x, y, piece("Crossing", (x - c[0]) % 2, c[1] + c[3] - 1 - y))
@@ -148,6 +153,11 @@ def render(out):
             for y in range(r[1], r[1] + r[3]):
                 row = y - r[1]
                 if row < 2 or (r[3] >= 6 and row >= r[3] - 2): setp("paint", x, y, band("LineEdge", y), 90)   # a lower lot: bays along the bottom only
+
+    with open(os.path.join(HERE, "Town_Map_v2_tiles.csv"), "w", newline="") as f:   # read by TownGroundPainter.cs
+        w = csv.writer(f); w.writerow(["Layer", "X", "Y", "Tile", "Turn"])
+        for n in layers:
+            for (x, y), (t, turn) in sorted(cells[n].items()): w.writerow([n, x, y, t, turn])
 
     img = layers["ground"]
     for n in ("road", "edges", "side", "paint"): img.alpha_composite(layers[n])

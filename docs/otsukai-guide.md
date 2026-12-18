@@ -99,7 +99,7 @@ Mode switching: `ModeSelectPoint` (board in town) → `ModeSelectUI`. Inside a m
 | Town > Fit Map Bounds | CameraFollow bounds + `MapBounds` edge from the map size in `Town_Map_v2_ground.csv` |
 | Town > Place Railway | `Railway`: TrainSchedule + blockout train, `Blocked Ground` (rail, water, castle forest solid), `Crossing_<Id>` (LevelCrossing, barriers, lights) from `Town_Map_v2_crossings.csv` |
 | Town > Import Layout CSV | `Design/town-v2/Town_Map_v2.csv` → `Town Layout` placeholders, NavTargets, ErrandSpots + labels (renames by layout number) |
-| Town > Paint Ground And Roads | Ground/Road tilemaps from `Town_Map_v2_ground.csv` |
+| Town > Paint Ground And Roads | Ground/Road tilemaps from `Town_Map_v2_ground.csv` (placeholders) and `Town_Map_v2_tiles.csv` (the art tiles; written by `render_town.py`, where the ground rules live) |
 | Town > Place Building Sprites | blockout sprites + wall colliders on `Town Layout`, House/Supermarket prefab sprites, signpost mode boards |
 | Town > Build Interiors | rooms from `Assets/Data/InteriorPlan.asset` (rebuilds `Interiors` + `InteriorTiles`, turns town doors into room doors) |
 | Town > Place Townspeople | townspeople NPCs from `Assets/Data/Townspeople.asset` |

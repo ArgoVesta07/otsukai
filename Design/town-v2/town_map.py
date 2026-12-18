@@ -921,3 +921,9 @@ print()
 for name, stops in routes:
     d = sum(leg(stops[i],stops[i+1]) for i in range(len(stops)-1))
     print(f"{name:<40} {d:>4} tile ~{d/5:5.1f}s")
+
+# the ground tiles Unity paints (Town_Map_v2_tiles.csv) and the preview follow every layout change
+import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import render_town
+render_town.render(os.path.join(render_town.HERE, "preview_town.png"))
+print("tiles ->", os.path.join(render_town.HERE, "Town_Map_v2_tiles.csv"))

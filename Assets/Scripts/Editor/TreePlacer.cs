@@ -13,10 +13,11 @@ using UnityEngine.Rendering;
 // box at its foot, sizes in FootSize.
 // Picnic sheets lie on the ground (sorting order below people).
 // Hand edits in the scene are never undone: a run only ADDS objects for CSV rows that were never placed
-// (Design/town-v2/Town_Map_v2_tree_placed.txt lists the rows placed so far, by kind and CSV position, which each
-// object's name carries after "@"). Existing objects, copies, moves, orders and deletions made by hand stay as they
+// (TownTreesRecord on "Town Trees" lists the rows placed so far, by kind and CSV position, which each object's name
+// carries after "@"; Town_Map_v2_tree_placed.txt is only read once, for scenes made before the record). Existing objects, copies, moves, orders and deletions made by hand stay as they
 // are. An object whose row left the CSV (moved or dropped in town_map.py) goes only while it is untouched; edited,
-// it stays and is reported. Undo works.
+// it stays and is reported. A Visual still at the height the tool gave it follows a resized sprite (so the feet stay on
+// the ground); a Visual moved by hand is left alone. Undo works.
 public static class TreePlacer
 {
     const string CsvPath = "Design/town-v2/Town_Map_v2_trees.csv";
@@ -217,9 +218,15 @@ public static class TreePlacer
             root = new GameObject(RootName);
             Undo.RegisterCreatedObjectUndo(root, UndoName);
         }
+        TownTreesRecord record = root.GetComponent<TownTreesRecord>();
+        if (record == null) record = fresh ? root.AddComponent<TownTreesRecord>() : Undo.AddComponent<TownTreesRecord>(root);
+        else Undo.RecordObject(record, UndoName);
+        int refreshed = RefreshVisuals(root, record);
+
         var placedBefore = new System.Collections.Generic.HashSet<string>();
         if (fresh) { }   // "Town Trees" deleted: everything is placed again (with Town_Map_v2_tree_edits.csv)
-        else if (File.Exists(PlacedPath)) placedBefore.UnionWith(File.ReadAllLines(PlacedPath));
+        else if (record.placed.Count > 0) placedBefore.UnionWith(record.placed);
+        else if (File.Exists(PlacedPath)) placedBefore.UnionWith(File.ReadAllLines(PlacedPath));   // scene from before the record
         else placedBefore.UnionWith(rows);   // first run of this version: the scene already has every row
         if (!fresh) placedBefore.UnionWith(LegacyRows());   // every row of the legacy CSV was placed once
 
@@ -264,6 +271,7 @@ public static class TreePlacer
             GameObject visual = new GameObject("Visual");
             visual.transform.SetParent(go.transform, false);
             visual.transform.localPosition = new Vector3(0f, sprite.bounds.size.y / 2f, 0f);
+            record.autoVisuals.Add(visual.transform); record.autoY.Add(sprite.bounds.size.y / 2f);
             SpriteRenderer sr = visual.AddComponent<SpriteRenderer>();
             sr.sprite = sprite;
             // Y-sort by the root (feet), not by the sprite centre, so people walk behind the crown and in front of the trunk
@@ -300,9 +308,40 @@ public static class TreePlacer
         }
 
         placedBefore.IntersectWith(csvKeys);
-        File.WriteAllLines(PlacedPath, placedBefore);
+        record.placed = new System.Collections.Generic.List<string>(placedBefore);
         EditorSceneManager.MarkSceneDirty(root.scene);
         Debug.Log("Trees: " + placed + " new placed under '" + RootName + "', " + kept + " left as they are, " + skipped +
-                  " deleted by hand stay deleted, " + dropped + " untouched ones whose row left the CSV removed.");
+                  " deleted by hand stay deleted, " + dropped + " untouched ones whose row left the CSV removed, " + refreshed +
+                  " Visuals moved to their resized sprite's height.");
+    }
+
+    // A Visual still where the tool put it (x 0, scale 1, recorded height) moves to its sprite's current half height;
+    // a Visual with no record that already sits at the half height gets one. Anything else was moved by hand: kept.
+    static int RefreshVisuals(GameObject root, TownTreesRecord record)
+    {
+        for (int i = record.autoVisuals.Count - 1; i >= 0; i--)
+            if (record.autoVisuals[i] == null) { record.autoVisuals.RemoveAt(i); record.autoY.RemoveAt(i); }
+        var known = new System.Collections.Generic.HashSet<Transform>(record.autoVisuals);
+        int moved = 0;
+        foreach (Transform t in root.transform)
+        {
+            Transform visual = t.Find("Visual");
+            SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+            if (sr == null || sr.sprite == null || visual.localScale != Vector3.one || Mathf.Abs(visual.localPosition.x) > 0.001f) continue;
+            float half = sr.sprite.bounds.size.y / 2f;
+            int at = record.autoVisuals.IndexOf(visual);
+            if (at < 0)
+            {
+                if (!known.Contains(visual) && Mathf.Abs(visual.localPosition.y - half) < 0.001f) { record.autoVisuals.Add(visual); record.autoY.Add(half); }
+                continue;
+            }
+            if (Mathf.Abs(visual.localPosition.y - record.autoY[at]) > 0.001f) { record.autoVisuals.RemoveAt(at); record.autoY.RemoveAt(at); continue; }   // moved by hand since
+            if (Mathf.Abs(half - record.autoY[at]) < 0.001f) continue;
+            Undo.RecordObject(visual, UndoName);
+            visual.localPosition = new Vector3(0f, half, visual.localPosition.z);
+            record.autoY[at] = half;
+            moved++;
+        }
+        return moved;
     }
 }

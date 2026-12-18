@@ -22,6 +22,7 @@ public class StreetObstacle : MonoBehaviour
 
     [Tooltip("Child shown while it is out (sprites, colliders, kinematic Rigidbody2D). Hidden otherwise.")]
     public Rigidbody2D body;
+    Collider2D[] zoneColliders;
     [Tooltip("Sprites drawn facing right: flipped when it moves left.")]
     public SpriteRenderer[] faceRenderers;
     [Tooltip("Along / Zone: turn the body 90 degrees on a north-south street. Parked always lines up with the street.")]
@@ -145,7 +146,8 @@ public class StreetObstacle : MonoBehaviour
             stayLeft -= Time.deltaTime;
             if (stayLeft <= 0f && !WanderNetwork.OnScreen(body.position, 2f)) { Hide(); return; }
             bool inside = false;
-            foreach (Collider2D c in body.GetComponentsInChildren<Collider2D>())
+            if (zoneColliders == null) zoneColliders = body.GetComponentsInChildren<Collider2D>();   // body never changes
+            foreach (Collider2D c in zoneColliders)
                 if (c.isTrigger && c.OverlapPoint(p)) inside = true;
             if (inside) player.SetSpeedFactor(this, slowFactor);
             else if (held != player) player.ClearSpeedFactor(this);
