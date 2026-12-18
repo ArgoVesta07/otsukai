@@ -35,6 +35,11 @@ PIECES = [
     # the two big ones lose a band of flat roof (ROW_CUTS) so they stay inside their block
     ("HomeCenterEast", "g99_home_center", (100, 0, 1920, 1500), 384), ("SchoolEast", "g98_elementary_school", (0, 0, 2000, 1500), 416),
     ("HouseRed", "g96_house_red", (0, 0, 2000, 1500), 128), ("FarmHouse", "g95_farm_house", (0, 0, 2000, 2000), 128),
+    # west column (G101 city hall without its antenna tips, G102 town house, G104 park kit)
+    ("CityHall", "g101_city_hall", (122, 100, 1126, 775), 352), ("TownHouse", "g102_town_house", (61, 102, 963, 921), 160),
+    ("ParkFence", "g104_park_kit", (35, 297, 271, 360), 64), ("ParkFenceSide", "g104_park_kit", (351, 235, 369, 414), 5),
+    ("ParkFencePost", "g104_park_kit", (1071, 334, 1089, 397), 5), ("ParkTable", "g104_park_kit", (358, 527, 488, 654), 35),
+    ("ParkBench", "g104_park_kit", (576, 521, 806, 654), 62),
     # parked cars front/back: 52 px (1.6 tiles) so a car stands about as tall as the player, with room in a 2-tile bay
     ("CarRedF", "g97b_cars_front_back", (51, 208, 237, 404), 52), ("CarBlueF", "g97b_cars_front_back", (339, 208, 525, 404), 52),
     ("CarYellowF", "g97b_cars_front_back", (627, 208, 813, 404), 52), ("CarSilverF", "g97b_cars_front_back", (915, 208, 1101, 404), 52),
@@ -71,7 +76,7 @@ PIECES = [
     ("TeaHouse", "g70_teahouse", (0, 0, 2000, 1500), 192),   # G70, replaces the old tea house (Building_37)
 ]
 
-COLOURS = {"HomeCenterEast": 48, "SchoolEast": 48, "HouseRed": 48, "FarmHouse": 48, "TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128, "ShopPink": 48, "HospitalEast": 48, "PharmacyEast": 64}   # more colours where a small part (the bushes) would lose its green
+COLOURS = {"CityHall": 48, "TownHouse": 48, "HomeCenterEast": 48, "SchoolEast": 48, "HouseRed": 48, "FarmHouse": 48, "TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128, "ShopPink": 48, "HospitalEast": 48, "PharmacyEast": 64}   # more colours where a small part (the bushes) would lose its green
 def piece(src, box, w, colours=24, length=None):
     im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA")
     for a, b in sorted(ROW_CUTS.get(src, ()), reverse=True):   # cut horizontal bands out (image coordinates), lower one first
@@ -378,6 +383,18 @@ if __name__ == "__main__":
     files.update({"Building_5.png": m["ShopPink"], "Building_6.png": m["HospitalEast"], "Building_10.png": m["PharmacyEast"]})
     files.update({"Building_18.png": m["HomeCenterEast"], "Building_12a.png": m["SchoolEast"], "Building_2y.png": m["HouseRed"],
                   "Building_38.png": m["FarmHouse"]})
+    # west column: city hall, four town houses (every other one mirrored so the rows do not look copied), park kit
+    files.update({"Building_23.png": m["CityHall"], "Building_2e.png": m["TownHouse"], "Building_2l.png": m["TownHouse"],
+                  "Building_2f.png": m["TownHouse"].transpose(Image.FLIP_LEFT_RIGHT), "Building_2m.png": m["TownHouse"].transpose(Image.FLIP_LEFT_RIGHT)})
+    files.update({"Temp_%s.png" % n: m[n] for n in ("ParkFence", "ParkFenceSide", "ParkFencePost", "ParkTable", "ParkBench")})
+    # ploughed field ground (G103): one 4x4-tile pattern, Farm_<col>_<row from top> like the other ground patterns
+    # half the picture per pattern so the furrows are ~11 px apart; coloured by brightness on the Earth browns
+    # (a palette match turned the soil red)
+    src = Image.open(os.path.join(IN, "g103_ploughed_field.png")).convert("L").crop((0, 0, 512, 512)).resize((128, 128), Image.BOX)
+    order = sorted(range(128 * 128), key=lambda i: src.getpixel((i % 128, i // 128)))
+    farm = Image.new("RGBA", (128, 128)); browns = [(98, 76, 66)] * 22 + [(151, 119, 87)] * 50 + [(183, 165, 130)] * 28
+    for r, i in enumerate(order): farm.putpixel((i % 128, i // 128), browns[r * 100 // (128 * 128)] + (255,))
+    files.update({"Farm_%d_%d.png" % (c, r): farm.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32)) for c in range(4) for r in range(4)})
     files.update({"Temp_%s.png" % n: m[n] for n in ("CarRedL", "CarRedR", "CarBlueL", "CarBlueR", "CarYellowL", "CarYellowR", "CarSilverL", "CarSilverR", "CarRedF", "CarBlueF", "CarYellowF", "CarSilverF", "CarRedB", "CarBlueB",
                   "CarYellowB", "CarSilverB", "PlotCabbage", "PlotSprouts", "PlotGreens", "PlotCarrots", "WaterCan", "FarmFence")})
     files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Building_37.png": m["TeaHouse"], "Temp_ForestTree.png": m["HillTree1"],

@@ -1,6 +1,6 @@
 No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles),Target Id,Errand Spot,Label
-2e,House,5x5,No,-52.5,-28,-52.5,-28.5,18,,No,
-2f,House,5x5,No,-46.5,-28,-46.5,-28.5,12,,No,
+2e,House,5x3,No,-52.5,-27,-52.5,-27.5,19,,No,
+2f,House,5x3,No,-46.5,-27,-46.5,-27.5,13,,No,
 2,Player House,5x5,Yes,-34.5,-28,-34.5,-28.5,0,Home,No,
 19,Trash Point,3x2,Yes,-29.5,-28,-29.5,-28.5,5,TrashArea,Yes,Trash Collection Point
 27,Mode Board,2x2,Yes,-26.0,-28,-26.5,-28.5,8,ModeBoard,No,
@@ -16,8 +16,8 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 2h,House,5x5,No,-11.5,-18,-11.5,-18.5,33,,No,
 1,Supermarket,8x6,Yes,8.0,-18,7.5,-18.5,52,Supermarket,No,
 18,Home Center,12x4,Yes,36.0,-17,35.5,-17.5,81,HomeCenter,Yes,Home Center
-2l,House,5x5,No,-52.5,-9,-52.5,-9.5,37,,No,
-2m,House,5x5,No,-46.5,-9,-46.5,-9.5,31,,No,
+2l,House,5x2,No,-52.5,-8,-52.5,-8.5,38,,No,
+2m,House,5x2,No,-46.5,-8,-46.5,-8.5,32,,No,
 3,Konbini,7x5,Yes,-33.5,-9,-33.5,-9.5,24,Konbini,Yes,Convenience Store
 2j,House,5x5,No,-26.5,-9,-26.5,-9.5,27,,No,
 8,Post Office,7x5,Yes,-18.5,-9,-18.5,-9.5,35,PostOffice,Yes,Post Office
@@ -36,7 +36,7 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 21,Butcher,4x5,Yes,6.0,4,5.5,3.5,72,Butcher,Yes,Butcher
 22,Greengrocer,4x5,Yes,10.0,4,9.5,3.5,76,Greengrocer,Yes,Greengrocer
 16,Drugstore,8x5,Yes,16.0,4,15.5,3.5,82,Drugstore,Yes,Drugstore
-23,City Hall,12x7,Yes,-49.0,12,-49.5,11.5,55,CityHall,Yes,City Hall
+23,City Hall,11x6,Yes,-49.5,13,-49.5,12.5,56,CityHall,Yes,City Hall
 2i,House,5x5,No,-34.5,12,-34.5,11.5,50,,No,
 17,Koban,4x4,No,-6.0,12,-6.5,11.5,78,Koban,Yes,Koban
 2n,House,5x5,No,7.5,12,7.5,11.5,82,,No,

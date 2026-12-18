@@ -54,6 +54,9 @@ public static class TreePlacer
         else if (kind.Contains("Wall")) foot = new Vector2(size.x, 0.4f);
         else if (kind.StartsWith("Car")) foot = new Vector2(size.x * 0.9f, Mathf.Min(1.2f, size.y * 0.6f));   // parked car body
         else if (kind.StartsWith("FarmFence")) foot = new Vector2(size.x, 0.3f);
+        else if (kind == "ParkFenceSide") foot = new Vector2(0.3f, size.y);           // runs away from the viewer
+        else if (kind.StartsWith("ParkFence")) foot = new Vector2(Mathf.Max(size.x, 0.3f), 0.3f);
+        else if (kind == "ParkTable" || kind == "ParkBench") foot = new Vector2(size.x * 0.9f, 0.4f);
         else if (kind.StartsWith("Grave") || kind.StartsWith("Komainu") || kind.EndsWith("Lantern")) foot = new Vector2(Mathf.Min(size.x, 0.8f), 0.4f);
         return foot != Vector2.zero;
     }

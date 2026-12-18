@@ -20,6 +20,8 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("yard",  (17, -24, 4, 3), "Raised lawn behind the east trash point (stone wall, stairs up)"),
     ("road",  (-56, -21, 112, 3), "Minami-dori"),
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
+    ("paved", (-56, -9, 13, 1), "Sidewalk row in front of the west houses (north of the park)"),
+    ("paved", (-56, -28, 13, 1), "Sidewalk row in front of the west houses (south)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
     ("paved", (29, -18, 23, 6), "Home center forecourt: the paved ring round both parkings"),
     ("lot",   (44, -18, 8, 6), "Home center parking (east of the store): open onto both streets, bays along both, the aisle between"),
@@ -84,8 +86,8 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
 # No, name, w, h, x0, y0, enterable, category
 B = [
  # Route 180, north side (doors on Route 180)
- ("2e","House",5,5,-55,-28,False,"house"),
- ("2f","House",5,5,-49,-28,False,"house"),
+ ("2e","House",5,3,-55,-27,False,"house"),   # behind the sidewalk row; trees behind
+ ("2f","House",5,3,-49,-27,False,"house"),
  ("2","Player House",5,5,-37,-28,True,"house"),
  ("19","Trash Point",3,2,-31,-28,True,"trash"),
  ("27","Mode Board",2,2,-27,-28,True,"civic"),   # ModeSelectPoint board, next to home
@@ -103,8 +105,8 @@ B = [
  ("1","Supermarket",8,6,4,-18,True,"shop"),
  ("18","Home Center",12,4,30,-17,True,"shop"),           # its parking on the east side
  # Naka-dori, north side (home side of the railway)
- ("2l","House",5,5,-55,-9,False,"house"),
- ("2m","House",5,5,-49,-9,False,"house"),
+ ("2l","House",5,2,-55,-8,False,"house"),
+ ("2m","House",5,2,-49,-8,False,"house"),
  ("3","Konbini",7,5,-37,-9,True,"shop"),
  ("2j","House",5,5,-29,-9,False,"house"),
  ("8","Post Office",7,5,-22,-9,True,"civic"),
@@ -125,7 +127,7 @@ B = [
  ("22","Greengrocer",4,5,8,4,True,"shotengai"),
  ("16","Drugstore",8,5,12,4,True,"shop"),
  # Kita-dori, north side
- ("23","City Hall",12,7,-55,12,True,"civic"),
+ ("23","City Hall",11,6,-55,13,True,"civic"),   # behind the sidewalk row
  ("2i","House",5,5,-37,12,False,"house"),
  ("17","Koban",4,4,-8,12,False,"civic"),
  ("2n","House",5,5,5,12,False,"house"),
@@ -160,8 +162,20 @@ B = [
 DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Bench",-27.5,13.5),("Bench",-19.5,13.5),
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
-         ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),   # taxis taken out for now (Oput, 2026-12-18)
-         ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5)]
+         ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5)]   # taxis taken out for now (Oput, 2026-12-18)
+# West park (G104 kit): picket fence round it with a gap at the front, a tree in each corner, two benches at the back
+# and two tables in the middle; the Park West errand spot (-49.5, -15.5) stays clear. Foot rows: front -17, back -13.
+DECOR += [("ParkFence",x,-16.5) for x in (-54.0,-52.0,-47.0,-45.0)] + [("ParkFence",x,-12.5) for x in (-54.0,-52.0,-50.0,-48.0,-46.0,-45.0)]
+DECOR += [("ParkFenceSide",x,y) for x in (-55.0,-44.0) for y in (-16.5,-15.0,-13.5)] + [("ParkFencePost",x,-16.5) for x in (-51.0,-48.0)]
+DECOR += [("Tree",-53.4,-14.4),("Tree",-45.6,-14.4),("ForestTree",-54.0,-16.3),("ForestTree",-45.0,-16.3),
+          ("ParkBench",-51.3,-14.2),("ParkBench",-47.7,-14.2),("ParkTable",-52.2,-15.8),("ParkTable",-46.8,-15.8)]
+# West farm (G103 ploughed field): wooden fence along the railway side
+DECOR += [("FarmFence",x,1.5) for x in (-55.0,-53.0,-51.0,-49.0,-47.0,-45.0)]
+# West houses: trees behind and between them (the houses stand behind the sidewalk row)
+DECOR += [("Tree",-55.2,-5.5),("SmallTree",-50.0,-5.6),("Tree",-44.6,-5.5),
+          ("Tree",-55.2,-22.6),("Tree",-52.4,-22.3),("SmallTree",-49.9,-23.0),("Tree",-47.3,-22.4),("Tree",-44.6,-22.7)]
+# West city hall: bushes in the left strip
+DECOR += [("Bush",-55.5,13.6)]
 DECOR += [("FenceMesh", x, 1.5) for x in range(31, 57, 4)]   # low mesh fence along the railway side of the high school ground, like the town picture (was a tall ball net)
 # High school block, measured from the town picture (Design/art/in/ref_crops/east_column.jpg): mesh fence along the
 # top under the castle hill woods (the last piece runs past the map edge like in the picture), a column of round trees
