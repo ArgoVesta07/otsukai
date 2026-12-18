@@ -28,14 +28,14 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 5,Daiso,8x4,Yes,34.0,-8,33.5,-8.5,88,Daiso,Yes,100-Yen Shop
 6,Hospital,11x4,Yes,44.5,-8,44.5,-8.5,99,Hospital,Yes,Hospital
 10,Pharmacy,5x4,Yes,53.5,-8,53.5,-8.5,108,Pharmacy,Yes,Pharmacy
-13,Flower Shop,4x5,Yes,-36.0,4,-36.5,3.5,40,FlowerShop,Yes,Flower Shop
-24,Cake Shop,4x5,Yes,-32.0,4,-32.5,3.5,44,CakeShop,Yes,Cake Shop
-20,Bakery,5x5,Yes,-27.5,4,-27.5,3.5,49,Bakery,Yes,Bakery
-25,Coffee Shop,4x5,Yes,-23.0,4,-23.5,3.5,53,Cafe,Yes,Coffee Shop
-14,Restaurant,6x5,Yes,-18.0,4,-18.5,3.5,58,Restaurant,Yes,Restaurant
-21,Butcher,4x5,Yes,6.0,4,5.5,3.5,72,Butcher,Yes,Butcher
-22,Greengrocer,4x5,Yes,10.0,4,9.5,3.5,76,Greengrocer,Yes,Greengrocer
-16,Drugstore,6x5,Yes,15.0,4,14.5,3.5,81,Drugstore,Yes,Drugstore
+13,Flower Shop,4x4,Yes,-36.0,5,-36.5,4.5,41,FlowerShop,Yes,Flower Shop
+24,Cake Shop,4x4,Yes,-32.0,5,-32.5,4.5,45,CakeShop,Yes,Cake Shop
+20,Bakery,5x4,Yes,-27.5,5,-27.5,4.5,50,Bakery,Yes,Bakery
+25,Coffee Shop,4x4,Yes,-23.0,5,-23.5,4.5,54,Cafe,Yes,Coffee Shop
+14,Restaurant,6x4,Yes,-18.0,5,-18.5,4.5,59,Restaurant,Yes,Restaurant
+21,Butcher,4x4,Yes,6.0,5,5.5,4.5,73,Butcher,Yes,Butcher
+22,Greengrocer,4x4,Yes,10.0,5,9.5,4.5,77,Greengrocer,Yes,Greengrocer
+16,Drugstore,6x4,Yes,15.0,5,14.5,4.5,82,Drugstore,Yes,Drugstore
 23,City Hall,11x6,Yes,-49.5,13,-49.5,12.5,56,CityHall,Yes,City Hall
 2i,Machiya,5x3,No,-36.5,13,-36.5,12.5,49,,No,
 17,Koban,4x3,No,-5.0,13,-5.5,12.5,78,Koban,Yes,Koban
@@ -53,10 +53,10 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 28,Castle,8x6,No,49.0,30,48.5,29.5,141,Castle,Yes,Castle
 2v,Machiya Shop,5x3,No,-16.5,13,-16.5,12.5,69,,No,
 30,Izakaya,5x3,No,22.5,13,22.5,12.5,98,,No,
-31,Bookstore,4x5,No,-12.0,4,-12.5,3.5,64,,No,
-32,Ramen Shop,4x5,No,-8.0,4,-8.5,3.5,68,,No,
-33,Barber,4x5,No,-4.0,4,-4.5,3.5,68,,No,
-34,Tea Shop,4x5,No,24.0,4,23.5,3.5,90,,No,
+31,Bookstore,4x4,No,-12.0,5,-12.5,4.5,65,,No,
+32,Ramen Shop,4x4,No,-8.0,5,-8.5,4.5,69,,No,
+33,Barber,4x4,No,-4.0,5,-4.5,4.5,69,,No,
+34,Tea Shop,4x4,No,24.0,5,23.5,4.5,91,,No,
 35,Bike Shop,4x5,No,24.0,-9,23.5,-9.5,77,,No,
 2w,House,4x5,No,-7.0,-18,-7.5,-18.5,37,,No,
 2x,House,4x5,No,24.0,-18,23.5,-18.5,68,,No,
@@ -74,7 +74,7 @@ T4,Riverside Park,0x0,No,-12.5,-24.5,-12.5,-24.5,24,ParkRiverside,Yes,Hanami Spo
 T5,Postbox,0x0,No,-28.5,12.5,-28.5,12.5,55,Mailbox,Yes,Postbox
 T6,Postbox,0x0,No,-14.5,-8.5,-14.5,-8.5,38,Mailbox,Yes,Postbox
 T7,Postbox,0x0,No,-38.5,-27.5,-38.5,-27.5,3,,No,
-T8,Postbox,0x0,No,-14.5,5.5,-14.5,5.5,63,Mailbox,Yes,Postbox
+T8,Postbox,0x0,No,-14.5,5.5,-14.5,5.5,62,Mailbox,Yes,Postbox
 T9,Bus Stop,0x0,No,3.5,-9.5,3.5,-9.5,55,BusStop,Yes,Bus Stop
 T10,Bus Stop,0x0,No,40.5,-9.5,40.5,-9.5,92,,No,
 T11,Park Tree,0x0,No,-53.5,-13.5,-53.5,-13.5,32,ParkTree,Yes,Tree

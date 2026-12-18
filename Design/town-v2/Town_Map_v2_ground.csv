@@ -18,7 +18,7 @@ lot,44,-18,8,6,"Home center parking (east of the store): open onto both streets,
 paved,52,-18,4,1,Sidewalk row in front of the house next to the home center
 road,-56,-12,112,3,Naka-dori
 rail,-56,-3,112,3,JR line
-arcade,-39,1,65,3,Sakaemachi shotengai (pedestrians)
+arcade,-39,1,65,4,Sakaemachi shotengai (pedestrians)
 road,-56,9,85,3,Kita-dori
 oldstone,-39,12,37,8,Canal quarter west
 oldstone,2,12,24,8,Canal quarter east
@@ -202,8 +202,6 @@ yard,-14,-5,7,1,
 paved,-7,-5,5,1,
 paved,2,-5,24,1,
 paved,29,-5,27,1,
-paved,-39,4,37,1,
-paved,2,4,24,1,
 paved,-39,5,37,1,
 paved,2,5,24,1,
 paved,-39,6,37,1,
