@@ -160,7 +160,7 @@ B = [
 DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Bench",-27.5,13.5),("Bench",-19.5,13.5),
          ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
-         ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),("Taxi",7.5,-10.5),("Taxi",10.5,-10.5),
+         ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5),   # taxis taken out for now (Oput, 2026-12-18)
          ("Bench",-52.5,-15.5),("Bench",-46.5,-15.5)]
 DECOR += [("FenceMesh", x, 1.5) for x in range(31, 57, 4)]   # low mesh fence along the railway side of the high school ground, like the town picture (was a tall ball net)
 # High school block, measured from the town picture (Design/art/in/ref_crops/east_column.jpg): mesh fence along the
