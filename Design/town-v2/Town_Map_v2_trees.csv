@@ -398,9 +398,10 @@ PlotGreens,55.0,-26.5
 PlotCarrots,53.2,-24.7
 PlotSprouts,55.0,-24.7
 WaterCan,52.0,-25.3
-CarRedF,44.0,-16.5
-CarSilverB,46.0,-16.5
-CarBlueF,50.0,-16.5
+CarRedF,45.0,-17.5
+CarSilverB,49.0,-17.5
+CarBlueB,47.0,-13.5
+CarYellowF,51.0,-13.5
 SmallTree,-19.3,-22.6
 Conifer,-17.3,-22.6
 SmallTree,-15.3,-22.6

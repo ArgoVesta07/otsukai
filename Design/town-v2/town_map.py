@@ -22,7 +22,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
     ("paved", (29, -18, 23, 6), "Home center forecourt: the paved ring round both parkings"),
-    ("lot",   (43, -17, 8, 5), "Home center parking (east of the store): one row of bays along the bottom, the aisle opens onto the street"),
+    ("lot",   (44, -18, 8, 6), "Home center parking (east of the store): open onto both streets, bays along both, the aisle between"),
     ("paved", (52, -18, 4, 1), "Sidewalk row in front of the house next to the home center"),
     ("road",  (-56, -12, 112, 3), "Naka-dori"),
     ("rail",  (-56, -3, 112, 3), "JR line"),
@@ -263,7 +263,7 @@ DECOR += [("SchoolGate",44.0,-26.75),("FenceMesh",47.0,-26.75),   # the mesh end
           ("PlotCabbage",53.2,-26.5),("PlotGreens",55.0,-26.5),("PlotCarrots",53.2,-24.7),("PlotSprouts",55.0,-24.7),
           ("WaterCan",52.0,-25.3)]
 # parked cars (G97b) in the bottom bays of the home center parking
-DECOR += [("CarRedF",44.0,-16.5),("CarSilverB",46.0,-16.5),("CarBlueF",50.0,-16.5)]   # nose-in shows the front, reversed in the back
+DECOR += [("CarRedF",45.0,-17.5),("CarSilverB",49.0,-17.5),("CarBlueB",47.0,-13.5),("CarYellowF",51.0,-13.5)]   # nose-in shows the front, reversed in the back
 # Dagashiya / house / shrine block: the house and the shrine on lawn with small trees and conifers behind them,
 # a utility pole on the dagashiya's paving corner
 # Hanami park like the Gemini town: trees along the back, benches facing the dirt square, hedges along the front with the entrance in the middle
