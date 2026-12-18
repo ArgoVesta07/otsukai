@@ -12,8 +12,6 @@ path,49,-28,2,3,Farm house: dirt path from the street through the fence gap to t
 yard,17,-24,4,3,"Raised lawn behind the east trash point (stone wall, stairs up)"
 road,-56,-21,112,3,Minami-dori
 park,-55,-18,12,5,Park (pet walks)
-paved,-56,-9,13,1,Sidewalk row in front of the west houses (north of the park)
-paved,-56,-28,13,1,Sidewalk row in front of the west houses (south)
 lot,12,-18,10,6,Supermarket parking
 paved,29,-18,23,6,Home center forecourt: the paved ring round both parkings
 lot,44,-18,8,6,"Home center parking (east of the store): open onto both streets, bays along both, the aisle between"
@@ -61,7 +59,7 @@ garden,-29,-23,3,2,Home garden
 road,-42,-31,3,58,
 road,-2,-33,4,60,
 road,26,-31,3,58,
-yard,-43,-28,1,1,
+yard,-56,-28,14,1,
 yard,-39,-28,8,1,
 paved,-31,-28,8,1,
 paved,2,-28,8,1,
@@ -162,7 +160,7 @@ yard,-26,-13,24,1,
 paved,2,-13,10,1,
 yard,22,-13,4,1,
 yard,52,-13,4,1,
-yard,-43,-9,1,1,
+yard,-56,-9,14,1,
 paved,-39,-9,10,1,
 yard,-29,-9,6,1,
 paved,-23,-9,9,1,

@@ -197,6 +197,7 @@ public class TownGroundPainter : EditorWindow
     static bool Paved(string k) => k == "paved" || k == "plaza" || k == "sidewalk" || k == "schoolpave";
     static bool RoadLike(string k) => k == "road" || k == "lot" || k == "bridge";
     static bool Water(string k) => k == "river" || k == "bridge";   // the bridge ends the riverside path like the river
+    static bool Green(string k) => k == "yard" || k == "park" || k == "farm";   // blocks without a sidewalk (Oput 2026-12-18)
     static bool Grassy(string k) => k == null || k == "yard" || k == "park" || k == "hill" || k == "forest" || k == "bamboo";   // bamboo stands on plain grass
 
     void PaintGeminiArt(Tilemap ground, Tilemap road, string[] csv)
@@ -302,6 +303,7 @@ public class TownGroundPainter : EditorWindow
                     e = RoadLike(above) ? Piece("Curb", WalkMask(x, y), 0) : Water(below) ? Band("RiverGrass", x) : null;
                 else if (k == "hedge") e = above == "rail" ? Band("HedgeSouth", x) : below == "rail" ? Band("HedgeNorth", x) : null;
                 else if (k == "arcade") e = RoadLike(below) ? Band("ArcadeEdge", x) : null;
+                else if (Green(k) && WalkMask(x, y) != 0) e = Piece("Curb", WalkMask(x, y), 0);   // lawns, parks, fields: just the curb, no slabs
                 else if (WalkMask(x, y) != 0)   // sidewalk slabs with a curb on every road side, rounded at block corners
                 {
                     road.SetTile(cell, Pattern("Road", x, y));   // asphalt outside the curb

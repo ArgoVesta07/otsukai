@@ -20,8 +20,6 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("yard",  (17, -24, 4, 3), "Raised lawn behind the east trash point (stone wall, stairs up)"),
     ("road",  (-56, -21, 112, 3), "Minami-dori"),
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
-    ("paved", (-56, -9, 13, 1), "Sidewalk row in front of the west houses (north of the park)"),
-    ("paved", (-56, -28, 13, 1), "Sidewalk row in front of the west houses (south)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
     ("paved", (29, -18, 23, 6), "Home center forecourt: the paved ring round both parkings"),
     ("lot",   (44, -18, 8, 6), "Home center parking (east of the store): open onto both streets, bays along both, the aisle between"),
@@ -443,7 +441,7 @@ def door(b):
     return (math.floor(cx - 0.01), b[5]-1)
 for b in B:
     d = door(b)
-    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved","schoolpave","field"), ("door not on a street", b[0], d, kind_at.get(d))
+    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved","schoolpave","field") or (not b[6] and kind_at.get(d) == "yard"), ("door not on a street", b[0], d, kind_at.get(d))   # a house you cannot enter may open onto its lawn
 for n,x,y in props:
     assert (math.floor(x),math.floor(y)) not in occupied, ("prop inside building", n)
 

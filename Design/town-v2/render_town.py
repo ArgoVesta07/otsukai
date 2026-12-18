@@ -99,6 +99,7 @@ def render(out):
                 e = piece("Curb", walk_mask(x, y), 0) if road_like(above) else band("RiverGrass", x) if water(below) else None
             elif k == "hedge": e = band("HedgeSouth", x) if above == "rail" else band("HedgeNorth", x) if below == "rail" else None
             elif k == "arcade": e = band("ArcadeEdge", x) if road_like(below) else None
+            elif k in ("yard", "park", "farm") and walk_mask(x, y): e = piece("Curb", walk_mask(x, y), 0)   # lawns, parks, fields: just the curb (= TownGroundPainter.Green)
             elif walk_mask(x, y):   # sidewalk slabs, curb on every road side, rounded at block corners; asphalt outside
                 setp("road", x, y, pattern("Road", x, y)); e = piece("Walk", walk_mask(x, y), 0)
             elif grassy(k) and paved(below): e = band("GrassEdge", x)
