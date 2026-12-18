@@ -26,11 +26,11 @@ def piece(name, c, r):
 def pattern(name, x, y): return piece(name, x % 4, 3 - y % 4)
 def band(name, along): return piece(name, along % 4, 0)
 BASE = {"road": "Road", "lot": "Road", "paved": "Paved", "schoolpave": "SchoolPave", "plaza": "Stone", "sidewalk": "Sidewalk", "arcade": "Arcade", "path": "Path", "field": "Field", "diamond": "Field",
-        "river": "Water", "grave": "Gravel", "farm": "Farm", "paddy": "Paddy", "garden": "Garden"}   # bamboo stands on plain grass like the town picture
+        "river": "Water", "grave": "Gravel", "farm": "Farm", "paddy": "Paddy", "garden": "Garden", "oldstone": "OldStone", "footbridge": "Water"}   # bamboo stands on plain grass like the town picture
 def road_like(k): return k in ("road", "lot", "bridge")
 def water(k): return k in ("river", "bridge")   # the bridge ends the riverside path like the river
 def grassy(k): return k in (None, "yard", "park", "hill", "forest", "bamboo")   # bamboo stands on plain grass
-def paved(k): return k in ("paved", "plaza", "sidewalk", "schoolpave")
+def paved(k): return k in ("paved", "plaza", "sidewalk", "schoolpave", "oldstone")
 def raised(k): return k is not None and not road_like(k) and k not in ("river", "rail")
 
 def rows(name):
@@ -104,7 +104,7 @@ def render(out):
                 e = piece("Curb", walk_mask(x, y), 0) if road_like(above) else band("RiverGrass", x) if water(below) else None
             elif k == "hedge": e = band("HedgeSouth", x) if above == "rail" else band("HedgeNorth", x) if below == "rail" else None
             elif k == "arcade": e = band("ArcadeEdge", x) if road_like(below) else None
-            elif k in ("yard", "park", "farm") and walk_mask(x, y): e = piece("Curb", walk_mask(x, y), 0)   # lawns, parks, fields: just the curb (= TownGroundPainter.Green)
+            elif k in ("yard", "park", "farm", "oldstone") and walk_mask(x, y): e = piece("Curb", walk_mask(x, y), 0)   # lawns, parks, fields: just the curb (= TownGroundPainter.Green)
             elif walk_mask(x, y):   # sidewalk slabs, curb on every road side, rounded at block corners; asphalt outside
                 setp("road", x, y, pattern("Road", x, y)); e = piece("Walk", walk_mask(x, y), 0)
             elif grassy(k) and paved(below): e = band("GrassEdge", x)

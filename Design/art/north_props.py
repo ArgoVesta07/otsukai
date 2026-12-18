@@ -36,6 +36,16 @@ PIECES = [
     ("HomeCenterEast", "g99_home_center", (100, 0, 1920, 1500), 384), ("SchoolEast", "g98_elementary_school", (0, 0, 2000, 1500), 416),
     ("HouseRed", "g96_house_red", (0, 0, 2000, 1500), 128), ("FarmHouse", "g95_farm_house", (0, 0, 2000, 2000), 128),
     # west column (G101 city hall without its antenna tips, G102 town house, G104 park kit)
+    # Kurashiki-style canal blocks (G105-G110)
+    ("MachiyaHouse", "g106_machiya", (64, 70, 640, 654), 160), ("MachiyaShop", "g106_machiya", (768, 70, 1344, 653), 160),
+    ("KuraGable", "g105_kura", (130, 30, 575, 655), 112), ("KuraLong", "g105_kura", (769, 134, 1306, 638), 160),
+    ("Koban", "g107_koban_cafe", (130, 99, 574, 655), 112), ("Kissaten", "g107_koban_cafe", (805, 134, 1306, 655), 128),
+    ("Willow", "g109_canal_kit", (86, 73, 288, 358), 64), ("Willow2", "g109_canal_kit", (364, 82, 576, 356), 64),
+    ("CanalLantern", "g109_canal_kit", (665, 217, 724, 360), 20), ("CanalSteps", "g109_canal_kit", (86, 432, 368, 576), 64),
+    ("Kawabune", "g109_canal_kit", (647, 420, 1052, 586), 96),
+    ("OldBench", "g110_old_quarter_kit", (89, 658, 285, 778), 64), ("Rickshaw", "g110_old_quarter_kit", (329, 587, 530, 779), 64),
+    ("PotPine", "g110_old_quarter_kit", (572, 589, 704, 778), 40), ("ShopSign", "g110_old_quarter_kit", (740, 605, 856, 778), 32),
+    ("Barrels", "g110_old_quarter_kit", (905, 608, 1062, 778), 48),
     ("CityHall", "g101_city_hall", (122, 100, 1126, 775), 352), ("TownHouse", "g102_town_house", (61, 102, 963, 921), 160),
     ("ParkFence", "g104_park_kit", (35, 297, 271, 360), 64), ("ParkFenceSide", "g104_park_kit", (351, 235, 369, 414), 5),
     ("ParkFencePost", "g104_park_kit", (1071, 334, 1089, 397), 5), ("ParkTable", "g104_park_kit", (358, 527, 488, 654), 35),
@@ -76,7 +86,7 @@ PIECES = [
     ("TeaHouse", "g70_teahouse", (0, 0, 2000, 1500), 192),   # G70, replaces the old tea house (Building_37)
 ]
 
-COLOURS = {"CityHall": 48, "TownHouse": 48, "HomeCenterEast": 48, "SchoolEast": 48, "HouseRed": 48, "FarmHouse": 48, "TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128, "ShopPink": 48, "HospitalEast": 48, "PharmacyEast": 64}   # more colours where a small part (the bushes) would lose its green
+COLOURS = {"MachiyaHouse": 48, "MachiyaShop": 48, "KuraGable": 48, "KuraLong": 48, "Koban": 48, "Kissaten": 48, "Willow": 32, "Willow2": 32, "CityHall": 48, "TownHouse": 48, "HomeCenterEast": 48, "SchoolEast": 48, "HouseRed": 48, "FarmHouse": 48, "TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128, "ShopPink": 48, "HospitalEast": 48, "PharmacyEast": 64}   # more colours where a small part (the bushes) would lose its green
 def piece(src, box, w, colours=24, length=None):
     im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA")
     for a, b in sorted(ROW_CUTS.get(src, ()), reverse=True):   # cut horizontal bands out (image coordinates), lower one first
@@ -386,6 +396,16 @@ if __name__ == "__main__":
     # west column: city hall, four town houses (every other one mirrored so the rows do not look copied), park kit
     files.update({"Building_23.png": m["CityHall"], "Building_2e.png": m["TownHouse"], "Building_2l.png": m["TownHouse"],
                   "Building_2f.png": m["TownHouse"].transpose(Image.FLIP_LEFT_RIGHT), "Building_2m.png": m["TownHouse"].transpose(Image.FLIP_LEFT_RIGHT)})
+    # Kurashiki canal blocks: machiya / kura fronts (every other one mirrored), the stone footbridge, canal and street props
+    flip = lambda im: im.transpose(Image.FLIP_LEFT_RIGHT)
+    files.update({"Building_2i.png": m["MachiyaHouse"], "Building_2n.png": flip(m["MachiyaHouse"]), "Building_2v.png": m["MachiyaShop"],
+                  "Building_30.png": flip(m["MachiyaShop"]), "Building_40.png": m["KuraGable"], "Building_2o.png": flip(m["KuraGable"]),
+                  "Building_42.png": m["KuraLong"], "Building_17.png": m["Koban"], "Building_39.png": m["Kissaten"]})
+    files.update({"Temp_%s.png" % n: m[n] for n in ("Willow", "Willow2", "CanalLantern", "CanalSteps", "Kawabune", "OldBench", "Rickshaw", "PotPine", "ShopSign", "Barrels")})
+    files["Temp_CanalBridgeStone.png"] = piece("g108b_stone_bridge", (147, 63, 717, 1055), 96, 24, length=4.6)
+    # old quarter paving (G110): one 4x4-tile pattern, OldStone_<col>_<row from top>
+    old = to_palette(Image.open(os.path.join(IN, "g110_old_quarter_kit.png")).convert("RGB").crop((86, 86, 490, 490)).resize((128, 128), Image.BOX).point(lambda v: min(255, int(v * 1.12))), 12).convert("RGBA")
+    files.update({"OldStone_%d_%d.png" % (c, r): old.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32)) for c in range(4) for r in range(4)})
     files.update({"Temp_%s.png" % n: m[n] for n in ("ParkFence", "ParkFenceSide", "ParkFencePost", "ParkTable", "ParkBench")})
     # ploughed field ground (G103): one 4x4-tile pattern, Farm_<col>_<row from top> like the other ground patterns
     # half the picture per pattern so the furrows are ~11 px apart; coloured by brightness on the Earth browns

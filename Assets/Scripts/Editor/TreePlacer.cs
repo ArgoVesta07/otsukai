@@ -58,12 +58,14 @@ public static class TreePlacer
         else if (kind == "ParkFenceSide") foot = new Vector2(0.3f, size.y);           // runs away from the viewer
         else if (kind.StartsWith("ParkFence")) foot = new Vector2(Mathf.Max(size.x, 0.3f), 0.3f);
         else if (kind == "ParkTable" || kind == "ParkBench") foot = new Vector2(size.x * 0.9f, 0.4f);
+        else if (kind == "OldBench" || kind == "Rickshaw" || kind == "Barrels") foot = new Vector2(size.x * 0.9f, 0.5f);
+        else if (kind == "PotPine" || kind == "ShopSign") foot = new Vector2(Mathf.Min(size.x, 0.8f), 0.4f);
         else if (kind.StartsWith("Grave") || kind.StartsWith("Komainu") || kind.EndsWith("Lantern")) foot = new Vector2(Mathf.Min(size.x, 0.8f), 0.4f);
         return foot != Vector2.zero;
     }
 
     // Pictures that lie on the ground (the castle hill, paddies, canal bridges): drawn under people
-    static bool IsFlat(string kind) => kind == "CastleHill" || kind == "CastleGround" || kind == "SchoolDiamond" || kind.StartsWith("Paddy") || kind.StartsWith("CanalBridge");
+    static bool IsFlat(string kind) => kind == "CastleHill" || kind == "CastleGround" || kind == "SchoolDiamond" || kind.StartsWith("Paddy") || kind.StartsWith("CanalBridge") || kind == "CanalSteps" || kind == "Kawabune";
 
     class Edit { public float x, y; public int order; public bool hasOrder, removed; }
     static string Key(string kind, string x, string y) => kind.Trim() + "|" + x.Trim() + "|" + y.Trim();
