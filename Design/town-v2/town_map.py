@@ -276,6 +276,8 @@ DECOR += [("CanalBridgeStone", -24.5, 18.6), ("CanalLantern", -27.4, 18.8), ("Ca
 DECOR += [("ShotengaiGateSide", -38.5, 1.5), ("ShotengaiGateSideR", -3.5, 1.5), ("ShotengaiGateSide", 2.5, 1.5),
           ("ShotengaiGateSideR", 24.5, 1.5), ("ShotengaiGate", 20.0, 4.5)]   # front gate where the passage meets the lane
 DECOR += [("ArcadeRoofWest", -21, 1.5), ("ArcadeRoofEast", 13.5, 1.5)]   # glass roof over the lane between the side gates (G117)
+# posts holding the roof's front edge: behind each banner lamp (the lamp hangs on it) and at both ends of each roof
+DECOR += [("ArcadePost", x, 1.35) for x in (-37.3, -36, -30, -24, -18, -12, -6, -4.0, 3.3, 5, 11, 17, 22, 23.7)]
 DECOR += [("LampBannerPink" if i % 2 else "LampBannerBlue", x, 1.3) for i, x in enumerate((-36, -30, -24, -18, -12, -6, 5, 11, 17, 22))]
 DECOR += [("FlowerPlanter", -33.0, 1.4), ("FlowerPlanter", -21.0, 1.4), ("FlowerPlanter", 8.0, 1.4),
           ("BikeSilver", -27.0, 1.4), ("BikeRed", -15.0, 1.4), ("BikeRed", 14.0, 1.4),
