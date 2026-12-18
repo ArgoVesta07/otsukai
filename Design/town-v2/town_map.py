@@ -275,15 +275,26 @@ DECOR += [("CanalBridgeStone", -24.5, 18.6), ("CanalLantern", -27.4, 18.8), ("Ca
 # between the shop doors, parked bicycles, a jihanki corner by Chuo-dori and a gachapon in the passage
 DECOR += [("ShotengaiGateSide", -38.5, 1.5), ("ShotengaiGateSideR", -3.5, 1.5), ("ShotengaiGateSide", 2.5, 1.5),
           ("ShotengaiGateSideR", 24.5, 1.5), ("ShotengaiGate", 20.0, 4.5)]   # front gate where the passage meets the lane
-DECOR += [("ArcadeRoofWest", -21, 1.5), ("ArcadeRoofEast", 13.5, 1.5)]   # glass roof over the lane between the side gates (G117)
-# posts holding the roof's front edge: behind each banner lamp (the lamp hangs on it) and at both ends of each roof
-DECOR += [("ArcadePost", x, 1.35) for x in (-37.3, -36, -30, -24, -18, -12, -6, -4.0, 3.3, 5, 11, 17, 22, 23.7)]
+# glass roof over the lane (G117), lifted 3.2 tiles like Oput set the west one by hand (root y 4.2; that row keeps its
+# old key so his object is not placed twice); the link closes the gap over Chuo-dori
+DECOR += [("ArcadeRoofWest", -21, 1.5), ("ArcadeRoofEast", 13.5, 4.7), ("ArcadeRoofLink", -0.3, 4.7)]
+# roof posts between the banner lamps (clear of lamps, planters and bikes) and at the roof ends, on both sides of the
+# lane: the front edge (rail side) and the shop side, there only where no door, nobori or menu board stands
+ARCADE_POSTS = (-37.3, -34.5, -28.5, -22.5, -16.5, -10.5, -4.5, 3.3, 6.5, 12.5, 18.5, 23.7)
+_shop_doors = [b[4] + b[2] / 2 for b in B if 3 <= b[5] - 1 <= 4]
+DECOR += [("ArcadePost", x, 1.35) for x in ARCADE_POSTS]
 DECOR += [("LampBannerPink" if i % 2 else "LampBannerBlue", x, 1.3) for i, x in enumerate((-36, -30, -24, -18, -12, -6, 5, 11, 17, 22))]
 DECOR += [("FlowerPlanter", -33.0, 1.4), ("FlowerPlanter", -21.0, 1.4), ("FlowerPlanter", 8.0, 1.4),
           ("BikeSilver", -27.0, 1.4), ("BikeRed", -15.0, 1.4), ("BikeRed", 14.0, 1.4),
           ("NoboriRed", -34.3, 3.7), ("NoboriGreen", -21.0, 3.7), ("NoboriIndigo", -10.5, 3.7), ("NoboriGreen", 7.7, 3.7),
           ("NoboriRed", 12.3, 3.7), ("MenuBoard", -20.2, 3.6), ("VendingMachine", 2.5, 4.6), ("VendingBlue", 3.5, 4.6),
           ("Gachapon", 18.9, 7.2)]
+_free = lambda x: all(abs(x - d) > 0.7 for d in _shop_doors) and all(abs(x - dx) > 0.8 for k, dx, dy in DECOR if 3 < dy < 5 and not k.startswith("Arcade"))
+_back = []
+for x in ARCADE_POSTS:   # nudged off a door or nobori when one stands there; none closer than 1.5 to the last one
+    x = next((x + o for o in (0, 0.8, -0.8, 1.2, -1.2) if _free(x + o)), None)
+    if x is not None and (not _back or x - _back[-1] >= 1.5): _back.append(x)
+DECOR += [("ArcadePostBack", x, 3.99) for x in _back]
 DECOR += [("PotPine", x, 13.6) for x in (-33.5, -7.5, -2.5, 3.5, 9.5, 14.5, 19.5)] + [("Barrels", 25.2, 14.0)]
 # the canal promenade behind the houses: stone lanterns between the willows (the roofs reach up to it, no room for benches)
 DECOR += [("CanalLantern", x, 18.8) for x in (-36.25, -14.5, -6.25, 6.0, 14.0, 22.0)]
@@ -336,7 +347,7 @@ HAND_MOVES = [("PlasterWall", -53.0, 33.25, -55.42, 33.25), ("PlasterWall", -49.
 HAND_ADD = [("PlasterWall", 20.14, 33.3)]   # he copied a wall piece into the gap the moved east wall left
 HAND_MOVES += [("Bush", 2.5, 33.0, 2.33, 28.74)]   # 2026-12-17
 # Sorting Group Order in Layer Oput set by hand (draw above the Y-sorted rest): kind, x, y -> order (CSV column Order)
-HAND_ORDER = {("ArcadeRoofWest", -21, 1.5): 200, ("ArcadeRoofEast", 13.5, 1.5): 200,   # glass roof above everyone in the lane
+HAND_ORDER = {("ArcadeRoofWest", -21, 1.5): 200, ("ArcadeRoofEast", 13.5, 4.7): 200, ("ArcadeRoofLink", -0.3, 4.7): 200,   # glass roof above everyone in the lane
               ("TempleWallSide", -8, 29.5): 1, ("TempleWallSide", -8, 31.5): 1, ("SmallTree", -21.0, 29.8): 1}
 HAND_REMOVE = [("SmallTree", 4.4, 33.4), ("SmallTree", 11.5, 33.2), ("SmallTree", 18.5, 33.2), ("TempleWallSide1", -20, 33.5)]   # 2026-12-17
 for k, x0, y0 in HAND_REMOVE:
@@ -898,7 +909,7 @@ for b in B:
 for n,x,y in props:
     ax.add_patch(Rectangle((x-0.5,y-0.5),1,1,color="#d64545" if n=="Postbox" else "#2f6db5",ec="#333",lw=0.6,zorder=5))
 for k,x,y in DECOR:
-    assert (math.floor(x),math.floor(y)) not in occupied, ("decor inside a building", k, x, y)
+    assert k.startswith("ArcadeRoof") or (math.floor(x),math.floor(y)) not in occupied, ("decor inside a building", k, x, y)   # the lifted roof is drawn over the shop fronts
 dc = {"BenchFront":"#a0703c","BenchBack":"#a0703c","Hedge":"#3f6b35","HedgeEndL":"#3f6b35","HedgeEndR":"#3f6b35","WallTile":"#7a7a7a","Stairs2":"#b0b0b0","UtilityPole":"#8a8a8a","TallBush":"#4c8a55","Conifer":"#2f5f3a","SmallTree":"#4c8a55","FlowerShrub":"#c07090","Net":"#4c8a55","SchoolGate":"#3f7d4f","FenceMesh":"#4c8a55","FenceWood":"#9a6b3f","VegPlot":"#6b8f3a","Fountain":"#7fc4e8","Bench":"#a0703c","VendingMachine":"#e04a6a","BikeRack":"#6d6d6d","Taxi":"#f2c037",
       "Lantern":"#c9c3b5","ShrineGate":"#d9472b"}
 for k,x,y in DECOR:
