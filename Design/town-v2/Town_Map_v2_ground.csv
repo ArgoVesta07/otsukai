@@ -6,15 +6,16 @@ path,-56,-33,112,2,Riverside path (pet walks)
 road,-56,-31,112,3,Route 180
 park,-23,-28,21,6,Riverside park (hanami)
 field,-20,-27,15,3,Hanami park dirt square
-field,43,-28,4,6,"School field (fenced, gate on Route 180)"
-yard,47,-28,9,6,Farm house garden
-path,53,-28,2,2,Farm house: dirt path from the street through the fence gap to the door
+field,43,-28,5,6,"School field (fenced, gate on Route 180)"
+yard,48,-28,8,6,Farm house garden
+path,49,-28,2,3,Farm house: dirt path from the street through the fence gap to the door
 yard,17,-24,4,3,"Raised lawn behind the east trash point (stone wall, stairs up)"
 road,-56,-21,112,3,Minami-dori
 park,-55,-18,12,5,Park (pet walks)
 lot,12,-18,10,6,Supermarket parking
-lot,29,-18,6,6,Home center parking (west)
-lot,46,-18,6,6,Home center parking (east)
+paved,29,-18,23,6,Home center forecourt: the paved ring round both parkings
+lot,30,-17,2,5,"Home center parking (west, one column of bays)"
+lot,45,-17,6,5,"Home center parking (east, two columns of bays and an aisle)"
 paved,52,-18,4,1,Sidewalk row in front of the house next to the home center
 road,-56,-12,112,3,Naka-dori
 rail,-56,-3,112,3,JR line
@@ -113,8 +114,8 @@ paved,-26,-22,24,1,
 paved,2,-22,8,1,
 yard,10,-22,7,1,
 yard,21,-22,5,1,
-field,29,-22,19,1,
-yard,48,-22,8,1,
+field,29,-22,16,1,
+yard,45,-22,11,1,
 yard,-56,-18,1,1,
 yard,-43,-18,1,1,
 yard,-39,-18,8,1,
@@ -122,7 +123,6 @@ paved,-31,-18,5,1,
 yard,-26,-18,24,1,
 paved,2,-18,10,1,
 yard,22,-18,4,1,
-paved,35,-18,11,1,
 yard,-56,-17,1,1,
 yard,-43,-17,1,1,
 yard,-39,-17,8,1,
@@ -130,7 +130,6 @@ paved,-31,-17,5,1,
 yard,-26,-17,24,1,
 paved,2,-17,10,1,
 yard,22,-17,4,1,
-paved,35,-17,11,1,
 yard,52,-17,4,1,
 yard,-56,-16,1,1,
 yard,-43,-16,1,1,
@@ -139,7 +138,6 @@ paved,-31,-16,5,1,
 yard,-26,-16,24,1,
 paved,2,-16,10,1,
 yard,22,-16,4,1,
-paved,35,-16,11,1,
 yard,52,-16,4,1,
 yard,-56,-15,1,1,
 yard,-43,-15,1,1,
@@ -148,7 +146,6 @@ paved,-31,-15,5,1,
 yard,-26,-15,24,1,
 paved,2,-15,10,1,
 yard,22,-15,4,1,
-paved,35,-15,11,1,
 yard,52,-15,4,1,
 yard,-56,-14,1,1,
 yard,-43,-14,1,1,
@@ -157,7 +154,6 @@ paved,-31,-14,5,1,
 yard,-26,-14,24,1,
 paved,2,-14,10,1,
 yard,22,-14,4,1,
-paved,35,-14,11,1,
 yard,52,-14,4,1,
 yard,-56,-13,14,1,
 yard,-39,-13,8,1,
@@ -165,7 +161,6 @@ paved,-31,-13,5,1,
 yard,-26,-13,24,1,
 paved,2,-13,10,1,
 yard,22,-13,4,1,
-paved,35,-13,11,1,
 yard,52,-13,4,1,
 yard,-56,-9,14,1,
 paved,-39,-9,10,1,

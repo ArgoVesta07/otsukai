@@ -52,7 +52,7 @@ public static class TreePlacer
         foot = Vector2.zero;
         if (kind.Contains("WallSide") || kind.Contains("WallCap")) foot = size;
         else if (kind.Contains("Wall")) foot = new Vector2(size.x, 0.4f);
-        else if (kind.StartsWith("Car")) foot = new Vector2(size.x * 0.9f, 1.2f);          // parked car body
+        else if (kind.StartsWith("Car")) foot = new Vector2(size.x * 0.9f, Mathf.Min(1.2f, size.y * 0.6f));   // parked car body
         else if (kind.StartsWith("FarmFence")) foot = new Vector2(size.x, 0.3f);
         else if (kind.StartsWith("Grave") || kind.StartsWith("Komainu") || kind.EndsWith("Lantern")) foot = new Vector2(Mathf.Min(size.x, 0.8f), 0.4f);
         return foot != Vector2.zero;

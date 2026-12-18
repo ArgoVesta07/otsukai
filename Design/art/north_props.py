@@ -33,10 +33,14 @@ PIECES = [
     ("PharmacyEast", "g90_pharmacy", (0, 0, 2000, 1500), 160),
     # south-east blocks (G99 home center, G98 elementary school, G96 house, G95 farm house, G97b cars, G100 farm kit);
     # the two big ones lose a band of flat roof (ROW_CUTS) so they stay inside their block
-    ("HomeCenterEast", "g99_home_center", (150, 0, 1855, 1500), 352), ("SchoolEast", "g98_elementary_school", (0, 0, 2000, 1500), 448),
+    ("HomeCenterEast", "g99_home_center", (100, 0, 1920, 1500), 384), ("SchoolEast", "g98_elementary_school", (0, 0, 2000, 1500), 448),
     ("HouseRed", "g96_house_red", (0, 0, 2000, 1500), 128), ("FarmHouse", "g95_farm_house", (0, 0, 2000, 2000), 128),
     ("CarRedF", "g97b_cars_front_back", (51, 208, 237, 404), 64), ("CarBlueF", "g97b_cars_front_back", (339, 208, 525, 404), 64),
     ("CarYellowF", "g97b_cars_front_back", (627, 208, 813, 404), 64), ("CarSilverF", "g97b_cars_front_back", (915, 208, 1101, 404), 64),
+    ("CarRedL", "g97_cars", (55, 70, 445, 313), 64), ("CarRedR", "g97_cars", (555, 70, 945, 313), 64),
+    ("CarBlueL", "g97_cars", (55, 445, 445, 688), 64), ("CarBlueR", "g97_cars", (555, 445, 945, 688), 64),
+    ("CarYellowL", "g97_cars", (55, 820, 445, 1062), 64), ("CarYellowR", "g97_cars", (555, 820, 945, 1063), 64),
+    ("CarSilverL", "g97_cars", (55, 1195, 445, 1438), 64), ("CarSilverR", "g97_cars", (555, 1195, 945, 1438), 64),
     ("CarRedB", "g97b_cars_front_back", (51, 478, 237, 656), 64), ("CarBlueB", "g97b_cars_front_back", (339, 478, 525, 656), 64),
     ("CarYellowB", "g97b_cars_front_back", (627, 478, 813, 656), 64), ("CarSilverB", "g97b_cars_front_back", (915, 478, 1101, 656), 64),
     ("PlotCabbage", "g100_farm_parking_kit", (36, 216, 172, 331), 64), ("PlotSprouts", "g100_farm_parking_kit", (208, 232, 346, 305), 64),
@@ -96,7 +100,7 @@ def piece(src, box, w, colours=24, length=None):
 BAY_CUTS = {"g81_high_school": [(200, 376), (884, 1060)], "g82_junior_high": [(216, 384), (873, 1041)]}
 LEAF_FIX = {"g81_high_school", "g82_junior_high", "g98_elementary_school"}
 # flat-roof bands taken out so a building keeps to its block depth: home center 4 tiles, school 5.2, red house 4
-ROW_CUTS = {"g99_home_center": [(410, 790)], "g98_elementary_school": [(440, 620)], "g96_house_red": [(300, 360)]}
+ROW_CUTS = {"g99_home_center": [(480, 730)], "g98_elementary_school": [(440, 620)], "g96_house_red": [(300, 360)]}
 LEAF = [(42, 84, 56), (55, 126, 59), (92, 165, 72), (145, 182, 110)]
 
 # G71 canal bridges (deck + railings, flat on the ground): street width in tiles, over the 2-tile canal and its walls
@@ -373,7 +377,7 @@ if __name__ == "__main__":
     files.update({"Building_5.png": m["ShopPink"], "Building_6.png": m["HospitalEast"], "Building_10.png": m["PharmacyEast"]})
     files.update({"Building_18.png": m["HomeCenterEast"], "Building_12a.png": m["SchoolEast"], "Building_2y.png": m["HouseRed"],
                   "Building_38.png": m["FarmHouse"]})
-    files.update({"Temp_%s.png" % n: m[n] for n in ("CarRedF", "CarBlueF", "CarYellowF", "CarSilverF", "CarRedB", "CarBlueB",
+    files.update({"Temp_%s.png" % n: m[n] for n in ("CarRedL", "CarRedR", "CarBlueL", "CarBlueR", "CarYellowL", "CarYellowR", "CarSilverL", "CarSilverR", "CarRedF", "CarBlueF", "CarYellowF", "CarSilverF", "CarRedB", "CarBlueB",
                   "CarYellowB", "CarSilverB", "PlotCabbage", "PlotSprouts", "PlotGreens", "PlotCarrots", "WaterCan", "FarmFence")})
     files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Building_37.png": m["TeaHouse"], "Temp_ForestTree.png": m["HillTree1"],
                   "Temp_ForestTree2.png": m["HillTree2"], "Temp_ForestTree3.png": m["HillTree3"], "Temp_HillLantern.png": m["HillLantern"],

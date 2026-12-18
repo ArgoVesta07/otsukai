@@ -138,6 +138,11 @@ def render(out):
         for y in range(bridge[1], bridge[1] + 3):
             setp("paint", bridge[0] + 2, y, band("DashEdge", y), -90); setp("paint", bridge[0] + 3, y, band("DashEdge", y), 90)
     for r in lots:
+        if r[2] <= 6:   # narrow lot: columns of bays, a line between each 2 rows (same as the Unity painter)
+            for x in range(r[0], r[0] + r[2]):
+                if x - r[0] < 2 or r[0] + r[2] - x <= 2:
+                    for y in range(r[1] + 1, r[1] + r[3] - 1, 2): setp("paint", x, y, band("LineEdge", y))
+            continue
         for x in range(r[0] + 2, r[0] + r[2], 2):   # a bay every 2 tiles: a car is 2 tiles wide
             for y in range(r[1], r[1] + r[3]):
                 row = y - r[1]

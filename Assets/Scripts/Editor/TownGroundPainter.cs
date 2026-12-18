@@ -366,6 +366,13 @@ public class TownGroundPainter : EditorWindow
             }
         // parking: a bay line every 2 tiles (a car is 2 tiles wide) in the two rows along each long side (the aisle between stays clear)
         foreach (RectInt r in lots)
+            if (r.width <= 6)   // narrow lot: columns of bays along its long sides, a line between each 2 rows (cars seen from the side)
+            {
+                for (int x = r.xMin; x < r.xMax; x++)
+                    if (x - r.xMin < 2 || r.xMax - x <= 2)
+                        for (int y = r.yMin + 1; y < r.yMax - 1; y += 2) paint.SetTile(new Vector3Int(x, y, 0), Band("LineEdge", y));
+            }
+            else
             for (int x = r.xMin + 2; x < r.xMax; x += 2)
                 for (int y = r.yMin; y < r.yMax; y++)
                 {
