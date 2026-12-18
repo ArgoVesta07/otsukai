@@ -138,7 +138,7 @@ def render(out):
         for y in range(bridge[1], bridge[1] + 3):
             setp("paint", bridge[0] + 2, y, band("DashEdge", y), -90); setp("paint", bridge[0] + 3, y, band("DashEdge", y), 90)
     for r in lots:
-        for x in range(r[0] + 1, r[0] + r[2]):
+        for x in range(r[0] + 2, r[0] + r[2], 2):   # a bay every 2 tiles: a car is 2 tiles wide
             for y in range(r[1], r[1] + r[3]):
                 row = y - r[1]
                 if row < 2 or row >= r[3] - 2: setp("paint", x, y, band("LineEdge", y), 90)

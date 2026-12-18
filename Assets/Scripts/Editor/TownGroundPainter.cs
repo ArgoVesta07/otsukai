@@ -364,9 +364,9 @@ public class TownGroundPainter : EditorWindow
                 Turned(paint, bridge.xMin + 2, y, Band("DashEdge", y), right);
                 Turned(paint, bridge.xMin + 3, y, Band("DashEdge", y), left);
             }
-        // parking: a bay line on the left edge of each cell in the two rows along each long side (the aisle between stays clear)
+        // parking: a bay line every 2 tiles (a car is 2 tiles wide) in the two rows along each long side (the aisle between stays clear)
         foreach (RectInt r in lots)
-            for (int x = r.xMin + 1; x < r.xMax; x++)
+            for (int x = r.xMin + 2; x < r.xMax; x += 2)
                 for (int y = r.yMin; y < r.yMax; y++)
                 {
                     int row = y - r.yMin;

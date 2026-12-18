@@ -31,6 +31,17 @@ PIECES = [
     # tiles - taller than the player like the houses - and the two still fit side by side on the block
     ("ShopPink", "g89_konbini_east", (0, 0, 2000, 1500), 256), ("HospitalEast", "g92_hospital", (0, 0, 2000, 1500), 352),   # east block (G89, G92, G90)
     ("PharmacyEast", "g90_pharmacy", (0, 0, 2000, 1500), 160),
+    # south-east blocks (G99 home center, G98 elementary school, G96 house, G95 farm house, G97b cars, G100 farm kit);
+    # the two big ones lose a band of flat roof (ROW_CUTS) so they stay inside their block
+    ("HomeCenterEast", "g99_home_center", (150, 0, 1855, 1500), 352), ("SchoolEast", "g98_elementary_school", (0, 0, 2000, 1500), 448),
+    ("HouseRed", "g96_house_red", (0, 0, 2000, 1500), 128), ("FarmHouse", "g95_farm_house", (0, 0, 2000, 2000), 128),
+    ("CarRedF", "g97b_cars_front_back", (51, 208, 237, 404), 64), ("CarBlueF", "g97b_cars_front_back", (339, 208, 525, 404), 64),
+    ("CarYellowF", "g97b_cars_front_back", (627, 208, 813, 404), 64), ("CarSilverF", "g97b_cars_front_back", (915, 208, 1101, 404), 64),
+    ("CarRedB", "g97b_cars_front_back", (51, 478, 237, 656), 64), ("CarBlueB", "g97b_cars_front_back", (339, 478, 525, 656), 64),
+    ("CarYellowB", "g97b_cars_front_back", (627, 478, 813, 656), 64), ("CarSilverB", "g97b_cars_front_back", (915, 478, 1101, 656), 64),
+    ("PlotCabbage", "g100_farm_parking_kit", (36, 216, 172, 331), 64), ("PlotSprouts", "g100_farm_parking_kit", (208, 232, 346, 305), 64),
+    ("PlotGreens", "g100_farm_parking_kit", (381, 233, 519, 305), 64), ("PlotCarrots", "g100_farm_parking_kit", (555, 210, 691, 331), 64),
+    ("WaterCan", "g100_farm_parking_kit", (919, 244, 1024, 317), 26), ("FarmFence", "g100_farm_parking_kit", (32, 406, 176, 466), 64),
     ("HighSchool", "g81_high_school", (0, 0, 1257, 800), 362), ("JuniorHigh", "g82_junior_high", (0, 0, 1257, 800), 346),
     # G83 school kit (Oput's sheet), at 0.65 of the sheet like its trees match the hill trees (a bench 2 tiles wide)
     ("SchoolDiamond", "g83_school_kit", (4, 27, 287, 281), 198), ("Backstop", "g83_school_kit", (840, 296, 1119, 426), 256),   # diamond 0.8, backstop 8 tiles: a piece of the railway fence
@@ -55,9 +66,13 @@ PIECES = [
     ("TeaHouse", "g70_teahouse", (0, 0, 2000, 1500), 192),   # G70, replaces the old tea house (Building_37)
 ]
 
-COLOURS = {"TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128, "ShopPink": 48, "HospitalEast": 48, "PharmacyEast": 64}   # more colours where a small part (the bushes) would lose its green
+COLOURS = {"HomeCenterEast": 48, "SchoolEast": 48, "HouseRed": 48, "FarmHouse": 48, "TeaHouse": 128, "HighSchool": 128, "JuniorHigh": 128, "ShopPink": 48, "HospitalEast": 48, "PharmacyEast": 64}   # more colours where a small part (the bushes) would lose its green
 def piece(src, box, w, colours=24, length=None):
-    im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA").crop(box)
+    im = Image.open(os.path.join(IN, src + ".png")).convert("RGBA")
+    for a, b in sorted(ROW_CUTS.get(src, ()), reverse=True):   # cut horizontal bands out (image coordinates), lower one first
+        cut = Image.new("RGBA", (im.width, im.height - (b - a))); cut.paste(im.crop((0, 0, im.width, a)), (0, 0))
+        cut.paste(im.crop((0, b, im.width, im.height)), (0, a)); im = cut
+    im = im.crop(box)
     for a, b in sorted(BAY_CUTS.get(src, ()), reverse=True):   # cut vertical bands out (right one first, so x stays valid)
         cut = Image.new("RGBA", (im.width - (b - a), im.height)); cut.paste(im.crop((0, 0, a, im.height)), (0, 0))
         cut.paste(im.crop((b, 0, im.width, im.height)), (a, 0)); im = cut
@@ -79,7 +94,9 @@ def piece(src, box, w, colours=24, length=None):
     out.putalpha(small.split()[3].point(lambda v: 255 if v > 140 else 0)); return out
 # one window bay per wing, cut pillar-middle to pillar-middle (one window period: 176 / 168 px), so the wing stays seamless
 BAY_CUTS = {"g81_high_school": [(200, 376), (884, 1060)], "g82_junior_high": [(216, 384), (873, 1041)]}
-LEAF_FIX = {"g81_high_school", "g82_junior_high"}
+LEAF_FIX = {"g81_high_school", "g82_junior_high", "g98_elementary_school"}
+# flat-roof bands taken out so a building keeps to its block depth: home center 4 tiles, school 5.2, red house 4
+ROW_CUTS = {"g99_home_center": [(410, 790)], "g98_elementary_school": [(440, 620)], "g96_house_red": [(300, 360)]}
 LEAF = [(42, 84, 56), (55, 126, 59), (92, 165, 72), (145, 182, 110)]
 
 # G71 canal bridges (deck + railings, flat on the ground): street width in tiles, over the 2-tile canal and its walls
@@ -354,6 +371,10 @@ if __name__ == "__main__":
     files = {"Building_%s.png" % k: m["SamuraiHouse"] for k in ("2p", "2q", "2r", "2s", "2t", "2u", "2z")}
     files.update({"Building_12c.png": m["HighSchool"], "Building_12b.png": m["JuniorHigh"]})
     files.update({"Building_5.png": m["ShopPink"], "Building_6.png": m["HospitalEast"], "Building_10.png": m["PharmacyEast"]})
+    files.update({"Building_18.png": m["HomeCenterEast"], "Building_12a.png": m["SchoolEast"], "Building_2y.png": m["HouseRed"],
+                  "Building_38.png": m["FarmHouse"]})
+    files.update({"Temp_%s.png" % n: m[n] for n in ("CarRedF", "CarBlueF", "CarYellowF", "CarSilverF", "CarRedB", "CarBlueB",
+                  "CarYellowB", "CarSilverB", "PlotCabbage", "PlotSprouts", "PlotGreens", "PlotCarrots", "WaterCan", "FarmFence")})
     files.update({"Building_29.png": m["Temple"], "Building_28.png": m["Castle"], "Building_37.png": m["TeaHouse"], "Temp_ForestTree.png": m["HillTree1"],
                   "Temp_ForestTree2.png": m["HillTree2"], "Temp_ForestTree3.png": m["HillTree3"], "Temp_HillLantern.png": m["HillLantern"],
                   "Temp_StoneWallCornerL.png": m["StoneWallCorner"].transpose(Image.FLIP_LEFT_RIGHT),

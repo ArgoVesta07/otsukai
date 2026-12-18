@@ -14,13 +14,16 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("road",  (-56, -31, 112, 3), "Route 180"),
     ("park",  (-23, -28, 21, 6), "Riverside park (hanami)"),   # v5: swapped with the elementary school
     ("field", (-20, -27, 15, 3), "Hanami park dirt square"),
-    ("field", (43, -28, 8, 6), "School field (fenced, gate on Route 180)"),
-    ("yard",  (51, -28, 5, 6), "School vegetable garden"),
+    ("field", (43, -28, 4, 6), "School field (fenced, gate on Route 180)"),
+    ("yard",  (47, -28, 9, 6), "Farm house garden"),
+    ("path",  (53, -28, 2, 2), "Farm house: dirt path from the street through the fence gap to the door"),
     ("yard",  (17, -24, 4, 3), "Raised lawn behind the east trash point (stone wall, stairs up)"),
     ("road",  (-56, -21, 112, 3), "Minami-dori"),
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
-    ("lot",   (44, -18, 8, 6), "Home center parking"),
+    ("lot",   (29, -18, 6, 6), "Home center parking (west)"),
+    ("lot",   (46, -18, 6, 6), "Home center parking (east)"),
+    ("paved", (52, -18, 4, 1), "Sidewalk row in front of the house next to the home center"),
     ("road",  (-56, -12, 112, 3), "Naka-dori"),
     ("rail",  (-56, -3, 112, 3), "JR line"),
     ("arcade",(-39, 1, 65, 3), "Sakaemachi shotengai (pedestrians)"),
@@ -86,7 +89,8 @@ B = [
  ("2","Player House",5,5,-37,-28,True,"house"),
  ("19","Trash Point",3,2,-31,-28,True,"trash"),
  ("27","Mode Board",2,2,-27,-28,True,"civic"),   # ModeSelectPoint board, next to home
- ("12a","Elementary School",14,6,29,-28,False,"civic"),
+ ("12a","Elementary School",14,5,29,-27,False,"civic"),   # behind the sidewalk row
+ ("38","Farm House",4,4,52,-26,False,"house"),           # right of the school field, its garden around it
  ("26","Dagashiya",5,5,4,-28,True,"shop"),
  ("2g","House",5,5,11,-28,False,"house"),
  ("19b","Trash Point",3,2,18,-28,True,"trash"),
@@ -97,7 +101,7 @@ B = [
  ("2d","House",5,5,-20,-18,False,"house"),
  ("2h","House",5,5,-14,-18,False,"house"),
  ("1","Supermarket",8,6,4,-18,True,"shop"),
- ("18","Home Center",12,6,32,-18,True,"shop"),
+ ("18","Home Center",11,4,35,-17,True,"shop"),           # parking on both sides
  # Naka-dori, north side (home side of the railway)
  ("2l","House",5,5,-55,-9,False,"house"),
  ("2m","House",5,5,-49,-9,False,"house"),
@@ -147,7 +151,7 @@ B = [
  ("35","Bike Shop",4,5,22,-9,False,"shop"),       # Naka-dori, next to the library
  ("2w","House",4,5,-9,-18,False,"house"),         # Minami-dori
  ("2x","House",4,5,22,-18,False,"house"),
- ("2y","House",4,5,52,-18,False,"house"),
+ ("2y","House",4,4,52,-17,False,"house"),
  ("36","Shrine",5,5,21,-28,False,"civic"),        # small Inari shrine on Route 180
  ("37","Tea House",6,5,-7,28,False,"shop"),       # samurai street, by the Chuo-dori end
  ("2z","Samurai House",6,5,19,28,False,"house"),
@@ -247,9 +251,15 @@ DECOR += [("CastleGround", 43.0, 20.5)]   # new kind: the old CastleHill object 
 # Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
 # Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
 # edge of the sidewalk (front: just above it, back: just below the north sidewalk).
-DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",49.0,-26.75),("FenceWood",53.0,-26.75),
-          ("FenceMesh",45.0,-21.2),("FenceMesh",49.0,-21.2),("FenceWood",53.0,-21.2),
-          ("VegPlot",52.0,-25.0),("VegPlot",54.5,-25.0),("VegPlot",52.0,-23.2),("VegPlot",54.5,-23.2)]
+DECOR += [("SchoolGate",45.0,-26.75),("FenceMesh",45.0,-21.2),
+          # farm house garden (G100 kit): fence along the street with a gap at the door, plots west of the house
+          ("FarmFence",48.0,-26.75),("FarmFence",50.0,-26.75),("FarmFence",52.0,-26.75),("FarmFence",55.5,-26.75),
+          ("FarmFence",48.0,-21.2),("FarmFence",50.0,-21.2),
+          ("PlotCabbage",48.0,-25.0),("PlotSprouts",50.2,-25.0),("PlotGreens",48.0,-23.2),("PlotCarrots",50.2,-23.2),
+          ("WaterCan",51.5,-25.6)]
+# parked cars (G97b): bottom bays seen from the back, top bays from the front
+DECOR += [("CarRedB",30.0,-17.45),("CarSilverB",34.0,-17.45),("CarBlueF",32.0,-13.45),
+          ("CarYellowB",47.0,-17.45),("CarSilverB",49.0,-17.45),("CarRedF",47.0,-13.45),("CarBlueF",51.0,-13.45)]
 # Dagashiya / house / shrine block: the house and the shrine on lawn with small trees and conifers behind them,
 # a utility pole on the dagashiya's paving corner
 # Hanami park like the Gemini town: trees along the back, benches facing the dirt square, hedges along the front with the entrance in the middle
