@@ -70,18 +70,26 @@ public static class FestivalPlacer
                     break;
                 case "Yatai":
                 {
-                    int n = stalls++ % StallItems.Length;
-                    GameObject stall = Make("Yatai " + StallItems[n], parent, at);
+                    // Label "Kind:View" (town_map.py): which stall and which side faces the street (F/B/L/R)
+                    string[] tag = v[6].Trim().Split(':');
+                    string stallKind = tag.Length == 2 ? tag[0] : StallItems[stalls % StallItems.Length];
+                    string view = tag.Length == 2 ? tag[1] : "F";
+                    stalls++;
+                    int n = System.Array.IndexOf(StallItems, stallKind);   // -1: a stall for the look (goldfish, masks)
+                    GameObject stall = Make("Yatai " + stallKind, parent, at);
                     stall.AddComponent<SortingGroup>();
-                    Art(stall.transform, "Yatai");
+                    Art(stall.transform, "Yatai" + stallKind + view);
                     Light(stall.transform, new Color(1f, 0.8f, 0.55f), 0.8f, 3f);
                     BoxCollider2D trig = stall.AddComponent<BoxCollider2D>();
                     trig.isTrigger = true;
-                    trig.size = new Vector2(2f, 1f);
-                    trig.offset = new Vector2(0f, -0.3f);   // the counter side, where the player stands
+                    // the counter side, where the player stands
+                    trig.size = view == "L" || view == "R" ? new Vector2(1f, 2f) : new Vector2(2f, 1f);
+                    trig.offset = view == "B" ? new Vector2(0f, 1.3f) : view == "L" ? new Vector2(-0.9f, 1f)
+                                : view == "R" ? new Vector2(0.9f, 1f) : new Vector2(0f, -0.3f);
                     BoxCollider2D solid = stall.AddComponent<BoxCollider2D>();   // W x H along the street, so a
                     solid.size = new Vector2(F(v[4]) * 0.9f, F(v[5]) * 0.5f);   // north-south street keeps its middle lane
                     solid.offset = new Vector2(0f, solid.size.y / 2f + 0.1f);
+                    if (n < 0) { Object.DestroyImmediate(trig); break; }
                     ShopItem shop = stall.AddComponent<ShopItem>();
                     shop.itemId = StallItems[n];
                     shop.shopId = "Festival";

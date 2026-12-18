@@ -1567,3 +1567,43 @@ lights and a simple flower emblem in the middle (no letters), a few paper lanter
 slightly above (3/4 top-down view, orthographic). Light from the top left. Transparent background, no ground, no
 shadow, no readable text. Proportions 3:2; the gate is 4 tiles wide (the lane passes under it).
 ```
+
+### G118-G120 Festival stalls (yatai): six kinds, three views (2026-12-18)
+Why three views: on an east-west street the stalls on the north lane show their front (counter towards the viewer),
+the ones on the south lane show their back; on a north-south street they turn their side to the viewer (counter to
+the left; mirrored for the right). Six kinds: the four that sell (takoyaki, yakisoba, cotton candy, candy apple =
+the festival items) and two for the look (goldfish scooping, masks). Same order in every sheet.
+Make G118 first; attach it to G119 and G120 so the stalls stay the same.
+
+**G118 fronts** - attach `Assets/Art/TempSprites/Temp_Yatai.png`, `Design/art/in/town_target_day.jpg`.
+Save as `Design/art/in/g118_yatai_front.png`.
+```
+Pixel art sprite sheet, same style and colours as the attached festival stall and town picture, top-down 3/4 game
+view (orthographic, from the front and slightly above, no perspective, not isometric). Six Japanese festival stalls
+(yatai) in one row, empty space between them, each with its counter facing the viewer, a striped fabric roof, a
+hanging red paper lantern and a sign board showing a simple picture instead of letters, each about 2 tiles wide and
+2 tiles tall. From left to right: takoyaki (red and white roof, a griddle with round dimples), yakisoba (orange and
+white roof, a flat iron plate with noodles), cotton candy (pink and white roof, fluffy pink and white bags hanging),
+candy apple (red roof, shiny red apples on sticks standing in rows), goldfish scooping (blue and white roof, a low
+shallow water tub with orange goldfish in front), masks (green and white roof, a board of colourful character masks).
+Transparent background, no ground, no shadow, no people, no readable text. Proportions 4:1.
+```
+
+**G119 backs** - attach G118, `Design/art/in/town_target_day.jpg`. Save as `Design/art/in/g119_yatai_back.png`.
+```
+Pixel art sprite sheet, same style as the attached six festival stalls, same order. The same six stalls seen from
+BEHIND in the same top-down 3/4 view (orthographic, from slightly above, not isometric): the striped roof seen from
+above and behind, the plain back panel of each stall (wood or tarp), a stool and a cool box or gas bottle behind the
+counter, the lantern seen from behind; the food is hidden by the stall. Each about 2 tiles wide and 2 tiles tall.
+Transparent background, no ground, no shadow, no people, no text. Proportions 4:1.
+```
+
+**G120 sides** - attach G118, `Design/art/in/town_target_day.jpg`. Save as `Design/art/in/g120_yatai_side.png`.
+```
+Pixel art sprite sheet, same style as the attached six festival stalls, same order. The same six stalls turned a
+quarter so each counter faces LEFT, in the same top-down 3/4 view (orthographic, from the front and slightly above,
+no perspective, not isometric): we see each stall's narrow right side, its striped roof from above running from top
+to bottom, and the counter with its food and lantern on the left side. Each about 1.5 tiles wide and 2.5 tiles tall.
+Not slanted: the stall's front and back edges are straight horizontal lines. Transparent background, no ground, no
+shadow, no people, no text. Proportions 3:1.
+```

@@ -1,16 +1,11 @@
 using UnityEngine;
 
 /// <summary>
-/// Roof over a walkway (child SpriteRenderer, drawn lifted above the ground it covers). Fades while the player walks
-/// under it, and cuts a round see-through hole (a SpriteMask made at start) where the roof hides the player.
+/// Roof over a walkway (child SpriteRenderer, drawn lifted above the ground it covers). Cuts a round see-through hole
+/// (a SpriteMask made at start) only where the roof hides the player; the rest of the roof stays as it is.
 /// </summary>
 public class RoofFade : MonoBehaviour
 {
-    [Range(0f, 1f)] public float insideAlpha = 0.3f;
-    [Range(0f, 1f)] public float outsideAlpha = 1f;
-    [Tooltip("Alpha change per second.")] public float fadeSpeed = 3f;
-    [Tooltip("How far (tiles) the roof is drawn above the ground it covers; the player is 'under' it on that ground.")]
-    public float height = 3.2f;
     [Tooltip("Radius (tiles) of the see-through hole round the player; 0 = no hole.")]
     public float holeRadius = 1.75f;
     [Tooltip("Player sprite height (tiles): the hole opens when the player's sprite overlaps the roof.")]
@@ -35,15 +30,11 @@ public class RoofFade : MonoBehaviour
     void Update()
     {
         if (sr == null) return;
+        if (sr.color.a < 1f) sr.color = Color.white;   // undo the old whole-roof fade in scenes saved with it
         PlayerMovement p = PlayerMovement.Current;
         Bounds b = sr.bounds;
         Vector3 pos = p != null ? p.transform.position : Vector3.zero;
         bool overX = p != null && pos.x >= b.min.x && pos.x <= b.max.x;
-        bool under = overX && pos.y >= b.min.y - height && pos.y <= b.max.y - height;
-        Color c = sr.color;
-        c.a = Mathf.MoveTowards(c.a, under ? insideAlpha : outsideAlpha, fadeSpeed * Time.deltaTime);
-        sr.color = c;
-
         if (hole == null) return;
         hole.enabled = overX && pos.y + playerHeight > b.min.y && pos.y < b.max.y;
         if (hole.enabled) hole.transform.position = new Vector3(pos.x, pos.y + playerHeight / 2f, hole.transform.position.z);
