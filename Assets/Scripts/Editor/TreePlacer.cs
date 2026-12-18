@@ -319,6 +319,7 @@ public static class TreePlacer
             }
             if (v.Length >= 4 && int.TryParse(v[3], out int csvOrder)) group.sortingOrder = csvOrder;   // Order column (town_map.py HAND_ORDER)
             if (edit != null && edit.hasOrder) group.sortingOrder = edit.order;
+            if (kind.StartsWith("ArcadeRoof")) go.AddComponent<RoofFade>();   // see-through while the player walks under it
             placed++;
         }
 

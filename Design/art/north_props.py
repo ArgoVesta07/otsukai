@@ -431,6 +431,22 @@ if __name__ == "__main__":
              ("21", "g113_shops_east", (55, 73, 320, 563), 3.3), ("22", "g113_shops_east", (404, 73, 669, 564), 3.3),
              ("16", "g113_shops_east", (733, 217, 1109, 563), 5.6), ("34", "g113_shops_east", (1173, 73, 1438, 563), 3.3)]
     for no, src, box, tiles_w in SHOPS: files["Building_%s.png" % no] = piece(src, box, round(tiles_w * 32), 48, hmax=166)
+    # shotengai glass roof (G117): the strip repeats every 288 px; one sprite per lane stretch, 3 tiles deep,
+    # glass baked half see-through (frame opaque) - RoofFade fades it further while the player walks under it
+    strip = Image.open(os.path.join(IN, "g117_arcade_roof.png")).convert("RGBA").crop((0, 70, 1152, 366))
+    def roof(tiles):
+        src_w = round(tiles * 32 * strip.height / 96)
+        long = Image.new("RGBA", (src_w, strip.height))
+        for x in range(0, src_w, 288): long.paste(strip.crop((0, 0, 288, strip.height)), (x, 0))
+        small = long.resize((tiles * 32, 96), Image.BOX)
+        out = to_palette(small.convert("RGB"), 16, hue=True).convert("RGBA")
+        px = out.load()
+        for y in range(96):
+            for x in range(out.width):
+                r, g, b, _ = px[x, y]
+                px[x, y] = (r, g, b, 110 if r + g + b > 450 else 255)   # light blue-grey glass, dark green steel
+        return out
+    files.update({"Temp_ArcadeRoofWest.png": roof(34), "Temp_ArcadeRoofEast.png": roof(21)})
     files.update({"Temp_%s.png" % n: m[n] for n in ("ParkFence", "ParkFenceSide", "ParkFencePost", "ParkTable", "ParkBench")})
     # ploughed field ground (G103): one 4x4-tile pattern, Farm_<col>_<row from top> like the other ground patterns
     # half the picture per pattern so the furrows are ~11 px apart; coloured by brightness on the Earth browns

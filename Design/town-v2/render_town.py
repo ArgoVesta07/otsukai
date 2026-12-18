@@ -176,7 +176,8 @@ def render(out):
         sprite(os.path.join(TEMP, "Temp_%s.png" % k), float(x), float(y) - 0.5)
     if os.path.exists(os.path.join(HERE, "Town_Map_v2_lamps.csv")):
         for x, y in rows("Town_Map_v2_lamps.csv"): sprite(os.path.join(TEMP, "Temp_StreetLamp.png"), float(x), float(y))
-    for fy, fx, im, _ in sorted(sprites, key=lambda s: (not s[3], -s[0])):
+    roof = lambda s: s[2].width >= 600 and s[2].height == 96   # arcade roof (Order 200): drawn over everything
+    for fy, fx, im, _ in sorted(sprites, key=lambda s: (roof(s), not s[3], -s[0])):
         img.alpha_composite(im, (round((fx - W0) * T - im.width / 2), round((H1 - fy) * T - im.height)))
     img.save(out)
     return img

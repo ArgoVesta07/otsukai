@@ -275,6 +275,7 @@ DECOR += [("CanalBridgeStone", -24.5, 18.6), ("CanalLantern", -27.4, 18.8), ("Ca
 # between the shop doors, parked bicycles, a jihanki corner by Chuo-dori and a gachapon in the passage
 DECOR += [("ShotengaiGateSide", -38.5, 1.5), ("ShotengaiGateSideR", -3.5, 1.5), ("ShotengaiGateSide", 2.5, 1.5),
           ("ShotengaiGateSideR", 24.5, 1.5), ("ShotengaiGate", 20.0, 4.5)]   # front gate where the passage meets the lane
+DECOR += [("ArcadeRoofWest", -21, 1.5), ("ArcadeRoofEast", 13.5, 1.5)]   # glass roof over the lane between the side gates (G117)
 DECOR += [("LampBannerPink" if i % 2 else "LampBannerBlue", x, 1.3) for i, x in enumerate((-36, -30, -24, -18, -12, -6, 5, 11, 17, 22))]
 DECOR += [("FlowerPlanter", -33.0, 1.4), ("FlowerPlanter", -21.0, 1.4), ("FlowerPlanter", 8.0, 1.4),
           ("BikeSilver", -27.0, 1.4), ("BikeRed", -15.0, 1.4), ("BikeRed", 14.0, 1.4),
@@ -333,7 +334,8 @@ HAND_MOVES = [("PlasterWall", -53.0, 33.25, -55.42, 33.25), ("PlasterWall", -49.
 HAND_ADD = [("PlasterWall", 20.14, 33.3)]   # he copied a wall piece into the gap the moved east wall left
 HAND_MOVES += [("Bush", 2.5, 33.0, 2.33, 28.74)]   # 2026-12-17
 # Sorting Group Order in Layer Oput set by hand (draw above the Y-sorted rest): kind, x, y -> order (CSV column Order)
-HAND_ORDER = {("TempleWallSide", -8, 29.5): 1, ("TempleWallSide", -8, 31.5): 1, ("SmallTree", -21.0, 29.8): 1}
+HAND_ORDER = {("ArcadeRoofWest", -21, 1.5): 200, ("ArcadeRoofEast", 13.5, 1.5): 200,   # glass roof above everyone in the lane
+              ("TempleWallSide", -8, 29.5): 1, ("TempleWallSide", -8, 31.5): 1, ("SmallTree", -21.0, 29.8): 1}
 HAND_REMOVE = [("SmallTree", 4.4, 33.4), ("SmallTree", 11.5, 33.2), ("SmallTree", 18.5, 33.2), ("TempleWallSide1", -20, 33.5)]   # 2026-12-17
 for k, x0, y0 in HAND_REMOVE:
     DECOR.remove(next(d for d in DECOR if d[0] == k and abs(d[1] - x0) < 0.01 and abs(d[2] - y0) < 0.01))
