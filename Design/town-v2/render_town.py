@@ -146,7 +146,7 @@ def render(out):
         for x in range(r[0] + 2, r[0] + r[2], 2):   # a bay every 2 tiles: a car is 2 tiles wide
             for y in range(r[1], r[1] + r[3]):
                 row = y - r[1]
-                if row < 2 or row >= r[3] - 2: setp("paint", x, y, band("LineEdge", y), 90)
+                if row < 2 or (r[3] >= 6 and row >= r[3] - 2): setp("paint", x, y, band("LineEdge", y), 90)   # a lower lot: bays along the bottom only
 
     img = layers["ground"]
     for n in ("road", "edges", "side", "paint"): img.alpha_composite(layers[n])

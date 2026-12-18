@@ -377,7 +377,7 @@ public class TownGroundPainter : EditorWindow
                 for (int y = r.yMin; y < r.yMax; y++)
                 {
                     int row = y - r.yMin;
-                    if (row < 2 || row >= r.height - 2) Turned(paint, x, y, Band("LineEdge", y), left);
+                    if (row < 2 || (r.height >= 6 && row >= r.height - 2)) Turned(paint, x, y, Band("LineEdge", y), left);   // a lower lot: bays along the bottom only, the rest is the aisle
                 }
     }
 
