@@ -1405,54 +1405,82 @@ Row 2 - a small square wooden park table seen from above (about 1 tile), and a w
 (about 2 tiles wide) like the two in the close-up.
 ```
 
-### G105 Office building by the canal (replaces the apartment, building 2v)
-Attach `Design/art/in/ref_crops/canal_office_koban.png` and `Design/art/in/town_target_day.jpg`. Save as `g105_office.png`.
+### Canal blocks in the Kurashiki Bikan style (decided 2026-12-18; replaces the first G105-G108 draft)
+Inspiration only (white kura with namako walls, lattice merchant houses, willow canal, stone bridges); no real
+building copied. Every prompt: attach `Design/art/in/town_target_day.jpg` for the style.
+
+### G105 Kura storehouse (two variants)
+Save as `g105_kura.png`.
 ```
-Pixel art, same style as the attached town picture. Draw only the left building of the attached close-up: a plain
-three-storey office building with beige walls, horizontal cream bands between the floors, rows of blue windows, a
-flat light-brown roof seen from above with a thin rim, a glass double entrance with two steps in the middle of the
-ground floor. Alone, centred, front view from slightly above (3/4 top-down view, orthographic, no perspective), the
-roof seen a little from above. Light from the top left. Transparent background, no ground, no trees, no shadow, no
-text. The picture must have the proportions 6:5 and the building fills it edge to edge.
+Pixel art, same style and palette as the attached town picture. Two traditional Japanese kura storehouses side by
+side with empty space between them, like the old canal quarter of Kurashiki: white plaster upper walls, the lower
+walls in a namako pattern (dark grey square tiles with raised white plaster lines in a diagonal lattice), a heavy dark
+grey tiled gable roof, small barred windows with thick white shutters. Left one: two storeys, the gable facing the
+viewer, a thick plaster door. Right one: one and a half storeys, the long side facing the viewer, a wooden door with a
+short tiled awning. Front view from slightly above (3/4 top-down view, orthographic, no perspective), the roofs seen a
+little from above. Light from the top left. Transparent background, no ground, no shadow, no text. The picture must
+have the proportions 2:1; each building about 4 tiles wide.
 ```
 
-### G106 Koban (police box, building 17)
-Attach `Design/art/in/ref_crops/canal_office_koban.png` and `Design/art/in/town_target_day.jpg`. Save as `g106_koban.png`.
+### G106 Machiya merchant houses (two variants)
+Save as `g106_machiya.png`.
 ```
-Pixel art, same style as the attached town picture. Draw only the small police box on the right of the attached
-close-up: a one-storey Japanese koban with light grey walls, a flat dark slate roof seen from above, a round gold
-police emblem over the door, a blue sign band above a dark glass door with a small canopy, one blue window on each
-side of the door, a small red lamp by the door. Alone, centred, front view from slightly above (3/4 top-down view,
-orthographic, no perspective). Light from the top left. Transparent background, no ground, no shadow, no readable
-text. The picture must have the proportions 1:1 and the building fills it edge to edge.
-```
-
-### G107 Izakaya (building 30)
-Attach `Design/art/in/ref_crops/canal_shop.png` and `Design/art/in/town_target_day.jpg`. Save as `g107_izakaya.png`.
-```
-Pixel art, same style as the attached town picture. Draw only the shop in the attached close-up: a one-and-a-half
-storey traditional Japanese izakaya with a dark blue tiled roof, dark wooden walls, an orange sign board under the
-roof, a short dark blue tiled awning over the front, sliding wooden doors in the middle, a red menu board on the left,
-a small wooden bench in front, a drinks vending machine on the right side. Alone, centred, front view from slightly
-above (3/4 top-down view, orthographic, no perspective), the roof seen a little from above. Light from the top left.
-Transparent background, no ground, no shadow, no readable text. The picture must have the proportions 1:1 and the
-shop fills it edge to edge.
+Pixel art, same style and palette as the attached town picture. Two traditional two-storey Japanese merchant houses
+(machiya) side by side with empty space between them, like the old canal quarter of Kurashiki: dark grey tiled roof
+with a low eave over the ground floor, fine dark wooden lattice (koshi) over the ground floor front, white plaster
+upper storey with a long low lattice window (mushiko mado), a noren curtain over the entrance. Left one: a house, dark
+blue noren. Right one: a small shop, the front open with a few goods on a wooden stand, an indigo noren and a hanging
+wooden sign without readable text. Front view from slightly above (3/4 top-down view, orthographic, no perspective),
+the roofs seen a little from above. Light from the top left. Transparent background, no ground, no shadow, no text. The
+picture must have the proportions 2:1; each building about 5 tiles wide.
 ```
 
-### G108 Canal plaza kit (fountain plaza, low stone edge, canal railing)
-Attach `Design/art/in/ref_crops/canal_plaza.png`, `Design/art/in/ref_crops/canal_stairs.png` and
-`Design/art/in/town_target_day.jpg`. Save as `g108_plaza_kit.png`.
+### G107 Koban and kissaten in the same style
+Save as `g107_koban_cafe.png`.
+```
+Pixel art, same style and palette as the attached town picture. Two small buildings side by side with empty space
+between them, in the style of the old canal quarter of Kurashiki. Left: a one-storey police box (koban) with white
+plaster walls and a namako tile lower wall, dark grey tiled roof, a round gold emblem over a dark wooden door, a small
+red lamp, one barred window. Right: a small old coffee house (kissaten) in a converted storehouse, white walls, dark
+tiled roof, a wooden door and a small wooden sign without readable text, a potted plant. Front view from slightly above
+(3/4 top-down view, orthographic, no perspective), the roofs seen a little from above. Light from the top left.
+Transparent background, no ground, no shadow, no text. The picture must have the proportions 2:1; each building about
+4 tiles wide.
+```
+
+### G108 Stone arch bridge over the canal
+Save as `g108_stone_bridge.png`.
+```
+Pixel art, same style and palette as the attached town picture. A low arched stone bridge over a small canal, like the
+old bridges of Kurashiki: grey granite blocks, low stone parapets on both sides with small stone posts at the ends,
+the deck seen from above, running from the bottom of the picture to the top (people walk across it up and down).
+Top-down 3/4 view, orthographic, light from the top left. Transparent background, no water, no ground, no shadow, no
+text. The picture must have the proportions 3:4; the bridge is 4 tiles wide and 4 tiles long.
+```
+
+### G109 Canal bank kit
+Save as `g109_canal_kit.png`.
 ```
 Pixel art sprite sheet, same style and palette as the attached town picture, top-down 3/4 view, 32 px per tile drawn
 large. Transparent background, every piece separate with empty space around it, no text, no ground, no shadow. Light
-from the top left. Draw, like the attached close-ups:
-Row 1 - an octagonal stone fountain with a small water jet (about 3 tiles wide); a wooden park bench seen from the
-side, facing left, and the same facing right (1 tile wide, 2 tiles long); a square raised stone planter with grass and
-one round tree (2x2 tiles); a slim grey plaza lamp post (1 tile wide, 2.5 tiles tall); a small red notice board on a
-post.
-Row 2 - a low grey stone edge (curb wall, a third of a tile high) between a lawn and paving: a straight front piece 2
-tiles long that tiles left-right seamlessly; the same running away from the viewer, tiling up-down; an inner corner, an
-outer corner, and a step piece where the edge goes up one tile like a staircase (as in the close-up).
-Row 3 - a grey metal railing with posts along the canal wall: a straight front piece 2 tiles long that tiles
-left-right seamlessly, an end post.
+from the top left. Pieces for an old Japanese canal like Kurashiki:
+Row 1 - a weeping willow tree (yanagi), long hanging light green branches, about 2 tiles wide and 3 tiles tall, in two
+variants; a small stone lantern (1 tile); a low stone bollard.
+Row 2 - stone steps going down from the bank into the canal water, seen from above, 2 tiles wide; a small wooden
+landing stage; a small flat wooden tourist boat (kawabune) seen from above, about 3 tiles long, with a boatman in a
+conical straw hat standing at the back.
+Row 3 - the canal bank stone wall seen from the front (grey granite blocks, the top edge slightly lighter): a straight
+piece 2 tiles long that tiles left-right seamlessly, one tile high.
+```
+
+### G110 Old quarter ground and street props
+Save as `g110_old_quarter_kit.png`.
+```
+Pixel art sprite sheet, same style and palette as the attached town picture, top-down 3/4 view, 32 px per tile drawn
+large. Transparent background, every piece separate with empty space around it, no text, no shadow. Light from the
+top left. Pieces for an old Japanese canal quarter like Kurashiki:
+Row 1 - a 4x4 tile square of grey granite paving stones (irregular rectangles, worn edges) that tiles seamlessly in
+both directions; a 2x2 tile square of the same paving with a darker drain channel along one edge.
+Row 2 - a wooden bench seen from the front (2 tiles wide); a wooden rickshaw parked, seen from the side; a large
+ceramic pot with a small pine; a wooden shop sign board on a stand without readable text; a stack of wooden barrels.
 ```
