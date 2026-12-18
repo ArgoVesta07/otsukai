@@ -28,9 +28,11 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("rail",  (-56, -3, 112, 3), "JR line"),
     ("arcade",(-39, 1, 65, 3), "Sakaemachi shotengai (pedestrians)"),
     ("road",  (-56, 9, 85, 3), "Kita-dori"),   # ends at the east street: east of it the school block is one piece like the town picture
-    ("plaza", (-30, 12, 14, 8), "Kita plaza"),
+    # Kurashiki-style canal blocks (2026-12-18): granite paving round machiya and kura, a stone footbridge over the canal
+    ("oldstone", (-39, 12, 37, 8), "Canal quarter west"), ("oldstone", (2, 12, 24, 8), "Canal quarter east"),
     ("hill",  (30, 12, 26, 24), "Castle hill (Gagyu-san)"),
-    ("river", (-56, 20, 82, 2), "Koya canal (cherry trees)"),   # ends at the east street, below the castle hill
+    ("river", (-56, 20, 82, 2), "Koya canal (willows)"),   # ends at the east street, below the castle hill
+    ("footbridge", (-26, 20, 3, 2), "Stone footbridge"),   # walkable: the bridge sprite (G108b) lies over the water
     ("path",  (-56, 22, 82, 2), ""),
     ("road",  (-56, 24, 86, 3), "Samurai street (Ishibiya-cho)"),
     ("sidewalk",(-56, 27, 86, 1), "Samurai street north sidewalk"),   # a full tile of the sidewalk slabs: buildings stand behind it, like the town picture
@@ -126,10 +128,10 @@ B = [
  ("16","Drugstore",8,5,12,4,True,"shop"),
  # Kita-dori, north side
  ("23","City Hall",11,6,-55,13,True,"civic"),   # behind the sidewalk row
- ("2i","House",5,5,-37,12,False,"house"),
- ("17","Koban",4,4,-8,12,False,"civic"),
- ("2n","House",5,5,5,12,False,"house"),
- ("2o","House",5,5,12,12,False,"house"),
+ ("2i","Machiya",5,3,-39,13,False,"house"),
+ ("17","Koban",4,3,-7,13,False,"civic"),
+ ("2n","Machiya",5,3,4,13,False,"house"),
+ ("2o","Kura",4,3,15,13,False,"house"),
  ("12c","High School",11,7,31,12,False,"civic"),
  ("12b","Junior High",11,7,44,12,False,"civic"),
  # Samurai street (Ishibiya-cho) and the castle
@@ -142,8 +144,8 @@ B = [
  ("2u","Samurai House",6,5,12,28,False,"house"),
  ("28","Castle",8,6,45,30,False,"civic"),       # Bitchu-Matsuyama style castle on the hill: errand goal
  # ---- v4 fill: more houses and small shops so the town doesn't look empty (decor, not enterable)
- ("2v","Apartment",6,6,-15,12,False,"house"),     # Kita-dori, between the plaza and the koban
- ("30","Izakaya",5,5,19,12,False,"shop"),         # Kita-dori east
+ ("2v","Machiya Shop",5,3,-19,13,False,"shop"),   # Kita-dori, canal quarter
+ ("30","Izakaya",5,3,20,13,False,"shop"),         # Kita-dori east, a machiya
  ("31","Bookstore",4,5,-14,4,False,"shotengai"),  # shotengai west, after the restaurant
  ("32","Ramen Shop",4,5,-10,4,False,"shotengai"),
  ("33","Barber",4,5,-6,4,False,"shotengai"),
@@ -155,10 +157,12 @@ B = [
  ("36","Shrine",5,5,21,-28,False,"civic"),        # small Inari shrine on Route 180
  ("37","Tea House",6,5,-7,28,False,"shop"),       # samurai street, by the Chuo-dori end
  ("2z","Samurai House",6,5,19,28,False,"house"),
+ ("39","Kissaten",4,3,10,13,False,"shop"),   # canal quarter east: an old coffee house in a storehouse
+ ("40","Kura",4,3,-33,13,False,"house"),
+ ("42","Kura",5,3,-13,13,False,"house"),
 ]
 # Decoration (placed like the trees by Place Trees, with a solid foot): kind, x, y (tile centre)
-DECOR = [("Fountain",-23.5,14.5),("Bench",-27.5,15.5),("Bench",-19.5,15.5),("Bench",-27.5,13.5),("Bench",-19.5,13.5),
-         ("VendingMachine",-16.5,16.5),("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
+DECOR = [("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5)]   # taxis taken out for now (Oput, 2026-12-18)
 # West park (G104 kit): picket fence round it with a gap at the front, a tree in each corner, two benches at the back
@@ -256,7 +260,18 @@ DECOR += [("PaddyL", 10.1, 34.2), ("PaddyS", 6.75, 36.2), ("PaddyM", 12.65, 36.2
 DECOR += [("CanalBridge3", -40.5, 20.2), ("CanalBridge4", 0.0, 20.2)]
 # benches on the canal path, in the gaps between the cherry trees and clear of the lamps, facing the canal (south, so
 # their front shows)
-DECOR += [("BenchFront", x, 23.15) for x in (-51.1, -46.0, -31.0, -26.0, -16.0, -11.05, 9.0, 13.7)]
+DECOR += [("BenchFront", x, 23.15) for x in (-51.1, -46.0, -31.0, -21.0, -16.0, -11.05, 9.0, 13.7)]   # -26 moved: the footbridge lands there
+# Canal quarter (Kurashiki style): willows on the south bank behind the houses, the stone footbridge from the square to
+# the canal path with lanterns at both ends, stone steps down to the water on the path side and a tourist boat; in the
+# square a rickshaw, benches and potted pines; barrels and a sign by the shops; pines in the gaps between the houses
+DECOR += [("Willow" if i % 2 else "Willow2", x, 19.3) for i, x in enumerate((-38.0, -34.5, -30.5, -16.5, -12.5, -8.5, -4.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0))]
+DECOR += [("CanalBridgeStone", -24.5, 18.6), ("CanalLantern", -27.4, 18.8), ("CanalLantern", -21.6, 18.8),
+          ("CanalSteps", -30.0, 21.5), ("Kawabune", -20.5, 20.6),
+          ("Rickshaw", -22.5, 14.8), ("Barrels", -20.5, 14.0), ("OldBench", -27.5, 16.5), ("OldBench", -21.5, 16.5),
+          ("ShopSign", -13.5, 13.6)]
+DECOR += [("PotPine", x, 13.6) for x in (-33.5, -7.5, -2.5, 3.5, 9.5, 14.5, 19.5)] + [("Barrels", 25.2, 14.0)]
+# the canal promenade behind the houses: stone lanterns between the willows (the roofs reach up to it, no room for benches)
+DECOR += [("CanalLantern", x, 18.8) for x in (-36.25, -14.5, -6.25, 6.0, 14.0, 22.0)]
 # castle hill: its ground (grass, path, cliffs; G77 kit) as one piece lying over x 30..56, y 20..36, the stone lantern
 # by the bend; the castle stands on top, the trees are FOREST
 DECOR += [("CastleGround", 43.0, 20.5)]   # new kind: the old CastleHill object had its Visual removed by hand   # the stone lantern is painted in the G80 ground
@@ -369,7 +384,7 @@ BAMBOO = [(x+0.5, y+0.5) for gx,gy,gw,gh in ((-56,33,34,3),(4,33,25,3)) for y in
 BUSHES = [(x, y) for px,py,pw,ph in ((-55,-18,12,5),) for x,y in ((px+0.5,py+0.5),(px+pw-0.5,py+0.5),(px+0.5,py+ph-0.5),(px+pw-0.5,py+ph-0.5))]
 # Picnic sheets under the trees (decoration; the riverside park spot is where hanami errands go)
 PICNIC = [(-17.5,-26.0),(-7.0,-26.0)]
-props = [("Postbox",-30.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
+props = [("Postbox",-28.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
          ("Bus Stop",3.5,-9.5),("Bus Stop",40.5,-9.5)]   # first bus stop: the bus centre in front of the station
 
 def tiles(r):
@@ -435,13 +450,13 @@ for k, x, y in sorted(fill, key=lambda f: (f[2], f[1])):
     if runs and runs[-1][0] == k and runs[-1][2] == y and runs[-1][1] + runs[-1][3] == x: runs[-1][3] += 1
     else: runs.append([k, x, y, 1])
 ground += [(k, (x, y, w_, 1), "") for k, x, y, w_ in runs]
-WALK = ("road","arcade","plaza","sidewalk","path","bridge","lot","park","field","diamond","hill","yard","paved","schoolpave","garden","grave","farm","paddy",None)
+WALK = ("oldstone","footbridge","road","arcade","plaza","sidewalk","path","bridge","lot","park","field","diamond","hill","yard","paved","schoolpave","garden","grave","farm","paddy",None)
 def door(b):
     cx = b[4] + b[2]/2
     return (math.floor(cx - 0.01), b[5]-1)
 for b in B:
     d = door(b)
-    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved","schoolpave","field") or (not b[6] and kind_at.get(d) == "yard"), ("door not on a street", b[0], d, kind_at.get(d))   # a house you cannot enter may open onto its lawn
+    assert kind_at.get(d) in ("road","arcade","plaza","sidewalk","path","paved","schoolpave","field","oldstone") or (not b[6] and kind_at.get(d) == "yard"), ("door not on a street", b[0], d, kind_at.get(d))   # a house you cannot enter may open onto its lawn
 for n,x,y in props:
     assert (math.floor(x),math.floor(y)) not in occupied, ("prop inside building", n)
 
@@ -745,7 +760,9 @@ with open(OUT+"/Town_Map_v2_dogspawns.csv","w",newline="") as f:
 with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Kind","X","Y","Order"])
-    for x,y in SAKURA: w.writerow(["Sakura",x,y])
+    for i, (x, y) in enumerate(SAKURA):
+        if 22 < y < 24 and -26.5 < x < -22.5: continue   # the footbridge lands here
+        w.writerow(["Willow" if 22 < y < 24 and i % 2 else "Willow2" if 22 < y < 24 else "Sakura", x, y])
     for x,y in PICNIC: w.writerow(["PicnicSheet",x,y])
     for k, x, y in FOREST_FIXED: w.writerow([k, x, y])
     for x,y in BAMBOO: w.writerow(["Bamboo",x,y])
@@ -842,7 +859,7 @@ with open(OUT+"/Town_Map_v2_wander.csv","w",newline="") as f:
 
 # ---- picture
 col = {"hedge":"#3f6b35","farm":"#b8935a","bamboo":"#5f8f3a","grave":"#a9a9a0","paddy":"#9fcf9a","garden":"#7fb069",
-       "yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3","sidewalk":"#c4c8cf",
+       "oldstone":"#b8b2a6","footbridge":"#a9a9a0","yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3","sidewalk":"#c4c8cf",
        "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","diamond":"#e8d4a8","schoolpave":"#c8c8c8","hill":"#9cc583","forest":"#4f7a45"}
 bc = {"house":"#f1c46d","shop":"#e8896a","shotengai":"#e7a1c4","civic":"#91aee0","trash":"#4f7d4f"}
 fig, ax = plt.subplots(figsize=(21,12.6), dpi=100)

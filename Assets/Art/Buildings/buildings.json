@@ -95,8 +95,8 @@
    "key": "17",
    "name": "Koban",
    "w": 4,
-   "h": 4,
-   "wall": 2.56
+   "h": 4.38,
+   "wall": 2.0
   },
   {
    "key": "18",
@@ -179,8 +179,8 @@
    "key": "30",
    "name": "Izakaya",
    "w": 5,
-   "h": 5,
-   "wall": 3
+   "h": 5.06,
+   "wall": 2.0
   },
   {
    "key": "31",
@@ -345,10 +345,10 @@
   },
   {
    "key": "2i",
-   "name": "House",
+   "name": "Machiya",
    "w": 5,
-   "h": 5,
-   "wall": 3
+   "h": 5.06,
+   "wall": 2.0
   },
   {
    "key": "2j",
@@ -380,17 +380,17 @@
   },
   {
    "key": "2n",
-   "name": "House",
+   "name": "Machiya",
    "w": 5,
-   "h": 5,
-   "wall": 3
+   "h": 5.06,
+   "wall": 2.0
   },
   {
    "key": "2o",
-   "name": "House",
-   "w": 5,
-   "h": 5,
-   "wall": 3
+   "name": "Kura",
+   "w": 4,
+   "h": 4.94,
+   "wall": 2.0
   },
   {
    "key": "19b",
@@ -429,10 +429,10 @@
   },
   {
    "key": "2v",
-   "name": "Apartment",
-   "w": 6,
-   "h": 6,
-   "wall": 4.81
+   "name": "Machiya Shop",
+   "w": 5,
+   "h": 5.06,
+   "wall": 2.0
   },
   {
    "key": "Mailbox",
@@ -461,6 +461,27 @@
    "w": 4,
    "h": 3.94,
    "wall": 1.6
+  },
+  {
+   "key": "40",
+   "name": "Kura",
+   "w": 4,
+   "h": 4.94,
+   "wall": 2.0
+  },
+  {
+   "key": "42",
+   "name": "Kura",
+   "w": 5,
+   "h": 4.69,
+   "wall": 2.0
+  },
+  {
+   "key": "39",
+   "name": "Kissaten",
+   "w": 4,
+   "h": 4.16,
+   "wall": 2.0
   }
  ]
 }
