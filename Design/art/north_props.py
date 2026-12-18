@@ -430,7 +430,9 @@ if __name__ == "__main__":
              ("32", "g112_shops_west2", (897, 42, 1262, 549), 3.5), ("33", "g112_shops_west2", (1361, 41, 1663, 539), 3.5),
              ("21", "g113_shops_east", (55, 73, 320, 563), 3.3), ("22", "g113_shops_east", (404, 73, 669, 564), 3.3),
              ("16", "g113_shops_east", (733, 217, 1109, 563), 5.6), ("34", "g113_shops_east", (1173, 73, 1438, 563), 3.3)]
-    for no, src, box, tiles_w in SHOPS: files["Building_%s.png" % no] = piece(src, box, round(tiles_w * 32), 48, hmax=166)
+    for no, src, box, tiles_w in SHOPS:   # + 16 px clear at the foot: the front stands half a tile behind the lot edge
+        im = piece(src, box, round(tiles_w * 32), 48, hmax=166)
+        files["Building_%s.png" % no] = Image.new("RGBA", (im.width, im.height + 16)); files["Building_%s.png" % no].paste(im, (0, 0))
     # shotengai glass roof (G117): the strip repeats every 288 px; one sprite per lane stretch, 3 tiles deep,
     # glass baked half see-through (frame opaque) - RoofFade fades it further while the player walks under it
     strip = Image.open(os.path.join(IN, "g117_arcade_roof.png")).convert("RGBA").crop((0, 70, 1152, 366))

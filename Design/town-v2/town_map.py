@@ -26,7 +26,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("paved", (52, -18, 4, 1), "Sidewalk row in front of the house next to the home center"),
     ("road",  (-56, -12, 112, 3), "Naka-dori"),
     ("rail",  (-56, -3, 112, 3), "JR line"),
-    ("arcade",(-39, 1, 65, 3), "Sakaemachi shotengai (pedestrians)"),
+    ("arcade",(-39, 1, 65, 4), "Sakaemachi shotengai (pedestrians)"),
     ("road",  (-56, 9, 85, 3), "Kita-dori"),   # ends at the east street: east of it the school block is one piece like the town picture
     # Kurashiki-style canal blocks (2026-12-18): granite paving round machiya and kura, a stone footbridge over the canal
     ("oldstone", (-39, 12, 37, 8), "Canal quarter west"), ("oldstone", (2, 12, 24, 8), "Canal quarter east"),
@@ -118,14 +118,14 @@ B = [
  ("6","Hospital",11,4,39,-8,True,"civic"),
  ("10","Pharmacy",5,4,51,-8,True,"shop"),   # the pharmacy by the hospital door side, as in Japan
  # Sakaemachi shotengai (doors on the arcade lane)
- ("13","Flower Shop",4,5,-38,4,True,"shotengai"),
- ("24","Cake Shop",4,5,-34,4,True,"shotengai"),
- ("20","Bakery",5,5,-30,4,True,"shotengai"),   # 5x5 since 2026-12-16 (Gemini art)
- ("25","Coffee Shop",4,5,-25,4,True,"shotengai"),
- ("14","Restaurant",6,5,-21,4,True,"shotengai"),
- ("21","Butcher",4,5,4,4,True,"shotengai"),
- ("22","Greengrocer",4,5,8,4,True,"shotengai"),
- ("16","Drugstore",6,5,12,4,True,"shop"),   # 6 wide since the G113 art (2026-12-18)
+ ("13","Flower Shop",4,4,-38,5,True,"shotengai"),   # shotengai shops: lot 1 tile back (2026-12-18), art another half tile (transparent foot)
+ ("24","Cake Shop",4,4,-34,5,True,"shotengai"),
+ ("20","Bakery",5,4,-30,5,True,"shotengai"),   # 5x5 since 2026-12-16 (Gemini art)
+ ("25","Coffee Shop",4,4,-25,5,True,"shotengai"),
+ ("14","Restaurant",6,4,-21,5,True,"shotengai"),
+ ("21","Butcher",4,4,4,5,True,"shotengai"),
+ ("22","Greengrocer",4,4,8,5,True,"shotengai"),
+ ("16","Drugstore",6,4,12,5,True,"shop"),   # 6 wide since the G113 art (2026-12-18)
  # Kita-dori, north side
  ("23","City Hall",11,6,-55,13,True,"civic"),   # behind the sidewalk row
  ("2i","Machiya",5,3,-39,13,False,"house"),
@@ -146,10 +146,10 @@ B = [
  # ---- v4 fill: more houses and small shops so the town doesn't look empty (decor, not enterable)
  ("2v","Machiya Shop",5,3,-19,13,False,"shop"),   # Kita-dori, canal quarter
  ("30","Izakaya",5,3,20,13,False,"shop"),         # Kita-dori east, a machiya
- ("31","Bookstore",4,5,-14,4,False,"shotengai"),  # shotengai west, after the restaurant
- ("32","Ramen Shop",4,5,-10,4,False,"shotengai"),
- ("33","Barber",4,5,-6,4,False,"shotengai"),
- ("34","Tea Shop",4,5,22,4,False,"shotengai"),    # shotengai east, after the drugstore
+ ("31","Bookstore",4,4,-14,5,False,"shotengai"),  # shotengai west, after the restaurant
+ ("32","Ramen Shop",4,4,-10,5,False,"shotengai"),
+ ("33","Barber",4,4,-6,5,False,"shotengai"),
+ ("34","Tea Shop",4,4,22,5,False,"shotengai"),    # shotengai east, after the drugstore
  ("35","Bike Shop",4,5,22,-9,False,"shop"),       # Naka-dori, next to the library
  ("2w","House",4,5,-9,-18,False,"house"),         # Minami-dori
  ("2x","House",4,5,22,-18,False,"house"),
@@ -281,15 +281,15 @@ DECOR += [("ArcadeRoofWest", -21, 1.5), ("ArcadeRoofEast", 13.5, 4.7), ("ArcadeR
 # roof posts between the banner lamps (clear of lamps, planters and bikes) and at the roof ends, on both sides of the
 # lane: the front edge (rail side) and the shop side, there only where no door, nobori or menu board stands
 ARCADE_POSTS = (-37.3, -34.5, -28.5, -22.5, -16.5, -10.5, -4.5, 3.3, 6.5, 12.5, 18.5, 23.7)
-_shop_doors = [b[4] + b[2] / 2 for b in B if 3 <= b[5] - 1 <= 4]
+_shop_doors = [b[4] + b[2] / 2 for b in B if 3 <= b[5] - 1 <= 5]
 DECOR += [("ArcadePost", x, 1.35) for x in ARCADE_POSTS]
 DECOR += [("LampBannerPink" if i % 2 else "LampBannerBlue", x, 1.3) for i, x in enumerate((-36, -30, -24, -18, -12, -6, 5, 11, 17, 22))]
 DECOR += [("FlowerPlanter", -33.0, 1.4), ("FlowerPlanter", -21.0, 1.4), ("FlowerPlanter", 8.0, 1.4),
           ("BikeSilver", -27.0, 1.4), ("BikeRed", -15.0, 1.4), ("BikeRed", 14.0, 1.4),
-          ("NoboriRed", -34.3, 3.7), ("NoboriGreen", -21.0, 3.7), ("NoboriIndigo", -10.5, 3.7), ("NoboriGreen", 7.7, 3.7),
-          ("NoboriRed", 12.3, 3.7), ("MenuBoard", -20.2, 3.6), ("VendingMachine", 2.5, 4.6), ("VendingBlue", 3.5, 4.6),
+          ("NoboriRed", -34.3, 4.7), ("NoboriGreen", -21.0, 4.7), ("NoboriIndigo", -10.5, 4.7), ("NoboriGreen", 7.7, 4.7),
+          ("NoboriRed", 12.3, 4.7), ("MenuBoard", -20.2, 4.6), ("VendingMachine", 2.5, 4.6), ("VendingBlue", 3.5, 4.6),
           ("Gachapon", 18.9, 7.2)]
-_free = lambda x: all(abs(x - d) > 0.7 for d in _shop_doors) and all(abs(x - dx) > 0.8 for k, dx, dy in DECOR if 3 < dy < 5 and not k.startswith("Arcade"))
+_free = lambda x: all(abs(x - d) > 0.7 for d in _shop_doors) and all(abs(x - dx) > 0.8 for k, dx, dy in DECOR if 3 < dy < 6 and not k.startswith("Arcade"))
 _back = []
 for x in ARCADE_POSTS:   # nudged off a door or nobori when one stands there; none closer than 1.5 to the last one
     x = next((x + o for o in (0, 0.8, -0.8, 1.2, -1.2) if _free(x + o)), None)
