@@ -705,12 +705,14 @@ FESTIVAL_STREETS = [("NakaDori","Naka-dori",(-56,-12,112,3),True), ("MinamiDori"
                     ("KitaDori","Kita-dori",(-56,9,112,3),True), ("Route180","Route 180",(-56,-31,112,3),True),
                     ("SamuraiStreet","the samurai street",(-56,24,86,3),True), ("WestStreet","the west street",(-42,-31,3,58),False),
                     ("ChuoDori","Chuo-dori",(-2,-33,4,60),False), ("EastStreet","the east street",(26,-31,3,58),False)]
-# no stall on a level crossing or within 2 tiles of it (barriers, signals, the train)
-near_rail = lambda t: any(cx - 2 <= t[0] < cx + cw + 2 and cy - 2 <= t[1] < cy + ch + 2 for _, cx, cy, cw, ch in CROSSINGS)
+# nothing of the festival on or near the railway: no stall, pole, lantern or crowd from 4 rows below the rail band
+# (a stall's art rises ~2.5 tiles) to 2 rows above it
+RAIL_LO, RAIL_HI = rail[1] - 4, rail[1] + rail[3] + 2
+near_rail = lambda t: RAIL_LO <= t[1] < RAIL_HI
 FESTIVAL = []
 YATAI_KINDS = ("Takoyaki", "Yakisoba", "CottonCandy", "RingoAme", "Goldfish", "Masks")   # 4 sell (festival items), 2 for the look
 for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
-    street = {(x, y) for x in range(x0, x0 + w_) for y in range(y0, y0 + h_) if kind_at.get((x, y)) == "road"}
+    street = {(x, y) for x in range(x0, x0 + w_) for y in range(y0, y0 + h_) if kind_at.get((x, y)) == "road" and not near_rail((x, y))}
     FESTIVAL.append((site, "Area", x0, y0, w_, h_, label))
     # branches: side streets leaving the street, one rect per side street and side
     along = range(x0, x0 + w_) if horiz else range(y0, y0 + h_)
@@ -765,6 +767,7 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
     toward = [(c[i] > child[i]) - (c[i] < child[i]) for i in (0, 1)]
     near = (child[0] + 3 * toward[0] + 0.5, child[1] + 3 * toward[1] + 0.5)
     child = (child[0] + 0.5, child[1] + 0.5)
+    if near_rail((math.floor(near[0]), math.floor(near[1]))): near = child   # the arrow point would land by the rail
     assert walkable((math.floor(child[0]), math.floor(child[1]))), ("lost child not on open ground", site, child)
     # the child's mother waits a little off the crowd: 2 tiles into the side street nearest the centre (else the centre)
     mother = c[0] + 0.5, c[1] + 0.5
@@ -778,6 +781,17 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
     FESTIVAL.append((site, "LostChild", child[0], child[1], 1, 1, ""))
     FESTIVAL.append((site, "LostArea", near[0], near[1], 1, 1, ""))
     assert sum(1 for r in FESTIVAL if r[0] == site and r[1] == "Yatai") >= 10, ("too few festival stalls", site)
+# crowd areas cut at the rail band (a north-south street is split in two; the first part keeps the street name)
+_cut = []
+for r in FESTIVAL:
+    if r[1] != "Area" or r[3] + r[5] <= RAIL_LO or r[3] >= RAIL_HI: _cut.append(r); continue
+    lo = (r[3], RAIL_LO - r[3]) if r[3] < RAIL_LO else None
+    hi = (RAIL_HI, r[3] + r[5] - RAIL_HI) if r[3] + r[5] > RAIL_HI else None
+    for i, part in enumerate(x for x in (lo, hi) if x):
+        _cut.append((r[0], "Area", r[2], part[0], r[4], part[1], r[6] if i == 0 else ""))
+FESTIVAL = _cut
+for r in FESTIVAL:
+    if r[1] != "Area": assert not near_rail((math.floor(r[2]), math.floor(r[3]))), ("festival piece near the railway", r)
 
 # ---- CSV
 # Ground areas in tile coordinates (x, y = bottom-left tile), for Otsukai > Town > Paint Ground And Roads.
