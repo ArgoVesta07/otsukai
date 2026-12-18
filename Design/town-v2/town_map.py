@@ -128,10 +128,10 @@ B = [
  ("16","Drugstore",8,5,12,4,True,"shop"),
  # Kita-dori, north side
  ("23","City Hall",11,6,-55,13,True,"civic"),   # behind the sidewalk row
- ("2i","Machiya",5,3,-39,12,False,"house"),
- ("17","Koban",4,3,-7,12,False,"civic"),
- ("2n","Machiya",5,3,4,12,False,"house"),
- ("2o","Kura",4,3,15,12,False,"house"),
+ ("2i","Machiya",5,3,-39,13,False,"house"),
+ ("17","Koban",4,3,-7,13,False,"civic"),
+ ("2n","Machiya",5,3,4,13,False,"house"),
+ ("2o","Kura",4,3,15,13,False,"house"),
  ("12c","High School",11,7,31,12,False,"civic"),
  ("12b","Junior High",11,7,44,12,False,"civic"),
  # Samurai street (Ishibiya-cho) and the castle
@@ -144,8 +144,8 @@ B = [
  ("2u","Samurai House",6,5,12,28,False,"house"),
  ("28","Castle",8,6,45,30,False,"civic"),       # Bitchu-Matsuyama style castle on the hill: errand goal
  # ---- v4 fill: more houses and small shops so the town doesn't look empty (decor, not enterable)
- ("2v","Machiya Shop",5,3,-19,12,False,"shop"),   # Kita-dori, canal quarter
- ("30","Izakaya",5,3,20,12,False,"shop"),         # Kita-dori east, a machiya
+ ("2v","Machiya Shop",5,3,-19,13,False,"shop"),   # Kita-dori, canal quarter
+ ("30","Izakaya",5,3,20,13,False,"shop"),         # Kita-dori east, a machiya
  ("31","Bookstore",4,5,-14,4,False,"shotengai"),  # shotengai west, after the restaurant
  ("32","Ramen Shop",4,5,-10,4,False,"shotengai"),
  ("33","Barber",4,5,-6,4,False,"shotengai"),
@@ -157,9 +157,9 @@ B = [
  ("36","Shrine",5,5,21,-28,False,"civic"),        # small Inari shrine on Route 180
  ("37","Tea House",6,5,-7,28,False,"shop"),       # samurai street, by the Chuo-dori end
  ("2z","Samurai House",6,5,19,28,False,"house"),
- ("39","Kissaten",4,3,10,12,False,"shop"),   # canal quarter east: an old coffee house in a storehouse
- ("40","Kura",4,3,-33,12,False,"house"),
- ("42","Kura",5,3,-13,12,False,"house"),
+ ("39","Kissaten",4,3,10,13,False,"shop"),   # canal quarter east: an old coffee house in a storehouse
+ ("40","Kura",4,3,-33,13,False,"house"),
+ ("42","Kura",5,3,-13,13,False,"house"),
 ]
 # Decoration (placed like the trees by Place Trees, with a solid foot): kind, x, y (tile centre)
 DECOR = [("VendingMachine",2.5,-5.5),("VendingMachine",29.5,-5.5),
@@ -267,9 +267,11 @@ DECOR += [("BenchFront", x, 23.15) for x in (-51.1, -46.0, -31.0, -21.0, -16.0, 
 DECOR += [("Willow" if i % 2 else "Willow2", x, 19.3) for i, x in enumerate((-38.0, -34.5, -30.5, -16.5, -12.5, -8.5, -4.0, 4.0, 8.0, 12.0, 16.0, 20.0, 24.0))]
 DECOR += [("CanalBridgeStone", -24.5, 18.6), ("CanalLantern", -27.4, 18.8), ("CanalLantern", -21.6, 18.8),
           ("CanalSteps", -30.0, 21.5), ("Kawabune", -20.5, 20.6),
-          ("Rickshaw", -22.5, 13.8), ("Barrels", -20.5, 13.0), ("OldBench", -27.5, 16.5), ("OldBench", -21.5, 16.5),
-          ("ShopSign", -13.5, 12.6)]
-DECOR += [("PotPine", x, 12.6) for x in (-33.5, -7.5, -2.5, 3.5, 9.5, 14.5, 19.5)] + [("Barrels", 25.2, 13.0)]
+          ("Rickshaw", -22.5, 14.8), ("Barrels", -20.5, 14.0), ("OldBench", -27.5, 16.5), ("OldBench", -21.5, 16.5),
+          ("ShopSign", -13.5, 13.6)]
+DECOR += [("PotPine", x, 13.6) for x in (-33.5, -7.5, -2.5, 3.5, 9.5, 14.5, 19.5)] + [("Barrels", 25.2, 14.0)]
+# the canal promenade behind the houses: stone lanterns between the willows (the roofs reach up to it, no room for benches)
+DECOR += [("CanalLantern", x, 18.8) for x in (-36.25, -14.5, -6.25, 6.0, 14.0, 22.0)]
 # castle hill: its ground (grass, path, cliffs; G77 kit) as one piece lying over x 30..56, y 20..36, the stone lantern
 # by the bend; the castle stands on top, the trees are FOREST
 DECOR += [("CastleGround", 43.0, 20.5)]   # new kind: the old CastleHill object had its Visual removed by hand   # the stone lantern is painted in the G80 ground
