@@ -22,7 +22,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
     ("paved", (29, -18, 23, 6), "Home center forecourt: the paved ring round both parkings"),
-    ("lot",   (29, -17, 9, 5), "Home center parking (west of the store): one row of bays along the bottom, the aisle opens onto both streets"),
+    ("lot",   (43, -17, 8, 5), "Home center parking (east of the store): one row of bays along the bottom, the aisle opens onto the street"),
     ("paved", (52, -18, 4, 1), "Sidewalk row in front of the house next to the home center"),
     ("road",  (-56, -12, 112, 3), "Naka-dori"),
     ("rail",  (-56, -3, 112, 3), "JR line"),
@@ -101,7 +101,7 @@ B = [
  ("2d","House",5,5,-20,-18,False,"house"),
  ("2h","House",5,5,-14,-18,False,"house"),
  ("1","Supermarket",8,6,4,-18,True,"shop"),
- ("18","Home Center",12,4,39,-17,True,"shop"),           # its parking on the west side
+ ("18","Home Center",12,4,30,-17,True,"shop"),           # its parking on the east side
  # Naka-dori, north side (home side of the railway)
  ("2l","House",5,5,-55,-9,False,"house"),
  ("2m","House",5,5,-49,-9,False,"house"),
@@ -263,7 +263,7 @@ DECOR += [("SchoolGate",44.0,-26.75),("FenceMesh",47.0,-26.75),   # the mesh end
           ("PlotCabbage",53.2,-26.5),("PlotGreens",55.0,-26.5),("PlotCarrots",53.2,-24.7),("PlotSprouts",55.0,-24.7),
           ("WaterCan",52.0,-25.3)]
 # parked cars (G97b) in the bottom bays of the home center parking
-DECOR += [("CarRedF",30.0,-16.5),("CarSilverB",32.0,-16.5),("CarBlueF",36.0,-16.5)]   # nose-in shows the front, reversed in the back
+DECOR += [("CarRedF",44.0,-16.5),("CarSilverB",46.0,-16.5),("CarBlueF",50.0,-16.5)]   # nose-in shows the front, reversed in the back
 # Dagashiya / house / shrine block: the house and the shrine on lawn with small trees and conifers behind them,
 # a utility pole on the dagashiya's paving corner
 # Hanami park like the Gemini town: trees along the back, benches facing the dirt square, hedges along the front with the entrance in the middle
