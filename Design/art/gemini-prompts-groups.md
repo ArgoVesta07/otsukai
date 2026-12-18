@@ -1567,3 +1567,17 @@ lights and a simple flower emblem in the middle (no letters), a few paper lanter
 slightly above (3/4 top-down view, orthographic). Light from the top left. Transparent background, no ground, no
 shadow, no readable text. Proportions 3:2; the gate is 4 tiles wide (the lane passes under it).
 ```
+
+### G118 Festival stall seen from the side (yatai for the north-south streets; 2026-12-18)
+The current yatai faces the viewer, so on a north-south street the stalls stand sideways to the crowd. This one turns
+its counter to the street (left); the game mirrors it for the other side. Attach `Assets/Art/TempSprites/Temp_Yatai.png`
+(same stall, to keep its colours) and `Design/art/in/town_target_day.jpg`.
+Save as `Design/art/in/g118_yatai_side.png`.
+```
+Pixel art, same style and colours as the attached festival stall. The same Japanese festival stall (yatai) turned a
+quarter so its counter faces LEFT, seen in a top-down 3/4 game view (orthographic, from the front and slightly above,
+no perspective, not isometric): we see the stall's narrow right side with its red and white striped awning edge, the
+roof from above running from top to bottom, and the counter with food trays and a hanging paper lantern on the left
+side. About 1.5 tiles wide and 2 tiles long (top to bottom). Transparent background, no ground, no shadow, no text,
+no people. Proportions 3:4.
+```

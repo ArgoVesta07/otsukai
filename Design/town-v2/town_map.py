@@ -705,6 +705,8 @@ FESTIVAL_STREETS = [("NakaDori","Naka-dori",(-56,-12,112,3),True), ("MinamiDori"
                     ("KitaDori","Kita-dori",(-56,9,112,3),True), ("Route180","Route 180",(-56,-31,112,3),True),
                     ("SamuraiStreet","the samurai street",(-56,24,86,3),True), ("WestStreet","the west street",(-42,-31,3,58),False),
                     ("ChuoDori","Chuo-dori",(-2,-33,4,60),False), ("EastStreet","the east street",(26,-31,3,58),False)]
+# no stall on a level crossing or within 2 tiles of it (barriers, signals, the train)
+near_rail = lambda t: any(cx - 2 <= t[0] < cx + cw + 2 and cy - 2 <= t[1] < cy + ch + 2 for _, cx, cy, cw, ch in CROSSINGS)
 FESTIVAL = []
 for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
     street = {(x, y) for x in range(x0, x0 + w_) for y in range(y0, y0 + h_) if kind_at.get((x, y)) == "road"}
@@ -740,7 +742,7 @@ for site, label, (x0, y0, w_, h_), horiz in FESTIVAL_STREETS:
         for a in range(along.start, along.stop - 1, 3):
             pair = [(a, lane), (a + 1, lane)] if horiz else [(lane, a), (lane, a + 1)]
             outside = [(t[0], t[1] + out) if horiz else (t[0] + out, t[1]) for t in pair]
-            if all(t in street and t not in poles and t not in doors and o not in doors and kind_at.get(o) != "road" for t, o in zip(pair, outside)):
+            if all(t in street and t not in poles and t not in doors and o not in doors and kind_at.get(o) != "road" and not near_rail(t) for t, o in zip(pair, outside)):
                 FESTIVAL.append((site, "Yatai", a + 1.0, float(lane), 2, 1, "") if horiz else (site, "Yatai", lane + 0.5, float(a), 1, 2, ""))
     mid_line = y0 + h_ / 2 if horiz else x0 + w_ / 2
     for a in range(along.start + 1, along.stop, 4):
