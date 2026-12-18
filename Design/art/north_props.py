@@ -434,11 +434,11 @@ if __name__ == "__main__":
     # shotengai glass roof (G117): the strip repeats every 288 px; one sprite per lane stretch, 3 tiles deep,
     # glass baked half see-through (frame opaque) - RoofFade fades it further while the player walks under it
     strip = Image.open(os.path.join(IN, "g117_arcade_roof.png")).convert("RGBA").crop((0, 70, 1152, 366))
-    def roof(tiles):
-        src_w = round(tiles * 32 * strip.height / 96)
+    def roof(w_px):
+        src_w = round(w_px * strip.height / 96)
         long = Image.new("RGBA", (src_w, strip.height))
         for x in range(0, src_w, 288): long.paste(strip.crop((0, 0, 288, strip.height)), (x, 0))
-        small = long.resize((tiles * 32, 96), Image.BOX)
+        small = long.resize((w_px, 96), Image.BOX)
         out = to_palette(small.convert("RGB"), 16, hue=True).convert("RGBA")
         px = out.load()
         for y in range(96):
@@ -446,16 +446,19 @@ if __name__ == "__main__":
                 r, g, b, _ = px[x, y]
                 px[x, y] = (r, g, b, 70 if r + g + b > 450 else 255)   # light blue-grey glass (faint, shops show through), dark green steel
         return out
-    files.update({"Temp_ArcadeRoofWest.png": roof(34), "Temp_ArcadeRoofEast.png": roof(21)})
+    files.update({"Temp_ArcadeRoofWest.png": roof(34 * 32), "Temp_ArcadeRoofEast.png": roof(21 * 32),
+                  "Temp_ArcadeRoofLink.png": roof(211)})   # link over Chuo-dori, between the west roof's end and the east roof
     # roof post: the roof's own rib (its colours across one rib, G117) stood up from the lane to the roof edge,
     # with a foot plate and a bracket; 107 px = the roof lifted 3.2 tiles (Oput's position) above the lane front
     rib = [(35, 58, 57), (72, 104, 91), (103, 141, 119), (103, 141, 119), (98, 136, 116), (103, 134, 121), (72, 104, 91), (35, 58, 57)]
-    post = Image.new("RGBA", (12, 107))
-    for y in range(107):
-        for x in range(8): post.putpixel((x + 2, y), rib[x] + (255,))
-    for y in list(range(0, 3)) + list(range(103, 107)):
-        for x in range(12): post.putpixel((x, y), (rib[0] if x in (0, 11) or y in (0, 106) else rib[2]) + (255,))
-    files["Temp_ArcadePost.png"] = post
+    def post(h):   # shop-side posts stand half a tile further back (the lane's last row), so they are taller
+        im = Image.new("RGBA", (12, h))
+        for y in range(h):
+            for x in range(8): im.putpixel((x + 2, y), rib[x] + (255,))
+        for y in list(range(0, 3)) + list(range(h - 4, h)):
+            for x in range(12): im.putpixel((x, y), (rib[0] if x in (0, 11) or y in (0, h - 1) else rib[2]) + (255,))
+        return im
+    files.update({"Temp_ArcadePost.png": post(107), "Temp_ArcadePostBack.png": post(118)})
     files.update({"Temp_%s.png" % n: m[n] for n in ("ParkFence", "ParkFenceSide", "ParkFencePost", "ParkTable", "ParkBench")})
     # ploughed field ground (G103): one 4x4-tile pattern, Farm_<col>_<row from top> like the other ground patterns
     # half the picture per pattern so the furrows are ~11 px apart; coloured by brightness on the Earth browns
