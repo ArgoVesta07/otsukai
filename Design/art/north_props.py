@@ -444,9 +444,18 @@ if __name__ == "__main__":
         for y in range(96):
             for x in range(out.width):
                 r, g, b, _ = px[x, y]
-                px[x, y] = (r, g, b, 110 if r + g + b > 450 else 255)   # light blue-grey glass, dark green steel
+                px[x, y] = (r, g, b, 70 if r + g + b > 450 else 255)   # light blue-grey glass (faint, shops show through), dark green steel
         return out
     files.update({"Temp_ArcadeRoofWest.png": roof(34), "Temp_ArcadeRoofEast.png": roof(21)})
+    # roof post: the roof's own rib (its colours across one rib, G117) stood up from the lane to the roof edge,
+    # with a foot plate and a bracket; 107 px = the roof lifted 3.2 tiles (Oput's position) above the lane front
+    rib = [(35, 58, 57), (72, 104, 91), (103, 141, 119), (103, 141, 119), (98, 136, 116), (103, 134, 121), (72, 104, 91), (35, 58, 57)]
+    post = Image.new("RGBA", (12, 107))
+    for y in range(107):
+        for x in range(8): post.putpixel((x + 2, y), rib[x] + (255,))
+    for y in list(range(0, 3)) + list(range(103, 107)):
+        for x in range(12): post.putpixel((x, y), (rib[0] if x in (0, 11) or y in (0, 106) else rib[2]) + (255,))
+    files["Temp_ArcadePost.png"] = post
     files.update({"Temp_%s.png" % n: m[n] for n in ("ParkFence", "ParkFenceSide", "ParkFencePost", "ParkTable", "ParkBench")})
     # ploughed field ground (G103): one 4x4-tile pattern, Farm_<col>_<row from top> like the other ground patterns
     # half the picture per pattern so the furrows are ~11 px apart; coloured by brightness on the Earth browns
