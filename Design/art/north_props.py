@@ -468,7 +468,7 @@ if __name__ == "__main__":
         for y in list(range(0, 3)) + list(range(h - 4, h)):
             for x in range(12): im.putpixel((x, y), (rib[0] if x in (0, 11) or y in (0, h - 1) else rib[2]) + (255,))
         return im
-    files.update({"Temp_ArcadePost.png": post(107), "Temp_ArcadePostBack.png": post(118)})
+    files.update({"Temp_ArcadePost.png": post(107), "Temp_ArcadePostBack.png": post(87)})
     files.update({"Temp_%s.png" % n: m[n] for n in ("ParkFence", "ParkFenceSide", "ParkFencePost", "ParkTable", "ParkBench")})
     # ploughed field ground (G103): one 4x4-tile pattern, Farm_<col>_<row from top> like the other ground patterns
     # half the picture per pattern so the furrows are ~11 px apart; coloured by brightness on the Earth browns

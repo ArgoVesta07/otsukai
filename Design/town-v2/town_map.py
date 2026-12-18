@@ -280,12 +280,12 @@ DECOR += [("ShotengaiGateSide", -38.5, 1.5), ("ShotengaiGateSideR", -3.5, 1.5), 
 DECOR += [("ArcadeRoofWest", -21, 1.5), ("ArcadeRoofEast", 13.5, 4.7), ("ArcadeRoofLink", -0.3, 4.7)]
 # roof posts between the banner lamps (clear of lamps, planters and bikes) and at the roof ends, on both sides of the
 # lane: the front edge (rail side) and the shop side, there only where no door, nobori or menu board stands
-ARCADE_POSTS = (-37.3, -34.5, -28.5, -22.5, -16.5, -10.5, -4.5, 3.3, 6.5, 12.5, 18.5, 23.7)
+ARCADE_POSTS = (-37.4, -33, -27, -21, -15, -9, -4.2, 3.2, 8, 14, 19.5, 23.8)   # roof ends + halfway between the lamps
 _shop_doors = [b[4] + b[2] / 2 for b in B if 3 <= b[5] - 1 <= 5]
 DECOR += [("ArcadePost", x, 1.35) for x in ARCADE_POSTS]
 DECOR += [("LampBannerPink" if i % 2 else "LampBannerBlue", x, 1.3) for i, x in enumerate((-36, -30, -24, -18, -12, -6, 5, 11, 17, 22))]
-DECOR += [("FlowerPlanter", -33.0, 1.4), ("FlowerPlanter", -21.0, 1.4), ("FlowerPlanter", 8.0, 1.4),
-          ("BikeSilver", -27.0, 1.4), ("BikeRed", -15.0, 1.4), ("BikeRed", 14.0, 1.4),
+DECOR += [("FlowerPlanter", -31.5, 1.4), ("FlowerPlanter", -19.5, 1.4), ("FlowerPlanter", 9.5, 1.4),   # between a post and the next lamp
+          ("BikeSilver", -25.5, 1.4), ("BikeRed", -13.5, 1.4), ("BikeRed", 15.5, 1.4),
           ("NoboriRed", -34.3, 4.7), ("NoboriGreen", -21.0, 4.7), ("NoboriIndigo", -10.5, 4.7), ("NoboriGreen", 7.7, 4.7),
           ("NoboriRed", 12.3, 4.7), ("MenuBoard", -20.2, 4.6), ("VendingMachine", 2.5, 4.6), ("VendingBlue", 3.5, 4.6),
           ("Gachapon", 18.9, 7.2)]
@@ -294,7 +294,7 @@ _back = []
 for x in ARCADE_POSTS:   # nudged off a door or nobori when one stands there; none closer than 1.5 to the last one
     x = next((x + o for o in (0, 0.8, -0.8, 1.2, -1.2) if _free(x + o)), None)
     if x is not None and (not _back or x - _back[-1] >= 1.5): _back.append(x)
-DECOR += [("ArcadePostBack", x, 3.99) for x in _back]
+DECOR += [("ArcadePostBack", x, 4.99) for x in _back]   # at the shop fronts (the lane's last row), up to the roof's back edge
 DECOR += [("PotPine", x, 13.6) for x in (-33.5, -7.5, -2.5, 3.5, 9.5, 14.5, 19.5)] + [("Barrels", 25.2, 14.0)]
 # the canal promenade behind the houses: stone lanterns between the willows (the roofs reach up to it, no room for benches)
 DECOR += [("CanalLantern", x, 18.8) for x in (-36.25, -14.5, -6.25, 6.0, 14.0, 22.0)]
