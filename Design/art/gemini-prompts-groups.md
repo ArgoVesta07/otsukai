@@ -1484,3 +1484,47 @@ both directions; a 2x2 tile square of the same paving with a darker drain channe
 Row 2 - a wooden bench seen from the front (2 tiles wide); a wooden rickshaw parked, seen from the side; a large
 ceramic pot with a small pine; a wooden shop sign board on a stand without readable text; a stack of wooden barrels.
 ```
+
+### Shotengai shops (2026-12-18): colourful gable-front shops like the town picture, replacing the blue-roof row
+Attach `Design/art/in/ref_crops/shotengai_west.png` (or `_east.png` for G113) and `Design/art/in/town_target_day.jpg`.
+Every sheet: four shops side by side with empty space between them, each a small two-storey Japanese shotengai shop
+with the gable facing the viewer, a striped fabric awning over the open shop front, a sign board under the gable with
+a simple PICTURE of what it sells (no letters), goods or a small stand in front. Front view from slightly above (3/4
+top-down view, orthographic, no perspective), the roofs seen a little from above. Light from the top left.
+Transparent background, no ground, no shadow, no readable text.
+
+### G111 Shops west 1 - save as `g111_shops_west1.png`
+```
+Pixel art, same style and palette as the attached town picture. Four small two-storey Japanese shotengai shops side by
+side with empty space between them, each with the gable facing the viewer, a striped fabric awning over the open shop
+front and a sign board under the gable showing a simple picture instead of letters. From left to right: a flower shop
+(pink roof, pink and white awning, buckets of flowers in front), a cake shop (light pink roof, red and white awning,
+a glass cake showcase), a bakery a little wider than the others (brown roof, orange and white awning, bread on trays),
+a coffee shop (dark brown roof, brown and cream awning, a small chalk stand). Front view from slightly above (3/4
+top-down view, orthographic, no perspective), the roofs seen a little from above. Light from the top left.
+Transparent background, no ground, no shadow, no readable text. Proportions 3:1; the shops 4, 4, 5 and 4 tiles wide.
+```
+
+### G112 Shops west 2 - save as `g112_shops_west2.png`
+```
+Pixel art, same style and palette as the attached town picture. Four small two-storey Japanese shotengai shops side by
+side with empty space between them, each with the gable facing the viewer, a fabric awning over the shop front and a
+sign board under the gable showing a simple picture instead of letters. From left to right: a family restaurant wider
+than the others (orange roof, orange and white striped awning, a menu stand), a bookstore (green roof, green awning,
+book racks in front), a ramen shop (orange roof, red awning with a dark noren curtain, a red lantern), a barber (blue
+roof, red white and blue striped awning, a barber pole by the door). Front view from slightly above (3/4 top-down view,
+orthographic, no perspective), the roofs seen a little from above. Light from the top left. Transparent background,
+no ground, no shadow, no readable text. Proportions 3:1; the shops 6, 4, 4 and 4 tiles wide.
+```
+
+### G113 Shops east - save as `g113_shops_east.png`
+```
+Pixel art, same style and palette as the attached town picture. Four Japanese shotengai shops side by side with empty
+space between them, each with a fabric awning over the shop front and a sign board showing a simple picture instead
+of letters. From left to right: a butcher (red gable roof facing the viewer, red and white awning, a meat showcase),
+a greengrocer (green gable roof, green and white awning, crates of vegetables in front), a drugstore twice as wide as
+the others (one storey and a half, flat grey roof, a long red and white sign band, glass front, baskets of goods),
+a tea shop (green gable roof, dark green awning, tea jars in front). Front view from slightly above (3/4 top-down view,
+orthographic, no perspective), the roofs seen a little from above. Light from the top left. Transparent background,
+no ground, no shadow, no readable text. Proportions 3:1; the shops 4, 4, 8 and 4 tiles wide.
+```
