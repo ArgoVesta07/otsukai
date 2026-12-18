@@ -1357,3 +1357,50 @@ slightly above (3/4 top-down view, orthographic, no perspective), the roof seen 
 top left. Transparent background, no ground, no garden, no fence, no trees, no shadow, no text. The picture must have
 the proportions 1:1 and the house fills it edge to edge.
 ```
+
+### G101 City hall (shiyakusho, west column; replaces the grey blockout, building 23)
+Attach `Design/art/in/ref_crops/west_city_hall.png` and `town_target_day.jpg`. Save as `g101_city_hall.png`.
+```
+Pixel art, same style as the attached town picture. Draw only the city hall shown in the attached close-up: a wide
+two-storey civic building with beige walls, a flat grey roof with a few small roof units, a central clock tower
+slightly taller than the rest with a round white clock, blue windows in rows, a glass double entrance with a small
+canopy and three stone steps in the middle, a long low hedge in front on each side of the entrance. Alone, centred,
+front view from slightly above (3/4 top-down view, orthographic, no perspective), the roof seen a little from above.
+Light from the top left. Transparent background, no ground, no street lamp, no shadow, no text. The picture must have
+the proportions 3:2 and the building fills it edge to edge.
+```
+
+### G102 Traditional town house (west column houses 2e, 2f, 2l, 2m; replaces the modern blockout houses)
+Attach `Design/art/in/ref_crops/west_houses.png` and `town_target_day.jpg`. Save as `g102_town_house.png`.
+```
+Pixel art, same style as the attached town picture. Draw only one of the two-storey traditional Japanese town houses
+shown in the attached close-up: dark blue-grey tiled roofs (a hip roof on top and a small tiled roof between the
+floors), white plaster upper wall with a small wooden window, dark wooden lower wall with a wooden sliding entrance
+door in the middle and a lattice window on each side. Alone, centred, front view from slightly above (3/4 top-down
+view, orthographic, no perspective), the roof seen a little from above. Light from the top left. Transparent
+background, no ground, no garden, no fence, no shadow, no text. The picture must have the proportions 1:1 and the
+house fills it edge to edge.
+```
+
+### G103 Ploughed field ground (west column field between the city hall and the railway)
+Attach `Design/art/in/ref_crops/west_field.png` and `town_target_day.jpg`. Save as `g103_ploughed_field.png`.
+```
+Pixel art ground texture, same style and palette as the attached town picture, top-down view. A bare ploughed farm
+field of brown soil with straight furrows running left to right, as in the attached close-up, no plants, no fence,
+no objects. It must tile seamlessly in both directions (the left edge continues the right edge, the top edge
+continues the bottom edge). Square picture, 1:1, the soil fills it edge to edge. No text, no border.
+```
+
+### G104 Park kit (west column park): wooden picket fence pieces and small wooden tables
+Attach `Design/art/in/ref_crops/west_park.png`, `town_target_day.jpg` and `g100_farm_parking_kit.png`. Save as
+`g104_park_kit.png`.
+```
+Pixel art sprite sheet, same style and palette as the attached town picture and the attached kit, top-down 3/4 view,
+32 px per tile drawn large. Transparent background, every piece separate with empty space around it, no text, no
+ground, no shadow. Light from the top left. Draw, like the park in the attached close-up:
+Row 1 - a low brown wooden picket fence: a straight front piece 2 tiles long that tiles left-right seamlessly; the
+same fence running away from the viewer, seen from the side and above (posts and rails in a vertical line), 2 tiles
+long, tiling up-down seamlessly; its four corners (front-left, front-right, back-left, back-right); an end post.
+Row 2 - a small square wooden park table seen from above (about 1 tile), and a wooden park bench seen from the front
+(about 2 tiles wide) like the two in the close-up.
+```
