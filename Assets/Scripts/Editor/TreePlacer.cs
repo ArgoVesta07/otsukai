@@ -59,9 +59,19 @@ public static class TreePlacer
         else if (kind.StartsWith("ParkFence")) foot = new Vector2(Mathf.Max(size.x, 0.3f), 0.3f);
         else if (kind == "ParkTable" || kind == "ParkBench") foot = new Vector2(size.x * 0.9f, 0.4f);
         else if (kind == "OldBench" || kind == "Rickshaw" || kind == "Barrels") foot = new Vector2(size.x * 0.9f, 0.5f);
-        else if (kind == "PotPine" || kind == "ShopSign") foot = new Vector2(Mathf.Min(size.x, 0.8f), 0.4f);
+        else if (kind == "PotPine" || kind == "ShopSign" || kind == "PotTree" || kind == "MenuBoard") foot = new Vector2(Mathf.Min(size.x, 0.8f), 0.4f);
+        else if (kind.StartsWith("Vending")) foot = new Vector2(0.9f, 0.6f);
+        else if (kind == "Gachapon" || kind == "RecycleBins" || kind.StartsWith("Bike") || kind == "FlowerPlanter") foot = new Vector2(size.x * 0.9f, 0.5f);
+        else if (kind.StartsWith("LampBanner") || kind.StartsWith("ShotengaiGate")) foot = new Vector2(0.4f, 0.4f);   // gates: the near / left post (the other post below)
         else if (kind.StartsWith("Grave") || kind.StartsWith("Komainu") || kind.EndsWith("Lantern")) foot = new Vector2(Mathf.Min(size.x, 0.8f), 0.4f);
         return foot != Vector2.zero;
+    }
+
+    static void AddPost(GameObject go, Vector2 offset)
+    {
+        BoxCollider2D post = go.AddComponent<BoxCollider2D>();
+        post.size = new Vector2(0.4f, 0.4f);
+        post.offset = offset;
     }
 
     // Pictures that lie on the ground (the castle hill, paddies, canal bridges): drawn under people
@@ -287,6 +297,9 @@ public static class TreePlacer
                 BoxCollider2D box = go.AddComponent<BoxCollider2D>();
                 box.size = foot;
                 box.offset = new Vector2(0f, foot.y / 2f);
+                // gates stand on two posts: the front gate's left and right, the side gate's near and far (3 tiles up)
+                if (kind == "ShotengaiGate") { box.offset = new Vector2(-1.8f, 0.2f); AddPost(go, new Vector2(1.8f, 0.2f)); }
+                else if (kind.StartsWith("ShotengaiGateSide")) AddPost(go, new Vector2(0f, 3.0f));
             }
             if (kind.StartsWith("Stairs"))   // walked on: drawn under people, slows the player (StairZone)
             {

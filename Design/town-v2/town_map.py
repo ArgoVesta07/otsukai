@@ -149,7 +149,7 @@ B = [
  ("31","Bookstore",4,5,-14,4,False,"shotengai"),  # shotengai west, after the restaurant
  ("32","Ramen Shop",4,5,-10,4,False,"shotengai"),
  ("33","Barber",4,5,-6,4,False,"shotengai"),
- ("34","Tea Shop",4,5,20,4,False,"shotengai"),    # shotengai east, after the drugstore
+ ("34","Tea Shop",4,5,22,4,False,"shotengai"),    # shotengai east, after the drugstore
  ("35","Bike Shop",4,5,22,-9,False,"shop"),       # Naka-dori, next to the library
  ("2w","House",4,5,-9,-18,False,"house"),         # Minami-dori
  ("2x","House",4,5,22,-18,False,"house"),
@@ -162,8 +162,8 @@ B = [
  ("42","Kura",5,3,-13,13,False,"house"),
 ]
 # Decoration (placed like the trees by Place Trees, with a solid foot): kind, x, y (tile centre)
-DECOR = [("VendingMachine",18.5,4.5),("VendingMachine",2.5,-5.5),   # first: the gap left by the narrower drugstore("VendingMachine",29.5,-5.5),
-         ("VendingMachine",-29.5,-5.5),("VendingMachine",-38.5,5.5),
+DECOR = [("VendingMachine",2.5,-5.5),("VendingBlue",29.5,-5.5),
+         ("VendingMachine",-29.5,-5.5),("VendingTea",-38.5,5.5),
          ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5)]   # taxis taken out for now (Oput, 2026-12-18)
 # West park (G104 kit): picket fence round it with a gap at the front, a tree in each corner, two benches at the back
 # and two tables in the middle; the Park West errand spot (-49.5, -15.5) stays clear. Foot rows: front -17, back -13.
@@ -269,6 +269,18 @@ DECOR += [("CanalBridgeStone", -24.5, 18.6), ("CanalLantern", -27.4, 18.8), ("Ca
           ("CanalSteps", -30.0, 21.5), ("Kawabune", -20.5, 20.6),
           ("Rickshaw", -22.5, 14.8), ("Barrels", -20.5, 14.0), ("OldBench", -27.5, 16.5), ("OldBench", -21.5, 16.5),
           ("ShopSign", -13.5, 13.6)]
+# Shotengai (2026-12-18): side-view gates over the brick lane at its four entrances (west street, both sides of
+# Chuo-dori, east street; mirrored on the east side of each stretch), a front gate over the passage from Kita-dori
+# (between the drugstore and the tea shop), banner lamps and planters along the rail side of the lane, nobori flags
+# between the shop doors, parked bicycles, a jihanki corner by Chuo-dori and a gachapon in the passage
+DECOR += [("ShotengaiGateSide", -38.5, 1.5), ("ShotengaiGateSideR", -3.5, 1.5), ("ShotengaiGateSide", 2.5, 1.5),
+          ("ShotengaiGateSideR", 24.5, 1.5), ("ShotengaiGate", 20.0, 4.5)]   # front gate where the passage meets the lane
+DECOR += [("LampBannerPink" if i % 2 else "LampBannerBlue", x, 1.3) for i, x in enumerate((-36, -30, -24, -18, -12, -6, 5, 11, 17, 22))]
+DECOR += [("FlowerPlanter", -33.0, 1.4), ("FlowerPlanter", -21.0, 1.4), ("FlowerPlanter", 8.0, 1.4),
+          ("BikeSilver", -27.0, 1.4), ("BikeRed", -15.0, 1.4), ("BikeRed", 14.0, 1.4),
+          ("NoboriRed", -34.3, 3.7), ("NoboriGreen", -21.0, 3.7), ("NoboriIndigo", -10.5, 3.7), ("NoboriGreen", 7.7, 3.7),
+          ("NoboriRed", 12.3, 3.7), ("MenuBoard", -20.2, 3.6), ("VendingMachine", 2.5, 4.6), ("VendingBlue", 3.5, 4.6),
+          ("Gachapon", 18.9, 7.2)]
 DECOR += [("PotPine", x, 13.6) for x in (-33.5, -7.5, -2.5, 3.5, 9.5, 14.5, 19.5)] + [("Barrels", 25.2, 14.0)]
 # the canal promenade behind the houses: stone lanterns between the willows (the roofs reach up to it, no room for benches)
 DECOR += [("CanalLantern", x, 18.8) for x in (-36.25, -14.5, -6.25, 6.0, 14.0, 22.0)]

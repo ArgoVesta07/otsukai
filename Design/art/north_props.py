@@ -46,6 +46,16 @@ PIECES = [
     ("OldBench", "g110_old_quarter_kit", (89, 658, 285, 778), 64), ("Rickshaw", "g110_old_quarter_kit", (329, 587, 530, 779), 64),
     ("PotPine", "g110_old_quarter_kit", (572, 589, 704, 778), 40), ("ShopSign", "g110_old_quarter_kit", (740, 605, 856, 778), 32),
     ("Barrels", "g110_old_quarter_kit", (905, 608, 1062, 778), 48),
+    # street props (G114, G115; jihanki and gachapon cut at the edge of their front: the side face does not show in our view)
+    ("VendingRed", "g114_vending_kit", (71, 71, 268, 502), 32), ("VendingBlue", "g114_vending_kit", (455, 71, 652, 503), 32),
+    ("VendingTea", "g114_vending_kit", (838, 71, 1037, 502), 32), ("Gachapon", "g114_vending_kit", (379, 576, 662, 807), 60),
+    ("RecycleBins", "g114_vending_kit", (71, 590, 300, 806), 50), ("MenuBoard", "g114_vending_kit", (763, 605, 921, 806), 30),
+    ("LampBannerPink", "g115_shotengai_kit", (86, 43, 191, 306), 38), ("LampBannerBlue", "g115_shotengai_kit", (323, 43, 429, 306), 38),
+    ("NoboriRed", "g115_shotengai_kit", (561, 88, 648, 306), 30), ("NoboriGreen", "g115_shotengai_kit", (769, 87, 856, 305), 30),
+    ("NoboriIndigo", "g115_shotengai_kit", (978, 88, 1065, 306), 30), ("BikeRed", "g115_shotengai_kit", (65, 368, 290, 530), 64),
+    ("BikeSilver", "g115_shotengai_kit", (353, 373, 578, 530), 64), ("FlowerPlanter", "g115_shotengai_kit", (652, 412, 853, 524), 64),
+    ("PotTree", "g115_shotengai_kit", (950, 352, 1064, 530), 38), ("PoleNew", "g115_shotengai_kit", (523, 577, 629, 843), 51),
+    ("ShotengaiGate", "g116_shotengai_gate", (263, 85, 985, 752), 128), ("ShotengaiGateSide", "g116d_shotengai_gate_side", (171, 125, 308, 1869), 16),
     ("CityHall", "g101_city_hall", (122, 100, 1126, 775), 352), ("TownHouse", "g102_town_house", (61, 102, 963, 921), 160),
     ("ParkFence", "g104_park_kit", (35, 297, 271, 360), 64), ("ParkFenceSide", "g104_park_kit", (351, 235, 369, 414), 5),
     ("ParkFencePost", "g104_park_kit", (1071, 334, 1089, 397), 5), ("ParkTable", "g104_park_kit", (358, 527, 488, 654), 35),
@@ -402,6 +412,11 @@ if __name__ == "__main__":
     files.update({"Building_2i.png": m["MachiyaHouse"], "Building_2n.png": flip(m["MachiyaHouse"]), "Building_2v.png": m["MachiyaShop"],
                   "Building_30.png": flip(m["MachiyaShop"]), "Building_40.png": m["KuraGable"], "Building_2o.png": flip(m["KuraGable"]),
                   "Building_42.png": m["KuraLong"], "Building_17.png": m["Koban"], "Building_39.png": m["Kissaten"]})
+    files.update({"Temp_VendingMachine.png": m["VendingRed"], "Temp_UtilityPole.png": m["PoleNew"],
+                  "Temp_ShotengaiGateSideR.png": flip(m["ShotengaiGateSide"])})
+    files.update({"Temp_%s.png" % n: m[n] for n in ("VendingBlue", "VendingTea", "Gachapon", "RecycleBins", "MenuBoard", "LampBannerPink",
+                  "LampBannerBlue", "NoboriRed", "NoboriGreen", "NoboriIndigo", "BikeRed", "BikeSilver", "FlowerPlanter", "PotTree",
+                  "ShotengaiGate", "ShotengaiGateSide")})
     files.update({"Temp_%s.png" % n: m[n] for n in ("Willow", "Willow2", "CanalLantern", "CanalSteps", "Kawabune", "OldBench", "Rickshaw", "PotPine", "ShopSign", "Barrels")})
     files["Temp_CanalBridgeStone.png"] = piece("g108b_stone_bridge", (147, 63, 717, 1055), 96, 24, length=4.6)
     # old quarter paving (G110): one 4x4-tile pattern, OldStone_<col>_<row from top>
