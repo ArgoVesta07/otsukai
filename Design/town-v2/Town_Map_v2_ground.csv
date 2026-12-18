@@ -14,7 +14,7 @@ road,-56,-21,112,3,Minami-dori
 park,-55,-18,12,5,Park (pet walks)
 lot,12,-18,10,6,Supermarket parking
 paved,29,-18,23,6,Home center forecourt: the paved ring round both parkings
-lot,30,-17,2,5,"Home center parking (west, one column of bays)"
+lot,29,-17,2,5,"Home center parking (west): bays open straight onto the west street, cars drive in from it"
 lot,45,-17,6,5,"Home center parking (east, two columns of bays and an aisle)"
 paved,52,-18,4,1,Sidewalk row in front of the house next to the home center
 road,-56,-12,112,3,Naka-dori
@@ -114,8 +114,7 @@ paved,-26,-22,24,1,
 paved,2,-22,8,1,
 yard,10,-22,7,1,
 yard,21,-22,5,1,
-field,29,-22,16,1,
-yard,45,-22,11,1,
+field,29,-22,27,1,
 yard,-56,-18,1,1,
 yard,-43,-18,1,1,
 yard,-39,-18,8,1,

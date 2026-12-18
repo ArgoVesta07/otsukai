@@ -4,8 +4,8 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 2,Player House,5x5,Yes,-34.5,-28,-34.5,-28.5,0,Home,No,
 19,Trash Point,3x2,Yes,-29.5,-28,-29.5,-28.5,5,TrashArea,Yes,Trash Collection Point
 27,Mode Board,2x2,Yes,-26.0,-28,-26.5,-28.5,8,ModeBoard,No,
-12a,Elementary School,14x4,No,36.0,-27,35.5,-27.5,71,SchoolGate,Yes,Elementary School
-38,Farm House,4x3,No,50.0,-25,49.5,-25.5,87,,No,
+12a,Elementary School,13x4,No,36.5,-27,36.5,-27.5,72,SchoolGate,Yes,Elementary School
+38,Farm House,4x2,No,50.0,-25,49.5,-25.5,87,,No,
 26,Dagashiya,5x5,Yes,6.5,-28,6.5,-28.5,41,Dagashiya,Yes,Candy Shop
 2g,House,5x5,No,13.5,-28,13.5,-28.5,48,,No,
 19b,Trash Point,3x2,Yes,19.5,-28,19.5,-28.5,54,TrashAreaEast,Yes,Trash Collection Point

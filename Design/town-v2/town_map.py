@@ -22,7 +22,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     ("park",  (-55, -18, 12, 5), "Park (pet walks)"),
     ("lot",   (12, -18, 10, 6), "Supermarket parking"),
     ("paved", (29, -18, 23, 6), "Home center forecourt: the paved ring round both parkings"),
-    ("lot",   (30, -17, 2, 5), "Home center parking (west, one column of bays)"),
+    ("lot",   (29, -17, 2, 5), "Home center parking (west): bays open straight onto the west street, cars drive in from it"),
     ("lot",   (45, -17, 6, 5), "Home center parking (east, two columns of bays and an aisle)"),
     ("paved", (52, -18, 4, 1), "Sidewalk row in front of the house next to the home center"),
     ("road",  (-56, -12, 112, 3), "Naka-dori"),
@@ -90,8 +90,8 @@ B = [
  ("2","Player House",5,5,-37,-28,True,"house"),
  ("19","Trash Point",3,2,-31,-28,True,"trash"),
  ("27","Mode Board",2,2,-27,-28,True,"civic"),   # ModeSelectPoint board, next to home
- ("12a","Elementary School",14,4,29,-27,False,"civic"),   # behind the sidewalk row
- ("38","Farm House",4,3,48,-25,False,"house"),           # back of its garden, right of the school field
+ ("12a","Elementary School",13,4,30,-27,False,"civic"),   # x 29 stays the west sidewalk   # behind the sidewalk row
+ ("38","Farm House",4,2,48,-25,False,"house"),   # its back row stays free for the fence           # back of its garden, right of the school field
  ("26","Dagashiya",5,5,4,-28,True,"shop"),
  ("2g","House",5,5,11,-28,False,"house"),
  ("19b","Trash Point",3,2,18,-28,True,"trash"),
@@ -252,8 +252,11 @@ DECOR += [("CastleGround", 43.0, 20.5)]   # new kind: the old CastleHill object 
 # Elementary school block (like the Gemini town picture): green mesh fence round the field with the school gate on
 # Route 180, a wooden fence and vegetable plots in the school garden. y = tile centre; the fences stand on the inner
 # edge of the sidewalk (front: just above it, back: just below the north sidewalk).
-DECOR += [("SchoolGate",44.0,-26.75),("FenceMesh",47.0,-26.75),   # the mesh ends at the farm path("FenceMesh",45.0,-21.2),
-          # a row of trees behind the school and the field (their crowns show above the roof)
+DECOR += [("SchoolGate",44.0,-26.75),("FenceMesh",47.0,-26.75),   # the mesh ends at the farm path
+          # back fence along the whole block, just inside the north sidewalk: mesh behind the school and field, wood behind the farm
+          ("FenceMesh",32.0,-22.2),("FenceMesh",36.0,-22.2),("FenceMesh",40.0,-22.2),("FenceMesh",44.0,-22.2),("FenceMesh",46.0,-22.2),
+          ("FarmFence",49.0,-22.2),("FarmFence",51.0,-22.2),("FarmFence",53.0,-22.2),("FarmFence",55.0,-22.2),
+          # a row of trees behind the school and the field, in front of the fence (their crowns show above the roof)
           ("Tree",30.5,-22.5),("Tree",33.0,-22.5),("Tree",35.5,-22.5),("Tree",38.0,-22.5),("Tree",40.5,-22.5),("Tree",43.0,-22.5),
           ("Tree",54.9,-22.6),
           # farm house garden (G100 kit): wooden fence along the street with the path gap, four plots right of the house
@@ -261,7 +264,7 @@ DECOR += [("SchoolGate",44.0,-26.75),("FenceMesh",47.0,-26.75),   # the mesh end
           ("PlotCabbage",53.2,-26.5),("PlotGreens",55.0,-26.5),("PlotCarrots",53.2,-24.7),("PlotSprouts",55.0,-24.7),
           ("WaterCan",52.0,-25.3)]
 # parked cars (G97, side views) in the bays of the home center parkings, noses towards the aisle
-DECOR += [("CarRedL",31.0,-14.5),("CarBlueL",31.0,-16.5),
+DECOR += [("CarRedL",30.0,-14.5),("CarBlueL",30.0,-16.5),
           ("CarYellowR",46.0,-14.5),("CarSilverR",46.0,-16.5),("CarRedL",50.0,-14.5),("CarBlueL",50.0,-16.5)]
 # Dagashiya / house / shrine block: the house and the shrine on lawn with small trees and conifers behind them,
 # a utility pole on the dagashiya's paving corner

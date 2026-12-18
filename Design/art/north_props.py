@@ -33,7 +33,7 @@ PIECES = [
     ("PharmacyEast", "g90_pharmacy", (0, 0, 2000, 1500), 160),
     # south-east blocks (G99 home center, G98 elementary school, G96 house, G95 farm house, G97b cars, G100 farm kit);
     # the two big ones lose a band of flat roof (ROW_CUTS) so they stay inside their block
-    ("HomeCenterEast", "g99_home_center", (100, 0, 1920, 1500), 384), ("SchoolEast", "g98_elementary_school", (0, 0, 2000, 1500), 448),
+    ("HomeCenterEast", "g99_home_center", (100, 0, 1920, 1500), 384), ("SchoolEast", "g98_elementary_school", (0, 0, 2000, 1500), 416),
     ("HouseRed", "g96_house_red", (0, 0, 2000, 1500), 128), ("FarmHouse", "g95_farm_house", (0, 0, 2000, 2000), 128),
     ("CarRedF", "g97b_cars_front_back", (51, 208, 237, 404), 64), ("CarBlueF", "g97b_cars_front_back", (339, 208, 525, 404), 64),
     ("CarYellowF", "g97b_cars_front_back", (627, 208, 813, 404), 64), ("CarSilverF", "g97b_cars_front_back", (915, 208, 1101, 404), 64),

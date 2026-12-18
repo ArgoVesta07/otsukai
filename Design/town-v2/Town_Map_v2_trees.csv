@@ -376,6 +376,15 @@ BenchFront,13.7,23.15
 CastleGround,43.0,20.5
 SchoolGate,44.0,-26.75
 FenceMesh,47.0,-26.75
+FenceMesh,32.0,-22.2
+FenceMesh,36.0,-22.2
+FenceMesh,40.0,-22.2
+FenceMesh,44.0,-22.2
+FenceMesh,46.0,-22.2
+FarmFence,49.0,-22.2
+FarmFence,51.0,-22.2
+FarmFence,53.0,-22.2
+FarmFence,55.0,-22.2
 Tree,30.5,-22.5
 Tree,33.0,-22.5
 Tree,35.5,-22.5
@@ -391,8 +400,8 @@ PlotGreens,55.0,-26.5
 PlotCarrots,53.2,-24.7
 PlotSprouts,55.0,-24.7
 WaterCan,52.0,-25.3
-CarRedL,31.0,-14.5
-CarBlueL,31.0,-16.5
+CarRedL,30.0,-14.5
+CarBlueL,30.0,-16.5
 CarYellowR,46.0,-14.5
 CarSilverR,46.0,-16.5
 CarRedL,50.0,-14.5
