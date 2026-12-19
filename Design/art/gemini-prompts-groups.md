@@ -1651,3 +1651,19 @@ a bench inside (3 tiles wide), a timetable board on a post.
 Row 2 - a classic round red Japanese post box on a short pillar; a retro green phone booth; a tall station clock on a
 post (round white face); a stone planter with a small pine (2 tiles wide); a wooden bench (2 tiles wide).
 ```
+
+**G124 platform kit** (the station gets a platform along the track behind it) - attach `g123_station.png` when it is
+made, `Design/art/in/g110_old_quarter_kit.png`, `Design/art/in/town_target_day.jpg`.
+Save as `Design/art/in/g124_platform_kit.png`.
+```
+Pixel art sprite sheet, same style and palette as the attached pictures, seen from above as in a top-down RPG map
+(3/4 view, orthographic, not isometric), 32 px per tile drawn large. Transparent background, every piece separate
+with empty space around it, no shadow, no readable text. Light from the top left. Pieces of a small Japanese railway
+platform that runs left-right along the track, the track side at the top:
+Row 1 - a section of the platform floor 2 tiles deep and 4 tiles long that tiles left-right seamlessly: grey concrete
+slabs, a yellow tactile warning strip along the top, a white edge line and a thin dark edge at the very top (the drop
+to the track); its left end and right end (a short sloping ramp down).
+Row 2 - a section of the platform roof seen from above, 2 tiles deep and 4 tiles long, tiling left-right seamlessly
+(dark grey metal sheet with a gutter), and one roof post; a platform bench (2 tiles wide); a hanging station name
+sign showing only a train picture; a small vending machine; a waste bin.
+```
