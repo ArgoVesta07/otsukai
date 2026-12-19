@@ -1607,3 +1607,30 @@ to bottom, and the counter with its food and lantern on the left side. Each abou
 Not slanted: the stall's front and back edges are straight horizontal lines. Transparent background, no ground, no
 shadow, no people, no text. Proportions 3:1.
 ```
+
+### Station row (south of the railway, west street to east street; 2026-12-19): our own "ekimae" design
+Konbini, library, station and bike shop stay. House 2j becomes the G102 town house (mirrored). New: a retro post
+office and a small station-front corner (the empty paving left of Chuo-dori, by the mode board).
+
+**G121 retro post office** - attach `Design/art/in/g106_machiya.png`, `Design/art/in/town_target_day.jpg`.
+Save as `Design/art/in/g121_post_office.png`.
+```
+Pixel art, same style and palette as the attached pictures. A small two-storey Showa-era Japanese post office,
+alone, centred: cream tiled walls, a flat roof with a dark blue-grey parapet, a red band under the roof with the
+round red post office mark (the T-with-a-bar symbol, no letters), glass double doors in the middle with a small
+canopy, a little ATM corner with its own glass door on the right, two windows upstairs. Front view from slightly
+above (3/4 top-down view, orthographic, no perspective), the roof seen a little from above. Light from the top left.
+Transparent background, no ground, no shadow, no readable text. Proportions 7:5; the building 7 tiles wide.
+```
+
+**G122 station-front kit** - attach `Design/art/in/g110_old_quarter_kit.png`, `Design/art/in/town_target_day.jpg`.
+Save as `Design/art/in/g122_ekimae_kit.png`.
+```
+Pixel art sprite sheet, same style and palette as the attached pictures, top-down 3/4 view (orthographic, from the
+front and slightly above, not isometric), 32 px per tile drawn large. Transparent background, every piece separate
+with empty space around it, no ground, no shadow, no readable text. Light from the top left.
+Row 1 - a bus stop: a round sign on a pole (a simple bus picture, no letters), a small shelter with a curved roof and
+a bench inside (3 tiles wide), a timetable board on a post.
+Row 2 - a classic round red Japanese post box on a short pillar; a retro green phone booth; a tall station clock on a
+post (round white face); a stone planter with a small pine (2 tiles wide); a wooden bench (2 tiles wide).
+```
