@@ -473,11 +473,13 @@ if __name__ == "__main__":
     # scale (lead car 2.9 tiles tall; the tail is the lead mirrored), catenary pole without its cantilever (drawn for a
     # track running into the picture, ours runs left-right); the bus stop spot shows the G122 bus sign
     rw = Image.open(os.path.join(IN, "g128_railway_kit.png")).convert("RGB")
-    tr = to_palette(rw.crop((10, 105, 135, 215)).resize((128, 96), Image.BOX), 16).convert("RGBA")
+    one = rw.crop((10, 105, 135, 215)).resize((128, 48), Image.BOX)   # double track like the town picture: two in the band
+    two = Image.new("RGB", (128, 96)); two.paste(one, (0, 0)); two.paste(one, (0, 48))
+    tr = to_palette(two, 16).convert("RGBA")
     for c in range(4):
         for r in range(3): files["Track_%d_%d.png" % (c, r)] = tr.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32))
-    files["Temp_TrainLead.png"] = piece("g128_railway_kit", (28, 654, 549, 835), 268, 32)
-    files["Temp_TrainMid.png"] = piece("g128_railway_kit", (612, 679, 1122, 835), round(510 * 268 / 521), 32)
+    files["Temp_TrainLead.png"] = piece("g128_railway_kit", (28, 654, 549, 835), 150, 32)   # 1.6 tiles tall: fits one track
+    files["Temp_TrainMid.png"] = piece("g128_railway_kit", (612, 679, 1122, 835), round(510 * 150 / 521), 32)
     files["Temp_CatenaryPole.png"] = piece("g128_railway_kit", (995, 316, 1052, 576), round(57 * 128 / 260), 32)
     files["Building_BusStop.png"] = files["Temp_BusSign.png"]
     # festival stalls (G118-G120): six kinds x front / back / counter-left / counter-right, same order in every sheet

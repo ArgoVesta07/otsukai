@@ -817,9 +817,6 @@ with open(OUT+"/Town_Map_v2_dogspawns.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y"])
     for r in DOG_SPAWNS: w.writerow(r)
-# catenary poles on the north side of the track (G128), every 10 tiles, not on a road crossing the railway
-DECOR += [("CatenaryPole", x + 0.5, 0.6) for x in range(-53, 56, 10)
-          if all(kind_at.get((x + d, 0)) == "hedge" for d in (-1, 0, 1))]
 # box hedges along both sides of the railway: one run per stretch of hedge ground not under a building, end pieces +
 # 4-tile hedges (the last one pulled back so it ends at the run's end); feet 0.3 low so the lamps in front keep their bases
 for _row, _y in ((0, 0.2), (-4, -3.8)):
