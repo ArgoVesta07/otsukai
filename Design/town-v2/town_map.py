@@ -112,7 +112,7 @@ B = [
  ("2j","House",5,5,-29,-9,False,"house"),
  ("8","Post Office",7,5,-22,-9,True,"civic"),
  ("2k","House",5,5,-13,-9,False,"house"),
- ("27b","Mode Board",2,2,-6,-9,True,"civic"),   # second ModeSelectPoint board, by the Chuo-dori crossing
+ ("27b","Mode Board",2,2,-6,-6,True,"civic"),   # second ModeSelectPoint board, by the Chuo-dori crossing
  ("4","Station",10,4,4,-9,False,"civic"),   # 4 deep since the platform (2026-12-19)       # station + library complex on the railway (like Bitchu-Takahashi)
  ("11","Library",8,6,14,-9,True,"civic"),
  ("5","Daiso",8,4,30,-8,True,"shop"),   # behind the sidewalk row, like the north block
@@ -327,10 +327,12 @@ DECOR += [("BenchFront",x,-24.3) for x in (-17.0,-14.0,-11.0)]
 DECOR += [("BenchBack",x,-31.95) for x in (-50.8,-41.1,-26.3,-10.8, 8.9,24.0,39.0,49.3)]   # 4 west of the bridge, 4 east
 # house 2k (G102 town house) gets a tree in the lawn strip on its west side
 DECOR += [("SmallTree", -13.6, -5.5)]
-# station front (G122): bus stop corner left of Chuo-dori round the mode board, a pine and a bench by the station;
-# the platform's west ramp (G124) beside the Chuo-dori crossing
-DECOR += [("BusShelter", -5.0, -5.5), ("BusSign", -3.3, -8.6), ("Timetable", -7.4, -6.4), ("StationClock", -3.3, -6.3),
-          ("PhoneBooth", -7.4, -8.5), ("PinePlanter", 2.8, -8.0), ("PlatformRampL", 3.2, -4.5)]
+# station front (G122), west of Chuo-dori: the bus shelter on the Naka-dori curb facing the road (the bus stop sign is
+# the spot's own sprite, at its west end), timetable and phone booth along the west edge, the mode board at the back,
+# the clock at the Chuo-dori corner; the crosswalk landings (corner tiles by Chuo-dori) stay clear.
+# East of Chuo-dori: a pine beside Oput's vending machine, by the platform's west ramp (G124)
+DECOR += [("BusShelter", -4.5, -8.5), ("Timetable", -6.5, -6.5), ("PhoneBooth", -6.5, -4.5), ("StationClock", -2.6, -5.5),
+          ("PinePlanter", 3.4, -6.4), ("PlatformRampL", 3.2, -4.5)]
 # recycling bins in the passage from Kita-dori, opposite the gachapon
 DECOR += [("RecycleBins", 21.0, 7.2)]
 DECOR += [("HedgeEndL",-19.25,-27.6),("Hedge",-16.5,-27.6),("HedgeEndR",-13.75,-27.6),
@@ -421,7 +423,7 @@ BUSHES = [(x, y) for px,py,pw,ph in ((-55,-18,12,5),) for x,y in ((px+0.5,py+0.5
 # Picnic sheets under the trees (decoration; the riverside park spot is where hanami errands go)
 PICNIC = [(-17.5,-26.0),(-7.0,-26.0)]
 props = [("Postbox",-28.5,12.5),("Postbox",-14.5,-8.5),("Postbox",-38.5,-27.5),("Postbox",-14.5,5.5),
-         ("Bus Stop",3.5,-9.5),("Bus Stop",40.5,-9.5)]   # first bus stop: the bus centre in front of the station
+         ("Bus Stop",-6.5,-8.5),("Bus Stop",40.5,-9.5)]   # first bus stop: at the curb of the station-front corner, west of Chuo-dori
 
 def tiles(r):
     x0,y0,w,h = r
@@ -815,6 +817,9 @@ with open(OUT+"/Town_Map_v2_dogspawns.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y"])
     for r in DOG_SPAWNS: w.writerow(r)
+# catenary poles on the north side of the track (G128), every 10 tiles, not on a road crossing the railway
+DECOR += [("CatenaryPole", x + 0.5, 0.6) for x in range(-53, 56, 10)
+          if all(kind_at.get((x + d, 0)) == "hedge" for d in (-1, 0, 1))]
 # box hedges along both sides of the railway: one run per stretch of hedge ground not under a building, end pieces +
 # 4-tile hedges (the last one pulled back so it ends at the run's end); feet 0.3 low so the lamps in front keep their bases
 for _row, _y in ((0, 0.2), (-4, -3.8)):
@@ -874,7 +879,7 @@ with open(OUT+"/Town_Map_v2.csv","w",newline="") as f:
     extra = SPOTS + [("Postbox","" if (x,y)==(-38.5,-27.5) else "Mailbox",x,y) for n,x,y in props if n=="Postbox"]
     # Bus stops: decoration only (no Target Id, no errand spot), listed last so the T numbers above stay the same
     # The bus stop in front of the station is also an errand spot (a library book left there)
-    extra += [("Bus Stop","BusStop" if (x,y)==(3.5,-9.5) else "",x,y) for n,x,y in props if n=="Bus Stop"]
+    extra += [("Bus Stop","BusStop" if (x,y)==(-6.5,-8.5) else "",x,y) for n,x,y in props if n=="Bus Stop"]
     extra += REQUEST_SPOTS
     for i,(name,tid,x,y) in enumerate(extra, 1):
         t = (math.floor(x), math.floor(y))

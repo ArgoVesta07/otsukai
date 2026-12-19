@@ -22,6 +22,7 @@ public static class RailwayPlacer
     const string RootName = "Railway";
     const string BlockedName = "Blocked Ground";
     const string TrainName = "Train";
+    const string TempFolder = "Assets/Art/TempSprites/";
     const string CrossingPrefix = "Crossing_";
     const string UndoName = "Place railway";
     const float BarrierThickness = 0.3f;
@@ -63,13 +64,13 @@ public static class RailwayPlacer
 
         // Train: hidden until TrainSchedule runs it from one map edge to the other
         GameObject train = Child(root, TrainName);
-        train.transform.position = new Vector3(map.x - 10f, rail.y + rail.h / 2f, 0f);
-        Box(train, box, TrainColor, new Vector2(12f, rail.h - 0.6f));
+        float half = TrainCars(train, box, rail) / 2f + 2f;   // starts and ends fully off the map
+        train.transform.position = new Vector3(map.x - half, rail.y + rail.h / 2f, 0f);
         train.SetActive(false);
         Undo.RecordObject(schedule, UndoName);
         schedule.train = train.transform;
-        schedule.trainStartX = map.x - 10f;
-        schedule.trainEndX = map.x + map.w + 10f;
+        schedule.trainStartX = map.x - half;
+        schedule.trainEndX = map.x + map.w + half;
 
         int blocked = BuildBlockedGround(Child(root, BlockedName), areas, kinds, map);
 
@@ -271,6 +272,43 @@ public static class RailwayPlacer
         Undo.RecordObject(t, UndoName);
         Undo.RecordObject(t.gameObject, UndoName);
         return t.gameObject;
+    }
+
+    // Train cars (G128 art in TempSprites): rear car = the lead car as drawn (cab facing west), middle car, front car =
+    // the lead mirrored (cab facing east: TrainSchedule runs the train west to east); wheels on the lower rail.
+    // Without the art: the old blockout box. Returns the train's length.
+    static float TrainCars(GameObject train, Sprite box, Rect rail)
+    {
+        Sprite lead = AssetDatabase.LoadAssetAtPath<Sprite>(TempFolder + "Temp_TrainLead.png");
+        Sprite mid = AssetDatabase.LoadAssetAtPath<Sprite>(TempFolder + "Temp_TrainMid.png");
+        if (lead == null || mid == null)
+        {
+            Debug.LogWarning("Railway: train art missing in " + TempFolder + ", using the blockout box.");
+            Box(train, box, TrainColor, new Vector2(12f, rail.h - 0.6f));
+            return 12f;
+        }
+        Transform blockout = train.transform.Find("Visual");
+        if (blockout != null) Undo.DestroyObjectImmediate(blockout.gameObject);
+
+        const float Wheels = -0.55f;   // the lower rail, from the middle of the rail band
+        Sprite[] cars = { lead, mid, lead };
+        float length = 0f;
+        foreach (Sprite s in cars) length += s.bounds.size.x;
+        float x = -length / 2f;
+        for (int i = 0; i < cars.Length; i++)
+        {
+            GameObject car = Child(train, "Car" + i);
+            SpriteRenderer sr = car.GetComponent<SpriteRenderer>();
+            if (sr == null) sr = Undo.AddComponent<SpriteRenderer>(car);
+            Undo.RecordObject(sr, UndoName);
+            Undo.RecordObject(car.transform, UndoName);
+            sr.sprite = cars[i];
+            sr.flipX = i == cars.Length - 1;
+            Bounds b = cars[i].bounds;   // centre pivot, so flipping keeps the bounds
+            car.transform.localPosition = new Vector3(x - b.min.x, Wheels - b.min.y, 0f);
+            x += b.size.x;
+        }
+        return length;
     }
 
     // A tinted box sprite of the given size (blockout look) on a "Visual" child, scaled to size. Simple draw mode:

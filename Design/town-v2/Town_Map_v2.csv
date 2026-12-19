@@ -22,7 +22,7 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 2j,House,5x5,No,-26.5,-9,-26.5,-9.5,27,,No,
 8,Post Office,7x5,Yes,-18.5,-9,-18.5,-9.5,35,PostOffice,Yes,Post Office
 2k,House,5x5,No,-10.5,-9,-10.5,-9.5,43,,No,
-27b,Mode Board,2x2,Yes,-5.0,-9,-5.5,-9.5,48,ModeBoard,No,
+27b,Mode Board,2x2,Yes,-5.0,-6,-5.5,-6.5,51,ModeBoard,No,
 4,Station,10x4,No,9.0,-9,8.5,-9.5,62,Station,Yes,Station
 11,Library,8x6,Yes,18.0,-9,17.5,-9.5,71,Library,Yes,Library
 5,Daiso,8x4,Yes,34.0,-8,33.5,-8.5,88,Daiso,Yes,100-Yen Shop
@@ -75,7 +75,7 @@ T5,Postbox,0x0,No,-28.5,12.5,-28.5,12.5,55,Mailbox,Yes,Postbox
 T6,Postbox,0x0,No,-14.5,-8.5,-14.5,-8.5,38,Mailbox,Yes,Postbox
 T7,Postbox,0x0,No,-38.5,-27.5,-38.5,-27.5,3,,No,
 T8,Postbox,0x0,No,-14.5,5.5,-14.5,5.5,62,Mailbox,Yes,Postbox
-T9,Bus Stop,0x0,No,3.5,-9.5,3.5,-9.5,55,BusStop,Yes,Bus Stop
+T9,Bus Stop,0x0,No,-6.5,-8.5,-6.5,-8.5,46,BusStop,Yes,Bus Stop
 T10,Bus Stop,0x0,No,40.5,-9.5,40.5,-9.5,92,,No,
 T11,Park Tree,0x0,No,-53.5,-13.5,-53.5,-13.5,32,ParkTree,Yes,Tree
 T12,River Bench,0x0,No,-50.5,-32.5,-50.5,-32.5,18,RiverBench,Yes,Bench

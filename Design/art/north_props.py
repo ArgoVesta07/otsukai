@@ -454,7 +454,7 @@ if __name__ == "__main__":
                   "Building_8.png": piece("g121_post_office", (295, 172, 1715, 1149), 284, 32, hmax=180),
                   "Building_3.png": piece("g125_konbini", (311, 258, 1689, 1243), 224, 32),
                   "Building_11.png": piece("g126_library", (319, 137, 1681, 1189), 256, 32, hmax=190),
-                  "Building_35.png": piece("g127_bike_shop", (144, 151, 728, 872), 147, 32, hmax=176),
+                  "Building_35.png": piece("g127_bike_shop", (144, 151, 728, 872), 128, 32, hmax=176),
                   "Building_2j.png": m["TownHouse"].transpose(Image.FLIP_LEFT_RIGHT)})
     # station-front kit (G122, one scale: the 3-tile shelter) and platform kit (G124)
     for n, box in (("BusSign", (314, 236, 463, 693)), ("BusShelter", (631, 172, 1369, 693)), ("Timetable", (1478, 337, 1764, 689)),
@@ -469,6 +469,17 @@ if __name__ == "__main__":
     pf = to_palette(Image.open(os.path.join(IN, "g124_platform_kit.png")).convert("RGB").crop((104, 143, 800, 498)).resize((128, 64), Image.BOX), 16).convert("RGBA")
     for c in range(4):
         files["Platform_%d_3.png" % c] = pf.crop((c * 32, 0, c * 32 + 32, 32)); files["Platform_%d_0.png" % c] = pf.crop((c * 32, 32, c * 32 + 32, 64))
+    # railway (G128): track 4 x 3 tiles (6 sleepers, rows top to bottom as render_town's Track rows), train cars at one
+    # scale (lead car 2.9 tiles tall; the tail is the lead mirrored), catenary pole without its cantilever (drawn for a
+    # track running into the picture, ours runs left-right); the bus stop spot shows the G122 bus sign
+    rw = Image.open(os.path.join(IN, "g128_railway_kit.png")).convert("RGB")
+    tr = to_palette(rw.crop((10, 105, 135, 215)).resize((128, 96), Image.BOX), 16).convert("RGBA")
+    for c in range(4):
+        for r in range(3): files["Track_%d_%d.png" % (c, r)] = tr.crop((c * 32, r * 32, c * 32 + 32, r * 32 + 32))
+    files["Temp_TrainLead.png"] = piece("g128_railway_kit", (28, 654, 549, 835), 268, 32)
+    files["Temp_TrainMid.png"] = piece("g128_railway_kit", (612, 679, 1122, 835), round(510 * 268 / 521), 32)
+    files["Temp_CatenaryPole.png"] = piece("g128_railway_kit", (995, 316, 1052, 576), round(57 * 128 / 260), 32)
+    files["Building_BusStop.png"] = files["Temp_BusSign.png"]
     # festival stalls (G118-G120): six kinds x front / back / counter-left / counter-right, same order in every sheet
     YATAI = ("Takoyaki", "Yakisoba", "CottonCandy", "RingoAme", "Goldfish", "Masks")
     for src, view, xs, (y0, y1), w in (("g118_yatai_front", "F", (22, 356, 689, 1022, 1356, 1689), (80, 430), 64),
