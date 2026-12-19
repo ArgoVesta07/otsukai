@@ -12270,8 +12270,8 @@ road,2,-9,Road_2_0,0
 road,2,-8,Road_2_3,0
 road,2,-7,Road_2_2,0
 road,2,-6,Road_2_1,0
-road,2,-5,Road_2_0,0
-road,2,-4,,0
+road,2,-5,Platform_2_0,0
+road,2,-4,Platform_2_3,0
 road,2,-3,Track_2_2,0
 road,2,-2,Track_2_1,0
 road,2,-1,Track_2_0,0
@@ -12342,8 +12342,8 @@ road,3,-9,Road_3_0,0
 road,3,-8,Paved_3_3,0
 road,3,-7,Paved_3_2,0
 road,3,-6,Paved_3_1,0
-road,3,-5,Paved_3_0,0
-road,3,-4,,0
+road,3,-5,Platform_3_0,0
+road,3,-4,Platform_3_3,0
 road,3,-3,Track_3_2,0
 road,3,-2,Track_3_1,0
 road,3,-1,Track_3_0,0
@@ -12414,8 +12414,8 @@ road,4,-9,Road_0_0,0
 road,4,-8,Paved_0_3,0
 road,4,-7,Paved_0_2,0
 road,4,-6,Paved_0_1,0
-road,4,-5,Paved_0_0,0
-road,4,-4,,0
+road,4,-5,Platform_0_0,0
+road,4,-4,Platform_0_3,0
 road,4,-3,Track_0_2,0
 road,4,-2,Track_0_1,0
 road,4,-1,Track_0_0,0
@@ -12486,8 +12486,8 @@ road,5,-9,Road_1_0,0
 road,5,-8,Paved_1_3,0
 road,5,-7,Paved_1_2,0
 road,5,-6,Paved_1_1,0
-road,5,-5,Paved_1_0,0
-road,5,-4,,0
+road,5,-5,Platform_1_0,0
+road,5,-4,Platform_1_3,0
 road,5,-3,Track_1_2,0
 road,5,-2,Track_1_1,0
 road,5,-1,Track_1_0,0
@@ -12558,8 +12558,8 @@ road,6,-9,Road_2_0,0
 road,6,-8,Paved_2_3,0
 road,6,-7,Paved_2_2,0
 road,6,-6,Paved_2_1,0
-road,6,-5,Paved_2_0,0
-road,6,-4,,0
+road,6,-5,Platform_2_0,0
+road,6,-4,Platform_2_3,0
 road,6,-3,Track_2_2,0
 road,6,-2,Track_2_1,0
 road,6,-1,Track_2_0,0
@@ -12630,8 +12630,8 @@ road,7,-9,Road_3_0,0
 road,7,-8,Paved_3_3,0
 road,7,-7,Paved_3_2,0
 road,7,-6,Paved_3_1,0
-road,7,-5,Paved_3_0,0
-road,7,-4,,0
+road,7,-5,Platform_3_0,0
+road,7,-4,Platform_3_3,0
 road,7,-3,Track_3_2,0
 road,7,-2,Track_3_1,0
 road,7,-1,Track_3_0,0
@@ -12702,8 +12702,8 @@ road,8,-9,Road_0_0,0
 road,8,-8,Paved_0_3,0
 road,8,-7,Paved_0_2,0
 road,8,-6,Paved_0_1,0
-road,8,-5,Paved_0_0,0
-road,8,-4,,0
+road,8,-5,Platform_0_0,0
+road,8,-4,Platform_0_3,0
 road,8,-3,Track_0_2,0
 road,8,-2,Track_0_1,0
 road,8,-1,Track_0_0,0
@@ -12774,8 +12774,8 @@ road,9,-9,Road_1_0,0
 road,9,-8,Paved_1_3,0
 road,9,-7,Paved_1_2,0
 road,9,-6,Paved_1_1,0
-road,9,-5,Paved_1_0,0
-road,9,-4,,0
+road,9,-5,Platform_1_0,0
+road,9,-4,Platform_1_3,0
 road,9,-3,Track_1_2,0
 road,9,-2,Track_1_1,0
 road,9,-1,Track_1_0,0
@@ -12846,8 +12846,8 @@ road,10,-9,Road_2_0,0
 road,10,-8,Paved_2_3,0
 road,10,-7,Paved_2_2,0
 road,10,-6,Paved_2_1,0
-road,10,-5,Paved_2_0,0
-road,10,-4,,0
+road,10,-5,Platform_2_0,0
+road,10,-4,Platform_2_3,0
 road,10,-3,Track_2_2,0
 road,10,-2,Track_2_1,0
 road,10,-1,Track_2_0,0
@@ -12918,8 +12918,8 @@ road,11,-9,Road_3_0,0
 road,11,-8,Paved_3_3,0
 road,11,-7,Paved_3_2,0
 road,11,-6,Paved_3_1,0
-road,11,-5,Paved_3_0,0
-road,11,-4,,0
+road,11,-5,Platform_3_0,0
+road,11,-4,Platform_3_3,0
 road,11,-3,Track_3_2,0
 road,11,-2,Track_3_1,0
 road,11,-1,Track_3_0,0
@@ -12990,8 +12990,8 @@ road,12,-9,Road_0_0,0
 road,12,-8,Paved_0_3,0
 road,12,-7,Paved_0_2,0
 road,12,-6,Paved_0_1,0
-road,12,-5,Paved_0_0,0
-road,12,-4,,0
+road,12,-5,Platform_0_0,0
+road,12,-4,Platform_0_3,0
 road,12,-3,Track_0_2,0
 road,12,-2,Track_0_1,0
 road,12,-1,Track_0_0,0
@@ -13062,8 +13062,8 @@ road,13,-9,Road_1_0,0
 road,13,-8,Paved_1_3,0
 road,13,-7,Paved_1_2,0
 road,13,-6,Paved_1_1,0
-road,13,-5,Paved_1_0,0
-road,13,-4,,0
+road,13,-5,Platform_1_0,0
+road,13,-4,Platform_1_3,0
 road,13,-3,Track_1_2,0
 road,13,-2,Track_1_1,0
 road,13,-1,Track_1_0,0
@@ -17253,8 +17253,6 @@ edges,2,-9,Walk_12_0,0
 edges,2,-8,Walk_8_0,0
 edges,2,-7,Walk_8_0,0
 edges,2,-6,Walk_8_0,0
-edges,2,-5,Walk_8_0,0
-edges,2,-4,HedgeSouth_2_0,0
 edges,2,0,HedgeNorth_2_0,0
 edges,2,5,Walk_8_0,0
 edges,2,6,Walk_8_0,0
@@ -17283,7 +17281,6 @@ edges,3,-22,Walk_1_0,0
 edges,3,-18,Walk_4_0,0
 edges,3,-13,Walk_1_0,0
 edges,3,-9,Walk_4_0,0
-edges,3,-4,HedgeSouth_3_0,0
 edges,3,0,HedgeNorth_3_0,0
 edges,3,8,Walk_1_0,0
 edges,3,12,Curb_4_0,0
@@ -17302,7 +17299,6 @@ edges,4,-22,Walk_1_0,0
 edges,4,-18,Walk_4_0,0
 edges,4,-13,Walk_1_0,0
 edges,4,-9,Walk_4_0,0
-edges,4,-4,HedgeSouth_0_0,0
 edges,4,0,HedgeNorth_0_0,0
 edges,4,8,Walk_1_0,0
 edges,4,12,Curb_4_0,0
@@ -17321,7 +17317,6 @@ edges,5,-22,Walk_1_0,0
 edges,5,-18,Walk_4_0,0
 edges,5,-13,Walk_1_0,0
 edges,5,-9,Walk_4_0,0
-edges,5,-4,HedgeSouth_1_0,0
 edges,5,0,HedgeNorth_1_0,0
 edges,5,8,Walk_1_0,0
 edges,5,12,Curb_4_0,0
@@ -17340,7 +17335,6 @@ edges,6,-22,Walk_1_0,0
 edges,6,-18,Walk_4_0,0
 edges,6,-13,Walk_1_0,0
 edges,6,-9,Walk_4_0,0
-edges,6,-4,HedgeSouth_2_0,0
 edges,6,0,HedgeNorth_2_0,0
 edges,6,8,Walk_1_0,0
 edges,6,12,Curb_4_0,0
@@ -17359,7 +17353,6 @@ edges,7,-22,Walk_1_0,0
 edges,7,-18,Walk_4_0,0
 edges,7,-13,Walk_1_0,0
 edges,7,-9,Walk_4_0,0
-edges,7,-4,HedgeSouth_3_0,0
 edges,7,0,HedgeNorth_3_0,0
 edges,7,8,Walk_1_0,0
 edges,7,12,Curb_4_0,0
@@ -17378,7 +17371,6 @@ edges,8,-22,Walk_1_0,0
 edges,8,-18,Walk_4_0,0
 edges,8,-13,Walk_1_0,0
 edges,8,-9,Walk_4_0,0
-edges,8,-4,HedgeSouth_0_0,0
 edges,8,0,HedgeNorth_0_0,0
 edges,8,8,Walk_1_0,0
 edges,8,12,Curb_4_0,0
@@ -17397,7 +17389,6 @@ edges,9,-22,Walk_1_0,0
 edges,9,-18,Walk_4_0,0
 edges,9,-13,Walk_1_0,0
 edges,9,-9,Walk_4_0,0
-edges,9,-4,HedgeSouth_1_0,0
 edges,9,0,HedgeNorth_1_0,0
 edges,9,8,Walk_1_0,0
 edges,9,12,Curb_4_0,0
@@ -17416,7 +17407,6 @@ edges,10,-22,Curb_1_0,0
 edges,10,-18,Walk_4_0,0
 edges,10,-13,Walk_1_0,0
 edges,10,-9,Walk_4_0,0
-edges,10,-4,HedgeSouth_2_0,0
 edges,10,0,HedgeNorth_2_0,0
 edges,10,8,Walk_1_0,0
 edges,10,12,Curb_4_0,0
@@ -17439,7 +17429,6 @@ edges,11,-15,Walk_2_0,0
 edges,11,-14,Walk_2_0,0
 edges,11,-13,Walk_3_0,0
 edges,11,-9,Walk_4_0,0
-edges,11,-4,HedgeSouth_3_0,0
 edges,11,0,HedgeNorth_3_0,0
 edges,11,8,Walk_1_0,0
 edges,11,12,Curb_4_0,0
@@ -17456,7 +17445,6 @@ edges,12,-32,Curb_1_0,0
 edges,12,-28,Curb_4_0,0
 edges,12,-22,Curb_1_0,0
 edges,12,-9,Walk_4_0,0
-edges,12,-4,HedgeSouth_0_0,0
 edges,12,0,HedgeNorth_0_0,0
 edges,12,8,Walk_1_0,0
 edges,12,12,Curb_4_0,0
@@ -17473,7 +17461,6 @@ edges,13,-32,Curb_1_0,0
 edges,13,-28,Curb_4_0,0
 edges,13,-22,Curb_1_0,0
 edges,13,-9,Walk_4_0,0
-edges,13,-4,HedgeSouth_1_0,0
 edges,13,0,HedgeNorth_1_0,0
 edges,13,8,Walk_1_0,0
 edges,13,12,Curb_4_0,0
@@ -18239,6 +18226,7 @@ side,-2,1,Drop_1_0,90
 side,-2,2,Drop_2_0,90
 side,-2,3,Drop_3_0,90
 side,-2,4,Drop_0_0,90
+side,1,-5,Drop_3_0,-90
 side,1,-4,Drop_0_0,-90
 side,1,0,Drop_0_0,-90
 side,1,1,Drop_1_0,-90

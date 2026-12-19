@@ -45,6 +45,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     # ---- v4: no plain grass left
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
+    ("platform", (2, -5, 12, 2), "Station platform"),   # behind the station (G124 floor, ramp at the west end); not walkable
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
     ("field", (29, 1, 27, 11), "High school ground (baseball), up to the school buildings"),   # all dirt, like a Japanese school ground
     # High school block, laid out for the game's tiles (Oput's v2 sketch, Design/art/in/ref_crops/school_ref_v2.jpg, as
@@ -112,7 +113,7 @@ B = [
  ("8","Post Office",7,5,-22,-9,True,"civic"),
  ("2k","House",5,5,-13,-9,False,"house"),
  ("27b","Mode Board",2,2,-6,-9,True,"civic"),   # second ModeSelectPoint board, by the Chuo-dori crossing
- ("4","Station",10,6,4,-9,False,"civic"),       # station + library complex on the railway (like Bitchu-Takahashi)
+ ("4","Station",10,4,4,-9,False,"civic"),   # 4 deep since the platform (2026-12-19)       # station + library complex on the railway (like Bitchu-Takahashi)
  ("11","Library",8,6,14,-9,True,"civic"),
  ("5","Daiso",8,4,30,-8,True,"shop"),   # behind the sidewalk row, like the north block
  ("6","Hospital",11,4,39,-8,True,"civic"),
@@ -164,7 +165,7 @@ B = [
 # Decoration (placed like the trees by Place Trees, with a solid foot): kind, x, y (tile centre)
 DECOR = [("VendingMachine",2.5,-5.5),("VendingBlue",29.5,-5.5),
          ("VendingMachine",-29.5,-5.5),("VendingTea",-38.5,5.5),
-         ("BikeRack",2.5,-7.5),("BikeRack",-38.5,-5.5)]   # taxis taken out for now (Oput, 2026-12-18)
+         ("BikeRack",-38.5,-5.5)]   # the station corner bike rack gave way to the pine (2026-12-19)   # taxis taken out for now (Oput, 2026-12-18)
 # West park (G104 kit): picket fence round it with a gap at the front, a tree in each corner, two benches at the back
 # and two tables in the middle; the Park West errand spot (-49.5, -15.5) stays clear. Foot rows: front -17, back -13.
 DECOR += [("ParkFence",x,-16.5) for x in (-54.0,-52.0,-47.0,-45.0)] + [("ParkFence",x,-12.5) for x in (-54.0,-52.0,-50.0,-48.0,-46.0,-45.0)]
@@ -326,6 +327,10 @@ DECOR += [("BenchFront",x,-24.3) for x in (-17.0,-14.0,-11.0)]
 DECOR += [("BenchBack",x,-31.95) for x in (-50.8,-41.1,-26.3,-10.8, 8.9,24.0,39.0,49.3)]   # 4 west of the bridge, 4 east
 # house 2k (G102 town house) gets a tree in the lawn strip on its west side
 DECOR += [("SmallTree", -13.6, -5.5)]
+# station front (G122): bus stop corner left of Chuo-dori round the mode board, a pine and a bench by the station;
+# the platform's west ramp (G124) beside the Chuo-dori crossing
+DECOR += [("BusShelter", -5.0, -5.5), ("BusSign", -3.3, -8.6), ("Timetable", -7.4, -6.4), ("StationClock", -3.3, -6.3),
+          ("PhoneBooth", -7.4, -8.5), ("PinePlanter", 2.8, -8.0), ("PlatformRampL", 3.2, -4.5)]
 # recycling bins in the passage from Kita-dori, opposite the gachapon
 DECOR += [("RecycleBins", 21.0, 7.2)]
 DECOR += [("HedgeEndL",-19.25,-27.6),("Hedge",-16.5,-27.6),("HedgeEndR",-13.75,-27.6),
@@ -925,7 +930,7 @@ with open(OUT+"/Town_Map_v2_wander.csv","w",newline="") as f:
     for i,(x,y) in enumerate(wnodes): w.writerow([i, x, y, wtag[i], " ".join(str(j) for j in sorted(wadj[i]))])
 
 # ---- picture
-col = {"hedge":"#3f6b35","farm":"#b8935a","bamboo":"#5f8f3a","grave":"#a9a9a0","paddy":"#9fcf9a","garden":"#7fb069",
+col = {"platform":"#9a9a96","hedge":"#3f6b35","farm":"#b8935a","bamboo":"#5f8f3a","grave":"#a9a9a0","paddy":"#9fcf9a","garden":"#7fb069",
        "oldstone":"#b8b2a6","footbridge":"#a9a9a0","yard":"#b5d48f","paved":"#cfcac0","rail":"#7d7068","river":"#7fb2dc","bridge":"#a9845c","path":"#e2cfa9","road":"#b9b5ad","plaza":"#d9cfc3","sidewalk":"#c4c8cf",
        "arcade":"#e3b98d","park":"#6fa65c","lot":"#a3a3a3","field":"#dcc08e","diamond":"#e8d4a8","schoolpave":"#c8c8c8","hill":"#9cc583","forest":"#4f7a45"}
 bc = {"house":"#f1c46d","shop":"#e8896a","shotengai":"#e7a1c4","civic":"#91aee0","trash":"#4f7d4f"}

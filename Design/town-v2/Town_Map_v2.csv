@@ -23,7 +23,7 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 8,Post Office,7x5,Yes,-18.5,-9,-18.5,-9.5,35,PostOffice,Yes,Post Office
 2k,House,5x5,No,-10.5,-9,-10.5,-9.5,43,,No,
 27b,Mode Board,2x2,Yes,-5.0,-9,-5.5,-9.5,48,ModeBoard,No,
-4,Station,10x6,No,9.0,-9,8.5,-9.5,62,Station,Yes,Station
+4,Station,10x4,No,9.0,-9,8.5,-9.5,62,Station,Yes,Station
 11,Library,8x6,Yes,18.0,-9,17.5,-9.5,71,Library,Yes,Library
 5,Daiso,8x4,Yes,34.0,-8,33.5,-8.5,88,Daiso,Yes,100-Yen Shop
 6,Hospital,11x4,Yes,44.5,-8,44.5,-8.5,99,Hospital,Yes,Hospital

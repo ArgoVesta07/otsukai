@@ -180,7 +180,6 @@ VendingMachine,2.5,-5.5
 VendingBlue,29.5,-5.5
 VendingMachine,-29.5,-5.5
 VendingTea,-38.5,5.5
-BikeRack,2.5,-7.5
 BikeRack,-38.5,-5.5
 ParkFence,-54.0,-16.5
 ParkFence,-52.0,-16.5
@@ -533,6 +532,13 @@ BenchBack,24.0,-31.95
 BenchBack,39.0,-31.95
 BenchBack,49.3,-31.95
 SmallTree,-13.6,-5.5
+BusShelter,-5.0,-5.5
+BusSign,-3.3,-8.6
+Timetable,-7.4,-6.4
+StationClock,-3.3,-6.3
+PhoneBooth,-7.4,-8.5
+PinePlanter,2.8,-8.0
+PlatformRampL,3.2,-4.5
 RecycleBins,21.0,7.2
 HedgeEndL,-19.25,-27.6
 Hedge,-16.5,-27.6

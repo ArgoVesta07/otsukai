@@ -127,7 +127,7 @@ def piece(src, box, w, colours=24, length=None, hmax=None):
 BAY_CUTS = {"g81_high_school": [(200, 376), (884, 1060)], "g82_junior_high": [(216, 384), (873, 1041)]}
 LEAF_FIX = {"g81_high_school", "g82_junior_high", "g98_elementary_school"}
 # flat-roof bands taken out so a building keeps to its block depth: home center 4 tiles, school 5.2, red house 4
-ROW_CUTS = {"g99_home_center": [(480, 730)], "g98_elementary_school": [(440, 620)], "g96_house_red": [(300, 360)]}
+ROW_CUTS = {"g121_post_office": [(200, 360)], "g126_library": [(200, 380)], "g127_bike_shop": [(200, 330)], "g99_home_center": [(480, 730)], "g98_elementary_school": [(440, 620)], "g96_house_red": [(300, 360)]}
 LEAF = [(42, 84, 56), (55, 126, 59), (92, 165, 72), (145, 182, 110)]
 
 # G71 canal bridges (deck + railings, flat on the ground): street width in tiles, over the 2-tile canal and its walls
@@ -448,6 +448,27 @@ if __name__ == "__main__":
                 r, g, b, _ = px[x, y]
                 px[x, y] = (r, g, b, 70 if r + g + b > 450 else 255)   # light blue-grey glass (faint, shops show through), dark green steel
         return out
+    # station row (G121-G127): our own ekimae - station, post office (box symmetric round the body: the round sign
+    # sticks out right), konbini, library, bike shop; flat roofs cut down a little so they keep near their block depth
+    files.update({"Building_4.png": piece("g123_station", (104, 170, 1896, 1070), 320, 32),
+                  "Building_8.png": piece("g121_post_office", (295, 172, 1715, 1149), 284, 32, hmax=180),
+                  "Building_3.png": piece("g125_konbini", (311, 258, 1689, 1243), 224, 32),
+                  "Building_11.png": piece("g126_library", (319, 137, 1681, 1189), 256, 32, hmax=190),
+                  "Building_35.png": piece("g127_bike_shop", (144, 151, 728, 872), 147, 32, hmax=176),
+                  "Building_2j.png": m["TownHouse"].transpose(Image.FLIP_LEFT_RIGHT)})
+    # station-front kit (G122, one scale: the 3-tile shelter) and platform kit (G124)
+    for n, box in (("BusSign", (314, 236, 463, 693)), ("BusShelter", (631, 172, 1369, 693)), ("Timetable", (1478, 337, 1764, 689)),
+                   ("RoundPostbox", (174, 978, 324, 1355)), ("PhoneBooth", (449, 891, 671, 1353)), ("StationClock", (786, 793, 940, 1354)),
+                   ("PinePlanter", (1018, 952, 1377, 1355)), ("EkimaeBench", (1455, 1093, 1867, 1351))):
+        files["Temp_%s.png" % n] = piece("g122_ekimae_kit", box, round((box[2] - box[0]) * 96 / 738), 32)
+    for n, box in (("PlatformRampL", (891, 143, 1314, 498)), ("PlatformRampR", (1428, 143, 1896, 498)), ("PlatformPost", (846, 647, 1042, 1001)),
+                   ("PlatformBench", (1040, 839, 1297, 1000)), ("PlatformSign", (1324, 647, 1534, 810)),
+                   ("PlatformVending", (1600, 749, 1734, 1001)), ("PlatformBin", (1797, 850, 1896, 1000))):
+        files["Temp_%s.png" % n] = piece("g124_platform_kit", box, round((box[2] - box[0]) * 128 / 696), 32)
+    # platform floor (G124): 4 x 2 tiles; pattern rows 3 (track side, y -4) and 0 (y -5) - render_town pattern() rows
+    pf = to_palette(Image.open(os.path.join(IN, "g124_platform_kit.png")).convert("RGB").crop((104, 143, 800, 498)).resize((128, 64), Image.BOX), 16).convert("RGBA")
+    for c in range(4):
+        files["Platform_%d_3.png" % c] = pf.crop((c * 32, 0, c * 32 + 32, 32)); files["Platform_%d_0.png" % c] = pf.crop((c * 32, 32, c * 32 + 32, 64))
     # festival stalls (G118-G120): six kinds x front / back / counter-left / counter-right, same order in every sheet
     YATAI = ("Takoyaki", "Yakisoba", "CottonCandy", "RingoAme", "Goldfish", "Masks")
     for src, view, xs, (y0, y1), w in (("g118_yatai_front", "F", (22, 356, 689, 1022, 1356, 1689), (80, 430), 64),

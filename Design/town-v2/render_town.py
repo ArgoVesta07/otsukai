@@ -26,7 +26,7 @@ def piece(name, c, r):
 def pattern(name, x, y): return piece(name, x % 4, 3 - y % 4)
 def band(name, along): return piece(name, along % 4, 0)
 BASE = {"road": "Road", "lot": "Road", "paved": "Paved", "schoolpave": "SchoolPave", "plaza": "Stone", "sidewalk": "Sidewalk", "arcade": "Arcade", "path": "Path", "field": "Field", "diamond": "Field",
-        "river": "Water", "grave": "Gravel", "farm": "Farm", "paddy": "Paddy", "garden": "Garden", "oldstone": "OldStone", "footbridge": "Water"}   # bamboo stands on plain grass like the town picture
+        "river": "Water", "grave": "Gravel", "farm": "Farm", "paddy": "Paddy", "garden": "Garden", "oldstone": "OldStone", "footbridge": "Water", "platform": "Platform"}   # bamboo stands on plain grass like the town picture
 def road_like(k): return k in ("road", "lot", "bridge")
 def water(k): return k in ("river", "bridge")   # the bridge ends the riverside path like the river
 def grassy(k): return k in (None, "yard", "park", "hill", "forest", "bamboo")   # bamboo stands on plain grass
@@ -90,11 +90,11 @@ def render(out):
             for c in crossings:
                 if in_rect(c, x, y) and c[3] == 3: setp("road", x, y, piece("Crossing", (x - c[0]) % 2, c[1] + c[3] - 1 - y))
             if road_like(k) and k != "bridge" and not in_crossing(x, y):
-                drop = lambda n: n in ("arcade", "hedge")   # a sidewalk or path edge has its shadow in its own tile
+                drop = lambda n: n in ("arcade", "hedge", "platform")   # a sidewalk or path edge has its shadow in its own tile
                 if drop(K(x, y - 1)): setp("edges", x, y, band("Drop", x), 180)
                 if drop(K(x - 1, y)): setp("side", x, y, band("Drop", y), 90)
                 elif drop(K(x + 1, y)): setp("side", x, y, band("Drop", y), -90)
-            if in_crossing(x, y) or k == "rail" or road_like(k): continue
+            if in_crossing(x, y) or k in ("rail", "platform") or road_like(k): continue
             below, above = K(x, y - 1), K(x, y + 1)
             e = None
             if k == "river":
@@ -163,7 +163,7 @@ def render(out):
     for n in ("road", "edges", "side", "paint"): img.alpha_composite(layers[n])
 
     # standing sprites, back to front (higher y first), bottom-centre at their foot; pieces lying on the ground first
-    FLAT = ("CastleHill", "CastleGround", "SchoolDiamond", "Paddy", "CanalBridge", "PicnicSheet", "Stairs")
+    FLAT = ("PlatformRamp", "CastleHill", "CastleGround", "SchoolDiamond", "Paddy", "CanalBridge", "PicnicSheet", "Stairs")
     sprites = []
     def sprite(path, fx, fy):
         path = art(path)
