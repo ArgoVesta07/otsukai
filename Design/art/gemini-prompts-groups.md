@@ -1615,12 +1615,29 @@ office and a small station-front corner (the empty paving left of Chuo-dori, by 
 **G121 retro post office** - attach `Design/art/in/g106_machiya.png`, `Design/art/in/town_target_day.jpg`.
 Save as `Design/art/in/g121_post_office.png`.
 ```
-Pixel art, same style and palette as the attached pictures. A small two-storey Showa-era Japanese post office,
-alone, centred: cream tiled walls, a flat roof with a dark blue-grey parapet, a red band under the roof with the
-round red post office mark (the T-with-a-bar symbol, no letters), glass double doors in the middle with a small
-canopy, a little ATM corner with its own glass door on the right, two windows upstairs. Front view from slightly
-above (3/4 top-down view, orthographic, no perspective), the roof seen a little from above. Light from the top left.
-Transparent background, no ground, no shadow, no readable text. Proportions 7:5; the building 7 tiles wide.
+Pixel art, same style and palette as the attached pictures. A small two-storey Showa-era Japanese post office (yuubin-
+kyoku), alone, centred, that anyone in Japan knows at a glance: cream tiled walls, a flat roof with a dark parapet,
+a wide RED sign band under the roof carrying the big white post office mark (the Japanese postal symbol: a short
+horizontal bar above a letter T, like this: 〒), the same red mark again on a small round sign sticking out at the
+corner, glass double doors in the middle under a small red canopy, a little ATM corner with its own glass door on the
+right, two windows upstairs, a classic round red post box standing at the left of the entrance. Front view from
+slightly above (3/4 top-down view, orthographic, no perspective), the roof seen a little from above. Light from the
+top left. Transparent background, no ground, no shadow, no letters (only the postal symbol). Proportions 7:5; the
+building 7 tiles wide.
+```
+
+**G123 station** - attach `Design/art/in/g106_machiya.png`, `Design/art/in/town_target_day.jpg`.
+Save as `Design/art/in/g123_station.png`.
+```
+Pixel art, same style and palette as the attached pictures. A small-town Japanese railway station building, alone,
+centred, that reads as a station at a glance: one storey, wide and low, dark grey tiled roof with deep eaves, cream
+plaster walls with dark wooden posts, a wide open entrance in the middle under a gabled porch, a long white station
+name board under the gable showing only a simple train picture (no letters), a ticket window with a small counter on
+the left of the entrance, a row of ticket gates seen through the entrance, a round clock above the porch, behind the
+building the long flat roof of the platform with thin posts showing over the top. Front view from slightly above
+(3/4 top-down view, orthographic, no perspective), the roof seen a little from above. Light from the top left.
+Transparent background, no ground, no rails, no people, no shadow, no letters. Proportions 5:3; the building 10
+tiles wide.
 ```
 
 **G122 station-front kit** - attach `Design/art/in/g110_old_quarter_kit.png`, `Design/art/in/town_target_day.jpg`.
