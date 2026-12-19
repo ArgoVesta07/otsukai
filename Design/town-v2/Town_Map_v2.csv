@@ -23,8 +23,8 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 8,Post Office,7x5,Yes,-18.5,-9,-18.5,-9.5,35,PostOffice,Yes,Post Office
 2k,House,5x5,No,-10.5,-9,-10.5,-9.5,43,,No,
 27b,Mode Board,2x2,Yes,-5.0,-6,-5.5,-6.5,51,ModeBoard,No,
-4,Station,10x4,No,9.0,-9,8.5,-9.5,62,Station,Yes,Station
-11,Library,8x6,Yes,18.0,-9,17.5,-9.5,71,Library,Yes,Library
+4,Station,11x4,No,10.5,-9,10.5,-9.5,64,Station,Yes,Station
+11,Library,8x6,Yes,22.0,-9,21.5,-9.5,75,Library,Yes,Library
 5,Daiso,8x4,Yes,34.0,-8,33.5,-8.5,88,Daiso,Yes,100-Yen Shop
 6,Hospital,11x4,Yes,44.5,-8,44.5,-8.5,99,Hospital,Yes,Hospital
 10,Pharmacy,5x4,Yes,53.5,-8,53.5,-8.5,108,Pharmacy,Yes,Pharmacy
@@ -57,9 +57,8 @@ No,Name,Size (tiles),Enterable,Root X,Root Y,Door X,Door Y,Walk From Home (tiles
 32,Ramen Shop,4x4,No,-8.0,5,-8.5,4.5,69,,No,
 33,Barber,4x4,No,-4.0,5,-4.5,4.5,69,,No,
 34,Tea Shop,4x4,No,24.0,5,23.5,4.5,91,,No,
-35,Bike Shop,4x5,No,24.0,-9,23.5,-9.5,77,,No,
+35,Bike Shop,4x5,No,24.0,-18,23.5,-18.5,68,,No,
 2w,House,4x5,No,-7.0,-18,-7.5,-18.5,37,,No,
-2x,House,4x5,No,24.0,-18,23.5,-18.5,68,,No,
 2y,House,4x4,No,54.0,-17,53.5,-17.5,99,,No,
 36,Shrine,5x5,No,23.5,-28,23.5,-28.5,58,,No,
 37,Tea House,6x5,No,-4.0,28,-4.5,27.5,92,,No,

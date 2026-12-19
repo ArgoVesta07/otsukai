@@ -45,7 +45,7 @@ ground = [  # kind, rect, label   (v3: inspired by Takahashi, Okayama; river sou
     # ---- v4: no plain grass left
     ("hedge", (-56, 0, 112, 1), ""),                     # hedge / fence along both sides of the railway
     ("hedge", (-56, -4, 112, 1), ""),
-    ("platform", (2, -5, 12, 2), "Station platform"),   # behind the station (G124 floor, ramp at the west end); not walkable
+    ("platform", (5, -5, 11, 2), "Station platform"),   # under the station art (G130 draws its own platform); not walkable
     ("farm",  (-56, 1, 14, 8), "Vegetable fields"),
     ("field", (29, 1, 27, 11), "High school ground (baseball), up to the school buildings"),   # all dirt, like a Japanese school ground
     # High school block, laid out for the game's tiles (Oput's v2 sketch, Design/art/in/ref_crops/school_ref_v2.jpg, as
@@ -113,8 +113,8 @@ B = [
  ("8","Post Office",7,5,-22,-9,True,"civic"),
  ("2k","House",5,5,-13,-9,False,"house"),
  ("27b","Mode Board",2,2,-6,-6,True,"civic"),   # second ModeSelectPoint board, by the Chuo-dori crossing
- ("4","Station",10,4,4,-9,False,"civic"),   # 4 deep since the platform (2026-12-19)       # station + library complex on the railway (like Bitchu-Takahashi)
- ("11","Library",8,6,14,-9,True,"civic"),
+ ("4","Station",11,4,5,-9,False,"civic"),   # G130 (its platform drawn behind it), 2026-12-19       # station + library complex on the railway (like Bitchu-Takahashi)
+ ("11","Library",8,6,18,-9,True,"civic"),   # on the east street corner, 2 tiles from the station
  ("5","Daiso",8,4,30,-8,True,"shop"),   # behind the sidewalk row, like the north block
  ("6","Hospital",11,4,39,-8,True,"civic"),
  ("10","Pharmacy",5,4,51,-8,True,"shop"),   # the pharmacy by the hospital door side, as in Japan
@@ -151,9 +151,8 @@ B = [
  ("32","Ramen Shop",4,4,-10,5,False,"shotengai"),
  ("33","Barber",4,4,-6,5,False,"shotengai"),
  ("34","Tea Shop",4,4,22,5,False,"shotengai"),    # shotengai east, after the drugstore
- ("35","Bike Shop",4,5,22,-9,False,"shop"),       # Naka-dori, next to the library
+ ("35","Bike Shop",4,5,22,-18,False,"shop"),       # Minami-dori corner by the supa parking (was house 2x; left the station row 2026-12-19)
  ("2w","House",4,5,-9,-18,False,"house"),         # Minami-dori
- ("2x","House",4,5,22,-18,False,"house"),
  ("2y","House",4,4,52,-17,False,"house"),
  ("36","Shrine",5,5,21,-28,False,"civic"),        # small Inari shrine on Route 180
  ("37","Tea House",6,5,-7,28,False,"shop"),       # samurai street, by the Chuo-dori end
@@ -332,7 +331,9 @@ DECOR += [("SmallTree", -13.6, -5.5)]
 # the clock at the Chuo-dori corner; the crosswalk landings (corner tiles by Chuo-dori) stay clear.
 # East of Chuo-dori: a pine beside Oput's vending machine, by the platform's west ramp (G124)
 DECOR += [("BusShelter", -4.5, -8.5), ("Timetable", -6.5, -6.5), ("PhoneBooth", -6.5, -4.5), ("StationClock", -2.6, -5.5),
-          ("PinePlanter", 3.4, -6.4), ("PlatformRampL", 3.2, -4.5)]
+          ("PinePlanter", 3.4, -6.4)]
+# between the station and the library: the station's bike parking by the street, a tree behind it
+DECOR += [("BikeRack", 17.0, -8.5), ("SmallTree", 17.0, -5.6)]
 # recycling bins in the passage from Kita-dori, opposite the gachapon
 DECOR += [("RecycleBins", 21.0, 7.2)]
 DECOR += [("HedgeEndL",-19.25,-27.6),("Hedge",-16.5,-27.6),("HedgeEndR",-13.75,-27.6),

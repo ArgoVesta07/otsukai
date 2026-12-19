@@ -537,7 +537,8 @@ Timetable,-6.5,-6.5
 PhoneBooth,-6.5,-4.5
 StationClock,-2.6,-5.5
 PinePlanter,3.4,-6.4
-PlatformRampL,3.2,-4.5
+BikeRack,17.0,-8.5
+SmallTree,17.0,-5.6
 RecycleBins,21.0,7.2
 HedgeEndL,-19.25,-27.6
 Hedge,-16.5,-27.6
@@ -604,9 +605,8 @@ Hedge,-15.5,-3.8
 Hedge,-11.5,-3.8
 Hedge,-7.5,-3.8
 Hedge,-5.5,-3.8
-HedgeEndL,22.75,-3.8
-HedgeEndR,25.25,-3.8
-Hedge,22.5,-3.8
+HedgeEndL,2.75,-3.8
+HedgeEndR,4.25,-3.8
 HedgeEndL,29.75,-3.8
 HedgeEndR,55.25,-3.8
 Hedge,32.5,-3.8

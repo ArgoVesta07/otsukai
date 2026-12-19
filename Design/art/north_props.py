@@ -450,7 +450,7 @@ if __name__ == "__main__":
         return out
     # station row (G121-G127): our own ekimae - station, post office (box symmetric round the body: the round sign
     # sticks out right), konbini, library, bike shop; flat roofs cut down a little so they keep near their block depth
-    files.update({"Building_4.png": piece("g123_station", (104, 170, 1896, 1070), 320, 32),
+    files.update({"Building_4.png": piece("g130_station_compact", (0, 70, 1260, 684), 352, 32),
                   "Building_8.png": piece("g121_post_office", (295, 172, 1715, 1149), 284, 32, hmax=180),
                   "Building_3.png": piece("g125_konbini", (311, 258, 1689, 1243), 224, 32),
                   "Building_11.png": piece("g126_library", (319, 137, 1681, 1189), 256, 32, hmax=190),
