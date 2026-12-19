@@ -405,7 +405,7 @@ if __name__ == "__main__":
     files.update({"Building_18.png": m["HomeCenterEast"], "Building_12a.png": m["SchoolEast"], "Building_2y.png": m["HouseRed"],
                   "Building_38.png": m["FarmHouse"]})
     # west column: city hall, four town houses (every other one mirrored so the rows do not look copied), park kit
-    files.update({"Building_23.png": m["CityHall"], "Building_2e.png": m["TownHouse"], "Building_2l.png": m["TownHouse"],
+    files.update({"Building_23.png": m["CityHall"], "Building_2e.png": m["TownHouse"], "Building_2l.png": m["TownHouse"], "Building_2k.png": m["TownHouse"],
                   "Building_2f.png": m["TownHouse"].transpose(Image.FLIP_LEFT_RIGHT), "Building_2m.png": m["TownHouse"].transpose(Image.FLIP_LEFT_RIGHT)})
     # Kurashiki canal blocks: machiya / kura fronts (every other one mirrored), the stone footbridge, canal and street props
     flip = lambda im: im.transpose(Image.FLIP_LEFT_RIGHT)

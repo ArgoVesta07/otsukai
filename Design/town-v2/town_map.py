@@ -324,6 +324,10 @@ DECOR += [(k,x,-22.6) for k,x in (("SmallTree",-19.3),("Conifer",-17.3),("SmallT
 DECOR += [("BenchFront",x,-24.3) for x in (-17.0,-14.0,-11.0)]
 # Riverside path: benches between the sakura and clear of the lamps, facing the river (the first one is the River Bench request spot)
 DECOR += [("BenchBack",x,-31.95) for x in (-50.8,-41.1,-26.3,-10.8, 8.9,24.0,39.0,49.3)]   # 4 west of the bridge, 4 east
+# house 2k (G102 town house) gets a tree in the lawn strip on its west side
+DECOR += [("SmallTree", -13.6, -5.5)]
+# recycling bins in the passage from Kita-dori, opposite the gachapon
+DECOR += [("RecycleBins", 21.0, 7.2)]
 DECOR += [("HedgeEndL",-19.25,-27.6),("Hedge",-16.5,-27.6),("HedgeEndR",-13.75,-27.6),
           ("HedgeEndL",-10.25,-27.6),("Hedge",-7.5,-27.6),("HedgeEndR",-4.75,-27.6)]
 DECOR += [("UtilityPole",4.6,-22.4),("TallBush",10.3,-23.6),("Conifer",12.2,-22.9),("SmallTree",14.6,-22.7),
@@ -806,6 +810,20 @@ with open(OUT+"/Town_Map_v2_dogspawns.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Id","X","Y"])
     for r in DOG_SPAWNS: w.writerow(r)
+# box hedges along both sides of the railway: one run per stretch of hedge ground not under a building, end pieces +
+# 4-tile hedges (the last one pulled back so it ends at the run's end); feet 0.3 low so the lamps in front keep their bases
+for _row, _y in ((0, 0.2), (-4, -3.8)):
+    _xs = [x for x in range(W0, W1) if kind_at.get((x, _row)) == "hedge" and (x, _row) not in occupied] + [None]
+    _start = _prev = None
+    for x in _xs:
+        if x is not None and _prev is not None and x == _prev + 1: _prev = x; continue
+        if _start is not None and _prev - _start + 1 >= 3:
+            x0, x1 = _start, _prev + 1
+            DECOR += [("HedgeEndL", x0 + 0.75, _y), ("HedgeEndR", x1 - 0.75, _y)]
+            h = x0 + 1.5
+            while h < x1 - 1.5:
+                DECOR.append(("Hedge", min(h, x1 - 5.5) + 2, _y)); h += 4
+        _start = _prev = x
 with open(OUT+"/Town_Map_v2_trees.csv","w",newline="") as f:
     w = csv.writer(f)
     w.writerow(["Kind","X","Y","Order"])
