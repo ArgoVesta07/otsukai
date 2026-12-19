@@ -1700,3 +1700,14 @@ a child's bike), a tyre pump and a rack of tyres hanging inside. Front view from
 orthographic, no perspective). Light from the top left. Transparent background, no ground, no shadow, no letters.
 Proportions 4:5; the building 4 tiles wide.
 ```
+
+**G129 jihanki, straight front** (replaces the G114 machines, whose right side was cropped off) - attach
+`Design/art/in/g121_post_office.png`, `Design/art/in/town_target_day.jpg`. Save as `Design/art/in/g129_jihanki.png`.
+```
+Pixel art sprite sheet, same style and palette as the attached pictures. Three Japanese drink vending machines (jihanki)
+in one row with empty space between them, each seen STRAIGHT from the front and slightly above (3/4 top-down game
+view, orthographic): only the front face and a thin strip of the top are visible, no side face at all. Each 1 tile
+wide and 2 tiles tall: rows of small colourful bottles and cans behind glass, buttons under each row, a coin slot and
+a pick-up flap at the bottom. Left: red body. Middle: blue body. Right: white body with green trim (tea machine).
+Transparent background, no ground, no shadow, no readable text. Proportions 2:1.
+```
