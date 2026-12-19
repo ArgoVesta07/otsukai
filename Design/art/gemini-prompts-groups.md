@@ -1667,3 +1667,36 @@ Row 2 - a section of the platform roof seen from above, 2 tiles deep and 4 tiles
 (dark grey metal sheet with a gutter), and one roof post; a platform bench (2 tiles wide); a hanging station name
 sign showing only a train picture; a small vending machine; a waste bin.
 ```
+
+**G125-G127 the rest of the station row** (konbini, library, bike shop), same look as G121/G123. Attach
+`Design/art/in/g123_station.png` and `Design/art/in/g121_post_office.png` to each.
+
+G125 konbini - save as `Design/art/in/g125_konbini.png`.
+```
+Pixel art, same style and palette as the attached pictures. A small Japanese convenience store of our own made-up
+chain (not a real brand), alone, centred: one storey, flat roof with a low parapet and two roof units, a long sign
+band in warm orange and cream with a simple sun picture (no letters), a wide glass front showing shelves and a
+counter, automatic glass double doors, a magazine rack behind the glass, two colourful bins and a small bicycle rack
+in front. Front view from slightly above (3/4 top-down view, orthographic, no perspective). Light from the top left.
+Transparent background, no ground, no shadow, no letters. Proportions 7:5; the building 7 tiles wide.
+```
+
+G126 library - save as `Design/art/in/g126_library.png`.
+```
+Pixel art, same style and palette as the attached pictures. A small Taisho-era Japanese town library, alone, centred:
+two storeys of red brick with white stone bands and corners, tall arched windows, a dark grey hipped roof, a small
+pediment over the entrance with a round window, wooden double doors at the top of three stone steps, a book-return
+box by the door, two small shrubs in stone pots. Front view from slightly above (3/4 top-down view, orthographic, no
+perspective), the roof seen a little from above. Light from the top left. Transparent background, no ground, no
+shadow, no letters. Proportions 4:3; the building 8 tiles wide.
+```
+
+G127 bike shop - save as `Design/art/in/g127_bike_shop.png`.
+```
+Pixel art, same style and palette as the attached pictures. A small Showa-era Japanese bicycle shop, alone, centred:
+two storeys, a narrow wooden house front with a blue tiled roof, the ground floor open with a half-raised metal
+shutter, a sign board showing only a bicycle picture, three bicycles standing in front (a red mamachari, a silver one,
+a child's bike), a tyre pump and a rack of tyres hanging inside. Front view from slightly above (3/4 top-down view,
+orthographic, no perspective). Light from the top left. Transparent background, no ground, no shadow, no letters.
+Proportions 4:5; the building 4 tiles wide.
+```
