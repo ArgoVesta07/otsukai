@@ -47,8 +47,8 @@ PIECES = [
     ("PotPine", "g110_old_quarter_kit", (572, 589, 704, 778), 40), ("ShopSign", "g110_old_quarter_kit", (740, 605, 856, 778), 32),
     ("Barrels", "g110_old_quarter_kit", (905, 608, 1062, 778), 48),
     # street props (G114, G115; jihanki and gachapon cut at the edge of their front: the side face does not show in our view)
-    ("VendingRed", "g114_vending_kit", (71, 71, 268, 502), 32), ("VendingBlue", "g114_vending_kit", (455, 71, 652, 503), 32),
-    ("VendingTea", "g114_vending_kit", (838, 71, 1037, 502), 32), ("Gachapon", "g114_vending_kit", (379, 576, 662, 807), 60),
+    ("VendingRed", "g129_jihanki", (76, 96, 371, 673), 32), ("VendingBlue", "g129_jihanki", (524, 96, 820, 673), 32),
+    ("VendingTea", "g129_jihanki", (973, 96, 1269, 673), 32), ("Gachapon", "g114_vending_kit", (379, 576, 662, 807), 60),
     ("RecycleBins", "g114_vending_kit", (71, 590, 300, 806), 50), ("MenuBoard", "g114_vending_kit", (763, 605, 921, 806), 30),
     ("LampBannerPink", "g115_shotengai_kit", (86, 43, 191, 306), 38), ("LampBannerBlue", "g115_shotengai_kit", (323, 43, 429, 306), 38),
     ("NoboriRed", "g115_shotengai_kit", (561, 88, 648, 306), 30), ("NoboriGreen", "g115_shotengai_kit", (769, 87, 856, 305), 30),
