@@ -1711,3 +1711,17 @@ wide and 2 tiles tall: rows of small colourful bottles and cans behind glass, bu
 a pick-up flap at the bottom. Left: red body. Middle: blue body. Right: white body with green trim (tea machine).
 Transparent background, no ground, no shadow, no readable text. Proportions 2:1.
 ```
+
+**G130 compact station + platform canopy** (2026-12-19; the G123 station hides its own platform) - attach
+`g123_station.png`, `g124_platform_kit.png`, `town_target_day.jpg`; save as `g130_station_compact.png`:
+```
+Pixel art sprite sheet, same style and palette as the attached station and platform kit, top-down 3/4 game view
+(orthographic, seen from the front and slightly above, not isometric), 32 px per tile drawn large. Transparent
+background, every piece separate with empty space around it, no shadow, no letters. Light from the top left.
+Row 1 - the same small-town station building but compact: 6 tiles wide, one storey, dark grey tiled roof with a
+gabled porch over the open entrance in the middle, a train picture on the name board (no letters), a ticket window,
+ticket gates seen through the entrance, a round clock over the porch; NOTHING behind it (no platform roof).
+Row 2 - a section of a platform canopy seen from the front, 4 tiles long, that tiles left-right seamlessly: a thin
+dark grey metal roof seen a little from above on slim posts (one post per 2 tiles), about 2.5 tiles tall; its left
+end and its right end.
+```

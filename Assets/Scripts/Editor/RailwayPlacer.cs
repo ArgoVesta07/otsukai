@@ -274,14 +274,14 @@ public static class RailwayPlacer
         return t.gameObject;
     }
 
-    // Train cars (G128 art in TempSprites): rear car = the lead car as drawn (cab facing west), middle car, front car =
-    // the lead mirrored (cab facing east: TrainSchedule runs the train west to east); wheels on the lower rail.
+    // Train cars (G128 art in TempSprites), two like the town picture: rear car = the lead car as drawn (cab facing west),
+    // front car = the lead mirrored (cab facing east: TrainSchedule runs the train west to east); wheels on the lower
+    // rail of the south track (the band holds two tracks).
     // Without the art: the old blockout box. Returns the train's length.
     static float TrainCars(GameObject train, Sprite box, Rect rail)
     {
         Sprite lead = AssetDatabase.LoadAssetAtPath<Sprite>(TempFolder + "Temp_TrainLead.png");
-        Sprite mid = AssetDatabase.LoadAssetAtPath<Sprite>(TempFolder + "Temp_TrainMid.png");
-        if (lead == null || mid == null)
+        if (lead == null)
         {
             Debug.LogWarning("Railway: train art missing in " + TempFolder + ", using the blockout box.");
             Box(train, box, TrainColor, new Vector2(12f, rail.h - 0.6f));
@@ -290,8 +290,8 @@ public static class RailwayPlacer
         Transform blockout = train.transform.Find("Visual");
         if (blockout != null) Undo.DestroyObjectImmediate(blockout.gameObject);
 
-        const float Wheels = -0.55f;   // the lower rail, from the middle of the rail band
-        Sprite[] cars = { lead, mid, lead };
+        const float Wheels = -0.95f;   // the south track's lower rail, from the middle of the rail band
+        Sprite[] cars = { lead, lead };
         float length = 0f;
         foreach (Sprite s in cars) length += s.bounds.size.x;
         float x = -length / 2f;
@@ -308,6 +308,8 @@ public static class RailwayPlacer
             car.transform.localPosition = new Vector3(x - b.min.x, Wheels - b.min.y, 0f);
             x += b.size.x;
         }
+        Transform extra;   // a car left over from a longer train
+        while ((extra = train.transform.Find("Car" + cars.Length)) != null) Undo.DestroyObjectImmediate(extra.gameObject);
         return length;
     }
 
